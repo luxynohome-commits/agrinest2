@@ -6,7 +6,13 @@ from pydantic import BaseModel
 from .climate_monitor import analyze_climate_timeseries, climate_capabilities
 from .climate_store import ClimateStore
 from .climate_import import import_climate_csv
+from .manual_entry import ManualClimateReading, analyze_manual
 research_router = APIRouter()
+
+@research_router.post("/api/v1/climate/manual-reading")
+def climate_manual_reading(payload: ManualClimateReading):
+    return analyze_manual(payload)
+
 class Payload(BaseModel):
     model_config={"extra":"forbid"}
     data:dict

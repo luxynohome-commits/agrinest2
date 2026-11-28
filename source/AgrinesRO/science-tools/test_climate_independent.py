@@ -21,3 +21,22 @@ else:
 
 # Standalone crop-growth model was removed by owner; retain physical climate regression.
 print('Independent physical climate regression passed')
+
+from fastapi.testclient import TestClient
+from climate_api import app
+c = TestClient(app)
+path = "/api/v1/climate/manual-reading"
+base = {"timestamp":"2026-11-28T12:00:00+03:30","zone_id":"A","air_temp_c":25,"rh_percent":70,"leaf_temp_c":23,"outside_temp_c":15,"outside_rh_percent":80,"illuminance_lux":20000}
+r = c.post(path,json=base)
+assert r.status_code == 200, r.text
+out = r.json()
+assert math.isclose(out["physics"]["air_vpd_kpa"],0.9503333152520543,abs_tol=1e-10)
+assert out["inside_minus_outside_temp_c"] == 10
+assert out["reading"]["ppfd_umol_m2_s"] is None
+assert out["dli_mol_m2_day"] is None and out["forecast"] is None and out["stored"] is False
+assert out["source"] == "manual_entry" and out["automatic_actuator_commands"] == []
+for bad in ({"outside_rh_percent":101},{"rh_percent":-1},{"timestamp":"2026-11-28T12:00:00"},{"air_temp_c":"25"},{"heating_on":"true"},{"zone_id":" "}):
+    assert c.post(path,json={**base,**bad}).status_code == 422,bad
+page = c.get("/climate").text
+assert all(x in page for x in ('manual-now','outside-temp','outside-rh','/api/v1/climate/manual-reading'))
+print("Manual climate entry contract passed")
