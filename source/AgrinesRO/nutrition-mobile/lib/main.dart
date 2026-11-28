@@ -17,10 +17,7 @@ class NutritionApp extends StatelessWidget {
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff14533f)),
       useMaterial3: true,
     ),
-    home: const Directionality(
-      textDirection: TextDirection.rtl,
-      child: NutritionScreen(),
-    ),
+    home: const NutritionScreen(),
   );
 }
 
@@ -83,11 +80,16 @@ class _NutritionScreenState extends State<NutritionScreen> {
     setState(() => language = language == 'fa' ? 'en' : 'fa');
     final controller = web;
     if (controller != null && selectedModule != 2 && !loading) {
-      try {
+      await syncPageLanguage(controller);
+    }
+  }
+
+  Future<void> syncPageLanguage(WebViewController controller) async {
+    if (!mounted || web != controller || selectedModule == 2) return;
+    try {
         await controller.runJavaScript("window.dispatchEvent(new CustomEvent('agrinesro:language', {detail: '$language'}));");
-      } catch (_) {
-        // A failed bridge must not reload the page or discard entered data.
-      }
+    } catch (_) {
+      // A failed bridge must not reload the page or discard entered data.
     }
   }
 
@@ -153,6 +155,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
             if (mounted && web == controller) {
               pageDeadline?.cancel();
               setState(() => loading = false);
+              unawaited(syncPageLanguage(controller));
             }
           },
           onWebResourceError: (error) {
@@ -223,20 +226,9 @@ class _NutritionScreenState extends State<NutritionScreen> {
       textDirection: language == 'fa' ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
       appBar: AppBar(
-        title: Text(tr(['پرونده تغذیه', 'اقلیم هوشمند', 'آزمایش خاک'][selectedModule])),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(54),
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              TextButton(onPressed: () => selectModule(0), child: Text(tr('تغذیه'))),
-              TextButton(onPressed: () => selectModule(1), child: Text(tr('اقلیم'))),
-              TextButton(onPressed: () => selectModule(2), child: Text(tr('آزمایش خاک'))),
-            ]),
-          ),
-        ),
+        title: Text(tr(['پرونده تغذیه', 'اقلیم هوشمند', 'آزمایش خاک'][selectedModule]), maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
-          TextButton(onPressed: loading ? null : switchLanguage, child: Text(language == 'fa' ? 'EN' : 'فارسی')),
+          TextButton(onPressed: switchLanguage, child: Text(language == 'fa' ? 'EN' : 'فارسی')),
           if (selectedModule == 1)
             IconButton(icon: const Icon(Icons.list_alt), tooltip: tr('دفتر ثبت اقلیم'), onPressed: openClimateJournal),
           if (controller != null)
@@ -255,17 +247,29 @@ class _NutritionScreenState extends State<NutritionScreen> {
         ],
       ),
       body: SafeArea(
-        child: controller != null && problem == null
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 4, children: [
+              TextButton(onPressed: () => selectModule(0), child: Text(tr('تغذیه'))),
+              TextButton(onPressed: () => selectModule(1), child: Text(tr('اقلیم'))),
+              TextButton(onPressed: () => selectModule(2), child: Text(tr('آزمایش خاک'))),
+            ]),
+          ),
+          Expanded(child: controller != null && problem == null
             ? Column(
                 children: [
                   if (loading) const LinearProgressIndicator(),
                   Expanded(child: WebViewWidget(controller: controller)),
                 ],
               )
-            : Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Center(child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 640),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     TextField(
                       controller: address,
@@ -282,8 +286,11 @@ class _NutritionScreenState extends State<NutritionScreen> {
                       FilledButton(onPressed: openClimateJournal, child: Text(tr('ثبت و تحلیل دستی اقلیم'))),
                     FilledButton(onPressed: submit, child: Text(tr(selectedModule == 1 ? 'داشبورد و موتورهای اقلیم' : 'اتصال'))),
                   ],
-                ),
-              ),
+                    ),
+                  )),
+                ],
+              )),
+        ]),
       ),
     ));
   }
