@@ -228,19 +228,27 @@ type ReferenceRecord = {
   selectable_for_research_draft: boolean; active_profile_id?: string; selection_blocker?: string;
 };
 
-function ReferenceBankPanel({crop}: {crop: string}) {
+type ResearchRecord = {
+  profile_id: string; title: string; source: string; source_pdf_page?: number;
+  selectable_for_research_draft: boolean; elemental_mg_l?: Record<string, number>;
+  reference_elemental_mg_l?: Record<string, number>; systems?: string[]; substrates?: string[];
+  stages?: string[]; growth_stage?: string; bank_blocker?: string;
+};
+type ReferenceBank = {formulas: ReferenceRecord[]; research_profiles: ResearchRecord[]};
+
+function ReferenceBankPanel({crop, options}: {crop: string; options: FormulaOption[]}) {
   const {language, t} = useLanguage();
   const en = language === "en";
   const [opened, setOpened] = useState(false);
-  const [records, setRecords] = useState<ReferenceRecord[]>();
+  const [bank, setBank] = useState<ReferenceBank>();
   const [failure, setFailure] = useState(false);
   useEffect(() => {
-    setRecords(undefined); setFailure(false);
+    setBank(undefined); setFailure(false);
     if (!opened) return;
     const controller = new AbortController();
     const query = new URLSearchParams({crop});
-    request<{formulas: ReferenceRecord[]}>(`/api/v1/nutrition/reference-bank?${query}`, undefined, controller.signal)
-      .then(data => {if (!controller.signal.aborted) setRecords(data.formulas);})
+    request<ReferenceBank>(`/api/v1/nutrition/reference-bank?${query}`, undefined, controller.signal)
+      .then(data => {if (!controller.signal.aborted) setBank(data);})
       .catch(() => {if (!controller.signal.aborted) setFailure(true);});
     return () => controller.abort();
   }, [crop, opened]);
@@ -249,20 +257,37 @@ function ReferenceBankPanel({crop}: {crop: string}) {
     "Total nitrogen needs a documented nitrate/ammonium split": "نیتروژن کل به تفکیک مستند نیترات و آمونیوم نیاز دارد.",
     "Crop context or scientific validation not yet complete": "انطباق شرایط کشت یا اعتبارسنجی علمی هنوز کامل نیست."
   };
-  return <section>
+  const records = bank?.formulas ?? [];
+  const linked = new Set(records.map(row => row.active_profile_id).filter(Boolean));
+  const research = (bank?.research_profiles ?? []).filter(row => !linked.has(row.profile_id));
+  const eligibleIds = new Set(options.map(row => row.id));
+  return <section aria-label={en ? "Scientific formula reference bank" : "بانک مرجع علمی فرمول‌ها"}>
     <button type="button" className="secondary" aria-expanded={opened} onClick={() => setOpened(v=>!v)}>
       {en ? "Scientific formula reference bank" : "بانک مرجع علمی فرمول‌ها"}
     </button>
     {opened && <div className="notice">
       <p>{en ? "Published references for the selected crop. This list is read-only; use the context-filtered selector above to load a calculation target." : "مراجع منتشرشده برای محصول انتخابی. این فهرست فقط خواندنی است؛ برای بارگذاری هدف محاسبه از انتخاب‌گر منطبق با شرایط کشت در بالا استفاده کنید."}</p>
       {failure ? <p role="alert">{en ? "Reference bank unavailable. Close and reopen to retry." : "بانک مرجع در دسترس نیست. برای تلاش مجدد فهرست را ببندید و باز کنید."}</p> :
-       !records ? <p role="status">{en ? "Loading references…" : "در حال بارگذاری مراجع…"}</p> :
+       !bank ? <p role="status">{en ? "Loading references…" : "در حال بارگذاری مراجع…"}</p> :
        <><p>{en ? "Reference records" : "رکوردهای مرجع"}: {records.length}</p>
+       <p>{en ? "Additional research profiles" : "پروفایل‌های پژوهشی تکمیلی"}: {research.length}</p>
+       {!records.length && !research.length && <p role="status">{en ? "No documented reference in this bank for this crop. Do not substitute another crop’s formula." : "برای این محصول در بانک مرجع مستندی ثبت نشده است. فرمول محصول دیگری را جایگزین نکنید."}</p>}
        {records.map(row => <details key={row.formula_id}>
          <summary><bdi>{row.formula_id}</bdi> — {row.selectable_for_research_draft ? (en ? "Linked research profile" : "دارای پروفایل پژوهشی متصل") : (en ? "Reference only" : "صرفاً مرجع")}</summary>
          <p>{t("منبع علمی:")} <bdi>{row.source_id}</bdi> · {row.source_publisher || row.source_title || ""} {row.source_page != null && <> · {t("صفحه")} {row.source_page}</>}</p>
          {row.active_profile_id && <p>{t("شناسه فرمول")} <bdi>{row.active_profile_id}</bdi></p>}
          {row.selection_blocker && <p>{en ? row.selection_blocker : blockers[row.selection_blocker] || "نیازمند بررسی علمی؛ قابل بارگذاری نیست."}</p>}
+       </details>)}
+       {research.map(row => <details key={row.profile_id}>
+         <summary><bdi>{row.profile_id}</bdi> — {eligibleIds.has(row.profile_id) ? (en ? "Matches selected context" : "منطبق با شرایط انتخابی") : row.selectable_for_research_draft ? (en ? "Different or incomplete context" : "شرایط متفاوت یا ناقص") : (en ? "Reference only" : "صرفاً مرجع")}</summary>
+         <p><bdi>{row.title}</bdi></p>
+         <p>{t("منبع علمی:")} <bdi>{row.source}</bdi></p>
+         <p>{t("روش کشت")}: {(row.systems ?? []).map(id=>t(systems[id] || id)).join(" / ")} · {t("بستر")}: {(row.substrates ?? []).map(id=>t(substrateLabels[id] || id)).join(" / ")}</p>
+         <p>{t("مرحله رشد")}: {(row.stages ?? (row.growth_stage ? [row.growth_stage] : [])).map(id=>t(formulaStageLabels[id] || id)).join(" / ") || t("فرمول پایه؛ مرحله اختصاصی تأیید نشده")}</p>
+         {Object.keys(row.elemental_mg_l ?? row.reference_elemental_mg_l ?? {}).length > 0 && <dl>
+           {Object.entries(row.elemental_mg_l ?? row.reference_elemental_mg_l ?? {}).map(([key,value]) => <div key={key}><dt><bdi>{key}</bdi></dt><dd><bdi>{value} mg/L</bdi></dd></div>)}
+         </dl>}
+         {!row.selectable_for_research_draft && <p>{en ? "Research record; not available as an engine target." : "رکورد پژوهشی؛ به‌عنوان هدف موتور قابل بارگذاری نیست."}</p>}
        </details>)}</>}
     </div>}
   </section>;
@@ -501,7 +526,8 @@ function App() {
           <button type="button" className="secondary" disabled={!formula || !stage} onClick={loadFormula}>{t("بارگذاری اهداف مرجع")}</button>
         </div>
         {contextError && <p className="error">{t(contextError)}</p>}
-        <ReferenceBankPanel crop={crop} />
+        <ReferenceBankPanel crop={crop} options={options} />
+        {stage && !contextError && options.length === 0 && <p className="hint">{language === "en" ? "No matching formula is currently available. Verify the crop, system, substrate and stage or enter documented manual targets." : "فرمول منطبق فعلاً موجود نیست. محصول، روش کشت، بستر و مرحله را بررسی کنید یا اهداف دستی مستند وارد کنید."}</p>}
         {options.filter(item=>item.id===formula).map(item => <div key={item.id} className="notice">
           <p><strong>{t("منبع علمی:")}</strong> {item.source}</p>
           <p><strong>{t("کاربرد فرمول:")}</strong> {formulaContext(item, catalog, t)}</p>
