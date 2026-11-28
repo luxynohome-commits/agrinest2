@@ -1,0 +1,26 @@
+name: SoilTestCorr original calibration models
+on:
+  push:
+    paths:
+      - 'source/AgrinesRO/science-tools/vendor/soiltestcorr/**'
+      - '.github/workflows/soil-calibration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  six-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: source/AgrinesRO/science-tools/vendor/soiltestcorr
+          extra-packages: any::testthat
+      - name: Install original vendored R package
+        run: R CMD INSTALL source/AgrinesRO/science-tools/vendor/soiltestcorr
+      - name: Run six original calibration models against packaged example data
+        working-directory: source/AgrinesRO/science-tools/vendor/soiltestcorr
+        run: Rscript AGRINEST-smoke.R

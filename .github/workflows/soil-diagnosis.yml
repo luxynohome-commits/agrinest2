@@ -3,7 +3,9 @@ on:
   push:
     paths:
       - 'source/AgrinesRO/science-tools/soil_interpreter.py'
-      - 'source/AgrinesRO/science-tools/test_soil_diagnosis.py'
+      - 'source/AgrinesRO/science-tools/soil_metals_reference.json'
+      - 'source/AgrinesRO/science-tools/dashboard.py'
+      - 'source/AgrinesRO/science-tools/test_soil*.py'
       - '.github/workflows/soil-diagnosis.yml'
   workflow_dispatch:
 permissions:
@@ -16,6 +18,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run real sample and independent regression
+      - name: Run all independent soil regression tests
         working-directory: source/AgrinesRO/science-tools
-        run: python test_soil_diagnosis.py -v
+        run: python -m unittest discover -p 'test_soil*.py' -v
