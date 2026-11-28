@@ -61,7 +61,7 @@ def main():
         if re.search(r"mInputShown=true|mIsInputViewShown=true", adb("shell", "dumpsys", "input_method")):
             adb("shell","input","keyevent","4")
     tap("تحلیل همین قرائت دستی",scroll=True)
-    find("VPD برگ: 1.23 kPa",contains=True)
+    find("VPD برگ: 1.23 kPa",scroll=True,contains=True)
     root=dump()
     Path("android-climate-ui.xml").write_text(ET.tostring(root,encoding="unicode"),encoding="utf-8")
     with open("android-climate.png","wb") as output:
