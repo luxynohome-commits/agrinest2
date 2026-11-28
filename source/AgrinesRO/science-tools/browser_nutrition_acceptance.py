@@ -123,7 +123,15 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         bank_data = bank_response.value.json()
         assert bank_data["formulas"]
         assert any(row["active_profile_id"] for row in bank_data["formulas"])
-        assert any(not row["selectable_for_research_draft"] for row in bank_data["formulas"])
+        # The selected pepper crop can have only linked SQLite rows; verify
+        # reference-only separation on the complete real bank instead.
+        all_bank = page.request.get(urljoin(url, "/api/v1/nutrition/reference-bank"))
+        assert all_bank.status == 200, all_bank.text()
+        all_records = all_bank.json()["formulas"]
+        assert any(not row["selectable_for_research_draft"] and not row["active_profile_id"]
+                   for row in all_records)
+        assert all(row["selectable_for_research_draft"] == bool(row["active_profile_id"])
+                   for row in all_records)
         panel = page.get_by_role("region", name="بانک مرجع علمی فرمول‌ها")
         expect(panel).to_contain_text("YEO-2023-PAPRIKA-COIR-GROUPS-3-6")
         expect(formula).to_have_value("")
