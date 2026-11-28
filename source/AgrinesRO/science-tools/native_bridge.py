@@ -67,10 +67,26 @@ def water_panel(panel):
     # Future OCR writes exactly this confirmed observation contract; it cannot bypass confirmation.
     if panel.get("human_confirmed") is not True or not panel.get("lab_reference"):
         raise ValueError("Water analysis must be human-confirmed and referenced")
-    result={}; ignored=[]
+    result={}; ignored=[]; seen=set()
+    if panel.get("density_kg_l") is not None and number(panel["density_kg_l"])<=0:
+        raise ValueError("Positive water density required")
+    if panel.get("temperature_c") is not None and number(panel["temperature_c"])>60:
+        raise ValueError("Water temperature outside input range")
+    if panel.get("alkalinity_mg_l_as_caco3") is not None:
+        number(panel["alkalinity_mg_l_as_caco3"])
     for row in panel["observations"]:
         name=row["analyte"]; v=number(row["value"]); unit=row["unit"]
+        if name in seen: raise ValueError("Duplicate water measurement: "+name)
+        seen.add(name)
         if name in ("pH","EC","HCO3","CO3"):
+            if name=="pH" and (v>14 or unit not in ("unitless","pH")):
+                raise ValueError("Invalid pH measurement or unit")
+            if name=="EC" and unit not in ("dS/m","mS/cm","µS/cm","μS/cm","uS/cm","mS/m"):
+                raise ValueError("Invalid EC unit")
+            if name in ("HCO3","CO3") and unit not in ("mg/L","ppm","ug/L","mmol/L","µmol/L","μmol/L","umol/L","meq/L"):
+                raise ValueError("Invalid carbonate concentration unit")
+            if name in ("HCO3","CO3") and panel.get("alkalinity_mg_l_as_caco3") is not None:
+                raise ValueError("Enter carbonate species or total alkalinity, not both")
             ignored.append(name); continue
         if name not in SPECIES: raise ValueError("Unsupported water analyte: "+name)
         key,factor,charge=SPECIES[name]
@@ -88,9 +104,61 @@ def water_panel(panel):
             if not z: raise ValueError("Ambiguous equivalent basis for "+name)
             v*=MASS[name]/z
         elif unit!="mg/L": raise ValueError("Unsupported concentration unit")
-        result[key]=v*factor
+        result[key]=number(v*factor)
     if not result: raise ValueError("At least one supported water measurement is required")
     return result,ignored
+def prepare_water_mix(mix, panels, *, require_confirmation=False, preview=False):
+    """Exact same elemental conversion and volume-weighting for preview and native input."""
+    if not isinstance(mix,dict) or mix.get("mode","fixed")!="fixed":
+        raise ValueError("Only fixed water fractions are connected to HydroBuddy")
+    sources=mix["sources"]
+    if not isinstance(sources,list) or not 1<=len(sources)<=32 or not isinstance(panels,dict):
+        raise ValueError("Provide water sources and confirmed laboratory panels")
+    ids=[source["id"] for source in sources]
+    if any(not isinstance(k,str) or not k.strip() for k in ids) or len(set(ids))!=len(ids):
+        raise ValueError("Water source identifiers must be nonempty and unique")
+    if set(ids)!=set(panels):
+        raise ValueError("Laboratory panels must match selected water sources")
+    shares=[number(source["fraction"]) for source in sources]
+    if any(v>1 for v in shares) or not math.isclose(sum(shares),1,rel_tol=0,abs_tol=1e-8):
+        raise ValueError("Water fractions must be in 0..1 and sum to one")
+    water={k:0.0 for k in ELEMENTS}
+    warnings=[]; evidence=[]; incomplete=False
+    for source,share in zip(sources,shares):
+        sid=source["id"]; panel=panels[sid]
+        if not isinstance(panel,dict) or not isinstance(panel.get("lab_reference"),str) or not panel["lab_reference"].strip():
+            raise ValueError("Nonempty lab reference required")
+        if not isinstance(panel.get("observations"),list) or not panel["observations"]:
+            raise ValueError("Water measurements required")
+        values,ignored=water_panel(panel)
+        missing=sorted(set(ELEMENTS)-values.keys())
+        if share>0 and missing:
+            incomplete=True
+        if any(row.get("unit")=="ppm" for row in panel["observations"]) and "density_kg_l" not in panel:
+            warnings.append(sid+": ppm converted using approximate dilute-water density 1 kg/L")
+        if missing:
+            warnings.append(sid+": unreported elements treated as zero for native calculation: "+", ".join(missing))
+        if ignored or panel.get("alkalinity_mg_l_as_caco3") is not None:
+            warnings.append(sid+": pH, EC and alkalinity are input evidence, not modeled by the native 16-element calculation")
+        for k,v in values.items(): water[k]+=share*v
+        evidence.append({"id":sid,"fraction":share,"measured_elements_mg_l":values,
+            "unreported_elements":missing,"ignored_for_native":ignored,"laboratory_panel":panel})
+    if require_confirmation and incomplete and not preview:
+        raise ValueError("Missing water elements require explicit confirmation of the native zero-input assumption")
+    if any(not math.isfinite(v) for v in water.values()):
+        raise ValueError("Nonfinite mixed water concentration")
+    return water,warnings,{"sources":evidence,"native_water_input_mg_l":water,
+        "requires_missing_confirmation":incomplete,"warnings":warnings,
+        "field_use_approved":False,"calculation":"elemental mass per volume; fixed fractions only"}
+
+@router.post("/api/v1/nutrition/water-preview")
+def water_preview(payload: dict):
+    try:
+        _,_,evidence=prepare_water_mix(payload["water_mix"],payload["lab_sources"],preview=True)
+        return evidence
+    except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+        raise HTTPException(422, str(exc)) from None
+
 def runtime():
     root=Path(os.environ.get("AGRINESRO_NATIVE_RUNTIME",str(ROOT/"native-runtime"))).resolve()
     exe=root/("agriness_nutrient_studio.exe" if os.name=="nt" else "agriness_nutrient_studio")
@@ -168,23 +236,13 @@ def solve(request):
     ids=[x["id"] for x in f["fertilizers"]]
     if not ids or len(ids)!=len(set(ids)) or len(ids)>200: raise ValueError("Select unique native fertilizers")
     stock=stock_contract(request.get("stock"),ids,volume)
-    mix=f["water_mix"]
-    if mix.get("mode","fixed")!="fixed": raise ValueError("Automatic water-ratio optimization not connected")
-    water={k:0.0 for k in ELEMENTS}; fraction=0.0; warnings=[]
-    source_ids = [source["id"] for source in mix["sources"]]
-    if len(set(source_ids)) != len(source_ids):
-        raise ValueError("Water source identifiers must be unique")
-    for source in mix["sources"]:
-        share=number(source["fraction"]); fraction+=share
-        panel=request["lab_sources"][source["id"]]
-        values,ignored=water_panel(panel)
-        for k,v in values.items(): water[k]+=share*v
-        missing=sorted(set(ELEMENTS)-values.keys())
-        if any(row.get("unit")=="ppm" for row in panel["observations"]) and "density_kg_l" not in panel:
-            warnings.append(source["id"]+": ppm converted using approximate dilute-water density 1 kg/L")
-        if missing: warnings.append(source["id"]+": unreported elements treated as zero for native calculation: "+", ".join(missing))
-        if ignored or panel.get("alkalinity_mg_l_as_caco3") is not None: warnings.append(source["id"]+": pH, EC and alkalinity are retained as input evidence, not modeled by the native 16-element calculation")
-    if not math.isclose(fraction,1,abs_tol=1e-8): raise ValueError("Water fractions must sum to one")
+    water,warnings,water_evidence=prepare_water_mix(f["water_mix"],request["lab_sources"],
+        require_confirmation=(request.get("water_input_contract")=="farmer_v1" and request.get("accept_missing_water_elements") is not True))
+    missing_targets=sorted(set(ELEMENTS)-targets.keys())
+    if missing_targets:
+        if request.get("water_input_contract")=="farmer_v1" and request.get("accept_missing_targets") is not True:
+            raise ValueError("Unspecified targets are passed as zero to the native worker; explicit confirmation required")
+        warnings.append("Unspecified native targets set to zero: "+", ".join(missing_targets))
     root,exe=runtime()
     with tempfile.TemporaryDirectory(prefix="agrinesro-native-") as tmp:
         job=Path(tmp)/"job"
@@ -268,6 +326,9 @@ def solve(request):
       "target_deviation_mg_l":{k:nutrients[k]-v for k,v in targets.items()},
       "estimated_ec_ds_m":ec,"modeled_final_ph":None,"target_reference":f.get("targets_reference"),
       "crop_context":{k:f.get(k) for k in ("crop","system","substrate","growth_stage","production_environment")},
+      "water_input_evidence":water_evidence,
+      "native_target_input_mg_l":{k:targets.get(k,0) for k in ELEMENTS},
+      "unspecified_targets":missing_targets,
       "warnings":warnings+["HydroBuddy native result, not independently verified or approved for field use."]}
     cost = batch_cost(f, masses, volume)
     if cost is not None:

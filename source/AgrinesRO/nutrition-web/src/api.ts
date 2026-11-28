@@ -17,7 +17,16 @@ export type FormulaOption = {
   stage_verified: boolean;
 };
 export type Targets = Record<string, {value_mg_l: number}>;
+export type WaterEvidence = {
+  sources: {id:string; fraction:number; measured_elements_mg_l:Record<string,number>; unreported_elements:string[]; ignored_for_native:string[]; laboratory_panel:unknown}[];
+  native_water_input_mg_l:Record<string,number>;
+  requires_missing_confirmation:boolean;
+  warnings:string[];
+};
 export type Dossier = {
+  water_input_evidence?: WaterEvidence;
+  native_target_input_mg_l?: Record<string,number>;
+  unspecified_targets?: string[];
   status: string;
   final_solution_l?: number;
   delivery?: string;

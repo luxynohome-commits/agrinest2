@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from "react";
 import type {FormEvent} from "react";
 import {createRoot} from "react-dom/client";
 import {request} from "./api";
-import type {Catalog, FormulaOption, Review, Targets} from "./api";
+import type {Catalog, FormulaOption, Review, Targets, WaterEvidence} from "./api";
 import "./style.css";
 
 const systems: Record<string, string> = {
@@ -26,9 +26,9 @@ function formulaContext(item: FormulaOption, catalog: Catalog): string {
       "فرمول پایه؛ مرحله اختصاصی تأیید نشده"].join(" · ");
 }
 const targetNames = ["NO3_N", "NH4_N", "P", "K", "Ca", "Mg", "S", "Na", "Cl",
-  "Fe", "Mn", "Zn", "Cu", "B", "Mo"];
+  "Fe", "Mn", "Zn", "Cu", "B", "Mo", "Si"];
 const species = ["Ca", "Mg", "Na", "K", "Cl", "HCO3", "CO3", "NO3", "NO3-N",
-  "NH4", "NH4-N", "SO4", "SO4-S", "PO4", "PO4-P", "P", "Fe", "Mn", "Zn", "Cu", "B", "Mo"];
+  "NH4", "NH4-N", "SO4", "SO4-S", "PO4", "PO4-P", "P", "Fe", "Mn", "Zn", "Cu", "B", "Mo", "Si", "S", "NO3_N", "NH4_N"];
 const tankNames = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const stageLabels: Record<string, string> = {hydrobuddy_reference: "HydroBuddy", nutrition_dossier: "نسخه محاسبه‌شده"};
 
@@ -42,7 +42,8 @@ function WaterFields({id, title}: {id: string; title: string}) {
       <label>شناسه گزارش<input name={id + "-report"} required /></label>
       <label>pH<input name={id + "-ph"} type="number" min="0.01" max="14" step="any" required /></label>
       <label>دمای آب °C<input name={id + "-temp"} type="number" min="0" max="60" step="any" required /></label>
-      <label>EC آب dS/m<input name={id + "-ec"} type="number" min="0" step="any" /></label>
+      <label>EC آب<input name={id + "-ec"} type="number" min="0" step="any" /></label>
+      <label>واحد EC<select name={id + "-ec-unit"}><option>dS/m</option><option>mS/cm</option><option>µS/cm</option><option>mS/m</option></select></label>
       <label>چگالی آب kg/L (اختیاری)<input name={id + "-density"} type="number" min="0.000001" step="any" />
         <span className="hint">برای ppm بر مبنای mg/kg؛ در صورت خالی بودن، موتور تقریب ۱ kg/L را با هشدار به کار می‌برد.</span>
       </label>
@@ -77,7 +78,7 @@ function readWater(form: HTMLFormElement, data: FormData, id: string) {
     }));
   observations.push({analyte: "pH", value: Number(data.get(id + "-ph")), unit: "unitless"});
   const ec = data.get(id + "-ec");
-  if (ec) observations.push({analyte: "EC", value: Number(ec), unit: "dS/m"});
+  if (ec) observations.push({analyte: "EC", value: Number(ec), unit: String(data.get(id + "-ec-unit") || "dS/m")});
   const alk = data.get(id + "-alk");
   const density = data.get(id + "-density");
   return {
@@ -87,6 +88,18 @@ function readWater(form: HTMLFormElement, data: FormData, id: string) {
     ...(alk ? {alkalinity_mg_l_as_caco3: Number(alk)} : {}),
     ...(density ? {density_kg_l: Number(density)} : {})
   };
+}
+
+function WaterReport({evidence}: {evidence:WaterEvidence}) {
+  return <details open><summary>گزارش ورودی آب به موتور</summary>
+    {evidence.sources.map(source=><div key={source.id}><bdi>{source.id}: {(source.fraction*100).toFixed(2)}%</bdi>
+      <p>عناصر گزارش‌نشده: <bdi>{source.unreported_elements.join(", ") || "—"}</bdi></p></div>)}
+    <table><thead><tr><th>عنصر</th><th>ورودی مخلوط mg/L</th></tr></thead><tbody>
+    {Object.entries(evidence.native_water_input_mg_l).map(([id,v])=><tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{v.toPrecision(5)}</bdi></td></tr>)}
+    </tbody></table>
+    {evidence.requires_missing_confirmation && <p className="notice">صفرهای مربوط به مقادیر گزارش‌نشده فرض محاسباتی‌اند، نه نتیجه آزمایش.</p>}
+    <p className="hint">pH، EC و قلیائیت به عنوان مستند ورودی نگه داشته می‌شوند؛ از این گزارش pH نهایی یا مقدار اسید استنباط نشود.</p>
+  </details>;
 }
 
 function Result({review}: {review: Review}) {
@@ -114,6 +127,7 @@ function Result({review}: {review: Review}) {
       <p>مرجع اهداف <bdi>{data.target_reference}</bdi></p>
       {data.cost_report && <p>هزینه مستند کود و آب: <bdi>{data.cost_report.total_batch_cost ?? "ناقص / نامشخص"} {data.cost_report.currency ?? ""}</bdi></p>}
       {review.target_provenance && <p>وضعیت مرجع <bdi>{review.target_provenance.origin}</bdi>{review.target_provenance.profile_id && <> · شناسه فرمول <bdi>{review.target_provenance.profile_id}</bdi></>}{review.target_provenance.revision_sha256 && <small> · <bdi>{review.target_provenance.revision_sha256}</bdi></small>}</p>}
+      {data.water_input_evidence && <WaterReport evidence={data.water_input_evidence} />}
       <h3>{data.stock_plan?.tanks ? "جمع کود مصرفی" : "محلول مستقیم: مقدار کود برای حجم نهایی بالا"}</h3>
       <table><thead><tr><th>کود</th><th>جرم kg</th></tr></thead><tbody>
         {Object.entries(data.fertilizer_masses_kg ?? {}).map(([id, mass]) =>
@@ -170,7 +184,10 @@ function App() {
   const [targets, setTargets] = useState<Targets>({});
   const [selected, setSelected] = useState<string[]>([]);
   const [bothWaters, setBothWaters] = useState(false);
-  const [waterMode, setWaterMode] = useState("fixed");
+  const [singleWater, setSingleWater] = useState("well");
+  const [waterPreview, setWaterPreview] = useState<WaterEvidence>();
+  const [previewBusy, setPreviewBusy] = useState(false);
+  const waterIds = bothWaters ? ["well","RO"] : [singleWater];
   const [stockAssignmentMode, setStockAssignmentMode] = useState("manual");
   const [tankMode, setTankMode] = useState(0);
   const [advancedChannels, setAdvancedChannels] = useState<string[]>(tankNames);
@@ -205,7 +222,7 @@ function App() {
   useEffect(() => () => active.current?.abort(), []);
 
   function clearCalculation() {
-    setReview(undefined);  
+    setReview(undefined); setWaterPreview(undefined);
   }
 
   function resetFormula() {
@@ -233,13 +250,39 @@ function App() {
     finally {setBusy(false);}
   }
 
+  function waterPayload(form: HTMLFormElement, data: FormData) {
+    const raw = data.get("well-percent");
+    const well = bothWaters ? (raw === "" || raw === null ? NaN : Number(raw)/100) : 1;
+    if (!Number.isFinite(well) || well < 0 || well > 1) throw new Error("درصد آب چاه باید بین صفر و صد باشد.");
+    const sources = waterIds.map(id=>({id, fraction: bothWaters ? (id==="well"?well:1-well) : 1,
+      ...(data.get("water-price-"+id) ? {price_per_m3:Number(data.get("water-price-"+id))} : {})}));
+    const panels = Object.fromEntries(waterIds.map(id=>[id, readWater(form,data,id)]));
+    for (const panel of Object.values(panels)) {
+      if (!panel.human_confirmed || !String(panel.lab_reference ?? "").trim() || !String(panel.report_id ?? "").trim())
+        throw new Error("مرجع، شناسه گزارش و تأیید آزمایش هر آب الزامی است.");
+      if (panel.observations.some(row=>!row.analyte||!Number.isFinite(row.value)))
+        throw new Error("گونه، مقدار و واحد همه ردیف‌های آزمایش آب را بررسی کنید.");
+    }
+    return {water_mix:{mode:"fixed",sources},lab_sources:panels};
+  }
+
+  async function previewWater(form: HTMLFormElement) {
+    if (busy || previewBusy) return;
+    setPreviewBusy(true); setError(""); setWaterPreview(undefined);
+    try {
+      const data = new FormData(form);
+      setWaterPreview(await request<WaterEvidence>("/api/v1/nutrition/water-preview", waterPayload(form,data)));
+    } catch (e) {setError((e as Error).message);}
+    finally {setPreviewBusy(false);}
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (active.current) return;
     setReview(undefined);  setError("");
     const form = event.currentTarget;
     const data = new FormData(form);
-    const ids = bothWaters ? ["well", "RO"] : ["well"];
+    const ids = waterIds;
     const userTargets = Object.fromEntries(targetNames.flatMap(id => {
       const value = data.get("target-" + id);
       return value === "" || value === null ? [] : [[id, {value_mg_l: Number(value)}]];
@@ -254,33 +297,28 @@ function App() {
     active.current = controller;
     setBusy(true);
     try {
-      const optimized = bothWaters && waterMode === "optimize";
-      const well = bothWaters ? Number(data.get("well-percent")) / 100 : 1;
-      const lower = Number(data.get("well-min")) / 100;
-      const upper = Number(data.get("well-max")) / 100;
-      if (optimized && (lower < 0 || upper > 1 || lower > upper)) throw new Error("محدوده سهم آب چاه نامعتبر است.");
-      const sources = optimized ? [{id:"well", min_fraction:lower, max_fraction:upper},
-        {id:"RO", min_fraction:1-upper, max_fraction:1-lower}] : ids.map(id => ({id, fraction: id === "well" ? well : 1 - well}));
+      const water = waterPayload(form,data);
       const currency = String(data.get("price-currency") ?? "").trim().toUpperCase();
       const valuation = data.get("price-date");
       const present = (name: string) => data.get(name) !== null && data.get(name) !== "";
       const priced = selected.some(id=>present("price-"+id)) || ids.some(id=>present("water-price-"+id));
       if (priced && (!/^[A-Z]{3}$/.test(currency) || !valuation)) throw new Error("برای قیمت، ارز سه حرفی و تاریخ لازم است.");
-      const withWaterPrices = sources.map(source => ({...source,
-        ...(present("water-price-"+source.id) ? {price_per_m3:Number(data.get("water-price-"+source.id))} : {})}));
       const payload = {
         batch_id: data.get("batch"), zone_id: data.get("zone"),
         formulation: {
           system, crop, substrate, growth_stage: stage, volume_l: Number(data.get("volume")),
           targets_reference: reference, targets: userTargets,
-          water_mix: {mode: optimized ? "optimize" : "fixed", sources:withWaterPrices},
+          water_mix: water.water_mix,
           ...(priced ? {price_context:{currency,valuation_date:valuation}} : {}),
           ...(data.get("area-m2") ? {area_m2:Number(data.get("area-m2"))} : {}),
           ...(data.get("production-environment") ? {production_environment:data.get("production-environment")} : {}),
           ...(data.get("cultivar") ? {cultivar:data.get("cultivar")} : {}),
           fertilizers: selected.map(id => ({id,...(present("price-"+id) ? {price_per_kg:Number(data.get("price-"+id))} : {})}))
         },
-        lab_sources: Object.fromEntries(ids.map(id => [id, readWater(form, data, id)])),
+        lab_sources: water.lab_sources,
+        water_input_contract: "farmer_v1",
+        accept_missing_water_elements: data.has("accept-water-missing"),
+        accept_missing_targets: data.has("accept-target-missing"),
         ...(loadedFormula ? {formula_selection: {...loadedFormula, user_confirmed_context: true,
           ...(formulaModified ? {override_reference: reference} : {})}} : {}),
         ...(tankCount ? {stock: {
@@ -330,15 +368,12 @@ function App() {
       <fieldset disabled={busy}><legend>آزمایش آب</legend>
         <label className="check"><input type="checkbox" checked={bothWaters}
           onChange={e => setBothWaters(e.target.checked)} /> اختلاط آب چاه و RO</label>
-        {bothWaters && <label>روش تعیین نسبت<select value={waterMode} onChange={e => setWaterMode(e.target.value)}>
-          <option value="fixed">نسبت ثابت</option><option value="optimize">بهینه‌سازی در محدوده مجاز</option></select></label>}
-        {bothWaters && waterMode === "fixed" && <label>سهم آب چاه درصد<input name="well-percent" type="number" min="0" max="100" step="any" required /></label>}
-        {bothWaters && waterMode === "optimize" && <div className="grid">
-          <label>حداقل سهم چاه درصد<input name="well-min" type="number" min="0" max="100" step="any" required /></label>
-          <label>حداکثر سهم چاه درصد<input name="well-max" type="number" min="0" max="100" step="any" required /></label>
-        </div>}
-        <WaterFields id="well" title={bothWaters ? "آب چاه" : "منبع آب"} />
-        {bothWaters && <WaterFields id="RO" title="آب RO" />}
+        {!bothWaters && <label>نوع آب<select value={singleWater} onChange={e=>setSingleWater(e.target.value)}><option value="well">چاه / منبع اصلی</option><option value="RO">آب RO</option></select></label>}
+        {bothWaters && <><label>سهم آب چاه درصد<input name="well-percent" type="number" min="0" max="100" step="any" required /></label><p className="hint">سهم RO برابر با باقی‌مانده است. بهینه‌سازی خودکار نسبت به موتور متصل نیست.</p></>}
+        {waterIds.map(id=><WaterFields key={id} id={id} title={id==="RO"?"آب RO":"آب چاه / منبع اصلی"} />)}
+        <button type="button" disabled={previewBusy || busy} className="secondary" onClick={e=>{const form=e.currentTarget.form;if(form) void previewWater(form);}}>بررسی و نمایش آب ورودی HydroBuddy</button>
+        {waterPreview && <WaterReport evidence={waterPreview} />}
+        <label className="check"><input type="checkbox" name="accept-water-missing" /> اگر عنصر گزارش نشده باشد، می‌پذیرم فقط برای محاسبه آزمایشی موتور صفر فرض شود؛ این به معنای اندازه‌گیری صفر نیست.</label>
       </fieldset>
       <fieldset disabled={busy}><legend>فرمول و مواد کودی</legend>
         <div className="grid">
@@ -371,6 +406,7 @@ function App() {
                 return updated;
               });
             }} /></label>)}</div>
+        <label className="check"><input type="checkbox" name="accept-target-missing" /> می‌پذیرم اهداف خالی در رابط بومی HydroBuddy صفر ارسال شوند؛ نسخه نیازمند بررسی است.</label>
         <details open><summary>انتخاب نمک‌های مرجع</summary>
           <div className="grid salts">{Object.entries(fertilizers).map(([id, row]) =>
             <label key={id} className="check"><input type="checkbox" name="fertilizer" value={id} checked={selected.includes(id)}
@@ -381,7 +417,7 @@ function App() {
       <fieldset disabled={busy}><legend>هزینه مستند (اختیاری)</legend>
         <div className="grid"><label>ارز (کد سه حرفی)<input name="price-currency" maxLength={3} /></label>
         <label>تاریخ قیمت<input name="price-date" type="date" /></label>
-        {(bothWaters ? ["well","RO"] : ["well"]).map(id=><label key={id}>قیمت آب {id} / m³<input name={"water-price-"+id} type="number" min="0" step="any" /></label>)}
+        {waterIds.map(id=><label key={id}>قیمت آب {id} / m³<input name={"water-price-"+id} type="number" min="0" step="any" /></label>)}
         {selected.map(id=><label key={id}>قیمت هر kg <bdi>{id}</bdi><input name={"price-"+id} type="number" min="0" step="any" /></label>)}</div>
       </fieldset>
       <fieldset disabled={busy}><legend>روش تحویل</legend>
