@@ -339,7 +339,7 @@ def diagnose_manual(report):
 
     Missing metadata is allowed but flagged. No numeric fertilizer prescription.
     """
-    if not isinstance(report, dict) or set(report) - {"measurements","crop","stage","sample_depth_cm","profile","sample_metadata","lab_reference_profile"}:
+    if not isinstance(report, dict) or set(report) - {"measurements","crop","stage","sample_depth_cm","profile","sample_metadata","lab_reference_profile","management_inputs"}:
         raise ValueError("Invalid manual soil report")
     if report.get("lab_reference_profile") not in (None,"royan_report_examples"):
         raise ValueError("Unsupported lab reference profile")

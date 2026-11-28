@@ -76,3 +76,26 @@ class ProfessionalReportTests(unittest.TestCase):
         self.assertIn("تقسیط",coarse["do_fa"])
         self.assertIn("نفوذ",fine["do_fa"])
         self.assertNotEqual(coarse["do_fa"],fine["do_fa"])
+
+    def test_conditional_management_calculations(self):
+        from soil_consultation import management_calculations
+        metrics={"expert_crop_salt_screen":{"threshold_ds_m":2.5},"salt_class":"saline"}
+        inputs={"ecw_ds_m":1,"irrigation":"surface","drainage_confirmed":True,"net_water_mm":100,"n_requirement_kg_ha":80,"soil_n_credit_kg_ha":20,"water_n_mg_l":10,"irrigation_volume_m3_ha":1000,"fertilizer_n_percent":25}
+        r=management_calculations({"management_inputs":inputs},metrics,[])
+        self.assertAlmostEqual(r["maintenance_leaching_percent"],100/11.5)
+        self.assertAlmostEqual(r["n_remaining_kg_ha"],50)
+        self.assertAlmostEqual(r["n_product_equivalent_kg_ha"],200)
+        for method in ("drip","sprinkler"):
+            r=management_calculations({"management_inputs":dict(inputs,irrigation=method)},metrics,[])
+            self.assertNotIn("maintenance_leaching_percent",r)
+        self.assertNotIn("maintenance_leaching_percent",management_calculations({"management_inputs":inputs},dict(metrics,salt_class="sodic"),[]))
+        self.assertNotIn("maintenance_leaching_percent",management_calculations({"management_inputs":inputs},metrics,[{"code":"metal_high_Pb"}]))
+        with self.assertRaises(ValueError):
+            management_calculations({"management_inputs":dict(inputs,fertilizer_n_percent=0)},metrics,[])
+    def test_stage_general_and_missing_data(self):
+        for stage in ("نشا","باردهی","رشد رویشی","قبل از کشت"):
+            report=dict(FIX[0],crop="pepper",stage=stage)
+            r=diagnose_manual(report)["professional_report"]
+            self.assertIn("growth_stage",{x["code"] for x in r["tasks"]})
+            self.assertNotIn("n_remaining_kg_ha",r["management_estimates"])
+        self.assertIn("stage_required",{x["code"] for x in diagnose_manual(FIX[1])["professional_report"]["tasks"]})

@@ -1,10 +1,52 @@
 """Actionable, sample-driven soil consultation. Does not write nutrient targets."""
 import json
 from pathlib import Path
+from math import isfinite
 from soil_expert_report import BANK as EXPERT_BANK
 A=json.loads(Path(__file__).with_name("soil_consultation_bank.json").read_text(encoding="utf-8"))
 S=EXPERT_BANK["sources"]
 LABEL={"low":"کمبود","high":"بیشبود","adequate":"مطلوب","borderline":"مرزی","adequate_or_higher":"در حد بحرانی یا بالاتر"}
+def management_calculations(report, metrics, plan):
+    """Conditional planning estimates, never a reclamation or fertilizer prescription."""
+    inputs=report.get("management_inputs",{})
+    names={"ecw_ds_m","net_water_mm","n_requirement_kg_ha","soil_n_credit_kg_ha","water_n_mg_l","irrigation_volume_m3_ha","fertilizer_n_percent"}
+    if not isinstance(inputs,dict) or set(inputs)-names-{"irrigation","drainage_confirmed"}:
+        raise ValueError("Invalid management inputs")
+    for k in names & set(inputs):
+        v=inputs[k]
+        if type(v) not in (int,float) or not isfinite(v) or v<0:
+            raise ValueError("Invalid management input: "+k)
+    if inputs.get("irrigation") not in (None,"surface","drip","sprinkler"):
+        raise ValueError("Invalid irrigation method")
+    if "drainage_confirmed" in inputs and type(inputs["drainage_confirmed"]) is not bool:
+        raise ValueError("Invalid drainage confirmation")
+    if "fertilizer_n_percent" in inputs and not 0<inputs["fertilizer_n_percent"]<=100:
+        raise ValueError("Invalid fertilizer nitrogen percentage")
+    out={}
+    threshold=metrics.get("expert_crop_salt_screen",{}).get("threshold_ds_m")
+    ecw=inputs.get("ecw_ds_m")
+    blocked=metrics.get("salt_class") not in {"saline","below_classification_thresholds"} or any(x["code"].startswith("metal_high_") for x in plan)
+    if ecw is not None and threshold is not None and inputs.get("irrigation")=="surface" and inputs.get("drainage_confirmed") is True and not blocked:
+        den=5*threshold-ecw
+        if den>0 and ecw/den<1:
+            lr=ecw/den
+            out["crop_target_ds_m"]=threshold
+            out["maintenance_leaching_percent"]=100*lr
+            if "net_water_mm" in inputs:
+                net=inputs["net_water_mm"]
+                out["infiltrated_water_mm"]=net/(1-lr)
+                out["additional_water_m3_ha"]=10*(net/(1-lr)-net)
+        else:
+            out["water_limit_fa"]="با این شوری آب، مدل ساده مقدار آبشویی قابل اجرا نمی‌دهد؛ منبع آب و هدف محصول بازبینی شود."
+    keys={"n_requirement_kg_ha","soil_n_credit_kg_ha","water_n_mg_l","irrigation_volume_m3_ha","fertilizer_n_percent"}
+    if keys<=set(inputs):
+        water_credit=inputs["water_n_mg_l"]*inputs["irrigation_volume_m3_ha"]/1000
+        remaining=max(0,inputs["n_requirement_kg_ha"]-inputs["soil_n_credit_kg_ha"]-water_credit)
+        out.update(n_water_credit_kg_ha=water_credit,n_remaining_kg_ha=remaining,n_product_equivalent_kg_ha=remaining/(inputs["fertilizer_n_percent"]/100))
+    if any(type(v) in (int,float) and not isfinite(v) for v in out.values()):
+        raise ValueError("Management calculation overflow")
+    return out
+
 def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
     by={x["key"]:x for x in table}; opmap={x["key"]:x for x in ops}
     def v(k,m=None):
@@ -137,7 +179,17 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
         task("growth_stage","کوتاه‌مدت","برنامه متناسب با مرحله رشد",(str(report.get("crop"))+"؛ " if report.get("crop") else "")+label,action,"تجویز یک برنامه ثابت برای تمام مراحل رشد.",check,"fertility")
     else:
         task("stage_required","کوتاه‌مدت","تکمیل برنامه اختصاصی کشت","مرحله رشد مشخص یا شناخته نشده است.","محصول و مرحله رشد را مشخص کنید تا زمان‌بندی کود و آبیاری دقیق‌تر شود.","فرض کردن مرحله رشد.","پیش از تعیین برنامه کودی اختصاصی اطلاعات را تکمیل کنید.","fertility")
-    if saline:
+    quant=management_calculations(report,metrics,plan)
+    if "maintenance_leaching_percent" in quant:
+        text=f"برای نگهداری شوری در شرایط مرجع آبیاری سطحی، حدود {quant['maintenance_leaching_percent']:.1f} درصد آب نفوذکرده باید از زیر ریشه عبور کند."
+        if "additional_water_m3_ha" in quant:
+            text+=f" آب اضافه نفوذی برای دوره واردشده: {quant['additional_water_m3_ha']:.1f} مترمکعب در هکتار."
+        task("maintenance_water","کوتاه‌مدت","برآورد عددی آبشویی نگهدارنده",f"هدف شوری محصول {quant['crop_target_ds_m']:g} dS/m",text,"این عدد حجم لازم برای اصلاح اولیه خاک شور نیست و به آبیاری قطره‌ای یا خاک سدیمی تعمیم داده نمی‌شود.","شوری و مقدار زه‌آب واقعی را کنترل و برآورد را بازبینی کنید.","https://www.fao.org/4/T0234E/T0234E03.htm")
+    if "water_limit_fa" in quant:
+        task("water_limit","فوری","بازبینی منبع آب","مدل موازنه نمک",quant["water_limit_fa"],"افزایش نامحدود آب آبیاری.","هدف و کیفیت آب را دوباره بررسی کنید.","salinity")
+    if "n_remaining_kg_ha" in quant:
+        task("nitrogen_accounting","کوتاه‌مدت","محاسبه موازنه نیتروژن دوره",f"نیتروژن ورودی از آب {quant['n_water_credit_kg_ha']:.2f} کیلوگرم در هکتار",f"باقیمانده حسابداری نیتروژن {quant['n_remaining_kg_ha']:.2f} کیلوگرم در هکتار و معادل کود انتخابی {quant['n_product_equivalent_kg_ha']:.2f} کیلوگرم در هکتار است.","این عدد نسخه مستقل کوددهی نیست؛ فقط با فرض اعتبار نیاز کالیبره، سهم قابل استفاده خاک و آب برای همان دوره محاسبه شده است. شوری و سهم سایر عناصر جداگانه بررسی شود.","نیاز و اعتبار داده‌های خاک و آب را تأیید کنید؛ سپس مقدار را در برنامه تغذیه بازبینی کنید.","fertility")
+    if saline and "maintenance_leaching_percent" not in quant:
         task("water_inputs","کوتاه‌مدت","اطلاعات لازم برای محاسبه حجم آب","حجم اصلاح اولیه از شوری خاک به تنهایی به دست نمی‌آید.","نوع محصول، شوری آب، روش آبیاری، عمق ریشه، رطوبت خاک و وضعیت زهکشی را ثبت کنید؛ برای برآورد آبشویی نگهدارنده نیاز خالص آب دوره را نیز مشخص کنید.","تبدیل شوری به حجم ثابت آب بدون داده‌های مزرعه.","پس از اندازه‌گیری، برنامه آبشویی و کنترل شوری را تنظیم کنید.","salinity")
     if not tasks:
         task("monitor","کوتاه‌مدت","پایش و تکمیل برنامه","داده موجود بررسی شد.","بر اساس تفسیر عناصر، مرحله رشد و کیفیت آب برنامه را بازبینی کنید.","افزایش بی‌دلیل کود.","آزمایش هم‌روش و پایش رشد.","fertility")
@@ -169,4 +221,4 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
         for t in tasks:
             if t["code"] in {"salinity","leaching_sequence"}:
                 t["do_fa"]="ابتدا برنامه اصلاح سدیم و نفوذ تعیین شود. "+t["do_fa"]
-    return dict(summary_fa="؛ ".join(main)+".",method_note_fa="با فرض صحت نمونه‌گیری و نتایج آزمایشگاهی و انطباق روش آزمون با حدود مرجع، تشخیص و توصیه‌های زیر ارائه می‌شود.",nutrients=notes,tasks=tasks,scope_fa="مقدار کود بر اساس محصول، مرحله رشد و کیفیت آب تعیین می‌شود.")
+    return dict(management_estimates=quant,summary_fa="؛ ".join(main)+".",method_note_fa="با فرض صحت نمونه‌گیری و نتایج آزمایشگاهی و انطباق روش آزمون با حدود مرجع، تشخیص و توصیه‌های زیر ارائه می‌شود.",nutrients=notes,tasks=tasks,scope_fa="مقدار کود بر اساس محصول، مرحله رشد و کیفیت آب تعیین می‌شود.")
