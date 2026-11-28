@@ -3,7 +3,7 @@ unit Agrinest_Visual_Shell;
 {$codepage utf8}
 interface
 uses Classes, SysUtils, Dialogs, Forms, Controls, StdCtrls, ExtCtrls, ComCtrls,
-     Graphics, Grids, Math, IniFiles, agriness_i18n;
+     Graphics, Grids, Math, IniFiles, TypInfo, agriness_i18n;
 const
   AGRINEST_UI_FONT_NAME = 'Vazirmatn'; // One central Windows UI font; scientific forms unchanged.
   AGRINEST_UI_MIN_FONT_SIZE = 9;
@@ -963,13 +963,13 @@ begin
   Dialog:=TSelectDirectoryDialog.Create(Self);
   try
     try
-      Dialog.Title:='انتخاب پوشه پشتیبان‌گیری AGRINEST';
+      Dialog.Title:=UIText('انتخاب پوشه پشتیبان‌گیری AGRINEST','Select AGRINEST backup folder');
       if not Dialog.Execute then Exit;
       SrcDir:=IncludeTrailingPathDelimiter(ExtractFilePath(ParamStr(0)));
       DstDir:=IncludeTrailingPathDelimiter(Dialog.FileName)+
         'AGRINEST-Backup-'+FormatDateTime('yyyymmdd-hhnnss',Now)+PathDelim;
       if not ForceDirectories(DstDir) then
-        raise Exception.Create('ساخت پوشه پشتیبان ممکن نیست: '+DstDir);
+        raise Exception.Create(UIText('ساخت پوشه پشتیبان ممکن نیست: ','Unable to create backup folder: ')+DstDir);
       Count:=0;
       CopyGroup('*.dbf');
       CopyGroup('*.csv');
@@ -995,6 +995,183 @@ begin
  finally Ini.Free end;
  FSaveSettings.Caption:=UIText('تنظیمات ظاهری ذخیره شد', 'Appearance settings saved');
 end;
+{ Only static shell captions and hints are localized. Scientific grids, input
+  values and database keys are deliberately excluded. }
+function ShellText(const Value:String):String;
+begin
+ Result:=Value;
+ if (Value='دسترسی سریع') or (Value='Quick access') then Exit(UIText('دسترسی سریع','Quick access'));
+ if (Value='محاسبه جدید') or (Value='New calculation') then Exit(UIText('محاسبه جدید','New calculation'));
+ if (Value='باز کردن فرمول') or (Value='Open formula') then Exit(UIText('باز کردن فرمول','Open formula'));
+ if (Value='مشاهده نتایج') or (Value='View results') then Exit(UIText('مشاهده نتایج','View results'));
+ if (Value='آزمایش کیفیت آب') or (Value='Water quality analysis') then Exit(UIText('آزمایش کیفیت آب','Water quality analysis'));
+ if (Value='راهنمای برنامه') or (Value='User guide') then Exit(UIText('راهنمای برنامه','User guide'));
+ if (Value='درباره اگرینست') or (Value='About Agrinest') then Exit(UIText('درباره اگرینست','About Agrinest'));
+ if (Value='راهنمای ۹فصلی') or (Value='Nine-chapter guide') then Exit(UIText('راهنمای ۹فصلی','Nine-chapter guide'));
+ if (Value='وب‌سایت agrinest.ir') or (Value='Website agrinest.ir') then Exit(UIText('وب‌سایت agrinest.ir','Website agrinest.ir'));
+ if (Value='پرونده تغذیه') or (Value='Nutrition workspace') then Exit(UIText('پرونده تغذیه','Nutrition workspace'));
+ if (Value='آزمایش آب تا بررسی محلول') or (Value='Water analysis to solution review') then Exit(UIText('آزمایش آب تا بررسی محلول','Water analysis to solution review'));
+ if (Value='محاسبه محلول غذایی') or (Value='Nutrient solution calculation') then Exit(UIText('محاسبه محلول غذایی','Nutrient solution calculation'));
+ if (Value='ورود به محاسبه‌گر') or (Value='Open calculator') then Exit(UIText('ورود به محاسبه‌گر','Open calculator'));
+ if (Value='طراحی محلول A/B') or (Value='Stock A/B design') then Exit(UIText('طراحی محلول A/B','Stock A/B design'));
+ if (Value='فرم واقعی محاسبه') or (Value='Native calculation form') then Exit(UIText('فرم واقعی محاسبه','Native calculation form'));
+ if (Value='بانک فرمول‌های علمی') or (Value='Scientific formula bank') then Exit(UIText('بانک فرمول‌های علمی','Scientific formula bank'));
+ if (Value='مشاهده بانک یکپارچه') or (Value='View unified bank') then Exit(UIText('مشاهده بانک یکپارچه','View unified bank'));
+ if (Value='مدیریت اقلیم') or (Value='Climate management') then Exit(UIText('مدیریت اقلیم','Climate management'));
+ if (Value='VPD هوا و برگ') or (Value='Air and leaf VPD') then Exit(UIText('VPD هوا و برگ','Air and leaf VPD'));
+ if (Value='مراحل رشد گیاه') or (Value='Plant growth stages') then Exit(UIText('مراحل رشد گیاه','Plant growth stages'));
+ if (Value='در دست توسعه') or (Value='Under development') then Exit(UIText('در دست توسعه','Under development'));
+ if (Value='کشت‌های گلخانه‌ای') or (Value='Greenhouse crops') then Exit(UIText('کشت‌های گلخانه‌ای','Greenhouse crops'));
+ if (Value='خاک و بستر کشت') or (Value='Soil and growing media') then Exit(UIText('خاک و بستر کشت','Soil and growing media'));
+ if (Value='درباره برنامه') or (Value='About the application') then Exit(UIText('درباره برنامه','About the application'));
+ if (Value='تنظیمات پیشرفته') or (Value='Advanced settings') then Exit(UIText('تنظیمات پیشرفته','Advanced settings'));
+ if (Value='منابع علمی (به‌زودی)') or (Value='Scientific references (coming soon)') then Exit(UIText('منابع علمی (به‌زودی)','Scientific references (coming soon)'));
+ if (Value='منابع علمی') or (Value='Scientific references') then Exit(UIText('منابع علمی','Scientific references'));
+ if (Value='راهنمای کامل') or (Value='Complete guide') then Exit(UIText('راهنمای کامل','Complete guide'));
+ if (Value='شروع محاسبه') or (Value='Start calculation') then Exit(UIText('شروع محاسبه','Start calculation'));
+ if (Value='ورود به محاسبه‌گر اصلی') or (Value='Open native calculator') then Exit(UIText('ورود به محاسبه‌گر اصلی','Open native calculator'));
+ if (Value='انتخاب مواد') or (Value='Select materials') then Exit(UIText('انتخاب مواد','Select materials'));
+ if (Value='پارامترهای آب') or (Value='Water parameters') then Exit(UIText('پارامترهای آب','Water parameters'));
+ if (Value='راهنمای روش محاسبه') or (Value='Calculation method guide') then Exit(UIText('راهنمای روش محاسبه','Calculation method guide'));
+ if (Value='محاسبه‌گر واقعی HydroBuddy') or (Value='Native HydroBuddy calculator') then Exit(UIText('محاسبه‌گر واقعی HydroBuddy','Native HydroBuddy calculator'));
+ if (Value='بانک کود و مواد') or (Value='Fertilizer and material bank') then Exit(UIText('بانک کود و مواد','Fertilizer and material bank'));
+ if (Value='بانک یکپارچه سه موتور') or (Value='Unified three-engine bank') then Exit(UIText('بانک یکپارچه سه موتور','Unified three-engine bank'));
+ if (Value='آزمایش آب') or (Value='Water analysis') then Exit(UIText('آزمایش آب','Water analysis'));
+ if (Value='کیفیت آب موجود') or (Value='Available water quality') then Exit(UIText('کیفیت آب موجود','Available water quality'));
+ if (Value='فرمول‌ها') or (Value='Formulas') then Exit(UIText('فرمول‌ها','Formulas'));
+ if (Value='منبع، مرحله و مقادیر') or (Value='Source, stage and quantities') then Exit(UIText('منبع، مرحله و مقادیر','Source, stage and quantities'));
+ if (Value='محلول مادر A/B') or (Value='Stock solutions A/B') then Exit(UIText('محلول مادر A/B','Stock solutions A/B'));
+ if (Value='محاسبه در فرم اصلی') or (Value='Calculate in native form') then Exit(UIText('محاسبه در فرم اصلی','Calculate in native form'));
+ if (Value='راهنمای اقلیم') or (Value='Climate guide') then Exit(UIText('راهنمای اقلیم','Climate guide'));
+ if (Value='راهنمای تحلیل دستی') or (Value='Manual analysis guide') then Exit(UIText('راهنمای تحلیل دستی','Manual analysis guide'));
+ if (Value='اقلیم و VPD') or (Value='Climate and VPD') then Exit(UIText('اقلیم و VPD','Climate and VPD'));
+ if (Value='دمای هوا و رطوبت') or (Value='Air temperature and humidity') then Exit(UIText('دمای هوا و رطوبت','Air temperature and humidity'));
+ if (Value='اختلاط آب چاه و RO') or (Value='Well and RO water blending') then Exit(UIText('اختلاط آب چاه و RO','Well and RO water blending'));
+ if (Value='موازنه عناصر آب') or (Value='Water element balance') then Exit(UIText('موازنه عناصر آب','Water element balance'));
+ if (Value='برای هر محاسبه، ابزار مربوط را از همین صفحه باز کنید.') or (Value='Open the relevant tool from this page for each calculation.') then Exit(UIText('برای هر محاسبه، ابزار مربوط را از همین صفحه باز کنید.','Open the relevant tool from this page for each calculation.'));
+ if (Value='نتایج واقعی محاسبه — AGRINEST') or (Value='Actual calculation results — AGRINEST') then Exit(UIText('نتایج واقعی محاسبه — AGRINEST','Actual calculation results — AGRINEST'));
+ if (Value='اگر هنوز محاسبه‌ای انجام نشده است، ابتدا وارد محاسبه‌گر شوید.') or (Value='If no calculation has been performed, open the calculator first.') then Exit(UIText('اگر هنوز محاسبه‌ای انجام نشده است، ابتدا وارد محاسبه‌گر شوید.','If no calculation has been performed, open the calculator first.'));
+ if (Value='غلظت عناصر و خطاها') or (Value='Element concentrations and errors') then Exit(UIText('غلظت عناصر و خطاها','Element concentrations and errors'));
+ if (Value='فهرست کودها، مقادیر و هزینه') or (Value='Fertilizers, quantities and cost') then Exit(UIText('فهرست کودها، مقادیر و هزینه','Fertilizers, quantities and cost'));
+ if (Value='باز کردن نتایج اصلی') or (Value='Open native results') then Exit(UIText('باز کردن نتایج اصلی','Open native results'));
+ if (Value='تازه‌سازی نتایج واقعی') or (Value='Refresh actual results') then Exit(UIText('تازه‌سازی نتایج واقعی','Refresh actual results'));
+ if (Value='باز کردن محاسبه‌گر') or (Value='Open calculation form') then Exit(UIText('باز کردن محاسبه‌گر','Open calculation form'));
+ if (Value='تنظیمات عمومی اگرینست') or (Value='General Agrinest settings') then Exit(UIText('تنظیمات عمومی اگرینست','General Agrinest settings'));
+ if (Value='زبان و رابط کاربری') or (Value='Language and interface') then Exit(UIText('زبان و رابط کاربری','Language and interface'));
+ if (Value='واحدها و استانداردهای علمی') or (Value='Scientific units and standards') then Exit(UIText('واحدها و استانداردهای علمی','Scientific units and standards'));
+ if (Value='قالب اعداد و ظاهر') or (Value='Number format and appearance') then Exit(UIText('قالب اعداد و ظاهر','Number format and appearance'));
+ if (Value='واحدهای واقعی محاسبه در فرم اصلی و بخش تنظیمات خودِ موتور انتخاب می‌شوند.') or (Value='Actual calculation units are selected in the native form and engine settings.') then Exit(UIText('واحدهای واقعی محاسبه در فرم اصلی و بخش تنظیمات خودِ موتور انتخاب می‌شوند.','Actual calculation units are selected in the native form and engine settings.'));
+ if (Value='تنظیم دقت ابزار اندازه‌گیری') or (Value='Set instrument precision') then Exit(UIText('تنظیم دقت ابزار اندازه‌گیری','Set instrument precision'));
+ if (Value='پارامترهای کیفیت آب') or (Value='Water quality parameters') then Exit(UIText('پارامترهای کیفیت آب','Water quality parameters'));
+ if (Value='داده‌ها و فرمول‌های علمی با تغییر ظاهر دست‌نخورده باقی می‌مانند.') or (Value='Scientific data and formulas are unaffected by appearance changes.') then Exit(UIText('داده‌ها و فرمول‌های علمی با تغییر ظاهر دست‌نخورده باقی می‌مانند.','Scientific data and formulas are unaffected by appearance changes.'));
+ if (Value='زبان نرم‌افزار:') or (Value='Application language:') then Exit(UIText('زبان نرم‌افزار:','Application language:'));
+ if (Value='قالب ظاهری:') or (Value='Appearance theme:') then Exit(UIText('قالب ظاهری:','Appearance theme:'));
+ if (Value='روشن') or (Value='Light') then Exit(UIText('روشن','Light'));
+ if (Value='تیره') or (Value='Dark') then Exit(UIText('تیره','Dark'));
+ if (Value='سیستمی') or (Value='System') then Exit(UIText('سیستمی','System'));
+ if (Value='مدیریت داده‌ها و تنظیمات') or (Value='Data and settings management') then Exit(UIText('مدیریت داده‌ها و تنظیمات','Data and settings management'));
+ if (Value='گزینه‌های پشتیبان‌گیری و بازیابی داده‌ها در این پوسته فعال نشده‌اند تا داده‌های اصلی آسیب نبینند.') or (Value='Backup and restore options are not enabled in this shell to protect original data.') then Exit(UIText('گزینه‌های پشتیبان‌گیری و بازیابی داده‌ها در این پوسته فعال نشده‌اند تا داده‌های اصلی آسیب نبینند.','Backup and restore options are not enabled in this shell to protect original data.'));
+ if (Value='پشتیبان‌گیری از داده‌ها') or (Value='Back up data') then Exit(UIText('پشتیبان‌گیری از داده‌ها','Back up data'));
+ if (Value='ذخیره تنظیمات ظاهری') or (Value='Save appearance settings') then Exit(UIText('ذخیره تنظیمات ظاهری','Save appearance settings'));
+ if (Value='تنظیمات ظاهری ذخیره شد') or (Value='Appearance settings saved') then Exit(UIText('تنظیمات ظاهری ذخیره شد','Appearance settings saved'));
+ if (Value='این قابلیت هنوز در موتور فعلی پیاده‌سازی نشده است') or (Value='This feature is not implemented in the current engine') then Exit(UIText('این قابلیت هنوز در موتور فعلی پیاده‌سازی نشده است','This feature is not implemented in the current engine'));
+ if (Value='به‌زودی — هنوز به موتور فعلی متصل نیست') or (Value='Coming soon — not connected to the current engine') then Exit(UIText('به‌زودی — هنوز به موتور فعلی متصل نیست','Coming soon — not connected to the current engine'));
+ if (Value='استودیو تغذیه گیاه') or (Value='Plant nutrition studio') then Exit(UIText('استودیو تغذیه گیاه','Plant nutrition studio'));
+ if (Value='نرم‌افزار تخصصی محاسبه و طراحی محلول غذایی گیاهان') or (Value='Specialist software for nutrient solution calculation and design') then Exit(UIText('نرم‌افزار تخصصی محاسبه و طراحی محلول غذایی گیاهان','Specialist software for nutrient solution calculation and design'));
+ if (Value='کشت خاکی  |  هیدروپونیک  |  بسترهای کشت') or (Value='Soil  |  Hydroponics  |  Growing media') then Exit(UIText('کشت خاکی  |  هیدروپونیک  |  بسترهای کشت','Soil  |  Hydroponics  |  Growing media'));
+ if (Value='محاسبه محلول غذایی گیاهان') or (Value='Plant nutrient solution calculation') then Exit(UIText('محاسبه محلول غذایی گیاهان','Plant nutrient solution calculation'));
+ if (Value='بانک کود و فرمول‌های تغذیه') or (Value='Fertilizer and nutrition formula bank') then Exit(UIText('بانک کود و فرمول‌های تغذیه','Fertilizer and nutrition formula bank'));
+ if (Value='بررسی کیفیت آب') or (Value='Water quality assessment') then Exit(UIText('بررسی کیفیت آب','Water quality assessment'));
+ if (Value='آزمایشگاه هوشمند') or (Value='Smart laboratory') then Exit(UIText('آزمایشگاه هوشمند','Smart laboratory'));
+ if (Value='محاسبه‌گر') or (Value='Calculator') then Exit(UIText('محاسبه‌گر','Calculator'));
+ if (Value='بانک فرمول‌ها') or (Value='Formula bank') then Exit(UIText('بانک فرمول‌ها','Formula bank'));
+ if (Value='انتخاب فرمول') or (Value='Select formula') then Exit(UIText('انتخاب فرمول','Select formula'));
+ if (Value='VPD؛ به‌زودی') or (Value='VPD — coming soon') then Exit(UIText('VPD؛ به‌زودی','VPD — coming soon'));
+ if (Value='کشت گلخانه‌ای') or (Value='Greenhouse cultivation') then Exit(UIText('کشت گلخانه‌ای','Greenhouse cultivation'));
+ if (Value='صفحه اصلی') or (Value='Home') then Exit(UIText('صفحه اصلی','Home'));
+ if (Value='محاسبه محلول') or (Value='Solution calculation') then Exit(UIText('محاسبه محلول','Solution calculation'));
+ if (Value='مواد و کودها') or (Value='Materials and fertilizers') then Exit(UIText('مواد و کودها','Materials and fertilizers'));
+ if (Value='آزمایشگاه آب') or (Value='Water laboratory') then Exit(UIText('آزمایشگاه آب','Water laboratory'));
+ if (Value='تنظیمات') or (Value='Settings') then Exit(UIText('تنظیمات','Settings'));
+ if (Value='راهنما') or (Value='Guide') then Exit(UIText('راهنما','Guide'));
+ if (Value='آزمایشگاه') or (Value='Laboratory') then Exit(UIText('آزمایشگاه','Laboratory'));
+ if (Value='فرمول‌های آماده') or (Value='Ready-made formulas') then Exit(UIText('فرمول‌های آماده','Ready-made formulas'));
+ if (Value='تهیه محلول غذایی') or (Value='Nutrient solution preparation') then Exit(UIText('تهیه محلول غذایی','Nutrient solution preparation'));
+ if (Value='مشخصات و خلوص') or (Value='Specifications and purity') then Exit(UIText('مشخصات و خلوص','Specifications and purity'));
+ if (Value='کیفیت آب') or (Value='Water quality') then Exit(UIText('کیفیت آب','Water quality'));
+ if (Value='فلفل') or (Value='Pepper') then Exit(UIText('فلفل','Pepper'));
+ if (Value='گوجه‌فرنگی') or (Value='Tomato') then Exit(UIText('گوجه‌فرنگی','Tomato'));
+ if (Value='خیار') or (Value='Cucumber') then Exit(UIText('خیار','Cucumber'));
+ if (Value='بادمجان') or (Value='Eggplant') then Exit(UIText('بادمجان','Eggplant'));
+ if (Value='توت‌فرنگی') or (Value='Strawberry') then Exit(UIText('توت‌فرنگی','Strawberry'));
+ if (Value='کاهو') or (Value='Lettuce') then Exit(UIText('کاهو','Lettuce'));
+ if (Value='خربزه') or (Value='Melon') then Exit(UIText('خربزه','Melon'));
+ if (Value='هیدروپونیک') or (Value='Hydroponics') then Exit(UIText('هیدروپونیک','Hydroponics'));
+ if (Value='کشت خاکی') or (Value='Soil cultivation') then Exit(UIText('کشت خاکی','Soil cultivation'));
+ if (Value='بستر کشت') or (Value='Growing medium') then Exit(UIText('بستر کشت','Growing medium'));
+ if (Value='تغذیه گیاه') or (Value='Plant nutrition') then Exit(UIText('تغذیه گیاه','Plant nutrition'));
+ if (Value='محاسبه و طراحی محلول غذایی') or (Value='Nutrient solution calculation and design') then Exit(UIText('محاسبه و طراحی محلول غذایی','Nutrient solution calculation and design'));
+ if (Value='به اگرینست، استودیو تغذیه گیاه خوش آمدید') or (Value='Welcome to Agrinest Plant Nutrition Studio') then Exit(UIText('به اگرینست، استودیو تغذیه گیاه خوش آمدید','Welcome to Agrinest Plant Nutrition Studio'));
+ if (Value='محاسبه و طراحی محلول غذایی برای کشت‌های خاکی، هیدروپونیک و بسترها') or (Value='Design nutrient solutions for soil, hydroponics and growing media') then Exit(UIText('محاسبه و طراحی محلول غذایی برای کشت‌های خاکی، هیدروپونیک و بسترها','Design nutrient solutions for soil, hydroponics and growing media'));
+ if (Value='آخرین فعالیت‌ها') or (Value='Recent activity') then Exit(UIText('آخرین فعالیت‌ها','Recent activity'));
+ if (Value='نمایش تاریخچه فعالیت‌ها پس از اتصال ماژول مربوطه') or (Value='Activity history will appear when the relevant module is connected') then Exit(UIText('نمایش تاریخچه فعالیت‌ها پس از اتصال ماژول مربوطه','Activity history will appear when the relevant module is connected'));
+ if (Value='باز کردن فرمول موجود') or (Value='Open existing formula') then Exit(UIText('باز کردن فرمول موجود','Open existing formula'));
+ if (Value='پوشش کشت‌ها') or (Value='Supported crops') then Exit(UIText('پوشش کشت‌ها','Supported crops'));
+ if (Value='سیستم‌های کشت و مدیریت تغذیه') or (Value='Growing systems and nutrition management') then Exit(UIText('سیستم‌های کشت و مدیریت تغذیه','Growing systems and nutrition management'));
+ if (Value='بانک کود و فرمول') or (Value='Fertilizer and formula bank') then Exit(UIText('بانک کود و فرمول','Fertilizer and formula bank'));
+ if (Value='محلول‌های مادر A و B') or (Value='Stock solutions A and B') then Exit(UIText('محلول‌های مادر A و B','Stock solutions A and B'));
+ if (Value='درباره نسخه V4.2') or (Value='About version V4.2') then Exit(UIText('درباره نسخه V4.2','About version V4.2'));
+ if (Value='نتایج محاسبه محلول غذایی | AGRINEST') or (Value='Nutrient solution results | AGRINEST') then Exit(UIText('نتایج محاسبه محلول غذایی | AGRINEST','Nutrient solution results | AGRINEST'));
+ if (Value='برای مشاهده خروجی، محاسبه را اجرا کنید.') or (Value='Run the calculation to view results.') then Exit(UIText('برای مشاهده خروجی، محاسبه را اجرا کنید.','Run the calculation to view results.'));
+ if (Value='تنظیمات اگرینست') or (Value='Agrinest settings') then Exit(UIText('تنظیمات اگرینست','Agrinest settings'));
+ if (Value='زبان، رنگ‌بندی، اندازه قلم و مدیریت داده‌ها') or (Value='Language, theme, font size and data management') then Exit(UIText('زبان، رنگ‌بندی، اندازه قلم و مدیریت داده‌ها','Language, theme, font size and data management'));
+ if (Value='واحدها و استانداردها') or (Value='Units and standards') then Exit(UIText('واحدها و استانداردها','Units and standards'));
+ if (Value='دقت ابزار') or (Value='Instrument precision') then Exit(UIText('دقت ابزار','Instrument precision'));
+ if (Value='زبان برنامه') or (Value='Application language') then Exit(UIText('زبان برنامه','Application language'));
+ if (Value='طرح رنگ') or (Value='Color theme') then Exit(UIText('طرح رنگ','Color theme'));
+ if (Value='اندازه قلم') or (Value='Font size') then Exit(UIText('اندازه قلم','Font size'));
+ if (Value='قالب اعداد و نمایش') or (Value='Number format and display') then Exit(UIText('قالب اعداد و نمایش','Number format and display'));
+ if (Value='تنظیم دقت ابزار اصلی') or (Value='Set native instrument precision') then Exit(UIText('تنظیم دقت ابزار اصلی','Set native instrument precision'));
+ if (Value='گزینه‌های بالا صرفاً نمایشی هستند') or (Value='The options above are for display only') then Exit(UIText('گزینه‌های بالا صرفاً نمایشی هستند','The options above are for display only'));
+ if (Value='مدیریت داده‌ها') or (Value='Data management') then Exit(UIText('مدیریت داده‌ها','Data management'));
+ if (Value='پشتیبان‌گیری از فایل‌های موجود') or (Value='Back up existing files') then Exit(UIText('پشتیبان‌گیری از فایل‌های موجود','Back up existing files'));
+ if (Value='پشتیبان‌گیری') or (Value='Backup') then Exit(UIText('پشتیبان‌گیری','Backup'));
+ if (Value='بازیابی داده‌ها') or (Value='Restore data') then Exit(UIText('بازیابی داده‌ها','Restore data'));
+ if (Value='بازنشانی ظاهر') or (Value='Reset appearance') then Exit(UIText('بازنشانی ظاهر','Reset appearance'));
+ if (Value='گزینه‌های نمایش و عملکرد') or (Value='Display and behavior options') then Exit(UIText('گزینه‌های نمایش و عملکرد','Display and behavior options'));
+ if (Value='نمایش راهنمای کوتاه روی عناصر') or (Value='Show tooltips') then Exit(UIText('نمایش راهنمای کوتاه روی عناصر','Show tooltips'));
+ if (Value='ذخیره خودکار ظاهر') or (Value='Automatically save appearance') then Exit(UIText('ذخیره خودکار ظاهر','Automatically save appearance'));
+ if (Value='نمایش واحدها کنار اعداد (نمایشی)') or (Value='Show units next to values (display only)') then Exit(UIText('نمایش واحدها کنار اعداد (نمایشی)','Show units next to values (display only)'));
+ if (Value='پخش صدای رابط کاربری') or (Value='Play interface sounds') then Exit(UIText('پخش صدای رابط کاربری','Play interface sounds'));
+ if (Value='تنظیمات علمی و داده‌های اصلی بدون تغییر باقی می‌مانند.') or (Value='Scientific settings and original data remain unchanged.') then Exit(UIText('تنظیمات علمی و داده‌های اصلی بدون تغییر باقی می‌مانند.','Scientific settings and original data remain unchanged.'));
+ if (Value='بازگشت به صفحه اصلی') or (Value='Return home') then Exit(UIText('بازگشت به صفحه اصلی','Return home'));
+ if (Value='جدول‌های زیر مستقیماً از نتایج محاسبه‌گر گرفته شده‌اند.') or (Value='The tables below come directly from the calculator results.') then Exit(UIText('جدول‌های زیر مستقیماً از نتایج محاسبه‌گر گرفته شده‌اند.','The tables below come directly from the calculator results.'));
+ if (Value='هنوز خروجی معتبری ثبت نشده است. ابتدا محاسبه را اجرا کنید.') or (Value='No valid result has been recorded. Run the calculation first.') then Exit(UIText('هنوز خروجی معتبری ثبت نشده است. ابتدا محاسبه را اجرا کنید.','No valid result has been recorded. Run the calculation first.'));
+end;
+
+procedure TranslateShellTree(Root:TWinControl);
+var I:Integer; C:TControl; Prop:PPropInfo; OldValue,NewValue:String;
+ procedure TranslateProperty(Widget:TControl;const Name:String);
+ begin
+  Prop:=GetPropInfo(Widget,Name);
+  if Prop=nil then Exit;
+  OldValue:=GetStrProp(Widget,Prop);
+  NewValue:=ShellText(OldValue);
+  if NewValue<>OldValue then SetStrProp(Widget,Prop,NewValue);
+ end;
+begin
+ if Root=nil then Exit;
+ for I:=0 to Root.ControlCount-1 do begin
+  C:=Root.Controls[I];
+  if (C is TLabel) or (C is TButton) or (C is TPanel) or (C is TCheckBox) then begin
+   TranslateProperty(C,'Caption');
+   TranslateProperty(C,'Hint');
+  end;
+  if (C is TWinControl) and not (C is TStringGrid) then
+   TranslateShellTree(TWinControl(C));
+ end;
+end;
+
 procedure TVisualShell.ApplyLanguage;
 var J:Integer;
 begin
@@ -1002,6 +1179,10 @@ begin
    if FPreviewLabels[J].Widget is TPanel then
      if IsPersianUI then TPanel(FPreviewLabels[J].Widget).Caption:=FPreviewLabels[J].FA
      else TPanel(FPreviewLabels[J].Widget).Caption:=FPreviewLabels[J].EN;
+ TranslateShellTree(FHomeBody);
+ TranslateShellTree(FLaunchBody);
+ TranslateShellTree(FResultsBody);
+ TranslateShellTree(FSettingsBody);
  if FLanguageChoice<>nil then begin
    if IsPersianUI then FLanguageChoice.ItemIndex:=0 else FLanguageChoice.ItemIndex:=1;
  end;
