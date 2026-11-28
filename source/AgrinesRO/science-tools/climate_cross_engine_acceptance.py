@@ -51,6 +51,12 @@ def browser_shared_review(payload, screenshot):
                     page.locator("#manual-now").click()
                 assert manual.value.status == 200, manual.value.text()
                 expect(page.locator("#manual-output")).to_contain_text("VPD برگ: 1.23 kPa")
+                language = page.locator("#climate-language")
+                language.select_option("en")
+                expect(page.locator("#manual-output")).to_contain_text("Leaf VPD: 1.23 kPa")
+                expect(page.locator("#air")).to_have_value("25")
+                language.select_option("fa")
+                expect(page.locator("#manual-output")).to_contain_text("VPD برگ: 1.23 kPa")
                 page.locator("#unified-input").fill(json.dumps(payload,allow_nan=False))
                 with page.expect_response(lambda r:r.url.endswith("/api/v1/climate/unified"),timeout=1200000) as pending:
                     page.locator("#unified-run").click()
