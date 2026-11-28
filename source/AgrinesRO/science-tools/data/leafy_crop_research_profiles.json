@@ -1,0 +1,101 @@
+{
+  "MARSIC-OSVALD-2002-ICEBERG-A": {
+    "title": "آیسبرگ Vanity — تیمار A",
+    "crop": "lettuce_iceberg",
+    "systems": [
+      "hydroponic_closed"
+    ],
+    "substrates": [
+      "aeroponics"
+    ],
+    "applicability": "هواکشت بازچرخشی پس از انتقال. اهداف جزئی بر پایهٔ نمک‌های گزارش‌شده، آب پایه و نیتروژن نیتراتی اعلام‌شده. گوگرد و ریزمغذی‌ها نیازمند تکمیل هستند.",
+    "source": "Maršić & Osvald (2002), Gartenbauwissenschaft 67(4), pp. 127–134, treatment A, p. 129. https://www.researchgate.net/publication/390201543",
+    "elemental_mg_l": {
+      "NO3_N": 182.0871,
+      "NH4_N": 25.21206,
+      "K": 211.13082,
+      "Ca": 316.229,
+      "Mg": 58.888,
+      "P": 49.639615
+    },
+    "field_use_approved": false
+  },
+  "CROPKING-ROMAINE-NFT-TABLE2": {
+    "title": "کاهو رسمی — محلول پژوهشی Crop King",
+    "crop": "lettuce_romaine",
+    "systems": [
+      "hydroponic_closed"
+    ],
+    "substrates": [
+      "NFT"
+    ],
+    "applicability": "شاهد هیدروپونیک بسته NFT با ارقام رومین. اهداف جزئی؛ برای فسفر و منیزیم نقطهٔ میانی بازهٔ ۴۰–۵۰ mg/L ثبت شده است.",
+    "source": "Aquaponic Production of Lettuce Using Effluent from a Cold Water Flow-Through Aquaculture System, Table 2 (Crop King), p. 17. https://fileserver-az.core.ac.uk/download/pdf/230480722.pdf",
+    "elemental_mg_l": {
+      "NO3_N": 200,
+      "P": 45,
+      "K": 300,
+      "Ca": 190,
+      "Mg": 45
+    },
+    "field_use_approved": false
+  },
+  "SALMAN-ABDULRASOOL-2023-BROCCOLI-COOPER": {
+    "title": "بروکلی Jassmina F1 — محلول Cooper",
+    "crop": "broccoli",
+    "systems": [
+      "hydroponic_closed"
+    ],
+    "substrates": [
+      "NFT"
+    ],
+    "applicability": "شاهد پژوهشی NFT با آب RO و پرلیت در گلدان نشا. گوگرد از نمک‌های سولفاتی جدول و نیتروژن آمونیومی از هپتامولیبدات محاسبه شده است.",
+    "source": "Salman & Abdul Rasool (2023), Iraqi Journal of Agricultural Sciences 54(6):1679–1688, Table 1. https://jcoagri.uobaghdad.edu.iq/index.php/intro/article/view/1867/version/1779",
+    "elemental_mg_l": {
+      "NO3_N": 200,
+      "NH4_N": 0.025025,
+      "P": 60,
+      "K": 300,
+      "Ca": 170,
+      "Mg": 50,
+      "S": 67.230613,
+      "Fe": 12,
+      "Mn": 2,
+      "Zn": 0.1,
+      "Cu": 0.1,
+      "B": 0.3,
+      "Mo": 0.2
+    },
+    "field_use_approved": false
+  },
+  "STONEHEAD-2015-CABBAGE-HOAGLAND-CONTROL": {
+    "title": "کلم پیچ Stone-head — شاهد استقرار نشا",
+    "crop": "cabbage",
+    "systems": [
+      "hydroponic_closed"
+    ],
+    "substrates": [
+      "DWC"
+    ],
+    "applicability": "محلول ۲۵٪ اصلاح‌شدهٔ هوگلند برای استقرار نشا در ظرف هوادهی‌شده، با Mg و بدون مس افزوده به محلول پایه.",
+    "source": "Impact of copper toxicity on stone-head cabbage in hydroponics (2015), Materials and Methods, +Mg and zero supplemental Cu control. https://pmc.ncbi.nlm.nih.gov/articles/PMC4540024/",
+    "elemental_mg_l": {
+      "NO3_N": 52.525125,
+      "K": 58.64745,
+      "Ca": 50.0975,
+      "Mg": 12.1525,
+      "P": 7.74345,
+      "S": 16.042761,
+      "Fe": 1.256512,
+      "Mn": 0.131851,
+      "Zn": 0.015691,
+      "Cu": 0.005084,
+      "B": 0.125396,
+      "Mo": 0.012473
+    },
+    "field_use_approved": false,
+    "stages": [
+      "transplant"
+    ]
+  }
+}
