@@ -31,13 +31,14 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
         name=by[k]["name_fa"]
         conflict=bool(lab in LABEL and state in LABEL and lab!=state and (lab in {"low","high"} or state in {"low","high"}))
         if conflict:
-            decision="اختلاف مرجع و آزمایشگاه؛ اقدام محتاطانه"
             action_state="high" if "high" in {lab,state} else "low" if lab=="low" or state=="low" else state
+            decision=LABEL.get(action_state,"نیاز تعیین نشده")
+            if lab in {"low","high"} and state!=lab:decision+=" (نظر آزمایشگاه: "+LABEL[lab]+"؛ مرجع: "+LABEL[state]+")"
+            else:decision+=" (اختلاف با نظر آزمایشگاه)"
         else:
             decision=LABEL.get(state,"نیاز تعیین نشده");action_state=state
         # For unknown extraction use conditional comparison only; no certainty implied.
-        if mode=="provisional_assumed_method":decision+=" (غربالگری مشروط)"
-        if mode=="laboratory_label":decision+=" (برچسب آزمایشگاه)" if lab else ""
+        # Provenance and method uncertainty remain in structured audit data, not repeated in the farmer narrative.
         matched=[r for r in thresholds if r["key"]==k and r.get("status") and r["applicability"] in {"reference_applied","regional_screen","comparison_only"}]
         selected=next((r for r in thresholds if o and r["rule_id"]==o["selected_rule"]),None)
         ratio=None
@@ -60,13 +61,12 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
             impact+=f" مقدار اولسن {p:g} از آستانه ۶۳ گزارش‌شده در مطالعه خاک آهکی ایران عبور کرده است؛ این آستانه خطر محیطی است، نه سمیت گیاه."
         if k in {"Fe","Mn","Zn","Cu"} and ph is not None and ph>7.5:
             impact+=f" pH={ph:g} است؛ تفسیر کمبود یا مازاد باید اثر قلیائیت را لحاظ کند."
-        if conflict:do="نظر آزمایشگاه و مرجع منتخب متفاوت است؛ "+do
-        if mode=="provisional_assumed_method" and action_state=="low":do="ابتدا عصاره‌گیر یا کمبود بافت تأیید شود؛ "+do
+        if conflict and action_state=="low":do="در صورت مشاهده علائم یا تأیید نیاز در بافت، "+do
         if ec is not None and ec>=4 and action_state=="low":do+=" در خاک شور، اصلاح کمبود با افزایش کلی EC انجام نشود."
         unit="میلی‌گرم بر کیلوگرم خاک خشک" if row["unit"]=="mg/kg_dry_soil" else row["unit"]
         notes.append(dict(key=k,name_fa=name,value=row["value"],unit_fa=unit,diagnosis_fa=decision,lab_status_fa=LABEL.get(lab,"ثبت نشده"),conflict=conflict,reference_fa=o["ranges_fa"] if o else None,reference_title=selected["source_title"] if selected else None,reference_method=selected["method_required"] if selected else None,reference_mode=mode,margin_fa=ratio,cause_fa=cause,impact_fa=impact,do_fa=do,avoid_fa=avoid,check_fa=check,source=o["source"] if o else ref("fertility"),comparisons=[dict(title=r["source_title"],status_fa=r["status_fa"],source=r["source"]) for r in matched]))
     if any(n["conflict"] for n in notes):
-        task("method","کوتاه‌مدت","رفع اختلاف تشخیص عناصر","برچسب آزمایشگاه و غربالگری مرجع برای بعضی عناصر متفاوت است.","عصاره‌گیر واقعی K و ریزمغذی‌ها را از آزمایشگاه بگیرید؛ اگر محصول موجود است نمونه برگ استاندارد همان محصول ارسال شود.","جایگزین کردن اعداد یک روش با روش دیگر یا اعلام سمیت قطعی از روی بیشبود.","نتایج هم‌روش با مرجع منطبق دوباره طبقه‌بندی شوند.","leaf")
+        task("method","کوتاه‌مدت","تنظیم تغذیه عناصر دارای اختلاف تشخیص","برای بعضی عناصر، نظر آزمایشگاه و مرجع متفاوت است.","برای تصمیم نهایی مصرف کود اختصاصی این عناصر، نمونه برگ استاندارد محصول و روش استخراج آزمایشگاه را بررسی کنید.","مصرف تقویتی بدون نیاز گیاه.","رشد جدید و نتیجه آزمون بافت را بررسی کنید.","leaf")
     if ec is not None and ec>=4 and "salt_class" not in metrics:
         task("sodium","فوری","تفکیک شوری از سدیمی بودن","EC بالا؛ SAR/ESP معتبر برای تعیین طبقه موجود نیست.","Ca، Mg، Na محلول و SAR و در صورت نیاز CEC و ESP و نفوذ خاک را اندازه بگیرید.","گچ به علت شوری صرف یا آبشویی گسترده پیش از بررسی نفوذ.","اگر سدیمی بودن تأیید شد نیاز گچ از آزمون تخصصی و مشخصات عمق خاک تعیین شود.","sodicity")
     if not tasks:
@@ -81,4 +81,4 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
     low=[x["name_fa"] for x in notes if "کمبود" in x["diagnosis_fa"] or (x["conflict"] and x["lab_status_fa"]=="کمبود")]
     if high:main.append("مازاد یا هشدار مازاد: "+"، ".join(high))
     if low:main.append("کمبود یا احتمال کمبود: "+"، ".join(low))
-    return dict(summary_fa="؛ ".join(main)+".",method_note_fa="نتیجه مشروط به معنی تشخیص قطعی نیست. حدود روش‌های مختلف با هم میانگین‌گیری نمی‌شوند؛ اختلاف با آزمایشگاه صریحاً نشان داده می‌شود.",nutrients=notes,tasks=tasks,scope_fa="توصیه اصلاحی مستقل خاک؛ مقدار عددی کود یا تغییر خودکار محلول غذایی بدون محصول، آب و کالیبراسیون معتبر تعیین نمی‌شود.")
+    return dict(summary_fa="؛ ".join(main)+".",method_note_fa="با فرض صحت نمونه‌گیری و نتایج آزمایشگاهی و انطباق روش آزمون با حدود مرجع، تشخیص و توصیه‌های زیر ارائه می‌شود.",nutrients=notes,tasks=tasks,scope_fa="مقدار کود بر اساس محصول، مرحله رشد و کیفیت آب تعیین می‌شود.")

@@ -23,3 +23,13 @@ class ProfessionalReportTests(unittest.TestCase):
         r=diagnose_manual({"measurements":{"EC":{"value":8,"unit":"dS/m","method":"saturated_paste_extract_25c"}}})["professional_report"]
         self.assertEqual(r["nutrients"],[])
         self.assertTrue(any(x["code"]=="salinity" for x in r["tasks"]))
+
+    def test_one_assumption_and_direct_diagnosis(self):
+        r=diagnose_manual(FIX[2])["professional_report"]
+        self.assertTrue(r["method_note_fa"].startswith("با فرض صحت نمونه‌گیری"))
+        by={x["key"]:x for x in r["nutrients"]}
+        self.assertEqual(by["K"]["diagnosis_fa"],"بیشبود")
+        self.assertEqual(by["K"]["reference_mode"],"provisional_assumed_method")
+        self.assertIn("بیشبود",by["Mn"]["diagnosis_fa"])
+        self.assertTrue(by["Mn"]["conflict"])
+        self.assertTrue(all("غربالگری مشروط" not in n["diagnosis_fa"] for n in r["nutrients"]))
