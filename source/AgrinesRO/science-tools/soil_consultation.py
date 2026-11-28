@@ -47,56 +47,6 @@ def management_calculations(report, metrics, plan):
         raise ValueError("Management calculation overflow")
     return out
 
-def laboratory_numeric_profile(rows, report):
-    """Published Royan report bands; not a universal toxicity calibration."""
-    if report.get("lab_reference_profile") != "royan_report_examples":
-        return []
-    limits = EXPERT_BANK["lab_reference"]["ranges"]
-    result = []
-    names = {"EC":"شوری","pH":"اسیدیته","OC":"کربن آلی","N_total":"نیتروژن کل","P":"فسفر","K":"پتاسیم","Zn":"روی","Fe":"آهن","Cu":"مس","Mn":"منگنز","TNV":"آهک معادل"}
-    for k, row in rows.items():
-        if k not in names:
-            continue
-        x, unit = row["value"], row["unit"]
-        lo = hi = tox = None
-        if k in limits:
-            lo, hi = limits[k]
-            expected = "%" if k in {"OC","N_total"} else "mg/kg_dry_soil"
-            if unit != expected:
-                continue
-            status = "کمبود نسبت به جدول آزمایشگاه" if x < lo else "بیشبود نسبت به جدول آزمایشگاه" if x > hi else "کفایت در جدول آزمایشگاه"
-            ranges = f"کمتر از {lo:g} پایین؛ {lo:g} تا {hi:g} کفایت؛ بیشتر از {hi:g} بالا"
-            if k == "OC":
-                status = "کم" if x < lo else "خوب" if x <= hi else "عالی"
-                ranges = "کمتر از 1.5 کم؛ 1.5 تا 2 خوب؛ بیشتر از 2 عالی"
-            if k in {"Zn","Fe","Cu","Mn"}:
-                tox = hi
-                ranges += f"؛ بیشتر از {tox:g} در متن آزمایشگاه «سمیت» نامیده شده است"
-                if x > tox:
-                    status = "بیشبود؛ عبور از حد هشدار موسوم به سمیت آزمایشگاه"
-            if k == "N_total":
-                status = "ذخیره کل پایین" if x < lo else "ذخیره کل در بازه مرجع" if x <= hi else "ذخیره کل بالاتر از بازه مرجع"
-        elif k == "EC":
-            if unit != "dS/m" or row["method"] != "saturated_paste_extract_25c":
-                continue
-            hi = 3
-            ranges = "کمتر از 3 در محدوده عمومی اعلامی؛ 3 یا بیشتر خارج از آن"
-            status = "در محدوده عمومی آزمایشگاه" if x < hi else "شور نسبت به حد عمومی آزمایشگاه"
-        elif k == "pH":
-            if unit != "pH":
-                continue
-            lo, hi = 6.5, 7.5
-            ranges = "کمتر از 6.5 اسیدی؛ 6.5 تا 7.5 بازه مطلوب؛ بیشتر از 7.5 قلیایی"
-            status = "اسیدی" if x < lo else "قلیایی" if x > hi else "در بازه مطلوب"
-        else:
-            if unit != "%" or row["method"] != "back_titration":
-                continue
-            lo, hi = 10, 20
-            ranges = "کمتر از 10 غیرآهکی؛ 10 تا 20 متوسط؛ بیشتر از 20 آهکی"
-            status = "غیرآهکی" if x < lo else "آهکی" if x > hi else "آهک متوسط"
-        result.append(dict(key=k,name_fa=names[k],value=x,unit=unit,lower=lo,upper=hi,lab_named_toxicity_above=tox,confirmed_plant_toxicity_threshold=None,status_fa=status,ranges_fa=ranges,reported_lab_status=row.get("lab_status"),method=row["method"],source=EXPERT_BANK["lab_reference"]["source"],scope_fa="حدود اعلامی آزمایشگاه رویان؛ آستانه سمیت قطعی گیاه نیست."))
-    return result
-
 def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
     by={x["key"]:x for x in table}; opmap={x["key"]:x for x in ops}
     def v(k,m=None):
@@ -271,11 +221,4 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
         for t in tasks:
             if t["code"] in {"salinity","leaching_sequence"}:
                 t["do_fa"]="ابتدا برنامه اصلاح سدیم و نفوذ تعیین شود. "+t["do_fa"]
-    laboratory = laboratory_numeric_profile(rows, report)
-    lab_by_key = {item["key"]: item for item in laboratory}
-    for item in notes:
-        lab_numeric = lab_by_key.get(item["key"])
-        if lab_numeric:
-            item["lab_numeric"] = lab_numeric
-            item["reference_fa"] = ("آزمایشگاه رویان: " + lab_numeric["ranges_fa"] + "؛ نتیجه: " + lab_numeric["status_fa"] + (" | مرجع مستقل: " + item["reference_fa"] if item.get("reference_fa") else ""))
-    return dict(laboratory_numeric_profile=laboratory,management_estimates=quant,summary_fa="؛ ".join(main)+".",method_note_fa="با فرض صحت نمونه‌گیری و نتایج آزمایشگاهی و انطباق روش آزمون با حدود مرجع، تشخیص و توصیه‌های زیر ارائه می‌شود.",nutrients=notes,tasks=tasks,scope_fa="مقدار کود بر اساس محصول، مرحله رشد و کیفیت آب تعیین می‌شود.")
+    return dict(management_estimates=quant,summary_fa="؛ ".join(main)+".",method_note_fa="با فرض صحت نمونه‌گیری و نتایج آزمایشگاهی و انطباق روش آزمون با حدود مرجع، تشخیص و توصیه‌های زیر ارائه می‌شود.",nutrients=notes,tasks=tasks,scope_fa="مقدار کود بر اساس محصول، مرحله رشد و کیفیت آب تعیین می‌شود.")
