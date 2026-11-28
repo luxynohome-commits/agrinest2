@@ -115,6 +115,23 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         substrate.select_option("perlite")
         stage.select_option("vegetative")
         expect(formula).to_have_value("")
+        # Real bank endpoint, source provenance, read-only separation and language.
+        bank_button = page.get_by_role("button", name="بانک مرجع علمی فرمول‌ها")
+        with page.expect_response(lambda r: "/nutrition/reference-bank?" in r.url) as bank_response:
+            bank_button.click()
+        assert bank_response.value.status == 200
+        bank_data = bank_response.value.json()
+        assert bank_data["formulas"]
+        assert any(row["active_profile_id"] for row in bank_data["formulas"])
+        assert any(not row["selectable_for_research_draft"] for row in bank_data["formulas"])
+        panel = page.get_by_role("region", name="بانک مرجع علمی فرمول‌ها")
+        expect(panel).to_contain_text("YEO-2023-PAPRIKA-COIR-GROUPS-3-6")
+        expect(formula).to_have_value("")
+        language.select_option("en")
+        expect(page.get_by_role("region", name="Scientific formula reference bank")).to_contain_text("Additional research profiles")
+        expect(formula).to_have_value("")
+        language.select_option("fa")
+        bank_button.click()
         for name, value in {
             "batch": "acceptance-1", "zone": "test-zone", "volume": "1000",
             "well-ref": "engineering fixture", "well-report": "test-01",
