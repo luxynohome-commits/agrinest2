@@ -102,7 +102,7 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         for name, value in {
             "batch": "acceptance-1", "zone": "test-zone", "volume": "1000",
             "well-ref": "engineering fixture", "well-report": "test-01",
-            "well-temp": "20", "well-ph": "7", "source-reference": "engineering fixture",
+            "well-ph": "7", "source-reference": "engineering fixture",
             "target-K": "41.1", "target-NO3_N": "14",
         }.items():
             page.locator(f'input[name="{name}"]').fill(value)
@@ -115,6 +115,7 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         with page.expect_response(lambda r: r.url.endswith("/water-preview")) as preview:
             page.get_by_role("button", name="بررسی و نمایش آب ورودی HydroBuddy").click()
         assert preview.value.status == 200, preview.value.text()
+        assert "temperature_c" not in preview.value.json()["sources"][0]["laboratory_panel"]
         with page.expect_response(lambda r: r.url.endswith("/v1/nutrition/review")) as issued:
             page.get_by_role("button", name="محاسبه نسخه HydroBuddy").click()
         assert issued.value.status == 200, issued.value.text()

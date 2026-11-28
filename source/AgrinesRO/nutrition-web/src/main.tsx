@@ -45,8 +45,8 @@ function WaterFields({id, title}: {id: string; title: string}) {
     <div className="grid">
       <label>مرجع برگه آزمایش<input name={id + "-ref"} required /></label>
       <label>شناسه گزارش<input name={id + "-report"} required /></label>
-      <label>pH<input name={id + "-ph"} type="number" min="0.01" max="14" step="any" required /></label>
-      <label>دمای آب °C<input name={id + "-temp"} type="number" min="0" max="60" step="any" required /></label>
+      <label>pH (اگر گزارش شده)<input name={id + "-ph"} type="number" min="0" max="14" step="any" /></label>
+      <label>دمای آب °C (اگر گزارش شده)<input name={id + "-temp"} type="number" min="0" max="60" step="any" /></label>
       <label>EC آب<input name={id + "-ec"} type="number" min="0" step="any" /></label>
       <label>واحد EC<select name={id + "-ec-unit"}><option>dS/m</option><option>mS/cm</option><option>µS/cm</option><option>mS/m</option></select></label>
       <label>چگالی آب kg/L (اختیاری)<input name={id + "-density"} type="number" min="0.000001" step="any" />
@@ -86,15 +86,17 @@ function readWater(form: HTMLFormElement, data: FormData, id: string) {
       unit: row.querySelector<HTMLSelectElement>("[data-unit]")!.value,
       ...(row.querySelector<HTMLInputElement>("[data-method]")?.value.trim() ? {method: row.querySelector<HTMLInputElement>("[data-method]")!.value.trim()} : {})
     }));
-  observations.push({analyte: "pH", value: Number(data.get(id + "-ph")), unit: "unitless"});
+  const ph = data.get(id + "-ph");
+  if (typeof ph === "string" && ph !== "") observations.push({analyte: "pH", value: Number(ph), unit: "unitless"});
   const ec = data.get(id + "-ec");
   if (ec) observations.push({analyte: "EC", value: Number(ec), unit: String(data.get(id + "-ec-unit") || "dS/m")});
   const alk = data.get(id + "-alk");
   const density = data.get(id + "-density");
+  const temperature = data.get(id + "-temp");
   return {
     sample_type: "water", human_confirmed: data.has(id + "-confirmed"), observations,
     lab_reference: data.get(id + "-ref"), report_id: data.get(id + "-report"),
-    temperature_c: Number(data.get(id + "-temp")),
+    ...(typeof temperature === "string" && temperature !== "" ? {temperature_c: Number(temperature)} : {}),
     ...(alk ? {alkalinity_mg_l_as_caco3: Number(alk)} : {}),
     ...(density ? {density_kg_l: Number(density)} : {})
   };
