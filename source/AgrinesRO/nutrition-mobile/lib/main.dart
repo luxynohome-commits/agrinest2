@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'climate_journal_screen.dart';
+import 'ui_language.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -75,6 +76,20 @@ class _NutritionScreenState extends State<NutritionScreen> {
   bool loading = false;
   int selectedModule = 0;
   Timer? pageDeadline;
+  String language = WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'en' ? 'en' : 'fa';
+  String tr(String label) => uiText(language, label);
+
+  Future<void> switchLanguage() async {
+    setState(() => language = language == 'fa' ? 'en' : 'fa');
+    final controller = web;
+    if (controller != null && selectedModule == 0 && !loading) {
+      try {
+        await controller.runJavaScript("window.dispatchEvent(new CustomEvent('agrinesro:language', {detail: '$language'}));");
+      } catch (_) {
+        // A failed bridge must not reload the page or discard entered data.
+      }
+    }
+  }
 
   void armPageDeadline(WebViewController controller) {
     pageDeadline?.cancel();
@@ -151,9 +166,8 @@ class _NutritionScreenState extends State<NutritionScreen> {
           },
         ),
       );
-      final deviceLanguage = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
-      final page = url.path == '/nutrition/' && (deviceLanguage == 'fa' || deviceLanguage == 'en')
-          ? url.replace(queryParameters: {...url.queryParameters, 'lang': deviceLanguage})
+      final page = url.path == '/nutrition/'
+          ? url.replace(queryParameters: {...url.queryParameters, 'lang': language})
           : url;
       await controller.loadRequest(page);
     } catch (_) {
@@ -196,8 +210,8 @@ class _NutritionScreenState extends State<NutritionScreen> {
     }
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: ClimateJournalScreen(origin: url),
+        textDirection: language == 'fa' ? TextDirection.rtl : TextDirection.ltr,
+        child: ClimateJournalScreen(origin: url, language: language),
       ),
     ));
   }
@@ -205,27 +219,30 @@ class _NutritionScreenState extends State<NutritionScreen> {
   @override
   Widget build(BuildContext context) {
     final controller = web;
-    return Scaffold(
+    return Directionality(
+      textDirection: language == 'fa' ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
       appBar: AppBar(
-        title: Text(['پرونده تغذیه', 'اقلیم هوشمند', 'آزمایش خاک'][selectedModule]),
+        title: Text(tr(['پرونده تغذیه', 'اقلیم هوشمند', 'آزمایش خاک'][selectedModule])),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(54),
           child: Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              TextButton(onPressed: () => selectModule(0), child: const Text('تغذیه')),
-              TextButton(onPressed: () => selectModule(1), child: const Text('اقلیم')),
-              TextButton(onPressed: () => selectModule(2), child: const Text('آزمایش خاک')),
+              TextButton(onPressed: () => selectModule(0), child: Text(tr('تغذیه'))),
+              TextButton(onPressed: () => selectModule(1), child: Text(tr('اقلیم'))),
+              TextButton(onPressed: () => selectModule(2), child: Text(tr('آزمایش خاک'))),
             ]),
           ),
         ),
         actions: [
+          TextButton(onPressed: loading ? null : switchLanguage, child: Text(language == 'fa' ? 'EN' : 'فارسی')),
           if (selectedModule == 1)
-            IconButton(icon: const Icon(Icons.list_alt), tooltip: 'دفتر ثبت اقلیم', onPressed: openClimateJournal),
+            IconButton(icon: const Icon(Icons.list_alt), tooltip: tr('دفتر ثبت اقلیم'), onPressed: openClimateJournal),
           if (controller != null)
             IconButton(
               icon: const Icon(Icons.settings),
-              tooltip: 'نشانی سرویس',
+              tooltip: tr('نشانی سرویس'),
               onPressed: () {
                 pageDeadline?.cancel();
                 setState(() {
@@ -252,22 +269,22 @@ class _NutritionScreenState extends State<NutritionScreen> {
                   children: [
                     TextField(
                       controller: address,
-                      decoration: const InputDecoration(
-                        labelText: 'نشانی HTTPS سرویس مستقل انتخاب‌شده',
+                      decoration: InputDecoration(
+                        labelText: tr('نشانی HTTPS سرویس مستقل انتخاب‌شده'),
                       ),
                       keyboardType: TextInputType.url,
                       textDirection: TextDirection.ltr,
                       onSubmitted: (_) => submit(),
                     ),
-                    if (problem != null) Text(problem!),
+                    if (problem != null) Text(tr(problem!)),
                     const SizedBox(height: 12),
                     if (selectedModule == 1)
-                      FilledButton(onPressed: openClimateJournal, child: const Text('ثبت و تحلیل دستی اقلیم')),
-                    FilledButton(onPressed: submit, child: Text(selectedModule == 1 ? 'داشبورد و موتورهای اقلیم' : 'اتصال')),
+                      FilledButton(onPressed: openClimateJournal, child: Text(tr('ثبت و تحلیل دستی اقلیم'))),
+                    FilledButton(onPressed: submit, child: Text(tr(selectedModule == 1 ? 'داشبورد و موتورهای اقلیم' : 'اتصال'))),
                   ],
                 ),
               ),
       ),
-    );
+    ));
   }
 }
