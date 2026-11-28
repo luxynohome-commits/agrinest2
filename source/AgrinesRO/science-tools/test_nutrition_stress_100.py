@@ -3,6 +3,8 @@ Synthetic inputs are engineering fixtures, never field prescriptions.
 Run: python -m unittest test_nutrition_stress_100 -v
 """
 import hashlib
+import json
+import os
 import math
 import socket
 import threading
@@ -142,6 +144,16 @@ class Stress(unittest.TestCase):
         self.assertTrue(math.isfinite(d["estimated_ec_ds_m"]))
         self.assertIsNone(d["modeled_final_ph"])
         check = audit(req, d["fertilizer_masses_kg"], self.root, d["modeled_elements_mg_l"])
+        # Append numerical evidence before assertions, including failing cases.
+        evidence_path = os.environ.get("AGRINESRO_STRESS_REPORT")
+        if evidence_path:
+            with open(evidence_path, "a", encoding="utf-8") as stream:
+                stream.write(json.dumps({
+                    "test_id": self.id(), "request": req,
+                    "native_binary_sha256": res["binary_sha256"],
+                    "native_result": d, "independent_audit": check,
+                }, ensure_ascii=False, allow_nan=False) + "\n")
+
         self.assertTrue(check["native_comparison_within_0_05_mg_l"], check["native_difference_mg_l"])
         # Regression: the API must not quantize small-batch masses to 1 mg.
         # Recomputed concentrations must agree with unrounded native outputs.

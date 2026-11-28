@@ -35,4 +35,15 @@ jobs:
         run: |
           export AGRINESRO_NATIVE_RUNTIME="$RUNNER_TEMP/hydrobuddy-native"
           python -m compileall -q .
-          xvfb-run -a python -m unittest discover -p 'test_*.py' -v
+          export AGRINESRO_STRESS_REPORT="$RUNNER_TEMP/nutrition-stress-evidence.jsonl"
+          set -o pipefail
+          xvfb-run -a python -m unittest discover -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/nutrition-test-log.txt"
+      - name: Preserve numeric test evidence and failure log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nutrition-native-test-evidence
+          path: |
+            ${{ runner.temp }}/nutrition-stress-evidence.jsonl
+            ${{ runner.temp }}/nutrition-test-log.txt
+          if-no-files-found: warn
