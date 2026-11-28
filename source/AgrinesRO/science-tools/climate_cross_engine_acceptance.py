@@ -189,6 +189,29 @@ def main(epw, destination):
         assert g["shared_weather"]["converted_csv_sha256"]==p["shared_weather_provenance"]["converted_csv_sha256"]
         assert all(row["elapsed_seconds"]==900*i for i,row in enumerate(g["steps"],1))
         assert shared["field_use_approved"] is False
+        exchange = shared["simulation_forecast_exchange"]
+        assert shared["coupling"]["simulation_to_both_chronos"] is True
+        assert exchange["status"] == "real_simulation_to_both_forecasts_executed"
+        assert exchange["weather_sha256"] == digest(epw)
+        assert exchange["forcing_sha256"] == g["shared_weather"]["forcing_sha256"]
+        assert exchange["training_count"] == 94 and exchange["holdout_count"] == 2
+        assert len(exchange["history"]) == 96
+        for row, step in zip(exchange["history"], g["steps"], strict=True):
+            _, air, rh, _ = step["observations"]["IndoorClimateObservations"]
+            assert row["air_temp_c"] == air and row["rh_percent"] == rh
+        for backend in ("Chronos-2", "Chronos-T5"):
+            entry = exchange["forecasts"][backend]
+            for series, field in (("temperature", "air_temp_c"), ("relative_humidity", "rh_percent")):
+                scored = entry["series"][series]
+                prediction = scored["forecast"]
+                assert prediction["backend"] == backend and prediction["interval_seconds"] == 900
+                assert len(prediction["model_weights_sha256"]) == 64
+                actual = exchange["history"][-2:]
+                expected_mae = sum(abs(a[field] - p["p50"]) for a, p in zip(actual, prediction["predictions"], strict=True)) / 2
+                assert math.isclose(scored["mean_absolute_error"], expected_mae, abs_tol=1e-10)
+            for row in entry["derived_physics"]:
+                assert row["simulated_holdout_air_vpd_kpa"] >= 0
+        print("Integrated Plus weather -> Gym -> both real Chronos -> VPD holdout passed.")
         report["shared_weather_unified_api"]=shared
         report["coupling"]["common_weather_between_gym_and_plus"]=True
 

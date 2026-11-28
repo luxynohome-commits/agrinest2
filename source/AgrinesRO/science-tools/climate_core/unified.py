@@ -7,6 +7,83 @@ from climate_forecast_bridge import forecast_sensor
 def _time(value):
     return datetime.fromisoformat(value.replace("Z","+00:00"))
 
+def simulation_forecast_exchange(gym, plus, prediction_length):
+    """Use actual Gym outputs, not invented sensor rows, to score both real forecasts.
+    The Plus EPW-derived forcing already drove this Gym run. No feedback into
+    either physical model, no measured-site equivalence or actuator command.
+    """
+    import hashlib
+    import json
+    import tempfile
+    from pathlib import Path
+    from datetime import timedelta, timezone
+    from chronos_runner import run_external
+
+    steps = gym["steps"]
+    if len(steps) != 96 or gym["completed_steps"] != 96:
+        raise RuntimeError("Incomplete shared weather simulation")
+    proof = gym["shared_weather"]
+    if proof["epw_sha256"] != plus["weather_sha256"]:
+        raise RuntimeError("Cross-engine weather identity mismatch")
+    origin = datetime(2001, 1, 1, tzinfo=timezone.utc) + timedelta(days=proof["first_day"] - 1)
+    rows = []
+    for i, step in enumerate(steps, 1):
+        if step["elapsed_seconds"] != i * 900:
+            raise RuntimeError("Noncontiguous simulation time axis")
+        co2, air, rh, pipe = step["observations"]["IndoorClimateObservations"]
+        if not all(isfinite(v) for v in (co2, air, rh, pipe)) or not (-40 <= air <= 70 and 0 <= rh <= 100):
+            raise ArithmeticError("Unphysical Gym output; no imputation")
+        rows.append({"timestamp": (origin + timedelta(seconds=i*900)).isoformat(),
+                     "air_temp_c": air, "rh_percent": rh})
+    prefix, future = rows[:-prediction_length], rows[-prediction_length:]
+    result = {}
+    with tempfile.TemporaryDirectory(prefix="agrinesro-model-exchange-") as work:
+        path = Path(work) / "history.json"
+        for backend in ("Chronos-2", "Chronos-T5"):
+            forecasts = {}
+            for series, unit, field in (("temperature", "degC", "air_temp_c"),
+                                        ("relative_humidity", "percent", "rh_percent")):
+                request = {"backend": backend, "series": series, "unit": unit,
+                           "prediction_length": prediction_length,
+                           "history": [{"timestamp": r["timestamp"], "value": r[field]} for r in prefix]}
+                payload = json.dumps(request, allow_nan=False, sort_keys=True).encode("utf-8")
+                path.write_bytes(payload)
+                forecast = run_external(path)
+                if (forecast["backend"] != backend or forecast["series"] != series or
+                        forecast["unit"] != unit or forecast["interval_seconds"] != 900 or
+                        forecast["field_use_approved"] is not False or
+                        len(forecast["predictions"]) != prediction_length):
+                    raise RuntimeError("Simulation forecast contract mismatch")
+                errors = []
+                for pred, actual in zip(forecast["predictions"], future, strict=True):
+                    if _time(pred["timestamp_utc"]) != _time(actual["timestamp"]):
+                        raise RuntimeError("Simulation forecast holdout timestamp mismatch")
+                    if not all(isfinite(pred[q]) for q in ("p10", "p50", "p90")) or not pred["p10"] <= pred["p50"] <= pred["p90"]:
+                        raise ArithmeticError("Invalid forecast quantiles")
+                    errors.append(abs(pred["p50"] - actual[field]))
+                forecasts[series] = {"forecast": forecast, "request_sha256": hashlib.sha256(payload).hexdigest(),
+                                     "mean_absolute_error": sum(errors) / prediction_length}
+            derived = []
+            for a, b, actual in zip(forecasts["temperature"]["forecast"]["predictions"],
+                                    forecasts["relative_humidity"]["forecast"]["predictions"], future, strict=True):
+                if _time(a["timestamp_utc"]) != _time(b["timestamp_utc"]):
+                    raise RuntimeError("Simulation forecast times differ")
+                air, rh = a["p50"], b["p50"]
+                valid = -40 <= air <= 70 and 0 <= rh <= 100
+                modeled = climate_reading(air, rh) if valid else None
+                reference = climate_reading(actual["air_temp_c"], actual["rh_percent"])
+                derived.append({"timestamp_utc": a["timestamp_utc"], "predicted_air_vpd_kpa": modeled["air_vpd_kpa"] if modeled else None,
+                                "simulated_holdout_air_vpd_kpa": reference["air_vpd_kpa"],
+                                "status": "separate_medians_not_joint_probability" if valid else "outside_physics_domain"})
+            result[backend] = {"series": forecasts, "derived_physics": derived}
+    return {"status": "real_simulation_to_both_forecasts_executed",
+            "source": gym["backend"], "upstream_weather_source": plus["backend"],
+            "weather_sha256": proof["epw_sha256"], "forcing_sha256": proof["forcing_sha256"],
+            "time_basis": "synthetic UTC model clock, not a site measurement timestamp",
+            "training_count": len(prefix), "holdout_count": len(future), "history": rows,
+            "forecasts": result, "field_use_approved": False, "direct_dynamic_coupling": False}
+
+
 def unified_climate(*, climate, zone_id, sensor_id, prediction_length, gym_scenario, plus_scenario, simulate, shared_weather=False):
     if type(shared_weather) is not bool:
         raise ValueError("Explicit boolean shared weather flag required")
@@ -67,10 +144,12 @@ def unified_climate(*, climate, zone_id, sensor_id, prediction_length, gym_scena
     else:
         gym=simulate("GreenLight-Gym2",gym_scenario)
         plus=simulate("GreenLightPlus",plus_scenario)
+    exchange = simulation_forecast_exchange(gym, plus, prediction_length) if shared_weather else None
     return {"status":"all_four_engines_executed_research_review",
+        "simulation_forecast_exchange":exchange,
         "observed_sensor":selected,"forecasts":forecasts,
         "simulations":{"GreenLight-Gym2":gym,"GreenLightPlus":plus},
         "coupling":{"chronos_to_vpd":True,"common_sensor_history":True,
-            "gym_plus_same_weather_verified":shared_weather,"direct_dynamic_coupling":False,
-            "scope":"shared outdoor weather only; different model parameters and controls, not a calibrated coupled trajectory" if shared_weather else "parallel research scenarios, not a single calibrated greenhouse trajectory"},
+            "gym_plus_same_weather_verified":shared_weather,"simulation_to_both_chronos":exchange is not None,"direct_dynamic_coupling":False,
+            "scope":"shared outdoor weather -> Gym simulation -> both Chronos -> VPD holdout; no physical feedback or calibrated coupled trajectory" if shared_weather else "parallel research scenarios, not a single calibrated greenhouse trajectory"},
         "field_use_approved":False,"automatic_actuator_commands":[]}
