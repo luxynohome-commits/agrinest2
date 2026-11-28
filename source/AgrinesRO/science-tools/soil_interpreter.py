@@ -93,8 +93,8 @@ NAMES = {"EC":"شوری", "pH":"پی‌اچ", "OC":"کربن آلی", "N_total":
          "Zn":"روی", "Cu":"مس", "B":"بور", "Ca":"کلسیم", "Mg":"منیزیم", "N":"نیتروژن",
          "NO3_N":"نیتروژن نیتراتی", "NH4_N":"نیتروژن آمونیومی", "S":"گوگرد", "Na":"سدیم",
          "Cl":"کلر", "Mo":"مولیبدن", "sand":"شن", "clay":"رس", "silt":"سیلت"}
-PROPERTIES.update({"SP":"%","gypsum":"%","CEC":"cmolc/kg","ESP":"%","Na_exchangeable":"cmolc/kg","SAR":"ratio","Ca_extract":"meq/L","Mg_extract":"meq/L","Na_extract":"meq/L","K_extract":"meq/L","Cl_extract":"meq/L","CO3_extract":"meq/L","HCO3_extract":"meq/L","SO4_extract":"meq/L","NO3_extract":"meq/L","RSC":"meq/L","hardness":"mg/L_as_CaCO3"})
-NAMES.update({"SP":"درصد اشباع","gypsum":"گچ","CEC":"ظرفیت تبادل کاتیونی (CEC)","ESP":"درصد سدیم تبادلی (ESP)","Na_exchangeable":"سدیم تبادلی","SAR":"نسبت جذب سدیم (SAR)","Ca_extract":"کلسیم محلول","Mg_extract":"منیزیم محلول","Na_extract":"سدیم محلول","K_extract":"پتاسیم محلول","Cl_extract":"کلراید محلول","CO3_extract":"کربنات محلول","HCO3_extract":"بی‌کربنات محلول","SO4_extract":"سولفات محلول","NO3_extract":"نیترات محلول","RSC":"کربنات سدیم باقیمانده (RSC)","hardness":"سختی کل عصاره"})
+PROPERTIES.update({"SP":"%","gypsum":"%","CEC":"cmolc/kg","ESP":"%","Na_exchangeable":"cmolc/kg","SAR":"ratio","Ca_extract":"meq/L","Mg_extract":"meq/L","Na_extract":"meq/L","K_extract":"meq/L","Cl_extract":"meq/L","CO3_extract":"meq/L","HCO3_extract":"meq/L","SO4_extract":"meq/L","NO3_extract":"meq/L","Mn_extract":"mg/L","RSC":"meq/L","hardness":"mg/L_as_CaCO3"})
+NAMES.update({"SP":"درصد اشباع","gypsum":"گچ","CEC":"ظرفیت تبادل کاتیونی (CEC)","ESP":"درصد سدیم تبادلی (ESP)","Na_exchangeable":"سدیم تبادلی","SAR":"نسبت جذب سدیم (SAR)","Ca_extract":"کلسیم محلول","Mg_extract":"منیزیم محلول","Na_extract":"سدیم محلول","K_extract":"پتاسیم محلول","Cl_extract":"کلراید محلول","CO3_extract":"کربنات محلول","HCO3_extract":"بی‌کربنات محلول","SO4_extract":"سولفات محلول","NO3_extract":"نیترات محلول","Mn_extract":"منگنز محلول","RSC":"کربنات سدیم باقیمانده (RSC)","hardness":"سختی کل عصاره"})
 SODICITY_SOURCE = "https://extension.oregonstate.edu/catalog/pnw-601-managing-salt-affected-soils-crop-production"
 CROP_SALT_SOURCE = "https://ask.ifas.ufl.edu/publication/SS117"
 HARDNESS_SOURCE = "https://www.usgs.gov/water-science-school/science/hardness-water"
@@ -111,7 +111,7 @@ def extract_diagnostics(rows, crop, add):
         return value(key, "saturated_paste_extract")
     metrics = {}
     for key in ("SP","gypsum","CEC","ESP","Na_exchangeable","SAR","RSC","hardness",
-                "Ca_extract","Mg_extract","Na_extract","K_extract","Cl_extract","CO3_extract","HCO3_extract","SO4_extract","NO3_extract"):
+                "Ca_extract","Mg_extract","Na_extract","K_extract","Cl_extract","CO3_extract","HCO3_extract","SO4_extract","NO3_extract","Mn_extract"):
         if key in rows:
             r = rows[key]
             add(4, "reported_"+key, f"{NAMES[key]}: {r['value']:g} {r['unit']}؛ روش: {r['method']}.")
@@ -127,6 +127,7 @@ def extract_diagnostics(rows, crop, add):
             else:
                 sar = calculated
         else:
+            sar = None
             add(2,"sar_undefined","به علت صفر بودن مجموع کلسیم و منیزیم، SAR از یون‌ها قابل محاسبه نیست.",SODICITY_SOURCE)
     esp = value("ESP","ammonium_acetate")
     cec = value("CEC","ammonium_acetate")
@@ -175,6 +176,8 @@ def extract_diagnostics(rows, crop, add):
         if co3 is not None and hco3 is not None:
             metrics["extract_RSC_meq_L"]=co3+hco3-ca-mg
             add(4,"extract_rsc",f"تفاضل کربنات و بی‌کربنات از کلسیم و منیزیم عصاره: {metrics['extract_RSC_meq_L']:.2f} meq/L؛ آستانه‌های RSC آب آبیاری به خاک تعمیم داده نمی‌شوند.")
+    if "Mn_extract" in rows:
+        add(3,"mn_extract_review","منگنز محلول با منگنز قابل استخراج خاک (mg/kg) متفاوت است. برای تشخیص سمیت یا کمبود، روش، pH، شرایط اکسایش و احیا و حساسیت محصول لازم است؛ حد DTPA به عصاره اشباع تعمیم داده نمی‌شود.")
     # Only calculate full charge balance when all nine ions were explicitly measured.
     cats=[ext(k+"_extract") for k in ("Ca","Mg","Na","K")]
     ans=[ext(k+"_extract") for k in ("Cl","CO3","HCO3","SO4","NO3")]
@@ -346,6 +349,11 @@ def diagnose_manual(report):
     sulfur_evidence = f"گوگرد خاک {sulfur['value']:g} mg/kg ثبت شده است؛ تفسیر به شکل اندازه‌گیری‌شده و عصاره‌گیر وابسته است." if sulfur else (
         "گوگرد یا سولفات در این گزارش خاک ثبت نشده است."
     )
+    sulfate = rows.get("SO4_extract")
+    if sulfate:
+        if not sulfur:
+            sulfur_evidence = "گوگرد کل یا قابل استخراج به صورت mg/kg ثبت نشده است."
+        sulfur_evidence += f" سولفات محلول عصاره: {sulfate['value']:g} meq/L؛ روش: {sulfate['method']}."
     review("S", sulfur_evidence,
            "سهم سولفات آب و کودهای سولفاتی را بازبینی کنید. بالا بودن سولفات آب قرینه‌ای برای بررسی خاک است.",
            "سولفات-S عصاره خاک، واحد و روش استخراج، و سولفات آب آبیاری را جداگانه تأیید کنید.", SULFUR_GUIDE)

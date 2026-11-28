@@ -51,3 +51,33 @@ class SoilExtract(unittest.TestCase):
     def test_negative_rsc(self):
         d=report();d["measurements"]["RSC"]=dict(value=-59.4,unit="meq/L",method="saturated_paste_extract")
         self.assertEqual(diagnose_manual(d)["measurements"]["RSC"]["value"],-59.4)
+
+    def test_all_report_measurements_have_form_fields(self):
+        import re
+        from pathlib import Path
+        source = Path(__file__).with_name("dashboard.py").read_text(encoding="utf-8")
+        form = source.split("const properties=", 1)[1].split("const fields=", 1)[0]
+        keys = set(re.findall(r'\["([A-Za-z][A-Za-z0-9_]*)","', form))
+        self.assertTrue(set(report()["measurements"]) <= keys)
+        self.assertIn("Mn_extract", keys)
+        self.assertIn("Mn", keys)
+        self.assertGreaterEqual(len(keys), 41)
+
+    def test_zero_calcium_magnesium_invalidates_reported_sar(self):
+        d = report()
+        for key in ("Ca_extract", "Mg_extract"):
+            d["measurements"][key]["value"] = 0
+        out = diagnose_manual(d)
+        self.assertNotIn("SAR_used", out["derived_metrics"])
+        self.assertNotIn("salt_class", out["derived_metrics"])
+        self.assertIn("sar_undefined", {f["code"] for f in out["findings"]})
+
+    def test_sulfate_review_and_soluble_manganese(self):
+        d = report()
+        d["measurements"]["Mn_extract"] = dict(value=0.2, unit="mg/L", method="saturated_paste_extract")
+        out = diagnose_manual(d)
+        review = next(r for r in out["nutrient_review"] if r["element"] == "S")
+        self.assertIn("58 meq/L", review["evidence_fa"])
+        self.assertIn("mn_extract_review", {f["code"] for f in out["findings"]})
+        self.assertEqual(out["measurements"]["Mn"]["unit"], "mg/kg_dry_soil")
+        self.assertEqual(out["measurements"]["Mn_extract"]["unit"], "mg/L")
