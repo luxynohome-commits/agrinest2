@@ -8,15 +8,21 @@
     "substrates": [
       "aeroponics"
     ],
-    "applicability": "هواکشت بازچرخشی پس از انتقال. اهداف جزئی بر پایهٔ نمک‌های گزارش‌شده، آب پایه و نیتروژن نیتراتی اعلام‌شده. گوگرد و ریزمغذی‌ها نیازمند تکمیل هستند.",
-    "source": "Maršić & Osvald (2002), Gartenbauwissenschaft 67(4), pp. 127–134, treatment A, p. 129. https://www.researchgate.net/publication/390201543",
+    "applicability": "هواکشت بازچرخشی پس از انتقال. اهداف اسمی بر پایهٔ نمک‌های گزارش‌شده و آب پایه‌اند. S حد پایه پیش از اصلاح pH با اسید است؛ بور به دلیل ابهام فرمول چاپ‌شده به‌عنوان هدف عددی وارد نشده است.",
+    "source": "Maršić & Osvald (2002), Gartenbauwissenschaft 67(4), pp. 128–134, treatment A, p. 129. https://www.pubhort.org/ejhs/2002/file_3708.pdf",
     "elemental_mg_l": {
       "NO3_N": 182.0871,
       "NH4_N": 25.21206,
       "K": 211.13082,
       "Ca": 316.229,
       "Mg": 58.888,
-      "P": 49.639615
+      "P": 49.639615,
+      "S": 121.588054,
+      "Fe": 5.02605,
+      "Cu": 0.101674,
+      "Mn": 0.499936,
+      "Zn": 0.009807,
+      "Mo": 0.047975
     },
     "field_use_approved": false
   },

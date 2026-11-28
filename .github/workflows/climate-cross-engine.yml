@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/climate-cross-engine.yml'
       - 'source/AgrinesRO/science-tools/climate_cross_engine_acceptance.py'
+      - 'source/AgrinesRO/science-tools/climate_core/**'
+      - 'source/AgrinesRO/science-tools/climate_api.py'
+      - 'source/AgrinesRO/science-tools/climate_forecast_bridge.py'
+      - 'source/AgrinesRO/science-tools/*_runner.py'
 permissions:
   contents: read
 jobs:

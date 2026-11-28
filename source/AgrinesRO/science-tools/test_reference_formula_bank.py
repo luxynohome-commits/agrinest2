@@ -113,3 +113,42 @@ class ReferenceBankTests(unittest.TestCase):
         self.assertFalse(row["stage_verified"])
         self.assertEqual(row["source_record_id"],"YARA26-53")
         self.assertTrue(all(r["source_title"] for r in reference_bank()["formulas"]))
+
+
+class IcebergNativeAcceptance(unittest.TestCase):
+    def test_iceberg_aeroponic_profile_through_native_worker(self):
+        from fastapi.testclient import TestClient
+        from scientific_api import app
+        from native_bridge import ELEMENTS
+
+        client = TestClient(app)
+        context = {"crop": "lettuce_iceberg", "system": "hydroponic_closed",
+                   "substrate": "aeroponics", "stage": "vegetative"}
+        key = "MARSIC-OSVALD-2002-ICEBERG-A"
+        draft = client.post("/api/v1/research-profile/draft", json={"data": {
+            **context, "profile_id": key, "user_confirmed_context": True}})
+        self.assertEqual(draft.status_code, 200, draft.text)
+        draft = draft.json()
+        self.assertEqual(len(draft["targets"]), 12)
+        self.assertNotIn("B", draft["targets"])
+        salts = ["Potassium Nitrate", "Calcium Nitrate (ag grade)",
+                 "Magnesium Sulfate (Heptahydrate)", "Mg Nitrate", "Potassium Sulfate",
+                 "Potassium Monobasic Phosphate", "Ammonium Monobasic Phosphate",
+                 "Ammonium Sulfate", "Iron EDDHA", "Copper EDTA", "Mn EDTA",
+                 "Zn EDTA", "Sodium Molybdate (Dihydrate)"]
+        result = client.post("/v1/nutrition/review", json={
+            "formula_selection": {"profile_id": key, "revision_sha256": draft["revision_sha256"],
+                                  "user_confirmed_context": True},
+            "formulation": {**context, "growth_stage": context["stage"], "volume_l": 1000,
+                            "targets": draft["targets"], "targets_reference": draft["targets_reference"],
+                            "fertilizers": [{"id": name} for name in salts],
+                            "water_mix": {"sources": [{"id": "test", "fraction": 1}]}},
+            "lab_sources": {"test": {"human_confirmed": True, "lab_reference": "zero input engineering fixture",
+                                     "observations": [{"analyte": k, "unit": "mg/L", "value": 0}
+                                                      for k in ELEMENTS]}}})
+        self.assertEqual(result.status_code, 200, result.text)
+        dossier = result.json()["result"]["stages"]["nutrition_dossier"]
+        self.assertGreater(sum(dossier["fertilizer_masses_kg"].values()), 0)
+        self.assertIn("B", dossier["unspecified_targets"])
+        self.assertFalse(result.json()["field_use_approved"])
+        print("ICEBERG_NATIVE", dossier["fertilizer_masses_kg"], dossier["target_deviation_mg_l"])
