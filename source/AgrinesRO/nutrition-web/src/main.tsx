@@ -160,21 +160,21 @@ function Result({review}: {review: Review}) {
       ? t("مقادیر زیر مستقیماً از HydroBuddy آمده‌اند؛ اعتبارسنجی میدانی و سازگاری محلول مادر تأیید نشده است.")
       : t("پرونده قابل صدور نیست. وضعیت مراحل را بررسی کنید.")}</p>
     {data?.final_solution_l !== undefined && <>
-      <p>حجم نهایی <bdi>{data.final_solution_l}</bdi> لیتر · pH محاسباتی <bdi>{data.modeled_final_ph ?? t("نامشخص")}</bdi>
-        {" · "}EC تخمینی (dS/m) <bdi>{data.estimated_ec_ds_m ?? t("نامشخص")}</bdi></p>
-      {data.crop_context && <p>مشخصات کشت: محصول <bdi>{data.crop_context.crop}</bdi> · روش <bdi>{data.crop_context.system}</bdi>
-        {" · "}بستر <bdi>{data.crop_context.substrate}</bdi> · مرحله <bdi>{data.crop_context.growth_stage}</bdi>
-        {data.crop_context.production_environment && <> · محیط <bdi>{data.crop_context.production_environment}</bdi></>}</p>}
-      <p>مرجع اهداف <bdi>{data.target_reference}</bdi></p>
-      {data.cost_report && <p>هزینه مستند کود و آب: <bdi>{data.cost_report.total_batch_cost ?? "ناقص / نامشخص"} {data.cost_report.currency ?? ""}</bdi></p>}
-      {review.target_provenance && <p>وضعیت مرجع <bdi>{review.target_provenance.origin}</bdi>{review.target_provenance.profile_id && <> · شناسه فرمول <bdi>{review.target_provenance.profile_id}</bdi></>}{review.target_provenance.revision_sha256 && <small> · <bdi>{review.target_provenance.revision_sha256}</bdi></small>}</p>}
+      <p>{t("حجم نهایی")} <bdi>{data.final_solution_l}</bdi> {t("لیتر")} · {t("pH محاسباتی")} <bdi>{data.modeled_final_ph ?? t("نامشخص")}</bdi>
+        {" · "}{t("EC تخمینی (dS/m)")} <bdi>{data.estimated_ec_ds_m ?? t("نامشخص")}</bdi></p>
+      {data.crop_context && <p>{t("مشخصات کشت: محصول")} <bdi>{data.crop_context.crop}</bdi> · {t("روش")} <bdi>{t(systems[data.crop_context.system] || data.crop_context.system)}</bdi>
+        {" · "}{t("بستر")} <bdi>{t(substrateLabels[data.crop_context.substrate] || data.crop_context.substrate)}</bdi> · {t("مرحله")} <bdi>{t(formulaStageLabels[data.crop_context.growth_stage] || data.crop_context.growth_stage)}</bdi>
+        {data.crop_context.production_environment && <> · {t("محیط")} <bdi>{data.crop_context.production_environment}</bdi></>}</p>}
+      <p>{t("مرجع اهداف")} <bdi>{data.target_reference}</bdi></p>
+      {data.cost_report && <p>{t("هزینه مستند کود و آب:")} <bdi>{data.cost_report.total_batch_cost ?? t("ناقص / نامشخص")} {data.cost_report.currency ?? ""}</bdi></p>}
+      {review.target_provenance && <p>{t("وضعیت مرجع")} <bdi>{review.target_provenance.origin}</bdi>{review.target_provenance.profile_id && <> · {t("شناسه فرمول")} <bdi>{review.target_provenance.profile_id}</bdi></>}{review.target_provenance.revision_sha256 && <small> · <bdi>{review.target_provenance.revision_sha256}</bdi></small>}</p>}
       {data.water_input_evidence && <WaterReport evidence={data.water_input_evidence} />}
       {data.water_target_comparison && <details open><summary>{t("سهم آب در مقایسه با اهداف محلول")}</summary>
         <table><thead><tr><th>{t("عنصر")}</th><th>{t("هدف mg/L")}</th><th>{t("سهم گزارش‌شده آب mg/L")}</th><th>{t("حداقل مازاد آب mg/L")}</th></tr></thead><tbody>
           {Object.entries(data.water_target_comparison).map(([element, row]) =>
             <tr key={element}><td><bdi>{element}</bdi></td><td><bdi>{row.target_mg_l}</bdi></td>
               <td><bdi>{row.reported_water_mg_l.toPrecision(5)}</bdi>
-                {row.unreported_sources.length > 0 && <small> · اندازه‌گیری ناقص</small>}</td>
+                {row.unreported_sources.length > 0 && <small> · {t("اندازه‌گیری ناقص")}</small>}</td>
               <td><bdi>{row.minimum_water_excess_mg_l.toPrecision(5)}</bdi></td></tr>)}
         </tbody></table>
         {(data.water_target_comparison.S?.minimum_water_excess_mg_l ?? 0) > 0 &&
@@ -188,22 +188,21 @@ function Result({review}: {review: Review}) {
           <tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{mass}</bdi></td></tr>)}
       </tbody></table>
       {data.stock_plan?.tanks && <>
-        <h3>برنامه مخازن مستقل {Object.keys(data.stock_plan.tanks).length === 8 ? "A تا H" : "محلول مادر"}</h3>
-        <p>آب حامل <bdi>{data.stock_plan.carrier_water_l}</bdi> لیتر · جرم کل کود <bdi>{data.stock_plan.total_salt_g}</bdi> گرم.
-          موازنهٔ حجم و جرم صرفاً فیزیکی است و تأیید حلالیت مخلوط محسوب نمی‌شود.</p>
+        <h3>{t("برنامه مخازن مستقل")} {Object.keys(data.stock_plan.tanks).length === 8 ? t("A تا H") : t("محلول مادر")}</h3>
+        <p>{t("آب حامل")} <bdi>{data.stock_plan.carrier_water_l}</bdi> {t("لیتر")} · {t("جرم کل کود")} <bdi>{data.stock_plan.total_salt_g}</bdi> {t("گرم")}. {t("موازنهٔ حجم و جرم صرفاً فیزیکی است و تأیید حلالیت مخلوط محسوب نمی‌شود.")}</p>
         <table><thead><tr><th>{t("مخزن")}</th><th>{t("حجم نهایی محلول مادر L")}</th><th>{t("تزریق L/m³")}</th><th>{t("ظرفیت L / دما °C")}</th><th>{t("کل نمک g/L")}</th><th>{t("کود: جرم g و غلظت g/L")}</th></tr></thead>
           <tbody>{Object.entries(data.stock_plan.tanks).map(([id, tank]) =>
             <tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{tank.stock_used_l}</bdi></td><td><bdi>{tank.injection_l_per_m3_final}</bdi></td>
               <td><bdi>{tank.capacity_l} / {tank.temperature_c}</bdi></td>
               <td><bdi>{tank.combined_salt_g_l}</bdi></td>
               <td>{tank.fertilizers.map(salt => <div key={salt.id}>
-                <bdi>{salt.id}</bdi>: <bdi>{salt.total_g}</bdi> گرم · <bdi>{salt.stock_g_l}</bdi> گرم در لیتر
+                <bdi>{salt.id}</bdi>: <bdi>{salt.total_g}</bdi> {t("گرم")} · <bdi>{salt.stock_g_l}</bdi> {t("گرم در لیتر")}
               </div>)}</td></tr>)}</tbody>
         </table>
         {data.native_hydrobuddy_stock_delivery && <p>
-          کنترل بومی HydroBuddy: <bdi>{data.native_hydrobuddy_stock_delivery.status}</bdi>
+          {t("کنترل بومی HydroBuddy:")} <bdi>{data.native_hydrobuddy_stock_delivery.status}</bdi>
           {data.native_hydrobuddy_stock_delivery.binary_sha256 &&
-            <> · اثرانگشت فایل اجرایی <bdi>{data.native_hydrobuddy_stock_delivery.binary_sha256}</bdi></>}
+            <> · {t("اثرانگشت فایل اجرایی")} <bdi>{data.native_hydrobuddy_stock_delivery.binary_sha256}</bdi></>}
         </p>}
       </>}
       <table><thead><tr><th>{t("عنصر")}</th><th>{t("غلظت mg/L")}</th><th>{t("انحراف mg/L")}</th></tr></thead><tbody>
@@ -428,7 +427,7 @@ function App() {
           </select></label>
           <label>{t("روش کشت")}<select name="system" value={system} onChange={e => {
             setSystem(e.target.value); setSubstrate(catalog.systems[e.target.value]?.[0] ?? ""); resetFormula();
-          }}>{Object.entries(systems).map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
+          }}>{Object.entries(systems).map(([id, label]) => <option value={id} key={id}>{t(label)}</option>)}</select></label>
           <label>{t("بستر")}<select name="substrate" value={substrate} onChange={e => {setSubstrate(e.target.value); resetFormula();}} required>
             {catalog.systems[system]?.map(item => <option key={item} value={item}>{t(substrateLabels[item] || item)}</option>)}</select></label>
           <label>{t("مرحله رشد")}<select name="growth-stage" value={stage} onChange={e => {setStage(e.target.value); resetFormula();}} required>
