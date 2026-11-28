@@ -77,6 +77,8 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
     if ph is not None:main.append(f"pH {ph:g}")
     if lime is not None:main.append(f"آهک معادل {lime:g} درصد")
     if oc is not None:main.append(f"کربن آلی {oc:g} درصد")
+    if metrics.get("SAR_used") is not None:main.append(f"نسبت جذب سدیم (SAR) {metrics['SAR_used']:.2f}")
+    if metrics.get("ESP_used_percent") is not None:main.append(f"سدیم تبادلی (ESP) {metrics['ESP_used_percent']:.2f} درصد")
     high=[x["name_fa"] for x in notes if "بیشبود" in x["diagnosis_fa"] or (x["conflict"] and x["lab_status_fa"]=="بیشبود")]
     low=[x["name_fa"] for x in notes if "کمبود" in x["diagnosis_fa"] or (x["conflict"] and x["lab_status_fa"]=="کمبود")]
     if high:main.append("مازاد یا هشدار مازاد: "+"، ".join(high))

@@ -46,6 +46,12 @@ def main():
                 if lab=="7282":
                     assert "فسفر (P)" in professional and "202.67" in professional and "پتاسیم (K)" in professional and "800" in professional
                     assert "نظر آزمایشگاه:" in professional and "MAP" in professional and "۱۲-۱۲-۳۶" in professional
+                if lab=="7282":
+                    print("SALARI_BROWSER_BEGIN")
+                    print(page.locator("#report-assumption").inner_text())
+                    print(page.locator("#summary").inner_text())
+                    print(professional)
+                    print("SALARI_BROWSER_END")
                 items=sum(len(s["items"]) for s in out["expert_sections"])
                 (dest/(lab+".json")).write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
                 (dest/(lab+".txt")).write_text(professional+"\n\n"+visible,encoding="utf-8")

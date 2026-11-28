@@ -28,6 +28,10 @@ jobs:
         working-directory: source/AgrinesRO/science-tools
         run: |
           python -c 'import json; from test_soil_extract import report; from soil_interpreter import diagnose_manual; print("ENGINE_REPORT_BEGIN"); print(json.dumps(diagnose_manual(report()), ensure_ascii=False)); print("ENGINE_REPORT_END")'
+      - name: Record latest Salari consultation from real engine
+        working-directory: source/AgrinesRO/science-tools
+        run: |
+          python -c 'import json; from test_soil_expert import FIX; from soil_interpreter import diagnose_manual; print("SALARI_ENGINE_BEGIN"); print(json.dumps(diagnose_manual(FIX[2])["professional_report"],ensure_ascii=False)); print("SALARI_ENGINE_END")'
       - name: Install web test runtime
         run: python -m pip install fastapi uvicorn playwright
       - name: Install Chromium
