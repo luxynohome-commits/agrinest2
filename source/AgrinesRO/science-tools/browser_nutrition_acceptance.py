@@ -161,6 +161,14 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
             expect(page.locator(".result")).to_contain_text("Potassium Nitrate")
             print("Narrow browser native stock plan:", channels, plan["carrier_water_l"],
                   plan["tanks"]["A"]["injection_l_per_m3_final"], flush=True)
+        page.get_by_label("روش تخصیص کود").select_option("optimize")
+        with page.expect_response(lambda r: r.url.endswith("/v1/nutrition/review")) as automatic:
+            page.get_by_role("button", name="محاسبه نسخه HydroBuddy").click()
+        assert automatic.value.status == 200, automatic.value.text()
+        auto = automatic.value.json()["result"]["stages"]["nutrition_dossier"]
+        assert auto["fertilizer_masses_kg"] == dossier["fertilizer_masses_kg"]
+        assert auto["stock_plan"]["assignment_mode"] == "optimize"
+        assert math.isclose(auto["stock_plan"]["carrier_water_l"], 920)
         page.set_viewport_size({"width": 1280, "height": 900})
         page.screenshot(path=str(ROOT / "nutrition-browser.png"), full_page=True)
         def over_http(payload):

@@ -213,11 +213,14 @@ def stock_contract(stock, ids, volume):
     count=len(keys)
     if not 1<=count<=8 or not keys.issubset(set("ABCDEFGH")):
         raise ValueError("Specify one to eight distinct active channels A through H")
-    if stock.get("assignment_mode","manual")!="manual":
-        raise ValueError("Native automatic stock assignment is not implemented; choose manual")
-    assignment=stock["assignment"]
-    if set(assignment)!=set(ids) or any(t not in keys for t in assignment.values()):
-        raise ValueError("Assign each selected fertilizer to exactly one tank")
+    mode = stock.get("assignment_mode", "manual")
+    assignment = stock["assignment"]
+    if mode == "optimize":
+        if assignment != {}:
+            raise ValueError("Automatic assignment requires an empty manual assignment")
+        assignment = None
+    elif mode != "manual" or set(assignment)!=set(ids) or any(t not in keys for t in assignment.values()):
+        raise ValueError("Assign each selected fertilizer to exactly one active tank")
     if any(not name or any(c in name for c in "\t\r\n") for name in ids):
         raise ValueError("Invalid native stock material name")
     for key in ("capacity_l_by_tank","temperature_c_by_tank","stock_water_reference"):
@@ -233,6 +236,48 @@ def stock_contract(stock, ids, volume):
     if sum(volume/t["factor"] for t in tanks.values())>volume+1e-8:
         raise ValueError("Total stock volume exceeds final solution")
     return tanks,assignment
+
+def automatic_stock_plan(root, tanks, masses, volume):
+    """Allocate native masses by load and keep calcium apart from phosphate/sulfate."""
+    _, fields, rows = dbf(root / "substances_win.dbf")
+    chemistry = {}
+    for row in rows:
+        name = field(row, fields, "NAME")
+        chemistry[name] = (float(field(row, fields, "CA") or 0) > 0,
+                           any(float(field(row, fields, key) or 0) > 0 for key in ("P", "S")))
+    report = {name: {**tank, "stock_used_l": volume / tank["factor"],
+                     "injection_l_per_m3_final": 1000 / tank["factor"],
+                     "combined_salt_g_l": 0.0, "fertilizers": []}
+              for name, tank in tanks.items()}
+    groups = {name: (False, False) for name in tanks}
+    active_groups = {chemistry[name] for name, mass in masses.items() if mass} - {(False, False)}
+    if len(active_groups) > len(tanks):
+        raise ValueError("Automatic assignment requires separate active tanks for calcium, phosphate/sulfate, and materials containing both")
+    available = sorted(tanks, key=lambda name: (-report[name]["stock_used_l"], name))
+    for name, group in zip(available, sorted(active_groups)):
+        groups[name] = group
+    for material, mass in sorted(masses.items(), key=lambda item: (-item[1], item[0])):
+        if not mass:
+            continue
+        calcium, anion = chemistry[material]
+        eligible = [name for name, (has_ca, has_anion) in groups.items()
+                    if (calcium, anion) == (has_ca, has_anion)
+                    or not (calcium and has_anion or anion and has_ca)]
+        if not eligible:
+            raise ValueError("Automatic assignment requires separate active tanks for calcium and phosphate/sulfate")
+        grams = mass * 1000
+        tank = min(eligible, key=lambda name: (
+            report[name]["combined_salt_g_l"] + grams / report[name]["stock_used_l"], name))
+        entry = report[tank]
+        concentration = grams / entry["stock_used_l"]
+        entry["fertilizers"].append({"id": material, "total_g": grams, "stock_g_l": concentration})
+        entry["combined_salt_g_l"] += concentration
+        has_ca, has_anion = groups[tank]
+        groups[tank] = has_ca or calcium, has_anion or anion
+    return {"tanks": report, "carrier_water_l": max(0, volume - sum(t["stock_used_l"] for t in report.values())),
+            "total_salt_g": sum(masses.values()) * 1000, "assignment_mode": "optimize",
+            "basis": "Compatibility screening and load balancing of native masses; solubility unverified"}
+
 
 def batch_cost(formulation, masses, volume_l):
     """Value actual native masses and the final water volume on the confirmed common water basis."""
@@ -304,7 +349,8 @@ def solve(request):
         (job/"central-input.txt").write_text("\n".join(format(v,".16g") for v in [volume]+[targets.get(k,0) for k in ELEMENTS]+[water[k] for k in ELEMENTS])+"\n",encoding="ascii")
         stock_path=job/"central-stock.txt"
         stock_path.unlink(missing_ok=True)
-        if stock:
+        native_stock = stock is not None and stock[1] is not None
+        if native_stock:
             tank_defs,assignment=stock
             stock_lines=[str(len(tank_defs)), "".join(tank_defs)]
             for t in tank_defs.values(): stock_lines.extend([format(t["factor"],".16g"),format(t["capacity_l"],".16g")])
@@ -336,15 +382,15 @@ def solve(request):
                 key=nutrient_indices[parts[1]]
                 if key in nutrients: raise RuntimeError("Duplicate native nutrient")
                 nutrients[key]=number(float(parts[2]))
-            elif parts[0]=="TANK" and len(parts)==5 and stock:
+            elif parts[0]=="TANK" and len(parts)==5 and native_stock:
                 _,t,used,total,conc=parts
                 if t not in tank_defs or t in tank_rows: raise RuntimeError("Unexpected native tank")
                 tank_rows[t]=(number(float(used)),number(float(total)),number(float(conc)))
-            elif parts[0]=="TANK_SALT" and len(parts)==5 and stock:
+            elif parts[0]=="TANK_SALT" and len(parts)==5 and native_stock:
                 _,t,name,grams,conc=parts
                 if assignment.get(name)!=t or name in salt_rows: raise RuntimeError("Unexpected native salt assignment")
                 salt_rows[name]=(t,number(float(grams)),number(float(conc)))
-            elif parts[0]=="CARRIER" and len(parts)==2 and stock:
+            elif parts[0]=="CARRIER" and len(parts)==2 and native_stock:
                 if carrier is not None: raise RuntimeError("Duplicate carrier volume")
                 carrier=number(float(parts[1]))
             elif parts[0]=="EC" and len(parts)==2:
@@ -355,7 +401,7 @@ def solve(request):
         if set(masses)!=set(ids) or set(nutrients)!=set(ELEMENTS) or ec is None:
             raise RuntimeError("Incomplete native result")
         stock_plan=None
-        if stock:
+        if native_stock:
             if set(tank_rows)!=set(tank_defs) or set(salt_rows)!=set(ids) or carrier is None:
                 raise RuntimeError("Incomplete native stock output; rebuild Pascal worker")
             close=lambda a,b: math.isclose(a,b,rel_tol=1e-8,abs_tol=1e-7)
@@ -373,6 +419,8 @@ def solve(request):
                 raise RuntimeError("Native final volume mismatch")
             stock_plan={"carrier_water_l":carrier,"total_salt_g":sum(masses.values())*1000,"tanks":report,
                         "basis":"finished stock volume; homogeneous fully dissolved stock; source water basis assumed; mixture and field delivery not verified"}
+        elif stock:
+            stock_plan = automatic_stock_plan(job, stock[0], masses, volume)
         binary_sha=hashlib.sha256(exe.read_bytes()).hexdigest()
     dossier={"status":"native_result_requires_review","final_solution_l":volume,"delivery":"direct",
       "fertilizer_masses_kg":masses,"modeled_elements_mg_l":nutrients,
@@ -390,7 +438,7 @@ def solve(request):
     if stock_plan is not None:
         dossier["delivery"]="stock"
         dossier["stock_plan"]=stock_plan
-        dossier["native_hydrobuddy_stock_delivery"]={"status":"native_mass_volume_plan_executed","binary_sha256":binary_sha,"field_use_approved":False}
+        dossier["native_hydrobuddy_stock_delivery"]={"status": "native_mass_volume_plan_executed" if native_stock else "automatic_layout_from_native_masses","binary_sha256":binary_sha,"field_use_approved":False}
         dossier["warnings"].append("Stock plan assumes same analyzed water basis and full dissolution; actual water volume and solubility must be checked separately.")
     # Direct representation of native output; no external reviewer or second solver.
     dossier["prescription"] = {"engine": "HydroBuddy Studio V4.2 native Pascal",

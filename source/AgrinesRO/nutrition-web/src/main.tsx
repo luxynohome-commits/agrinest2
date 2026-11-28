@@ -489,7 +489,7 @@ function App() {
             <label>دمای آب مخزن °C (برای ثبت در پرونده)<input name={"stock-temp" + id} type="number" min="0" max="60" step="any" required /></label>
             <label>مرجع آب مخزن<input name={"stock-water" + id} minLength={8} required /></label></div>
         </fieldset>)}
-        {tankCount > 0 && <label>روش تخصیص کود<select value={stockAssignmentMode} onChange={e => setStockAssignmentMode(e.target.value)}><option value="manual">دستی</option><option value="optimize" disabled>تخصیص خودکار — هنوز متصل نیست</option></select></label>}
+        {tankCount > 0 && <label>روش تخصیص کود<select value={stockAssignmentMode} onChange={e => setStockAssignmentMode(e.target.value)}><option value="manual">دستی</option><option value="optimize">خودکار با جداسازی کلسیم از فسفات و سولفات</option></select></label>}
         {tankCount > 0 && <label className="check"><input type="checkbox" name="stock-same-water" required/>آب مخازن و آب حامل دارای مبنای آزمایش‌شده یکسان هستند.</label>}
         {tankCount > 0 && stockAssignmentMode === "manual" && <div className="grid">{selected.map(id => <label key={id}><bdi>{id}</bdi>
           <select key={tankIds.join("")+id} name={"assignment-" + id} defaultValue="" required><option value="" disabled>انتخاب مخزن</option>

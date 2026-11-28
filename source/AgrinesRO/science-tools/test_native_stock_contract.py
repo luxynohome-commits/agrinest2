@@ -53,3 +53,20 @@ class NativeStockContractTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+
+class AutomaticStockTests(unittest.TestCase):
+    def test_separation_and_mass_balance(self):
+        from native_bridge import STUDIO, automatic_stock_plan
+
+        salts = {"Calcium Nitrate (ag grade)": .3, "Potassium Sulfate": .2,
+                 "Potassium Nitrate": .1}
+        tank = {"factor": 100, "capacity_l": 15, "temperature_c": 20, "water_reference": "test"}
+        plan = automatic_stock_plan(STUDIO, {"A": tank, "H": tank}, salts, 1000)
+        placement = {salt["id"]: channel for channel, data in plan["tanks"].items()
+                     for salt in data["fertilizers"]}
+        self.assertNotEqual(placement["Calcium Nitrate (ag grade)"], placement["Potassium Sulfate"])
+        self.assertAlmostEqual(plan["total_salt_g"], 600)
+        self.assertEqual(plan["carrier_water_l"], 980)
+        with self.assertRaisesRegex(ValueError, "separate active tanks"):
+            automatic_stock_plan(STUDIO, {"A": tank}, salts, 1000)
