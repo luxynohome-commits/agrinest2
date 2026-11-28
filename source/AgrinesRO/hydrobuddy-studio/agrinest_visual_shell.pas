@@ -717,8 +717,8 @@ begin
  PopulateTable(FVisibleFert,FRawFert);
  if FResultsNotice<>nil then begin
   if (FRawElem<>nil) and (FRawElem.RowCount>1) then
-    FResultsNotice.Caption:='جدول‌های زیر مستقیماً از نتایج محاسبه‌گر گرفته شده‌اند.'
-  else FResultsNotice.Caption:='هنوز خروجی معتبری ثبت نشده است. ابتدا محاسبه را اجرا کنید.';
+    FResultsNotice.Caption:=UIText('جدول‌های زیر مستقیماً از نتایج محاسبه‌گر گرفته شده‌اند.', 'The tables below come directly from the calculator results.')
+  else FResultsNotice.Caption:=UIText('هنوز خروجی معتبری ثبت نشده است. ابتدا محاسبه را اجرا کنید.', 'No valid result has been recorded. Run the calculation first.');
  end;
 end;
 procedure TVisualShell.TabResize(Sender:TObject);
@@ -974,9 +974,9 @@ begin
       CopyGroup('*.dbf');
       CopyGroup('*.csv');
       CopyGroup('*.ini');
-      if Count=0 then ShowMessage('فایل داده‌ای در پوشه نصب پیدا نشد.')
-      else ShowMessage(IntToStr(Count)+' فایل در پوشه زیر ذخیره شد:'+LineEnding+DstDir);
-    except on E:Exception do ShowMessage('خطای پشتیبان‌گیری: '+E.Message) end;
+      if Count=0 then ShowMessage(UIText('فایل داده‌ای در پوشه نصب پیدا نشد.', 'No data files were found in the installation folder.'))
+      else ShowMessage(IntToStr(Count)+UIText(' فایل در پوشه زیر ذخیره شد:', ' files were saved in the following folder:')+LineEnding+DstDir);
+    except on E:Exception do ShowMessage(UIText('خطای پشتیبان‌گیری: ', 'Backup error: ')+E.Message) end;
   finally Dialog.Free end;
 end;
 
@@ -993,7 +993,7 @@ begin
    Ini.WriteInteger('Appearance','FontPercent',FFontChoice.Position);
    Ini.WriteBool('Appearance','UISound',FSoundChoice.Checked);
  finally Ini.Free end;
- FSaveSettings.Caption:='تنظیمات ظاهری ذخیره شد';
+ FSaveSettings.Caption:=UIText('تنظیمات ظاهری ذخیره شد', 'Appearance settings saved');
 end;
 procedure TVisualShell.ApplyLanguage;
 var J:Integer;

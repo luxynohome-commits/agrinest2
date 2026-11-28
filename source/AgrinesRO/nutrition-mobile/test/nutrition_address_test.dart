@@ -1,8 +1,38 @@
 import 'package:agrinesro_nutrition/main.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('stored language initializes the interface and survives recreation', (tester) async {
+    String? stored = 'en';
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(languagePreferences, (call) async {
+      if (call.method == 'get') return stored;
+      if (call.method == 'set') { stored = call.arguments as String; return null; }
+      throw MissingPluginException();
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(languagePreferences, null));
+    expect(await loadUILanguage(), 'en');
+    await tester.pumpWidget(NutritionApp(initialLanguage: stored!));
+    await tester.pumpAndSettle();
+    expect(find.text('Nutrition'), findsOneWidget);
+    await tester.tap(find.text('فارسی'));
+    await tester.pumpAndSettle();
+    expect(stored, 'fa');
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(NutritionApp(initialLanguage: stored!));
+    await tester.pumpAndSettle();
+    expect(find.text('تغذیه'), findsOneWidget);
+    expect(Directionality.of(tester.element(find.text('تغذیه'))), TextDirection.rtl);
+  });
+  test('unsupported stored language falls back to Persian', () async {
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(languagePreferences, (_) async => 'unsupported');
+    addTearDown(() => messenger.setMockMethodCallHandler(languagePreferences, null));
+    expect(await loadUILanguage(), 'fa');
+  });
   test('normalizes an HTTPS AgrinesRO origin to its nutrition form', () {
     expect(
       nutritionAddress('https://farm.example')?.toString(),

@@ -138,7 +138,7 @@ begin
   ScriptPath:=RootDir+'science-tools'+PathDelim+'studio_science.py';
   PythonPath:=RootDir+'science-tools'+PathDelim+'.venv'+PathDelim+'Scripts'+PathDelim+'pythonw.exe';
   if not (FileExists(ScriptPath) and FileExists(PythonPath)) then begin
-    ShowMessage('برای فعال‌سازی ابزار علمی، ابتدا Setup-Science.ps1 را از پوشه AgrinesRO اجرا کنید.');
+    ShowMessage(UIText('برای فعال‌سازی ابزار علمی، ابتدا Setup-Science.ps1 را از پوشه AgrinesRO اجرا کنید.', 'To enable scientific tools, first run Setup-Science.ps1 from the AgrinesRO folder.'));
     Exit;
   end;
   Tool:=TProcess.Create(nil);
@@ -162,7 +162,7 @@ var
 begin
   if FNutritionProcess<>nil then begin
     if TProcess(FNutritionProcess).Running then begin
-      ShowMessage('پرونده تغذیه در مرورگر همین دستگاه باز است.');
+      ShowMessage(UIText('پرونده تغذیه در مرورگر همین دستگاه باز است.', 'The nutrition workspace is open in this device''s browser.'));
       Exit;
     end;
     FreeAndNil(FNutritionProcess);
@@ -174,11 +174,11 @@ begin
   if not FileExists(PythonPath) then
     PythonPath:=ScienceDir+'.venv'+PathDelim+'Scripts'+PathDelim+'pythonw.exe';
   if not FileExists(PythonPath) then begin
-    ShowMessage('ابتدا Setup-Science.ps1 را اجرا کنید تا سرویس تغذیه نصب شود.');
+    ShowMessage(UIText('ابتدا Setup-Science.ps1 را اجرا کنید تا سرویس تغذیه نصب شود.', 'Run Setup-Science.ps1 first to install the nutrition service.'));
     Exit;
   end;
   if not (FileExists(ScriptPath) and FileExists(ScienceDir+'nutrition-web-dist'+PathDelim+'index.html')) then begin
-    ShowMessage('فایل‌های نصب رابط تغذیه پیدا نشدند.');
+    ShowMessage(UIText('فایل‌های نصب رابط تغذیه پیدا نشدند.', 'The nutrition interface installation files were not found.'));
     Exit;
   end;
   Tool:=TProcess.Create(Self);
@@ -191,7 +191,7 @@ begin
   except
     on E: Exception do begin
       Tool.Free;
-      ShowMessage('راه‌اندازی سرویس تغذیه ناموفق بود. '+E.Message);
+      ShowMessage(UIText('راه‌اندازی سرویس تغذیه ناموفق بود. ', 'The nutrition service failed to start. ')+E.Message);
     end;
   end;
 end;
@@ -475,8 +475,8 @@ begin
  PopulateTable(FVisibleFert,FRawFert);
  if FResultsNotice<>nil then begin
   if (FRawElem<>nil) and (FRawElem.RowCount>1) then
-    FResultsNotice.Caption:='جدول‌های زیر مستقیماً از نتایج محاسبه‌گر گرفته شده‌اند.'
-  else FResultsNotice.Caption:='هنوز خروجی معتبری ثبت نشده است. ابتدا محاسبه را اجرا کنید.';
+    FResultsNotice.Caption:=UIText('جدول‌های زیر مستقیماً از نتایج محاسبه‌گر گرفته شده‌اند.', 'The tables below come directly from the calculator results.')
+  else FResultsNotice.Caption:=UIText('هنوز خروجی معتبری ثبت نشده است. ابتدا محاسبه را اجرا کنید.', 'No valid result has been recorded. Run the calculation first.');
  end;
 end;
 procedure TVisualShell.TabResize(Sender:TObject);
@@ -619,9 +619,9 @@ begin
       CopyGroup('*.dbf');
       CopyGroup('*.csv');
       CopyGroup('*.ini');
-      if Count=0 then ShowMessage('فایل داده‌ای در پوشه نصب پیدا نشد.')
-      else ShowMessage(IntToStr(Count)+' فایل در پوشه زیر ذخیره شد:'+LineEnding+DstDir);
-    except on E:Exception do ShowMessage('خطای پشتیبان‌گیری: '+E.Message) end;
+      if Count=0 then ShowMessage(UIText('فایل داده‌ای در پوشه نصب پیدا نشد.', 'No data files were found in the installation folder.'))
+      else ShowMessage(IntToStr(Count)+UIText(' فایل در پوشه زیر ذخیره شد:', ' files were saved in the following folder:')+LineEnding+DstDir);
+    except on E:Exception do ShowMessage(UIText('خطای پشتیبان‌گیری: ', 'Backup error: ')+E.Message) end;
   finally Dialog.Free end;
 end;
 
@@ -632,7 +632,7 @@ begin
  if not DirectoryExists(Dir) then ForceDirectories(Dir);
  Ini:=TIniFile.Create(Dir+'agrinest-ui-display.ini');
  try Ini.WriteString('Appearance','Theme',FTheme); finally Ini.Free end;
- FSaveSettings.Caption:='تنظیمات ظاهری ذخیره شد';
+ FSaveSettings.Caption:=UIText('تنظیمات ظاهری ذخیره شد', 'Appearance settings saved');
 end;
 procedure TVisualShell.ApplyLanguage;
 begin

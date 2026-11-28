@@ -1,14 +1,46 @@
 import 'dart:async';
+import 'package:flutter/services.dart';
 import 'climate_journal_screen.dart';
 import 'ui_language.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-void main() => runApp(const NutritionApp());
+const languagePreferences = MethodChannel('agrinesro/ui_language');
+
+bool isSupportedLanguage(String? value) => value == 'fa' || value == 'en';
+
+Future<String> loadUILanguage() async {
+  try {
+    final saved = await languagePreferences.invokeMethod<String>('get');
+    return isSupportedLanguage(saved) ? saved! : 'fa';
+  } on PlatformException {
+    return 'fa';
+  } on MissingPluginException {
+    return 'fa';
+  }
+}
+
+Future<void> saveUILanguage(String language) async {
+  if (!isSupportedLanguage(language)) return;
+  try {
+    await languagePreferences.invokeMethod<void>('set', language);
+  } on PlatformException {
+    // The current selection remains usable if persistence is unavailable.
+  } on MissingPluginException {
+    // Unit tests and unsupported hosts may not provide native storage.
+  }
+}
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final language = await loadUILanguage();
+  runApp(NutritionApp(initialLanguage: language));
+}
 
 class NutritionApp extends StatelessWidget {
-  const NutritionApp({super.key});
+  const NutritionApp({super.key, this.initialLanguage = 'fa'});
+  final String initialLanguage;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -17,7 +49,7 @@ class NutritionApp extends StatelessWidget {
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff14533f)),
       useMaterial3: true,
     ),
-    home: const NutritionScreen(),
+    home: NutritionScreen(initialLanguage: initialLanguage),
   );
 }
 
@@ -52,7 +84,8 @@ bool isNutritionOrigin(Uri origin, String location) {
 }
 
 class NutritionScreen extends StatefulWidget {
-  const NutritionScreen({super.key});
+  const NutritionScreen({super.key, this.initialLanguage = 'fa'});
+  final String initialLanguage;
 
   @override
   State<NutritionScreen> createState() => _NutritionScreenState();
@@ -73,11 +106,12 @@ class _NutritionScreenState extends State<NutritionScreen> {
   bool loading = false;
   int selectedModule = 0;
   Timer? pageDeadline;
-  String language = 'fa'; // Product default; user can explicitly select English.
+  late String language;
   String tr(String label) => uiText(language, label);
 
   Future<void> switchLanguage() async {
     setState(() => language = language == 'fa' ? 'en' : 'fa');
+    unawaited(saveUILanguage(language));
     final controller = web;
     if (controller != null && !loading) {
       await syncPageLanguage(controller);
@@ -109,6 +143,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
   @override
   void initState() {
     super.initState();
+    language = isSupportedLanguage(widget.initialLanguage) ? widget.initialLanguage : 'fa';
     final url = nutritionAddress(configuredUrl);
     if (url != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {

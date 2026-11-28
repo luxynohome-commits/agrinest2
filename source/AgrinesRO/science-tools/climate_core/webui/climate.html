@@ -219,7 +219,7 @@ const climateTranslations = {
 let uiLanguage='fa';
 const params=new URLSearchParams(location.search);
 const supportedLanguage=value=>value==='en'||value==='fa';
-try{const stored=localStorage.getItem('agrinesro.language');uiLanguage=supportedLanguage(params.get('ui_lang'))?params.get('ui_lang'):supportedLanguage(stored)?stored:params.get('lang')==='en'?'en':'fa';}catch(_){uiLanguage=params.get('ui_lang')==='en'||params.get('lang')==='en'?'en':'fa';}
+try{const stored=localStorage.getItem('agrinesro.language');uiLanguage=supportedLanguage(params.get('ui_lang'))?params.get('ui_lang'):supportedLanguage(stored)?stored:params.get('lang')==='en'?'en':'fa';}catch(_){uiLanguage=supportedLanguage(params.get('ui_lang'))?params.get('ui_lang'):params.get('lang')==='en'?'en':'fa';}
 const tr=label=>uiLanguage==='en'?(climateTranslations[label]??label):label;
 const localizedNodes=[],localizedAttributes=[];
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
