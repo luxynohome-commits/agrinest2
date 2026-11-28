@@ -22,6 +22,27 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
         task("carbonate","کوتاه‌مدت","مدیریت خاک آهکی و ریزوسفر",f"TNV={lime:g}٪"+(f"؛ pH={ph:g}" if ph is not None else ""),"قلیائیت و بی‌کربنات آب را تعیین کنید؛ در کمبود آهن تأییدشده از کلات مناسب خاک قلیایی مانند EDDHA استفاده کنید. در صورت نیاز اصلاح اسیدی، ابتدا آزمون ظرفیت بافری و تیتراسیون آب انجام دهید.","تجویز گوگرد یا اسید با دوز ثابت برای کل خاک و افزودن آهک به این نمونه؛ اسیدی‌کردن بی‌رویه.","pH آب و ریزوسفر، وضعیت برگ جوان و نتیجه آزمون بافت؛ pH کل خاک آهکی ممکن است سریع تغییر نکند.","ph")
     if oc is not None and oc<1:
         task("organic","بلندمدت","افزایش ماده آلی و نگهداری آب",f"OC={oc:g}٪؛ بافت {metrics.get('texture_usda') or 'نامشخص'}","کمپوست بالغ با آنالیز شوری، فسفر و فلزات انتخاب کنید؛ مواد آلی را در برنامه آماده‌سازی و پوشش خاک وارد کنید. در خاک سبک آبیاری و کوددهی را تقسیط کنید.","کود دامی تازه، کمپوست شور یا دوز بالا بدون آنالیز.","OC و EC خاک با روش ثابت، رطوبت دو عمق و عملکرد محصول در فصل بعد.","organic")
+    # Physical and biological properties are actionable at every measured level.
+    tex=metrics.get("texture_usda")
+    tex_names={"sand":"شنی","loamy_sand":"شن لومی","sandy_loam":"لوم شنی","loam":"لوم","silt_loam":"لوم سیلتی","silt":"سیلتی","sandy_clay_loam":"لوم رسی شنی","clay_loam":"لوم رسی","silty_clay_loam":"لوم رسی سیلتی","sandy_clay":"رس شنی","silty_clay":"رس سیلتی","clay":"رسی"}
+    if tex in tex_names:
+        coarse=tex in {"sand","loamy_sand","sandy_loam"}
+        fine=tex in {"clay","sandy_clay","silty_clay","clay_loam","silty_clay_loam"}
+        fractions="؛ ".join(f"{label} {v(key):g}٪" for key,label in (("sand","شن"),("silt","سیلت"),("clay","رس")) if v(key) is not None)
+        if coarse:
+            water_do="از نوبت‌های کوتاه‌تر و متناسب با رطوبت ریشه استفاده کنید؛ کودهای متحرک را تقسیط کنید. حسگر یا نمونه رطوبت در منطقه ریشه و زیر آن برای تنظیم مدت هر نوبت نصب شود."
+            water_avoid="آبیاری طولانی روزمره و کوددهی سنگین یک‌باره؛ آبشویی اصلاحی نمک از آبیاری نگهدارنده جدا است."
+        elif fine:
+            water_do="پیش از تنظیم مدت آبیاری، سرعت نفوذ، تراکم و زهکشی را در مزرعه ارزیابی کنید؛ اگر نفوذ کند است، شدت آبدهی را کاهش دهید و بین پالس‌ها فرصت نفوذ و تهویه بدهید."
+            water_avoid="ماندابی کردن، کار مکانیکی خاک خیس و فرض کردن نفوذپذیری فقط بر اساس درصد رس."
+        else:
+            water_do="زمان آبیاری را بر اساس رطوبت واقعی، عمق ریشه و تخلیه آب قابل استفاده تنظیم کنید؛ یکنواختی سیستم و عمق خیس‌شدگی را کنترل کنید."
+            water_avoid="تعیین ثابت فاصله آبیاری تنها بر اساس نام بافت."
+        task("texture_management","کوتاه‌مدت","مدیریت آب، هوا و تغذیه متناسب با بافت",tex_names[tex]+"؛ "+fractions,water_do,water_avoid,"در چند نوبت اول رطوبت دو عمق را پیش و پس از آبیاری ثبت کنید؛ مدت و فاصله نوبت‌ها را با مشاهده نفوذ و پاسخ ریشه تنظیم کنید.","texture")
+    if oc is not None and oc>=1:
+        task("organic_maintenance","بلندمدت","حفظ ذخیره کربن آلی و کیفیت ساختمان خاک",f"کربن آلی {oc:g}٪؛ کفایت و نیاز به افزایش وابسته به بافت و اقلیم است.","حفظ پوشش و بقایای سالم، کاهش خاک‌ورزی غیرضروری و پایش ساختمان خاک؛ افزودن مواد آلی صرفاً برای افزایش عدد آزمایش ضروری نیست.","کود دامی تازه و مواد آلی پرنمک یا غنی از فسفر، به ویژه در خاک شور یا دارای فسفر بالا.","در پایان فصل یا پیش از کشت بعدی OC و EC و فسفر را با نمونه‌برداری هم‌عمق پایش کنید.","organic")
+    if ph is not None and ph<5.5:
+        task("acid_soil","کوتاه‌مدت","مدیریت اسیدیته خاک",f"pH={ph:g}؛ خاک اسیدی و احتمال محدودیت وابسته به محصول.","pH هدف محصول، اسیدیته قابل تبادل، ظرفیت بافری و کلسیم و منیزیم را بررسی کنید؛ در صورت نیاز مقدار آهک از آزمون نیاز آهکی تعیین شود.","تجویز مقدار ثابت آهک یا مصرف اسید و گوگرد برای همه خاک‌های اسیدی.","پس از فرصت واکنش ماده اصلاحی pH و وضعیت ریشه و عناصر را مجدداً بررسی کنید.","ph")
     if any(x["code"].startswith("metal_high_") for x in plan):
         task("contamination","فوری","بررسی ایمنی خاک و محصول","حد غربالگری آلاینده در داده موجود رد شده","پیش از آبشویی یا عرضه محصول خوراکی، متخصص آلودگی خاک و آزمایش تکمیلی بافت خوراکی تعیین تکلیف کند.","آبشویی یا تغییر pH بدون ارزیابی خطر انتقال آلاینده.","نمونه تأییدی، منشأ آلودگی و استاندارد قانونی محل.","https://ccme.ca/en/current-activities/canadian-environmental-quality-guidelines")
     for k,row in rows.items():
@@ -57,6 +78,15 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
             do="تغذیه نگهدارنده را متناسب با محصول ادامه دهید؛ از افزایش تقویتی بدون دلیل خودداری کنید." if state in {"adequate","adequate_or_higher"} else "نیاز را با آزمون بافت و روش مناسب روشن کنید؛ گزینه در کمبود تأییدشده: "+options
             avoid="دوز تقویتی صرفاً به استناد یک عدد."
             check="روند رشد، وضعیت بافت و آزمایش هم‌روش."
+        if k=="N_total":
+            decision={"low":"ذخیره نیتروژن پایین","high":"ذخیره نیتروژن بالا","adequate":"ذخیره نیتروژن در محدوده مرجع","adequate_or_higher":"ذخیره نیتروژن در حد مرجع یا بالاتر","borderline":"ذخیره نیتروژن مرزی"}.get(action_state,"ذخیره نیتروژن اندازه‌گیری شده")
+            cause="ذخیره آلی و سابقه مدیریت خاک بر نیتروژن کل اثر می‌گذارند؛ سهم قابل جذب از این عدد به تنهایی تعیین نمی‌شود."
+            impact="نیتروژن معدنی (نیترات و آمونیوم) و معدنی‌شدن ماده آلی در تأمین گیاه نقش دارند؛ دما، رطوبت، تهویه و شوری بر این فرایند اثر می‌گذارند."
+            cn=metrics.get("soil_cn_apparent")
+            if cn is not None:impact+=f" نسبت ظاهری C/N برابر {cn:.2f} است؛ این نسبت به تنهایی نرخ آزادسازی نیتروژن را تعیین نمی‌کند."
+            do="پیش از تعیین مقدار کود، نیترات-N و آمونیوم-N منطقه ریشه و نیتروژن آب را بسنجید؛ نیاز مرحله رشد و سهم قابل جذب خاک و آب را در برنامه تقسیطی لحاظ کنید."
+            avoid="تبدیل درصد نیتروژن کل به کیلوگرم کود قابل جذب با ضریب ثابت؛ حذف کامل نیتروژن گیاه در حال رشد یا کوددهی سنگین صرفاً بر اساس این عدد."
+            check="در شروع برنامه و پس از تغییر معنی‌دار آبیاری یا کوددهی، نیتروژن معدنی خاک، رشد و آزمون بافت محصول را پایش کنید."
         if k=="P" and p is not None and p>=63:
             impact+=f" مقدار اولسن {p:g} از آستانه ۶۳ گزارش‌شده در مطالعه خاک آهکی ایران عبور کرده است؛ این آستانه خطر محیطی است، نه سمیت گیاه."
         if k in {"Fe","Mn","Zn","Cu"} and ph is not None and ph>7.5:
@@ -65,13 +95,39 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
         if ec is not None and ec>=4 and action_state=="low":do+=" در خاک شور، اصلاح کمبود با افزایش کلی EC انجام نشود."
         unit="میلی‌گرم بر کیلوگرم خاک خشک" if row["unit"]=="mg/kg_dry_soil" else row["unit"]
         notes.append(dict(key=k,name_fa=name,value=row["value"],unit_fa=unit,diagnosis_fa=decision,lab_status_fa=LABEL.get(lab,"ثبت نشده"),conflict=conflict,reference_fa=o["ranges_fa"] if o else None,reference_title=selected["source_title"] if selected else None,reference_method=selected["method_required"] if selected else None,reference_mode=mode,margin_fa=ratio,cause_fa=cause,impact_fa=impact,do_fa=do,avoid_fa=avoid,check_fa=check,source=o["source"] if o else ref("fertility"),comparisons=[dict(title=r["source_title"],status_fa=r["status_fa"],source=r["source"]) for r in matched]))
+    # Cross-parameter decisions use the operational diagnosis, not a sample ID or lab label alone.
+    def has(k,label):
+        return any(n["key"]==k and label in n["diagnosis_fa"] for n in notes)
+    saline=ec is not None and (ec>=4 or (threshold is not None and ec>threshold))
+    alkaline=ph is not None and ph>7.5
+    carbonate=lime is not None and lime>=10
+    p_high=has("P","بیشبود")
+    k_high=has("K","بیشبود")
+    enriched=[n["name_fa"] for n in notes if n["key"]!="N_total" and "بیشبود" in n["diagnosis_fa"]]
+    if saline and enriched:
+        task("salt_nutrient_balance","فوری","کنترل بار نمکی و کودهای دارای عنصر مازاد",f"ECe={ec:g}؛ عناصر دارای مازاد یا هشدار: "+ "، ".join(enriched),"در همان نوبت بعدی برنامه کوددهی، منابع تقویتی عناصر مازاد را حذف یا کاهش دهید؛ نیاز نگهدارنده محصول را با منابع مستقل و کمترین بار نمکی عملی تأمین کنید. کمبودهای همزمان را به صورت هدفمند و تقسیطی مدیریت کنید.","افزایش یک‌جای EC کود و استفاده از کود کامل برای رفع یک کمبود؛ قطع کلی تغذیه گیاه در حال رشد.","EC آب و منطقه ریشه، پاسخ رشد و بافت گیاه را پس از تغییر برنامه ثبت کنید.","excess")
+    if alkaline and (carbonate or p_high):
+        evidence=f"pH={ph:g}"+(f"؛ آهک {lime:g}٪" if carbonate else "")+(f"؛ فسفر {v('P'):g} {rows['P']['unit']}" if p_high else "")
+        task("induced_deficiency","کوتاه‌مدت","تفکیک کمبود القایی از کمبود ذخیره عناصر",evidence,"پیش از افزودن آهن و روی، بی‌کربنات آب، سلامت ریشه و برگ جدید را بررسی کنید؛ اگر کمبود تأیید شد، شکل کود متناسب با محیط ریشه انتخاب شود؛ اگر فسفر بالا است مصرف تقویتی فسفر متوقف شود.","افزودن مخلوط ریزمغذی برای هر زردی یا اسیدی‌کردن گسترده خاک آهکی.","رشد جدید، آزمون بافت و pH محیط ریشه را پس از اقدام بررسی کنید.","interaction")
+    if k_high:
+        task("cation_balance","کوتاه‌مدت","مدیریت رقابت پتاسیم با کلسیم و منیزیم",f"پتاسیم {v('K'):g} {rows['K']['unit']}؛ بالاتر از مرجع یا دارای هشدار مازاد.","کودهای پرپتاسیم تقویتی را بازبینی کنید؛ Ca و Mg خاک و آب و بافت را جداگانه بررسی کنید. اگر کمبود یکی تأیید شد همان عنصر با لحاظ شوری تأمین شود.","افزودن خودکار کلسیم یا منیزیم برای رسیدن به یک نسبت ثابت کاتیونی.","Ca و Mg بافت، وضعیت برگ پیر و کیفیت میوه را در طول رشد پایش کنید.","interaction")
+    if saline:
+        task("leaching_sequence","فوری","برنامه مرحله‌ای کاهش شوری",f"ECe={ec:g} dS/m"+(f"؛ هدف غربالگری محصول {threshold:g} dS/m" if threshold is not None else "؛ هدف محصول هنوز تعیین نشده"),"۱) پیش از آبشویی: EC آب، سدیمی بودن، نفوذ و زهکشی را بررسی کنید. ۲) پس از تأیید امکان خروج زه‌آب: آب کم‌شور را در پالس‌های متناسب با نفوذ اعمال کنید. ۳) پس از تخلیه و توزیع مجدد رطوبت، ECe منطقه ریشه و زیر آن را اندازه بگیرید. ۴) اگر هدف محقق نشده و زهکشی ایمن است، مرحله بعدی را بر اساس نتیجه تنظیم کنید. ۵) برای نگهداری بلندمدت، نیاز آبشویی را از EC آب، تحمل محصول و روش آبیاری تعیین کنید.","تجویز حجم ثابت آبشویی بدون عمق ریشه، رطوبت، آب ورودی و اطلاعات زهکشی؛ استفاده خودکار از گچ؛ افزایش شدید کود.","معیار پایان آبشویی کاهش ECe به هدف محصول با نفوذ و تهویه قابل قبول است؛ حجم آب و زمان هر مرحله ثبت شود.","https://www.fao.org/4/T0234E/T0234E03.htm")
+    if "N_total" in rows:
+        task("nitrogen_budget","کوتاه‌مدت","تنظیم بودجه واقعی نیتروژن",f"نیتروژن کل {v('N_total'):g} {rows['N_total']['unit']}","برای نوبت بعدی کوددهی، محصول، مرحله رشد، نیترات و آمونیوم خاک و نیتروژن آب را ثبت کنید؛ سهم قابل جذب را از نیاز محصول کسر و باقیمانده را تقسیط کنید.","محاسبه سهم قابل جذب از درصد نیتروژن کل با ضریب ثابت یا اعلام کفایت تغذیه فقط بر اساس ذخیره کل.","رشد، آزمون بافت و نیترات منطقه ریشه پس از اصلاح پایش شود.","https://ucanr.edu/site/solution-center-nutrient-management/organic-nitrogen-availability")
     if any(n["conflict"] for n in notes):
         task("method","کوتاه‌مدت","تنظیم تغذیه عناصر دارای اختلاف تشخیص","برای بعضی عناصر، نظر آزمایشگاه و مرجع متفاوت است.","برای تصمیم نهایی مصرف کود اختصاصی این عناصر، نمونه برگ استاندارد محصول و روش استخراج آزمایشگاه را بررسی کنید.","مصرف تقویتی بدون نیاز گیاه.","رشد جدید و نتیجه آزمون بافت را بررسی کنید.","leaf")
     if ec is not None and ec>=4 and "salt_class" not in metrics:
         task("sodium","فوری","تفکیک شوری از سدیمی بودن","EC بالا؛ SAR/ESP معتبر برای تعیین طبقه موجود نیست.","Ca، Mg، Na محلول و SAR و در صورت نیاز CEC و ESP و نفوذ خاک را اندازه بگیرید.","گچ به علت شوری صرف یا آبشویی گسترده پیش از بررسی نفوذ.","اگر سدیمی بودن تأیید شد نیاز گچ از آزمون تخصصی و مشخصات عمق خاک تعیین شود.","sodicity")
     if not tasks:
         task("monitor","کوتاه‌مدت","پایش و تکمیل برنامه","داده موجود بررسی شد.","بر اساس تفسیر عناصر، مرحله رشد و کیفیت آب برنامه را بازبینی کنید.","افزایش بی‌دلیل کود.","آزمایش هم‌روش و پایش رشد.","fertility")
-    tasks.sort(key=lambda x:{"فوری":0,"کوتاه‌مدت":1,"بلندمدت":2}[x["when"]])
+    # Hazard checks precede any remediation, even when multiple problems coexist.
+    order={"contamination":0,"sodium":1,"salinity":2,"leaching_sequence":3,"salt_nutrient_balance":4}
+    tasks.sort(key=lambda x:({"فوری":0,"کوتاه‌مدت":1,"بلندمدت":2}[x["when"]],order.get(x["code"],10)))
+    if any(t["code"]=="contamination" for t in tasks):
+        for t in tasks:
+            if t["code"] in {"salinity","leaching_sequence"}:
+                t["do_fa"]="تا تعیین تکلیف خطر آلودگی، آبشویی اصلاحی متوقف بماند. سپس: "+t["do_fa"]
     main=[]
     if ec is not None:main.append(f"شوری عصاره اشباع {ec:g} dS/m"+("؛ محدودیت مهم برای مدیریت ریشه" if ec>=4 else "؛ حساسیت محصول جداگانه بررسی شود"))
     if ph is not None:main.append(f"pH {ph:g}")
@@ -83,4 +139,10 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
     low=[x["name_fa"] for x in notes if "کمبود" in x["diagnosis_fa"] or (x["conflict"] and x["lab_status_fa"]=="کمبود")]
     if high:main.append("مازاد یا هشدار مازاد: "+"، ".join(high))
     if low:main.append("کمبود یا احتمال کمبود: "+"، ".join(low))
+    priorities=[t["title_fa"] for t in tasks if t["when"]=="فوری"]
+    if priorities:main.insert(0,"اولویت اجرایی: "+"، ".join(priorities))
+    if saline and (alkaline or enriched):main.append("مدیریت همزمان تنش شوری و تعادل تغذیه لازم است؛ افزایش کود پیش از کنترل محیط ریشه می‌تواند مشکل را تشدید کند")
+    if alkaline and carbonate:main.append("قلیائیت و آهک، خطر کمبود القایی ریزمغذی‌ها را افزایش می‌دهند")
+    if tex in tex_names:main.append("بافت "+tex_names[tex]+"؛ برنامه آبیاری باید با رفتار آب در همین بافت تنظیم شود")
+    if "N_total" in rows:main.append("نیتروژن کل شاخص ذخیره است، نه کفایت نیتروژن قابل جذب")
     return dict(summary_fa="؛ ".join(main)+".",method_note_fa="با فرض صحت نمونه‌گیری و نتایج آزمایشگاهی و انطباق روش آزمون با حدود مرجع، تشخیص و توصیه‌های زیر ارائه می‌شود.",nutrients=notes,tasks=tasks,scope_fa="مقدار کود بر اساس محصول، مرحله رشد و کیفیت آب تعیین می‌شود.")
