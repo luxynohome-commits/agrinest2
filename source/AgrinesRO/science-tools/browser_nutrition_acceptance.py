@@ -44,12 +44,14 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 900})
-        page.goto(url, wait_until="domcontentloaded")
+        page.goto(url + "?lang=en", wait_until="domcontentloaded")
         page.locator('select[data-unit]').first.wait_for(timeout=30000)
         from playwright.sync_api import expect
         batch = page.locator('input[name="batch"]')
         batch.fill("bilingual-check")
         language = page.locator(".language-control select")
+        expect(language).to_have_value("en")
+        language.select_option("fa")
         language.select_option("en")
         expect(page.locator("html")).to_have_attribute("dir", "ltr")
         expect(page.get_by_role("heading", name="Nutrition workspace")).to_be_visible()
@@ -58,6 +60,8 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         expect(language).to_have_value("en")
         language.select_option("fa")
         expect(page.locator("html")).to_have_attribute("dir", "rtl")
+        page.reload(wait_until="domcontentloaded")
+        expect(language).to_have_value("fa")
         page.locator('select[name="system"]').select_option("soil_fertigation")
         assert page.locator('input[name^="soil-"]').count() == 0
         assert page.get_by_role("link", name="تفسیر مستقل آزمایش خاک").count() == 1

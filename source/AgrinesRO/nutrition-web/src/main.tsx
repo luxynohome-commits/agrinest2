@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import type {FormEvent} from "react";
-import {LanguageProvider, useLanguage} from "./language";
+import {languages, LanguageProvider, useLanguage} from "./language";
 import {createRoot} from "react-dom/client";
 import {request} from "./api";
 import type {Catalog, FormulaOption, Review, Targets, WaterEvidence} from "./api";
@@ -401,9 +401,9 @@ function App() {
 
   return <main>
     <header><div className="language-control">
-      <label>{language === "fa" ? "زبان" : "Language"}<select value={language}
+      <label>{languages[language].selector}<select value={language}
         onChange={event => setLanguage(event.target.value === "en" ? "en" : "fa")}>
-        <option value="fa" lang="fa">فارسی</option><option value="en" lang="en">English</option>
+        {Object.entries(languages).map(([code, locale]) => <option key={code} value={code} lang={code}>{locale.name}</option>)}
       </select></label></div><span className="brand">AGRINESRO</span><h1>{t("پرونده تغذیه")}</h1></header>
     <nav className="workspace-nav" aria-label={t("بخش‌های AgrinesRO")}><a href="/soil">{t("تفسیر مستقل آزمایش خاک")}</a></nav>
     {catalogError && <p role="alert" className="error">{catalogError}</p>}

@@ -1,7 +1,21 @@
 import {createContext, useContext, useEffect, useState} from "react";
 import type {ReactNode} from "react";
 
-type Language = "fa" | "en";
+export const languages = {
+  fa: {name: "فارسی", direction: "rtl", title: "تغذیه | AgrinesRO", selector: "زبان"},
+  en: {name: "English", direction: "ltr", title: "Nutrition | AgrinesRO", selector: "Language"},
+} as const;
+type Language = keyof typeof languages;
+
+function supported(value: string | null): Language | undefined {
+  return value === "fa" || value === "en" ? value : undefined;
+}
+
+function initialLanguage(): Language {
+  const hint = supported(new URLSearchParams(window.location.search).get("lang"));
+  try { return supported(localStorage.getItem(storageKey)) ?? hint ?? "fa"; }
+  catch { return hint ?? "fa"; }
+}
 const storageKey = "agrinesro.language";
 const english: Record<string, string> = {
   "پرونده تغذیه": "Nutrition workspace",
@@ -93,15 +107,13 @@ const LanguageContext = createContext({
 });
 
 export function LanguageProvider({children}: {children: ReactNode}) {
-  const [language, setLanguage] = useState<Language>(() => {
-    try { return localStorage.getItem(storageKey) === "en" ? "en" : "fa"; }
-    catch { return "fa"; }
-  });
+  const [language, setLanguage] = useState<Language>(initialLanguage);
 
   useEffect(() => {
+    const locale = languages[language];
     document.documentElement.lang = language;
-    document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
-    document.title = language === "fa" ? "تغذیه | AgrinesRO" : "Nutrition | AgrinesRO";
+    document.documentElement.dir = locale.direction;
+    document.title = locale.title;
     try { localStorage.setItem(storageKey, language); } catch { /* Storage may be disabled. */ }
   }, [language]);
 

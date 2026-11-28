@@ -151,7 +151,11 @@ class _NutritionScreenState extends State<NutritionScreen> {
           },
         ),
       );
-      await controller.loadRequest(url);
+      final deviceLanguage = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+      final page = url.path == '/nutrition/' && (deviceLanguage == 'fa' || deviceLanguage == 'en')
+          ? url.replace(queryParameters: {...url.queryParameters, 'lang': deviceLanguage})
+          : url;
+      await controller.loadRequest(page);
     } catch (_) {
       if (mounted && web == controller) {
         pageDeadline?.cancel();
