@@ -177,6 +177,14 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         assert dossier["fertilizer_masses_kg"]["Potassium Nitrate"] > 0
         assert math.isclose(dossier["modeled_elements_mg_l"]["K"], 41.1, abs_tol=.5)
         expect(page.locator(".result")).to_contain_text("Potassium Nitrate")
+        result_panel = page.locator(".result")
+        expect(result_panel).to_contain_text("نتیجه موتور بومی HydroBuddy؛ اعتبارسنجی مستقل")
+        language.select_option("en")
+        expect(result_panel).to_contain_text("HydroBuddy native result, not independently verified")
+        expect(result_panel).to_contain_text("Sweet pepper")
+        expect(page.locator('[name="batch"]')).to_have_value("acceptance-1")
+        language.select_option("fa")
+        expect(result_panel).to_contain_text("نتیجه موتور بومی HydroBuddy؛ اعتبارسنجی مستقل")
         with page.expect_download() as saved:
             page.get_by_role("button", name="دریافت پرونده JSON").click()
         assert json.loads(saved.value.path().read_text(encoding="utf-8")) == result
