@@ -5,8 +5,9 @@
 :root{font-family:Vazirmatn,Tahoma,Arial,sans-serif;color-scheme:light;--bg:#f3f7f7;--card:#fff;--ink:#15323a;--muted:#607680;--line:#dce6e8;--accent:#126a65;--warning:#8b4b04}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{background:#0e4147;color:#fff;padding:22px max(16px,calc((100vw - 1150px)/2))}header h1{font-size:1.55rem;margin:0 0 8px}header p{margin:0;color:#d6eae8;line-height:1.8}main{max-width:1150px;margin:20px auto 50px;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 16px #102a2e09}.wide{grid-column:span 8}.aside{grid-column:span 4}.full{grid-column:span 12}h2{font-size:1.06rem;margin:0 0 15px}h3{font-size:.96rem;margin:8px 0}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}label{display:flex;flex-direction:column;font-size:.87rem;gap:6px}input,textarea,button{font:inherit}input,textarea{width:100%;padding:10px;border:1px solid #b7cdd1;border-radius:9px;background:#fff;color:var(--ink);direction:ltr;text-align:left}textarea{min-height:180px;resize:vertical;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}button{background:var(--accent);color:white;padding:10px 16px;border-radius:9px;border:0;cursor:pointer;margin-top:13px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7acbc5}.outline{background:white;color:var(--accent);border:1px solid var(--accent)}.small{font-size:.83rem;color:var(--muted);line-height:1.8}.metric{border:1px solid var(--line);border-radius:11px;padding:13px;background:#f9fcfc;min-height:95px}.metric strong{font-size:1.4rem;display:block;direction:ltr;text-align:right}.metric span{font-size:.81rem;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:right}th{background:#f5fafa}.notice{padding:13px;border:1px solid #c5dcdc;border-radius:10px;background:#f4fcfb;line-height:1.8}.warn{color:var(--warning);background:#fff7eb;border-color:#efd3a7}.hidden{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;direction:ltr;font-size:12px}canvas{width:100%;height:220px}footer{font-size:.8rem;color:var(--muted);text-align:center;line-height:1.8;padding-top:25px}@media(max-width:850px){.wide,.aside{grid-column:span 12}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.fields,.metrics{grid-template-columns:1fr}.card{padding:14px}header h1{font-size:1.3rem}}
 .vpd-cell{margin:0;padding:7px;min-width:48px;background:#edf2f5;color:#183039;border:1px solid transparent}.vpd-cell.condensation{background:#f7c5c5}.vpd-cell.below_target{background:#dce8ff}.vpd-cell.within_target{background:#cdebd4}.vpd-cell.above_target{background:#ffe0bd}.vpd-cell.vpd-current{border:3px solid #152d37;font-weight:bold}.vpd-cell.unavailable{opacity:.5}#vpd-matrix td{padding:2px;text-align:center}#vpd-matrix th{text-align:center}
+html[dir=ltr] th,html[dir=ltr] td,html[dir=ltr] .metric strong{text-align:left}html[lang=en]{font-family:Segoe UI,Arial,sans-serif}#climate-language{font:inherit;padding:6px 12px;border-radius:6px}
 </style></head><body>
-<header><h1>اقلیم هوشمند گلخانه</h1><p>پایش دما، رطوبت، نور، VPD، CO₂، نقطه شبنم و خطر میعان؛ با ثبت کیفیت داده و منبع علمی هشدارها</p></header>
+<header><label style="display:flex;flex-direction:row;align-items:center;gap:10px;margin-bottom:12px"><span>زبان</span><select id="climate-language" aria-label="زبان"><option value="fa">فارسی</option><option value="en">English</option></select></label><h1>اقلیم هوشمند گلخانه</h1><p>پایش دما، رطوبت، نور، VPD، CO₂، نقطه شبنم و خطر میعان؛ با ثبت کیفیت داده و منبع علمی هشدارها</p></header>
 <main><div class="grid">
 <section class="card full" id="climate-guide"><h2>راهنمای کاربردی اقلیم</h2>
 <p class="small">ورود داده دستی است؛ هیچ حسگر یا تجهیزی به برنامه وصل نمی‌شود. برای تحلیل فوری، دمای هوا و رطوبت داخل را وارد کنید. داده ناموجود را خالی بگذارید. مقادیر نمونه زیر صرفاً آموزشی‌اند.</p>
@@ -46,24 +47,211 @@
 </div><footer>نقطه شبنم، VPD و DLI شاخص‌های فیزیکی‌اند؛ تعیین آستانه‌ها نیازمند رقم و مرحله رشد و منبع معتبر است. طراحی این صفحه برای نمایش سازگار با موبایل و دسکتاپ است، نه تأیید نصب اپ بومی.</footer></main>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);let rows=[];
+const climateTranslations = {
+  "اقلیم هوشمند": "Climate intelligence",
+  "اقلیم هوشمند گلخانه": "Greenhouse climate intelligence",
+  "پایش دما، رطوبت، نور، VPD، CO₂، نقطه شبنم و خطر میعان؛ با ثبت کیفیت داده و منبع علمی هشدارها": "Monitor temperature, humidity, light, VPD, CO₂, dew point and condensation risk, with data-quality records and scientific warning references",
+  "راهنمای کاربردی اقلیم": "Practical climate guide",
+  "ورود داده دستی است؛ هیچ حسگر یا تجهیزی به برنامه وصل نمی‌شود. برای تحلیل فوری، دمای هوا و رطوبت داخل را وارد کنید. داده ناموجود را خالی بگذارید. مقادیر نمونه زیر صرفاً آموزشی‌اند.": "Data entry is manual; no sensor or equipment is connected to this application. For immediate analysis, enter indoor air temperature and relative humidity. Leave unavailable data blank. Example values are for education only.",
+  "دما، رطوبت و دمای برگ را چگونه اندازه بگیریم؟": "How should air temperature, humidity and leaf temperature be measured?",
+  "دمای هوا و رطوبت را در ارتفاع تاج گیاه و دور از تابش مستقیم و خروجی تجهیزات بخوانید. دمای سطح برگ را با دماسنج مناسب روی چند برگ نماینده اندازه بگیرید و زمان و ناحیه را ثبت کنید. دمای هوا را به جای دمای برگ وارد نکنید.": "Measure air temperature and humidity at canopy height, away from direct radiation and equipment outlets. Measure the leaf surface temperature on several representative leaves using an appropriate thermometer; record the time and zone. Do not substitute air temperature for leaf temperature.",
+  "VPD و نمودار رنگی چه معنایی دارند؟": "What do VPD and the color-coded chart mean?",
+  "VPD اختلاف فشار بخار اشباع و فشار بخار واقعی است. VPD برگ با دمای واقعی برگ محاسبه می‌شود. در هوای ۲۵ درجه، برگ ۲۳ درجه و رطوبت ۵۰٪، VPD برگ حدود ۱٫۲۳ کیلوپاسکال است. هدف باید برای محصول و مرحله رشد مستند باشد؛ رنگ‌ها بدون هدف مستند نشانه مناسب یا نامناسب بودن کشت نیستند.": "VPD is the difference between saturation vapor pressure and actual vapor pressure. Leaf VPD uses the actual leaf temperature. At 25 °C air, 23 °C leaf temperature and 50% RH, leaf VPD is approximately 1.23 kPa. Targets require documented crop- and stage-specific references; without those, colors do not establish suitability for the crop.",
+  "نقطه شبنم و تهویه": "Dew point and ventilation",
+  "اگر سطح برگ به نقطه شبنم یا پایین‌تر برسد، میعان ممکن است رخ دهد. برای تصمیم تهویه، رطوبت نسبی بیرون را به تنهایی مقایسه نکنید؛ دما و مقدار بخار آب داخل و بیرون، باد و ظرفیت گرمایش هم اهمیت دارند. این راهنما دستور روشن یا خاموش کردن تجهیز نیست.": "Condensation may occur when the leaf surface reaches or falls below the dew point. Do not compare outdoor relative humidity alone when assessing ventilation: temperature, indoor and outdoor vapor content, wind and heating capacity also matter. This guide does not instruct equipment switching.",
+  "نور، PPFD، لوکس و DLI": "Light, PPFD, illuminance and DLI",
+  "PPFD تعداد فوتون‌های فعال فتوسنتزی در واحد سطح و زمان است. DLI مجموع روزانه همین نور است و به تاریخچه اندازه‌گیری یا میانگین معتبر و مدت روشنایی نیاز دارد. لوکس با PPFD یکی نیست و بدون مشخصات طیف به آن تبدیل نمی‌شود. منبع آموزشی:": "PPFD is the flux density of photosynthetically active photons per unit area and time. DLI is the daily integral of that light and requires a measurement history or a valid average and photoperiod. Lux is not PPFD and cannot be converted without spectral information. Educational reference:",
+  "پیش‌بینی و شبیه‌سازی چهار موتور": "Forecasting and four-engine simulation",
+  "Chronos به تاریخچه معتبر و هم‌فاصله نیاز دارد؛ GreenLight فعلاً برای سناریوهای پژوهشی گوجه‌فرنگی است. نصب و اجرای موتور روی همین محیط باید جداگانه بررسی شود. یک قرائت برای پیش‌بینی معتبر کافی نیست. هیچ خروجی پژوهشی به‌عنوان توصیه قطعی مزرعه یا فرمان خودکار ارائه نمی‌شود.": "Chronos requires valid, equally spaced historical observations; GreenLight is currently for research scenarios in tomato. Installation and execution on this environment must be verified separately. A single reading is insufficient for valid forecasting. Research outputs are not definitive farm recommendations or automatic commands.",
+  "۱. ورود دستی قرائت اقلیم": "1. Manual climate observation",
+  "ناحیه گلخانه": "Greenhouse zone",
+  "شناسه محل / دستگاه قرائت دستی": "Location / manual measurement device ID",
+  "زمان ثبت با منطقه زمانی": "Recording time with time zone",
+  "دمای هوای داخل (°C)": "Indoor air temperature (°C)",
+  "رطوبت نسبی داخل (%)": "Indoor relative humidity (%)",
+  "دمای برگ؛ اختیاری (°C)": "Leaf temperature (°C, optional)",
+  "نور PPFD؛ اختیاری (µmol/m²/s)": "PPFD (µmol/m²/s, optional)",
+  "CO₂؛ اختیاری (ppm)": "CO₂ (ppm, optional)",
+  "روشنایی (lux؛ در صورت نبود PPFD)": "Illuminance (lux, if PPFD unavailable)",
+  "دمای بیرون (°C)": "Outdoor temperature (°C)",
+  "رطوبت نسبی بیرون (%)": "Outdoor relative humidity (%)",
+  "تابش بیرون (W/m²)": "Outdoor radiation (W/m²)",
+  "سرعت باد بیرون (m/s)": "Outdoor wind speed (m/s)",
+  "دمای محیط ریشه (°C)": "Root-zone temperature (°C)",
+  "رطوبت حجمی بستر (%)": "Substrate volumetric water content (%)",
+  "گرمایش": "Heating",
+  "نامشخص": "Unknown",
+  "فعال": "On",
+  "غیرفعال": "Off",
+  "تهویه": "Ventilation",
+  "سرمایش": "Cooling",
+  "سایه‌انداز": "Shading",
+  "نور مکمل": "Supplemental lighting",
+  "حد پایین VPD هدف برگ (kPa؛ اختیاری)": "Lower leaf VPD target (kPa, optional)",
+  "حد بالا VPD هدف برگ (kPa؛ اختیاری)": "Upper leaf VPD target (kPa, optional)",
+  "مرجع هدف برای محصول و مرحله رشد": "Target reference for crop and growth stage",
+  "تحلیل همین قرائت دستی": "Analyze this manual reading",
+  "ثبت دائمی و تحلیل": "Record permanently and analyze",
+  "بازیابی قرائت‌های ذخیره‌شده همین ناحیه و محل": "Retrieve stored readings for this zone and location",
+  "شروع بازه": "Range start",
+  "پایان بازه": "Range end",
+  "بازیابی تاریخچه": "Retrieve history",
+  "افزودن قرائت به مجموعه": "Add reading to dataset",
+  "تحلیل مجموعه": "Analyze dataset",
+  "۰ قرائت در مجموعه": "0 readings in dataset",
+  "کشاورز دستگاه‌های خود را می‌خواند و اعداد را دستی وارد می‌کند. مقدار نامعلوم را خالی بگذارید. زمان‌ها باید همراه با اختلاف ساعت از UTC ارسال شوند. برای داده‌های چندروزه، از فایل JSON یا مجموعه قرائت‌های مرتب‌شده استفاده کن. هیچ اقدام خودکار روی تجهیزات انجام نمی‌شود.": "Read your instruments and enter values manually. Leave unknown values blank. Timestamps must include the UTC offset. For multi-day observations, use a JSON file or a dataset of ordered readings. No automatic equipment action is performed.",
+  "ورودی گروهی JSON": "Bulk JSON input",
+  "ورود گروهی اختیاری برای قرائت‌هایی که قبلاً دستی ثبت شده‌اند؛ هیچ اتصال خودکار به حسگر وجود ندارد. داده‌های اولیه در این صفحه فقط در حافظه موقت مرورگر قرار دارند.": "Optional bulk entry for observations previously recorded manually; there is no automatic sensor connection. Initial data on this page are held only in temporary browser memory.",
+  "تحلیل JSON": "Analyze JSON",
+  "پاک‌کردن": "Clear",
+  "آماده": "Ready",
+  "نمودار VPD دما و رطوبت": "Temperature and humidity VPD chart",
+  "پس از تحلیل دستی، جدول VPD هوا یا برگ نمایش داده می‌شود. محدوده هدف عمومی فرض نمی‌شود.": "After manual analysis, the air or leaf VPD table is displayed. No universal target range is assumed.",
+  "هدف اختیاری باید با منبع معتبر برای محصول و مرحله رشد وارد شود.": "Enter an optional target with a valid crop- and growth-stage-specific reference.",
+  "داشبورد تحلیل": "Analysis dashboard",
+  "VPD هوا (kPa)": "Air VPD (kPa)",
+  "نقطه شبنم (°C)": "Dew point (°C)",
+  "نور روزانه DLI (mol/m²/day)": "Daily light integral DLI (mol/m²/day)",
+  "دمای هوا (°C)": "Air temperature (°C)",
+  "رطوبت نسبی (%)": "Relative humidity (%)",
+  "وضعیت شبنم روی برگ": "Leaf condensation status",
+  "روند VPD": "VPD trend",
+  "برای نمایش نتایج، یک قرائت ثبت یا فایل JSON وارد کن.": "Record a reading or enter JSON to display results.",
+  "پیش‌بینی اقلیم با Chronos": "Climate forecasting with Chronos",
+  "از همان JSON سنسور استفاده می‌شود. زمان ارزیابی، مستند کالیبراسیون، حداقل ۱۶ قرائت هم‌فاصله و شناسه صحیح لازم است. برای آزمون گذشته‌نگر، قرائت‌های اضافی به تعداد افق لازم است. پیش‌بینی دما و رطوبت مستقل است، نه فرمان تجهیزات.": "Uses the same observation JSON. Evaluation time, calibration documentation, at least 16 equally spaced observations and the correct ID are required. Backtesting requires additional observations covering the forecast horizon. Temperature and humidity predictions are independent of equipment commands.",
+  "مدل": "Model",
+  "متغیر": "Variable",
+  "دما °C": "Temperature °C",
+  "رطوبت نسبی %": "Relative humidity %",
+  "افق (تعداد فاصله نمونه‌برداری)": "Horizon (number of sampling intervals)",
+  "انتقال تاریخچه واقعی ذخیره‌شده به مدل": "Transfer actual stored history to the model",
+  "تاریخ کالیبراسیون دستگاه": "Instrument calibration date",
+  "مرجع کالیبراسیون": "Calibration reference",
+  "زمان ارزیابی": "Evaluation time",
+  "حداکثر فاصله نمونه (دقیقه)": "Maximum sampling gap (minutes)",
+  "حداکثر قدمت داده (دقیقه)": "Maximum data age (minutes)",
+  "ناحیه، شناسه محل و بازه تاریخچه از فرم ثبت و بازیابی بالا گرفته می‌شوند. بدون کالیبراسیون مستند، پیش‌بینی اجرا نمی‌شود.": "Zone, location ID and historical range are taken from the recording and retrieval form above. Forecasting is not run without documented calibration.",
+  "انتقال تاریخچه به پیش‌بینی": "Transfer history to forecast",
+  "پیش‌بینی": "Forecast",
+  "آزمون گذشته‌نگر": "Backtest",
+  "زمان UTC": "UTC time",
+  "مشاهده واقعی": "Actual observation",
+  "اجرای یکپارچه چهار موتور اقلیم": "Integrated execution of four climate engines",
+  "پرونده JSON شامل climate، zone_id، sensor_id، prediction_length، gym_scenario، plus_scenario و shared_weather اختیاری است. شبیه‌سازی پژوهشی گوجه‌فرنگی؛ نه دستور خودکار یا پیش‌بینی تأییدشده مزرعه. ورودی سنسور و شبیه‌سازی مستقل باقی می‌مانند.": "The JSON dossier contains climate, zone_id, sensor_id, prediction_length, gym_scenario, plus_scenario and optional shared_weather. Research simulation for tomato; not an automatic command or validated farm forecast. Observation input and simulation remain independent.",
+  "پرونده یکپارچه JSON": "Integrated JSON dossier",
+  "اجرای چهار موتور": "Run four engines",
+  "جزئیات روزانه و پوشش داده": "Daily details and data coverage",
+  "ناحیه / سنسور": "Zone / sensor",
+  "روز محلی": "Local day",
+  "تعداد": "Count",
+  "پوشش نور": "Light coverage",
+  "وضعیت": "Status",
+  "هنوز داده‌ای وجود ندارد": "No data yet",
+  "نقطه شبنم، VPD و DLI شاخص‌های فیزیکی‌اند؛ تعیین آستانه‌ها نیازمند رقم و مرحله رشد و منبع معتبر است. طراحی این صفحه برای نمایش سازگار با موبایل و دسکتاپ است، نه تأیید نصب اپ بومی.": "Dew point, VPD and DLI are physical indicators; thresholds require cultivar, growth stage and valid references. This page is designed for mobile and desktop display, not proof of native app installation.",
+  "ورودی JSON": "JSON input",
+  "جدول VPD بر اساس دما و رطوبت": "VPD table by temperature and humidity",
+  "نمودار VPD در طول زمان": "VPD over time",
+  "زبان": "Language",
+  "زمان نامعتبر": "Invalid time",
+  " قرائت در مجموعه": " readings in dataset",
+  "VPD برگ": "Leaf VPD",
+  "VPD هوا": "Air VPD",
+  " (kPa)؛ سطر: دمای هوا °C، ستون: رطوبت %. ": " (kPa); rows: air temperature °C, columns: RH %. ",
+  "دمای برگ وارد نشده است.": "Leaf temperature has not been entered.",
+  "اختلاف فرضی دمای برگ و هوا: ": "Assumed leaf-to-air temperature difference: ",
+  " °C در سلول‌های دیگر ثابت است.": " °C is held constant across other cells.",
+  "احتمال میعان": "Possible condensation",
+  "پایین‌تر از هدف": "Below target",
+  "در محدوده هدف": "Within target",
+  "بالاتر از هدف": "Above target",
+  "بدون هدف": "No target",
+  "نامعتبر": "Invalid",
+  " kPa؛ ": " kPa; ",
+  "؛ قرائت فعلی": "; current reading",
+  "؛ سناریوی فرضی": "; hypothetical scenario",
+  "در صورت ثابت ماندن دمای هوا و برگ، رطوبت متناظر با هدف واردشده ": "If air and leaf temperatures remain constant, the humidity corresponding to the entered target is ",
+  " تا ": " to ",
+  " درصد است. این محاسبه فرضی است، نه دستور تغییر خودکار تجهیزات.": " percent. This is a hypothetical calculation, not an automatic equipment command.",
+  "هدف واردشده با این دماها و رطوبت فیزیکی ۰ تا ۱۰۰٪ قابل دستیابی نیست.": "The entered target cannot be attained at these temperatures within the physical RH range of 0–100%.",
+  "برای مقایسه مدیریتی، هدف مستند VPD برگ را وارد کنید؛ بدون هدف فقط مقدار فیزیکی و خطر میعان نمایش داده می‌شود.": "Enter a documented leaf VPD target for management comparisons; without a target, only physical values and condensation risk are shown.",
+  "تحلیل دستی را دوباره اجرا کنید.": "Run manual analysis again.",
+  "هدف اختیاری باید مستند باشد.": "An optional target must be documented.",
+  "مقدار خارج محدوده: ": "Value out of range: ",
+  "پاسخ ذخیره‌سازی معتبر نیست": "Invalid storage response",
+  "قرائت قبلی ثبت شد؛ ورودی فعلی تغییر کرده است.": "Previous reading recorded; current input has changed.",
+  "VPD هوا: ": "Air VPD: ",
+  " kPa\nVPD برگ: ": " kPa\nLeaf VPD: ",
+  " kPa\nنقطه شبنم: ": " kPa\nDew point: ",
+  " °C\nاختلاف دمای داخل و بیرون: ": " °C\nIndoor–outdoor temperature difference: ",
+  "\nاختلاف فشار بخار: ": "\nVapor pressure difference: ",
+  "ثبت دائمی تأیید شد؛ پیش‌بینی انجام نشده.": "Permanent recording confirmed; no forecast was made.",
+  "تحلیل فوری انجام شد؛ ذخیره نشده است.": "Immediate analysis complete; not saved.",
+  "خطا: ": "Error: ",
+  "ناحیه و بازه زمانی را وارد کنید": "Enter the zone and time range",
+  " قرائت": " readings",
+  "؛ بازه را کوچک‌تر کنید.": "; narrow the range.",
+  "ورودی تغییر کرد؛ تحلیل را دوباره اجرا کنید.": "Input changed; run analysis again.",
+  "نشانه‌ای ثبت نشد": "No indication recorded",
+  "تذکرهای داده: ": "Data warnings: ",
+  "خطای داده در این تحلیل شناسایی نشد؛ برای توصیه کنترلی نیاز به تأیید منبع آستانه است.": "No data error detected in this analysis; control recommendations require verified threshold references.",
+  "ابتدا مشاهده اضافه کن": "Add an observation first",
+  "در حال بررسی...": "Analyzing...",
+  "تحلیل انجام شد؛ ": "Analysis complete; ",
+  " جریان سنسور": " observation streams",
+  "JSON دارای زمان ارزیابی و مستند کالیبراسیون لازم است": "JSON with evaluation time and calibration documentation is required",
+  "افق باید عدد صحیح ۱ تا ۶۴ باشد": "Horizon must be an integer from 1 to 64",
+  "در حال اجرای مدل…": "Running model…",
+  "خطای مطلق میانگین: ": "Mean absolute error: ",
+  "؛ پوشش بازه: ": "; interval coverage: ",
+  "مدل: ": "Model: ",
+  "؛ واحد: ": "; unit: ",
+  "؛ بدون تأیید میدانی": "; not field-validated",
+  "در حال اجرای موتورهای واقعی…": "Running actual engines…",
+  "نتیجه پژوهشی؛ بدون تأیید میدانی": "Research result; not field-validated",
+  "ناحیه، محل، بازه تاریخچه و کالیبراسیون مستند لازم است": "Zone, location, history range and documented calibration are required",
+  " قرائت واقعی منتقل شد؛ اجرای Chronos جداگانه انجام می‌شود.": " actual readings transferred; Chronos execution is separate.",
+  "پاک شد": "Cleared"
+};
+let uiLanguage='fa';
+const params=new URLSearchParams(location.search);
+const supportedLanguage=value=>value==='en'||value==='fa';
+try{const stored=localStorage.getItem('agrinesro.language');uiLanguage=supportedLanguage(params.get('ui_lang'))?params.get('ui_lang'):supportedLanguage(stored)?stored:params.get('lang')==='en'?'en':'fa';}catch(_){uiLanguage=params.get('ui_lang')==='en'||params.get('lang')==='en'?'en':'fa';}
+const tr=label=>uiLanguage==='en'?(climateTranslations[label]??label):label;
+const localizedNodes=[],localizedAttributes=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){const node=walker.currentNode;if(node.parentElement.closest('script,style,textarea,pre'))continue;const key=node.nodeValue.trim();if(Object.hasOwn(climateTranslations,key))localizedNodes.push([node,node.nodeValue,key]);}
+for(const el of document.querySelectorAll('[aria-label]')){const key=el.getAttribute('aria-label');if(Object.hasOwn(climateTranslations,key))localizedAttributes.push([el,key]);}
+function applyLanguage(next){
+ if(!supportedLanguage(next))return;
+ uiLanguage=next;document.documentElement.lang=next;document.documentElement.dir=next==='fa'?'rtl':'ltr';
+ document.title=tr('اقلیم هوشمند');
+ for(const [node,original,key] of localizedNodes){if(node.isConnected)node.nodeValue=original.replace(key,tr(key));}
+ for(const [el,key] of localizedAttributes){if(el.isConnected)el.setAttribute('aria-label',tr(key));}
+ document.getElementById('climate-language').value=next;
+ try{localStorage.setItem('agrinesro.language',next);}catch(_){}
+}
+document.getElementById('climate-language').addEventListener('change',e=>applyLanguage(e.target.value));
+window.addEventListener('agrinesro:language',e=>applyLanguage(e.detail));
+applyLanguage(uiLanguage);
+
 const localIso=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};$('when').value=localIso();
-function offsetIso(s){if(!s)return '';const d=new Date(s);if(!Number.isFinite(d.getTime()))throw Error('زمان نامعتبر');const z=-d.getTimezoneOffset(),sg=z>=0?'+':'-';return s+sg+String(Math.floor(Math.abs(z)/60)).padStart(2,'0')+':'+String(Math.abs(z)%60).padStart(2,'0')}
-function add(){const record={timestamp:offsetIso($('when').value),zone_id:$('zone').value.trim(),sensor_id:$('sensor').value.trim()};const fields={air_temp_c:'air',rh_percent:'rh',leaf_temp_c:'leaf',ppfd_umol_m2_s:'ppfd',co2_ppm:'co2'};for(const [key,id] of Object.entries(fields)){if($(id).value.trim()!=='')record[key]=Number($(id).value)}rows.push(record);$('json').value=JSON.stringify({observations:rows},null,2);$('counter').textContent=rows.length+' قرائت در مجموعه'}
+function offsetIso(s){if(!s)return '';const d=new Date(s);if(!Number.isFinite(d.getTime()))throw Error(tr('زمان نامعتبر'));const z=-d.getTimezoneOffset(),sg=z>=0?'+':'-';return s+sg+String(Math.floor(Math.abs(z)/60)).padStart(2,'0')+':'+String(Math.abs(z)%60).padStart(2,'0')}
+function add(){const record={timestamp:offsetIso($('when').value),zone_id:$('zone').value.trim(),sensor_id:$('sensor').value.trim()};const fields={air_temp_c:'air',rh_percent:'rh',leaf_temp_c:'leaf',ppfd_umol_m2_s:'ppfd',co2_ppm:'co2'};for(const [key,id] of Object.entries(fields)){if($(id).value.trim()!=='')record[key]=Number($(id).value)}rows.push(record);$('json').value=JSON.stringify({observations:rows},null,2);$('counter').textContent=rows.length+tr(' قرائت در مجموعه')}
 function renderVpdChart(chart){
 const table=$('vpd-matrix');table.replaceChildren();$('vpd-chart-cell').textContent='';
-const label=chart.metric==='leaf_vpd_kpa'?'VPD برگ':'VPD هوا';
-$('vpd-chart-note').textContent=label+' (kPa)؛ سطر: دمای هوا °C، ستون: رطوبت %. '+(chart.leaf_air_offset_c===null?'دمای برگ وارد نشده است.':'اختلاف فرضی دمای برگ و هوا: '+fmt(chart.leaf_air_offset_c)+' °C در سلول‌های دیگر ثابت است.');
+const label=chart.metric==='leaf_vpd_kpa'?tr('VPD برگ'):tr('VPD هوا');
+$('vpd-chart-note').textContent=label+tr(' (kPa)؛ سطر: دمای هوا °C، ستون: رطوبت %. ')+(chart.leaf_air_offset_c===null?tr('دمای برگ وارد نشده است.'):tr('اختلاف فرضی دمای برگ و هوا: ')+fmt(chart.leaf_air_offset_c)+tr(' °C در سلول‌های دیگر ثابت است.'));
 const header=table.createTHead().insertRow();const th=document.createElement('th');th.textContent='°C / RH%';header.append(th);for(const h of chart.rh_percent){const cell=document.createElement('th');cell.textContent=String(h)+'%';header.append(cell);}
 const body=table.createTBody();
-const labels={condensation:'احتمال میعان',below_target:'پایین‌تر از هدف',within_target:'در محدوده هدف',above_target:'بالاتر از هدف',unclassified:'بدون هدف',unavailable:'نامعتبر'};
+const labels={condensation:tr('احتمال میعان'),below_target:tr('پایین‌تر از هدف'),within_target:tr('در محدوده هدف'),above_target:tr('بالاتر از هدف'),unclassified:tr('بدون هدف'),unavailable:tr('نامعتبر')};
 for(const row of chart.rows){const tr=body.insertRow();const t=document.createElement('th');t.textContent=String(row.air_temp_c);tr.append(t);
 row.cells.forEach((c,i)=>{const td=tr.insertCell();const b=document.createElement('button');b.type='button';b.className='vpd-cell '+c.state;b.textContent=fmt(c.vpd_kpa);const selected=row.air_temp_c===chart.current.air_temp_c&&chart.rh_percent[i]===chart.current.rh_percent;if(selected)b.classList.add('vpd-current');
-const desc=row.air_temp_c+' °C / '+chart.rh_percent[i]+'%: '+label+' '+fmt(c.vpd_kpa)+' kPa؛ '+labels[c.state]+(selected?'؛ قرائت فعلی':'؛ سناریوی فرضی');
+const desc=row.air_temp_c+' °C / '+chart.rh_percent[i]+'%: '+label+' '+fmt(c.vpd_kpa)+tr(' kPa؛ ')+labels[c.state]+(selected?tr('؛ قرائت فعلی'):tr('؛ سناریوی فرضی'));
 b.setAttribute('aria-label',desc);b.title=desc;b.addEventListener('click',()=>{$('vpd-chart-cell').textContent=desc;});td.append(b);});}
 const target=chart.conditional_target_rh;
-$('vpd-target-advice').textContent=target?'در صورت ثابت ماندن دمای هوا و برگ، رطوبت متناظر با هدف واردشده '+fmt(target.min_percent)+' تا '+fmt(target.max_percent)+' درصد است. این محاسبه فرضی است، نه دستور تغییر خودکار تجهیزات.':chart.target_kpa?'هدف واردشده با این دماها و رطوبت فیزیکی ۰ تا ۱۰۰٪ قابل دستیابی نیست.':'برای مقایسه مدیریتی، هدف مستند VPD برگ را وارد کنید؛ بدون هدف فقط مقدار فیزیکی و خطر میعان نمایش داده می‌شود.';
+$('vpd-target-advice').textContent=target?tr('در صورت ثابت ماندن دمای هوا و برگ، رطوبت متناظر با هدف واردشده ')+fmt(target.min_percent)+tr(' تا ')+fmt(target.max_percent)+tr(' درصد است. این محاسبه فرضی است، نه دستور تغییر خودکار تجهیزات.'):chart.target_kpa?tr('هدف واردشده با این دماها و رطوبت فیزیکی ۰ تا ۱۰۰٪ قابل دستیابی نیست.'):tr('برای مقایسه مدیریتی، هدف مستند VPD برگ را وارد کنید؛ بدون هدف فقط مقدار فیزیکی و خطر میعان نمایش داده می‌شود.');
 }
-function clearVpdChart(){ $('vpd-matrix').replaceChildren();$('vpd-chart-cell').textContent='';$('vpd-chart-note').textContent='تحلیل دستی را دوباره اجرا کنید.';$('vpd-target-advice').textContent='هدف اختیاری باید مستند باشد.';}
+function clearVpdChart(){ $('vpd-matrix').replaceChildren();$('vpd-chart-cell').textContent='';$('vpd-chart-note').textContent=tr('تحلیل دستی را دوباره اجرا کنید.');$('vpd-target-advice').textContent=tr('هدف اختیاری باید مستند باشد.');}
 
 let manualRevision=0;
 async function submitManual(save){
@@ -71,80 +259,80 @@ const buttons=[$('manual-now'),$('manual-save')];if(buttons.some(b=>b.disabled))
 try{
 const data={timestamp:offsetIso($('when').value),zone_id:$('zone').value.trim()};if($('sensor').value.trim())data.station_id=$('sensor').value.trim();
 for(const [k,id] of Object.entries({air_temp_c:'air',rh_percent:'rh',leaf_temp_c:'leaf',ppfd_umol_m2_s:'ppfd',illuminance_lux:'lux',co2_ppm:'co2',outside_temp_c:'outside-temp',outside_rh_percent:'outside-rh',outside_radiation_w_m2:'radiation',wind_m_s:'wind',rootzone_temp_c:'root-temp',rootzone_vwc_percent:'root-vwc'})){
-const el=$(id);if(el.value.trim()!==''){if(!el.checkValidity())throw Error('مقدار خارج محدوده: '+k);data[k]=Number(el.value);}
+const el=$(id);if(el.value.trim()!==''){if(!el.checkValidity())throw Error(tr('مقدار خارج محدوده: ')+k);data[k]=Number(el.value);}
 }
 for(const [k,id] of Object.entries({heating_on:'heat',ventilation_on:'vent',cooling_on:'cool',shading_on:'shade',supplemental_light_on:'light'})){if($(id).value!=='')data[k]=$(id).value==='true';}
 for(const [k,id] of Object.entries({leaf_vpd_target_min_kpa:'vpd-lo',leaf_vpd_target_max_kpa:'vpd-hi'})){if($(id).value.trim()!=='')data[k]=Number($(id).value);}
 if($('vpd-ref').value.trim()!=='')data.leaf_vpd_target_reference=$('vpd-ref').value.trim();
 const r=await fetch(save?'/api/v1/climate/manual-readings':'/api/v1/climate/manual-reading',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
 const out=await r.json();if(!r.ok)throw Error(JSON.stringify(out.detail));
-if(out.stored!==save)throw Error('پاسخ ذخیره‌سازی معتبر نیست');
-if(revision!==manualRevision){if(save)$('manual-status').textContent='قرائت قبلی ثبت شد؛ ورودی فعلی تغییر کرده است.';return;}
+if(out.stored!==save)throw Error(tr('پاسخ ذخیره‌سازی معتبر نیست'));
+if(revision!==manualRevision){if(save)$('manual-status').textContent=tr('قرائت قبلی ثبت شد؛ ورودی فعلی تغییر کرده است.');return;}
 renderVpdChart(out.vpd_chart);
 const ph=out.physics;
-$('manual-output').textContent='VPD هوا: '+fmt(ph.air_vpd_kpa)+' kPa\nVPD برگ: '+fmt(ph.leaf_vpd_kpa)+' kPa\nنقطه شبنم: '+fmt(ph.dewpoint_c)+' °C\nاختلاف دمای داخل و بیرون: '+fmt(out.inside_minus_outside_temp_c)+' °C';
+$('manual-output').textContent=tr('VPD هوا: ')+fmt(ph.air_vpd_kpa)+tr(' kPa\nVPD برگ: ')+fmt(ph.leaf_vpd_kpa)+tr(' kPa\nنقطه شبنم: ')+fmt(ph.dewpoint_c)+tr(' °C\nاختلاف دمای داخل و بیرون: ')+fmt(out.inside_minus_outside_temp_c)+' °C';
 const advice=out.decision_support;
-if(advice){$('manual-output').textContent+='\nاختلاف فشار بخار: '+fmt(advice.inside_minus_outside_kpa)+' kPa\n'+advice.advice.map(a=>a.message_fa).join('\n');}
-$('manual-status').textContent=save?'ثبت دائمی تأیید شد؛ پیش‌بینی انجام نشده.':'تحلیل فوری انجام شد؛ ذخیره نشده است.';
+if(advice){$('manual-output').textContent+=tr('\nاختلاف فشار بخار: ')+fmt(advice.inside_minus_outside_kpa)+' kPa\n'+advice.advice.map(a=>uiLanguage==='en'?(a.message_en||'[Persian source] '+a.message_fa):a.message_fa).join('\n');}
+$('manual-status').textContent=save?tr('ثبت دائمی تأیید شد؛ پیش‌بینی انجام نشده.'):tr('تحلیل فوری انجام شد؛ ذخیره نشده است.');
 $('manual-output').scrollIntoView({block:'center',behavior:'instant'});
-}catch(e){$('manual-status').textContent='خطا: '+e.message;}finally{buttons.forEach(b=>b.disabled=false);}
+}catch(e){$('manual-status').textContent=tr('خطا: ')+e.message;}finally{buttons.forEach(b=>b.disabled=false);}
 }
 $('manual-now').addEventListener('click',()=>submitManual(false));
 $('manual-save').addEventListener('click',()=>submitManual(true));
 $('history-load').addEventListener('click',async()=>{
 const b=$('history-load');b.disabled=true;$('history-records').replaceChildren();
 try{
-if(!$('zone').value.trim()||!$('history-start').value||!$('history-end').value)throw Error('ناحیه و بازه زمانی را وارد کنید');
+if(!$('zone').value.trim()||!$('history-start').value||!$('history-end').value)throw Error(tr('ناحیه و بازه زمانی را وارد کنید'));
 const q=new URLSearchParams({zone_id:$('zone').value.trim(),start:offsetIso($('history-start').value),end:offsetIso($('history-end').value),limit:'100'});
 if($('sensor').value.trim())q.set('station_id',$('sensor').value.trim());
 const r=await fetch('/api/v1/climate/manual-readings?'+q);const out=await r.json();if(!r.ok)throw Error(JSON.stringify(out.detail));
 for(const record of out.readings){const el=document.createElement('details'), title=document.createElement('summary'), pre=document.createElement('pre');title.textContent=record.timestamp+' | '+record.air_temp_c+' °C | '+record.rh_percent+' %';pre.textContent=JSON.stringify(record,null,2);el.append(title,pre);$('history-records').append(el);}
-$('history-status').textContent=out.readings.length+' قرائت'+(out.truncated?'؛ بازه را کوچک‌تر کنید.':'');
-}catch(e){$('history-status').textContent='خطا: '+e.message;}finally{b.disabled=false;}
+$('history-status').textContent=out.readings.length+tr(' قرائت')+(out.truncated?tr('؛ بازه را کوچک‌تر کنید.'):'');
+}catch(e){$('history-status').textContent=tr('خطا: ')+e.message;}finally{b.disabled=false;}
 });
-for(const el of document.querySelectorAll('input,select'))el.addEventListener('input',()=>{manualRevision++;clearVpdChart();$('manual-output').textContent='';$('manual-status').textContent='ورودی تغییر کرد؛ تحلیل را دوباره اجرا کنید.';});
+for(const el of document.querySelectorAll('input,select'))el.addEventListener('input',()=>{manualRevision++;clearVpdChart();$('manual-output').textContent='';$('manual-status').textContent=tr('ورودی تغییر کرد؛ تحلیل را دوباره اجرا کنید.');});
 const fmt=n=>Number.isFinite(n)?n.toFixed(2):'—';function trend(points){const c=$('trend'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#b8ccd0';ctx.strokeRect(30,15,c.width-55,c.height-43);const ys=points.filter(p=>p.physics&&Number.isFinite(p.physics.air_vpd_kpa)).map(p=>p.physics.air_vpd_kpa);if(!ys.length)return;const lo=Math.min(...ys),hi=Math.max(...ys),range=Math.max(hi-lo,.1);ctx.strokeStyle='#126a65';ctx.lineWidth=3;ctx.beginPath();ys.forEach((v,i)=>{const x=32+(c.width-60)*(i/Math.max(ys.length-1,1)),y=18+(c.height-50)*(1-(v-lo)/range);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#557078';ctx.font='13px Tahoma';ctx.fillText(hi.toFixed(2)+' kPa',36,13);ctx.fillText(lo.toFixed(2)+' kPa',36,c.height-8)}
-function show(data){const s=data.streams[0],p=s.latest.physics||{},day=s.daily[s.daily.length-1]||{};$('vpd').textContent=fmt(p.air_vpd_kpa);$('dew').textContent=fmt(p.dewpoint_c);$('dli').textContent=fmt(day.dli_mol_m2_day);$('temp').textContent=fmt(s.latest.air_temp_c);$('humidity').textContent=fmt(s.latest.rh_percent);$('condensation').textContent=p.leaf_condensation_possible===null||p.leaf_condensation_possible===undefined?'نامشخص':p.leaf_condensation_possible?'احتمال میعان':'نشانه‌ای ثبت نشد';$('days').replaceChildren();for(const st of data.streams)for(const d of st.daily){const tr=document.createElement('tr');for(const val of [st.zone_id+'/'+st.sensor_id,d.local_date,d.sample_count,Math.round(d.light_time_coverage_fraction*100)+'٪',fmt(d.dli_mol_m2_day),d.dli_status]){const td=document.createElement('td');td.textContent=val;tr.append(td)}$('days').append(tr)}const all=data.streams.flatMap(x=>x.warnings.concat(x.daily.flatMap(d=>d.warnings))).filter(Boolean);$('messages').textContent=all.length?'تذکرهای داده: '+[...new Set(all)].join(' | '):'خطای داده در این تحلیل شناسایی نشد؛ برای توصیه کنترلی نیاز به تأیید منبع آستانه است.';trend(data.streams[0].series.map(r=>({physics:r.air_vpd_kpa===null?null:{air_vpd_kpa:r.air_vpd_kpa}})))}
-async function run(){try{const raw=JSON.parse($('json').value);const payload=Array.isArray(raw)?{observations:raw}:raw;if(!payload.observations?.length)throw Error('ابتدا مشاهده اضافه کن');$('status').textContent='در حال بررسی...';const res=await fetch('/api/v1/climate/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:payload})});const out=await res.json();if(!res.ok)throw Error(typeof out.detail==='string'?out.detail:JSON.stringify(out.detail));show(out);$('status').textContent='تحلیل انجام شد؛ '+out.stream_count+' جریان سنسور'}catch(err){$('status').textContent='خطا: '+err.message}}
+function show(data){const s=data.streams[0],p=s.latest.physics||{},day=s.daily[s.daily.length-1]||{};$('vpd').textContent=fmt(p.air_vpd_kpa);$('dew').textContent=fmt(p.dewpoint_c);$('dli').textContent=fmt(day.dli_mol_m2_day);$('temp').textContent=fmt(s.latest.air_temp_c);$('humidity').textContent=fmt(s.latest.rh_percent);$('condensation').textContent=p.leaf_condensation_possible===null||p.leaf_condensation_possible===undefined?tr('نامشخص'):p.leaf_condensation_possible?tr('احتمال میعان'):tr('نشانه‌ای ثبت نشد');$('days').replaceChildren();for(const st of data.streams)for(const d of st.daily){const tr=document.createElement('tr');for(const val of [st.zone_id+'/'+st.sensor_id,d.local_date,d.sample_count,Math.round(d.light_time_coverage_fraction*100)+'٪',fmt(d.dli_mol_m2_day),d.dli_status]){const td=document.createElement('td');td.textContent=val;tr.append(td)}$('days').append(tr)}const all=data.streams.flatMap(x=>x.warnings.concat(x.daily.flatMap(d=>d.warnings))).filter(Boolean);$('messages').textContent=all.length?tr('تذکرهای داده: ')+[...new Set(all)].join(' | '):tr('خطای داده در این تحلیل شناسایی نشد؛ برای توصیه کنترلی نیاز به تأیید منبع آستانه است.');trend(data.streams[0].series.map(r=>({physics:r.air_vpd_kpa===null?null:{air_vpd_kpa:r.air_vpd_kpa}})))}
+async function run(){try{const raw=JSON.parse($('json').value);const payload=Array.isArray(raw)?{observations:raw}:raw;if(!payload.observations?.length)throw Error(tr('ابتدا مشاهده اضافه کن'));$('status').textContent=tr('در حال بررسی...');const res=await fetch('/api/v1/climate/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:payload})});const out=await res.json();if(!res.ok)throw Error(typeof out.detail==='string'?out.detail:JSON.stringify(out.detail));show(out);$('status').textContent=tr('تحلیل انجام شد؛ ')+out.stream_count+tr(' جریان سنسور')}catch(err){$('status').textContent=tr('خطا: ')+err.message}}
 async function forecast(holdout){
 const buttons=[$('forecast-run'),$('forecast-holdout')];
 buttons.forEach(b=>b.disabled=true);$('forecast-rows').replaceChildren();
 try{
 const raw=JSON.parse($('json').value);
-if(Array.isArray(raw)||!raw.evaluated_at||!raw.sensor_provenance)throw Error('JSON دارای زمان ارزیابی و مستند کالیبراسیون لازم است');
+if(Array.isArray(raw)||!raw.evaluated_at||!raw.sensor_provenance)throw Error(tr('JSON دارای زمان ارزیابی و مستند کالیبراسیون لازم است'));
 const climate=Object.fromEntries(['observations','evaluated_at','sensor_provenance','max_gap_minutes','max_age_minutes'].filter(k=>k in raw).map(k=>[k,raw[k]]));
 const prediction_length=Number($('forecast-horizon').value);
-if(!Number.isInteger(prediction_length)||prediction_length<1||prediction_length>64)throw Error('افق باید عدد صحیح ۱ تا ۶۴ باشد');
+if(!Number.isInteger(prediction_length)||prediction_length<1||prediction_length>64)throw Error(tr('افق باید عدد صحیح ۱ تا ۶۴ باشد'));
 const payload={climate,zone_id:$('zone').value.trim(),sensor_id:$('sensor').value.trim(),backend:$('forecast-backend').value,series:$('forecast-series').value,prediction_length};
-$('forecast-status').textContent='در حال اجرای مدل…';
+$('forecast-status').textContent=tr('در حال اجرای مدل…');
 const response=await fetch('/v1/climate/forecast'+(holdout?'/holdout':''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(180000)});
 const out=await response.json();
 if(!response.ok)throw Error(typeof out.detail==='string'?out.detail:JSON.stringify(out.detail));
 const predictions=holdout?out.observations:out.forecast.predictions;
 for(const row of predictions){const tr=document.createElement('tr');for(const value of [row.timestamp_utc,fmt(row.p10),fmt(row.p50),fmt(row.p90),fmt(row.observed)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}$('forecast-rows').append(tr)}
-$('forecast-status').textContent=(holdout?'خطای مطلق میانگین: '+fmt(out.mean_absolute_error)+'؛ پوشش بازه: '+fmt(out.interval_coverage*100)+'٪':'مدل: '+out.forecast.backend+'؛ واحد: '+out.forecast.unit)+'؛ بدون تأیید میدانی';
-}catch(err){$('forecast-status').textContent='خطا: '+err.message}finally{buttons.forEach(b=>b.disabled=false)}
+$('forecast-status').textContent=(holdout?tr('خطای مطلق میانگین: ')+fmt(out.mean_absolute_error)+tr('؛ پوشش بازه: ')+fmt(out.interval_coverage*100)+'٪':tr('مدل: ')+out.forecast.backend+tr('؛ واحد: ')+out.forecast.unit)+tr('؛ بدون تأیید میدانی');
+}catch(err){$('forecast-status').textContent=tr('خطا: ')+err.message}finally{buttons.forEach(b=>b.disabled=false)}
 }
 $('unified-run').addEventListener('click',async()=>{
 const button=$('unified-run');button.disabled=true;$('unified-output').textContent='';
-try{const data=JSON.parse($('unified-input').value);$('unified-status').textContent='در حال اجرای موتورهای واقعی…';
+try{const data=JSON.parse($('unified-input').value);$('unified-status').textContent=tr('در حال اجرای موتورهای واقعی…');
 const response=await fetch('/api/v1/climate/unified',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});
 const result=await response.json();if(!response.ok)throw Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
-$('unified-output').textContent=JSON.stringify(result,null,2);$('unified-status').textContent='نتیجه پژوهشی؛ بدون تأیید میدانی';
-}catch(error){$('unified-status').textContent='خطا: '+error.message;}finally{button.disabled=false;}
+$('unified-output').textContent=JSON.stringify(result,null,2);$('unified-status').textContent=tr('نتیجه پژوهشی؛ بدون تأیید میدانی');
+}catch(error){$('unified-status').textContent=tr('خطا: ')+error.message;}finally{button.disabled=false;}
 });
 $('prepare-forecast').addEventListener('click',async()=>{
 const b=$('prepare-forecast');b.disabled=true;
 try{
 const zone=$('zone').value.trim(),station=$('sensor').value.trim(),ref=$('cal-ref').value.trim();
-if(!zone||!station||ref.length<8||!$('cal-at').value||!$('eval-at').value||!$('history-start').value||!$('history-end').value)throw Error('ناحیه، محل، بازه تاریخچه و کالیبراسیون مستند لازم است');
+if(!zone||!station||ref.length<8||!$('cal-at').value||!$('eval-at').value||!$('history-start').value||!$('history-end').value)throw Error(tr('ناحیه، محل، بازه تاریخچه و کالیبراسیون مستند لازم است'));
 const q=new URLSearchParams({zone_id:zone,station_id:station,start:offsetIso($('history-start').value),end:offsetIso($('history-end').value),calibrated_at:offsetIso($('cal-at').value),calibration_reference:ref,evaluated_at:offsetIso($('eval-at').value),max_gap_minutes:$('max-gap').value,max_age_minutes:$('max-age').value});
 const r=await fetch('/api/v1/climate/manual-series?'+q);const out=await r.json();if(!r.ok)throw Error(typeof out.detail==='string'?out.detail:JSON.stringify(out.detail));
-$('json').value=JSON.stringify(out.climate,null,2);rows=out.climate.observations.slice();$('counter').textContent=rows.length+' قرائت در مجموعه';show(out.analysis);
-$('prepare-status').textContent=rows.length+' قرائت واقعی منتقل شد؛ اجرای Chronos جداگانه انجام می‌شود.';
-}catch(e){$('prepare-status').textContent='خطا: '+e.message;}finally{b.disabled=false;}
+$('json').value=JSON.stringify(out.climate,null,2);rows=out.climate.observations.slice();$('counter').textContent=rows.length+tr(' قرائت در مجموعه');show(out.analysis);
+$('prepare-status').textContent=rows.length+tr(' قرائت واقعی منتقل شد؛ اجرای Chronos جداگانه انجام می‌شود.');
+}catch(e){$('prepare-status').textContent=tr('خطا: ')+e.message;}finally{b.disabled=false;}
 });
 $('forecast-run').addEventListener('click',()=>forecast(false));$('forecast-holdout').addEventListener('click',()=>forecast(true));
-$('add').addEventListener('click',()=>{try{add()}catch(err){$('status').textContent=err.message}});$('run').addEventListener('click',run);$('analyze').addEventListener('click',run);$('clear').addEventListener('click',()=>{rows=[];$('json').value='';$('counter').textContent='۰ قرائت در مجموعه';$('status').textContent='پاک شد'});
+$('add').addEventListener('click',()=>{try{add()}catch(err){$('status').textContent=err.message}});$('run').addEventListener('click',run);$('analyze').addEventListener('click',run);$('clear').addEventListener('click',()=>{rows=[];$('json').value='';$('counter').textContent=tr('۰ قرائت در مجموعه');$('status').textContent=tr('پاک شد')});
 })();
 </script></body></html>
