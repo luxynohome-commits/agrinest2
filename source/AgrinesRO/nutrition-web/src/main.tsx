@@ -29,6 +29,11 @@ const targetNames = ["NO3_N", "NH4_N", "P", "K", "Ca", "Mg", "S", "Na", "Cl",
   "Fe", "Mn", "Zn", "Cu", "B", "Mo", "Si"];
 const species = ["Ca", "Mg", "Na", "K", "Cl", "HCO3", "CO3", "NO3", "NO3-N",
   "NH4", "NH4-N", "SO4", "SO4-S", "PO4", "PO4-P", "P", "Fe", "Mn", "Zn", "Cu", "B", "Mo", "Si", "S", "NO3_N", "NH4_N"];
+const sulfurSpeciesLabels: Record<string, string> = {
+  SO4: "SO₄ — سولفات، بر مبنای جرم یون",
+  "SO4-S": "SO₄-S — گوگرد سولفاتی، بر مبنای جرم S",
+  S: "S — گوگرد، بر مبنای جرم S"
+};
 const tankNames = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const stageLabels: Record<string, string> = {hydrobuddy_reference: "HydroBuddy", nutrition_dossier: "نسخه محاسبه‌شده"};
 
@@ -51,10 +56,11 @@ function WaterFields({id, title}: {id: string; title: string}) {
         <span className="hint">اگر HCO₃ یا CO₃ را در جدول وارد می‌کنید، این خانه را خالی بگذارید.</span>
       </label>
     </div>
+    <p className="hint">برای گوگرد، شکل نوشته‌شده روی برگه را انتخاب کنید. مقدار SO₄ به S تبدیل می‌شود. مقدار جرمی SO₄-S یا S مستقیماً بر مبنای S خوانده می‌شود. برای یک نمونه فقط یکی را وارد کنید.</p>
     {rows.map(row => <div className="reading" key={row} data-reading={id}>
       <label>گونه شیمیایی<select data-species defaultValue="" required>
         <option value="" disabled>انتخاب</option>
-        {species.map(s => <option key={s}>{s}</option>)}
+        {species.map(s => <option key={s} value={s}>{sulfurSpeciesLabels[s] ?? s}</option>)}
       </select></label>
       <label>غلظت<input data-value type="number" min="0" step="any" required /></label>
       <label>واحد<select data-unit><option>mg/L</option><option>ppm</option><option>µmol/L</option><option>mmol/L</option><option>meq/L</option><option>ug/L</option></select></label>
@@ -132,6 +138,19 @@ function Result({review}: {review: Review}) {
       {data.cost_report && <p>هزینه مستند کود و آب: <bdi>{data.cost_report.total_batch_cost ?? "ناقص / نامشخص"} {data.cost_report.currency ?? ""}</bdi></p>}
       {review.target_provenance && <p>وضعیت مرجع <bdi>{review.target_provenance.origin}</bdi>{review.target_provenance.profile_id && <> · شناسه فرمول <bdi>{review.target_provenance.profile_id}</bdi></>}{review.target_provenance.revision_sha256 && <small> · <bdi>{review.target_provenance.revision_sha256}</bdi></small>}</p>}
       {data.water_input_evidence && <WaterReport evidence={data.water_input_evidence} />}
+      {data.water_target_comparison && <details open><summary>سهم آب در مقایسه با اهداف محلول</summary>
+        <table><thead><tr><th>عنصر</th><th>هدف mg/L</th><th>سهم گزارش‌شده آب mg/L</th><th>حداقل مازاد آب mg/L</th></tr></thead><tbody>
+          {Object.entries(data.water_target_comparison).map(([element, row]) =>
+            <tr key={element}><td><bdi>{element}</bdi></td><td><bdi>{row.target_mg_l}</bdi></td>
+              <td><bdi>{row.reported_water_mg_l.toPrecision(5)}</bdi>
+                {row.unreported_sources.length > 0 && <small> · اندازه‌گیری ناقص</small>}</td>
+              <td><bdi>{row.minimum_water_excess_mg_l.toPrecision(5)}</bdi></td></tr>)}
+        </tbody></table>
+        {(data.water_target_comparison.S?.minimum_water_excess_mg_l ?? 0) > 0 &&
+          <p className="notice">گوگرد آب به‌تنهایی از هدف بالاتر است. پیش از افزودن منابع سولفاتی، سهم آب، منبع جایگزین و تأمین سایر عناصر همراه را بررسی کنید.</p>}
+        {(data.water_target_comparison.B?.minimum_water_excess_mg_l ?? 0) > 0 &&
+          <p className="notice">بور آب به‌تنهایی از هدف بالاتر است. حذف کود بور این مازاد را برطرف نمی‌کند. مقدار بور منبع آب جایگزین و شرایط منطقه ریشه را بررسی کنید.</p>}
+      </details>}
       <h3>{data.stock_plan?.tanks ? "جمع کود مصرفی" : "محلول مستقیم: مقدار کود برای حجم نهایی بالا"}</h3>
       <table><thead><tr><th>کود</th><th>جرم kg</th></tr></thead><tbody>
         {Object.entries(data.fertilizer_masses_kg ?? {}).map(([id, mass]) =>

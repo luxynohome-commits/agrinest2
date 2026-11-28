@@ -243,6 +243,15 @@ def solve(request):
     water,warnings,water_evidence=prepare_water_mix(f["water_mix"],request["lab_sources"],
         require_confirmation=(request.get("water_input_contract")=="farmer_v1" and request.get("accept_missing_water_elements") is not True))
     warnings = list(warnings)
+    water_target_comparison = {}
+    for element, target in targets.items():
+        missing_sources = [source["id"] for source in water_evidence["sources"]
+                           if source["fraction"] > 0 and element in source["unreported_elements"]]
+        water_target_comparison[element] = {
+            "target_mg_l": target, "reported_water_mg_l": water[element],
+            "minimum_water_excess_mg_l": max(0.0, water[element] - target),
+            "unreported_sources": missing_sources,
+        }
     missing_targets=sorted(set(ELEMENTS)-targets.keys())
     if missing_targets:
         if request.get("water_input_contract")=="farmer_v1" and request.get("accept_missing_targets") is not True:
@@ -332,6 +341,7 @@ def solve(request):
       "estimated_ec_ds_m":ec,"modeled_final_ph":None,"target_reference":f.get("targets_reference"),
       "crop_context":{k:f.get(k) for k in ("crop","system","substrate","growth_stage","production_environment")},
       "water_input_evidence":water_evidence,
+      "water_target_comparison":water_target_comparison,
       "native_target_input_mg_l":{k:targets.get(k,0) for k in ELEMENTS},
       "unspecified_targets":missing_targets,
       "warnings":warnings+["HydroBuddy native result, not independently verified or approved for field use."]}

@@ -19,12 +19,42 @@ class PepperWaterAcceptance(unittest.TestCase):
         self.assertAlmostEqual(panel(10,"B","ppm",1.02)["B"],10.2,places=6)
         with self.assertRaises(ValueError): panel(1,"B","ppm",0)
 
+    def test_sulfate_and_sulfur_bases_in_preview(self):
+        from fastapi.testclient import TestClient
+        from scientific_api import app
+
+        client = TestClient(app)
+        path = "/api/v1/nutrition/water-preview"
+        panel = {
+            "human_confirmed": True, "lab_reference": "21666 sulfur basis",
+            "observations": [],
+        }
+        request = {
+            "water_mix": {"sources": [{"id": "sample", "fraction": 1}]},
+            "lab_sources": {"sample": panel},
+        }
+        sulfur = 125 * MASS["SO4-S"] / MASS["SO4"]
+        for analyte, amount in (("SO4", 125), ("SO4-S", sulfur), ("S", sulfur)):
+            with self.subTest(analyte=analyte):
+                observation = {"analyte": analyte, "value": amount, "unit": "mg/L"}
+                panel["observations"] = [observation]
+                response = client.post(path, json=request)
+                self.assertEqual(response.status_code, 200, response.text)
+                result = response.json()
+                self.assertAlmostEqual(result["native_water_input_mg_l"]["S"], sulfur)
+                self.assertEqual(result["sources"][0]["laboratory_panel"]["observations"], [observation])
+        panel["observations"].append({"analyte": "SO4", "value": 125, "unit": "mg/L"})
+        response = client.post(path, json=request)
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("Duplicate elemental water reading: S", response.json()["detail"])
+
     def test_sample_21666(self):
         context={"crop":"bell_pepper","system":"soil_fertigation","substrate":"soil"}
         key="GREENHOUSE-V5-2026-PEPPER-SOIL"
         loaded=draft({"data":{**context,"profile_id":key,"stage":"vegetative","user_confirmed_context":True}})
         targets=loaded["targets"]
         self.assertEqual(targets["Ca"]["value_mg_l"],80)
+        self.assertEqual(targets["S"]["value_mg_l"],32)
         self.assertEqual(targets["B"]["value_mg_l"],.108)
         # Non-detects are omitted from the numeric panel; this is the lower-bound scenario.
         water = {"Ca":30,"Mg":14.4,"Na":57.5,"Cl":46.2,"CO3":0,"HCO3":73.2,"SO4":125,"NO3_N":3.9,"P":.01,"K":2.3,"Fe":.012,"Zn":.017,"Cu":.003,"B":.60}
@@ -40,6 +70,12 @@ class PepperWaterAcceptance(unittest.TestCase):
                     "temperature_c_by_tank":dict.fromkeys(channels,20),"stock_water_reference":dict.fromkeys(channels,"sample 21666"),
                     "assignment":{s:("A" if channels=="A" else channels[i%len(channels)] if len(channels)==8 else ("C" if len(channels)==3 and i==6 else "B" if i in (3,4,6) else "A")) for i,s in enumerate(salts)}}
             result=nutrition(request)["result"]["stages"]["nutrition_dossier"]
+            comparison = result["water_target_comparison"]
+            self.assertAlmostEqual(comparison["S"]["reported_water_mg_l"], 125 * 32.065 / 96.06)
+            self.assertAlmostEqual(comparison["S"]["minimum_water_excess_mg_l"], 125 * 32.065 / 96.06 - 32)
+            self.assertAlmostEqual(comparison["B"]["minimum_water_excess_mg_l"], .492)
+            self.assertEqual(comparison["B"]["unreported_sources"], [])
+            self.assertEqual(comparison["Mn"]["unreported_sources"], ["sample"])
             masses=result["fertilizer_masses_kg"]
             # Same physical sample, alternative reported units, same native
             # solver and independent source ledger in every delivery mode.

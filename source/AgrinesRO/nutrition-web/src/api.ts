@@ -25,6 +25,8 @@ export type WaterEvidence = {
 };
 export type Dossier = {
   water_input_evidence?: WaterEvidence;
+  water_target_comparison?: Record<string, {target_mg_l: number; reported_water_mg_l: number;
+    minimum_water_excess_mg_l: number; unreported_sources: string[]}>;
   native_target_input_mg_l?: Record<string,number>;
   unspecified_targets?: string[];
   status: string;

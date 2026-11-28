@@ -31,13 +31,15 @@ class SoilDiagnosisTests(unittest.TestCase):
                          "unverified_Mn","unverified_Cu","unverified_Zn","depth_missing",
                          "missing_crop","missing_stage","texture_sum_ok","sodicity_unknown"} <= codes)
         review = {row["element"]: row for row in result["nutrient_review"]}
-        self.assertEqual(set(review), {"P", "K", "N", "Ca"})
+        self.assertEqual(set(review), {"P", "K", "N", "Ca", "S", "B"})
         self.assertIn("53.28", review["P"]["evidence_fa"])
         self.assertIn("فسفر تقویتی", review["P"]["action_fa"])
         self.assertIn("860", review["K"]["evidence_fa"])
         self.assertIn("ماده استخراج‌کننده", review["K"]["evidence_fa"])
         self.assertIn("گزارش نشده‌اند", review["N"]["evidence_fa"])
         self.assertIn("کلسیم قابل استخراج ثبت نشده", review["Ca"]["evidence_fa"])
+        self.assertIn("گوگرد یا سولفات", review["S"]["evidence_fa"])
+        self.assertIn("بور در این گزارش خاک ثبت نشده", review["B"]["evidence_fa"])
         self.assertTrue(all(row["solution_adjustment_mg_l"] is None for row in review.values()))
         self.assertIn("شوری", result["next_steps_fa"][0])
         self.assertIsNone(result["numeric_fertilizer_recommendation"])

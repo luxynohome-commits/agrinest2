@@ -82,6 +82,8 @@ def interpret(request):
 # Independent explanatory screening; manual values only, no HydroBuddy calls.
 NRCS_EC = "https://www.nrcs.usda.gov/sites/default/files/2025-04/Field-Book-for-Describing-and-Sampling-Soils-v4.pdf"
 SOIL_TEST_GUIDE = "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/interpreting-soil-phosphorus-and-potassium-tests/"
+SULFUR_GUIDE = "https://extensionpubs.unl.edu/publication/g2360/2023/html/view"
+BORON_GUIDE = "https://fieldreport.caes.uga.edu/publications/B1448/irrigation-water-quality-for-agriculture/"
 N_TEST_GUIDE = "https://apps.ecology.wa.gov/publications/publications/9380.pdf"
 SALINITY_GUIDE = "https://extension.usu.edu/irrigation/research/managing-saline-and-sodic-soils"
 PROPERTIES = {"EC": "dS/m", "pH": "pH", "OC": "%", "N_total": "%", "TNV": "%",
@@ -249,6 +251,26 @@ def diagnose_manual(report):
     review("Ca", calcium_evidence,
            "برای تصمیم درباره کلسیم، کلسیم آب و خاک را جداگانه ارزیابی کنید. از روی آهک خاک دوز کلسیم یا گچ تعیین نمی‌شود.",
            "کلسیم و منیزیم عصاره، سدیم و در صورت نیاز SAR/ESP، زهکشی و وضعیت محصول را بررسی کنید.", SALINITY_GUIDE)
+
+    sulfur = rows.get("S")
+    sulfur_evidence = f"گوگرد خاک {sulfur['value']:g} mg/kg ثبت شده است؛ تفسیر به شکل اندازه‌گیری‌شده و عصاره‌گیر وابسته است." if sulfur else (
+        "گوگرد یا سولفات در این گزارش خاک ثبت نشده است."
+    )
+    review("S", sulfur_evidence,
+           "سهم سولفات آب و کودهای سولفاتی را بازبینی کنید. بالا بودن سولفات آب قرینه‌ای برای بررسی خاک است.",
+           "سولفات-S عصاره خاک، واحد و روش استخراج، و سولفات آب آبیاری را جداگانه تأیید کنید.", SULFUR_GUIDE)
+
+    boron = rows.get("B")
+    boron_finding = next((f for f in findings if f["code"] == "nutrient_B"), None)
+    if boron_finding:
+        boron_evidence = boron_finding["message_fa"]
+    elif boron:
+        boron_evidence = f"بور خاک {boron['value']:g} mg/kg ثبت شده؛ دامنه معتبر برای روش و محصول لازم است."
+    else:
+        boron_evidence = "بور در این گزارش خاک ثبت نشده است."
+    review("B", boron_evidence,
+           "پیش از مصرف کود بور، بور آب و خاک و حساسیت محصول را جداگانه بررسی کنید.",
+           "بور قابل استخراج با روش مناسب و کالیبراسیون محل، بور آب و در صورت نیاز آزمایش بافت گیاه را بگیرید.", BORON_GUIDE)
 
     next_steps = []
     if ec and ec["method"] == "saturated_paste_extract_25c" and ec["value"] >= 8:
