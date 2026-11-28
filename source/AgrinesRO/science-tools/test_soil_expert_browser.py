@@ -36,9 +36,14 @@ def main():
                 assert page.locator("#expert-sections > section").count()==10
                 visible=page.locator("#expert-sections").inner_text()
                 assert "جمع‌بندی کارشناسی" in visible and "کربن آلی" in visible
+                professional=page.locator("#professional-report").inner_text()
+                assert "دستور اجرا" in professional and "کنترل نتیجه" in professional
+                if lab=="7282":
+                    assert "فسفر (P)" in professional and "202.67" in professional and "پتاسیم (K)" in professional and "800" in professional
+                    assert "اختلاف مرجع و آزمایشگاه" in professional and "MAP" in professional and "۱۲-۱۲-۳۶" in professional
                 items=sum(len(s["items"]) for s in out["expert_sections"])
                 (dest/(lab+".json")).write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
-                (dest/(lab+".txt")).write_text(visible,encoding="utf-8")
+                (dest/(lab+".txt")).write_text(professional+"\n\n"+visible,encoding="utf-8")
                 page.pdf(path=str(dest/(lab+".pdf")),format="A4",print_background=True)
                 print("EXPERT_BROWSER",lab,"sections",len(out["expert_sections"]),"items",items,"visible_chars",len(visible))
                 page.close()

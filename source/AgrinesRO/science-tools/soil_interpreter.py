@@ -3,6 +3,7 @@ from math import isfinite
 import json
 from pathlib import Path
 from soil_expert_report import expert_report
+from soil_consultation import consultation
 from soil_threshold_engine import soil_thresholds, sodium_report, operational_assessment, BANK as THRESHOLD_BANK
 
 FAO = "https://www.fao.org/4/i3284e/i3284e.pdf#page=260"
@@ -550,7 +551,8 @@ def diagnose_manual(report):
     sodium = sodium_report(rows,metrics)
     operational = operational_assessment(rows,threshold_results)
     expert_sections = expert_report(rows,metrics,measurement_table,findings,action_plan,report,threshold_results,operational)
-    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"operational_assessment":operational,"sodium_report":sodium,
+    professional = consultation(rows,measurement_table,operational,threshold_results,metrics,report,action_plan,expert_sections)
+    return {"professional_report":professional,"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"operational_assessment":operational,"sodium_report":sodium,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
