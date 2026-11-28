@@ -18,6 +18,32 @@ function initialLanguage(): Language {
 }
 const storageKey = "agrinesro.language";
 const english: Record<string, string> = {
+  "حجم نهایی": "Final volume",
+  "لیتر": "L",
+  "pH محاسباتی": "Modeled pH",
+  "EC تخمینی (dS/m)": "Estimated EC (dS/m)",
+  "مشخصات کشت: محصول": "Crop context: crop",
+  "روش": "System",
+  "مرحله": "Stage",
+  "محیط": "Environment",
+  "مرجع اهداف": "Target reference",
+  "هزینه مستند کود و آب:": "Documented fertilizer and water cost:",
+  "ناقص / نامشخص": "Incomplete / unknown",
+  "وضعیت مرجع": "Reference status",
+  "شناسه فرمول": "Formula ID",
+  "اندازه‌گیری ناقص": "Incomplete measurement",
+  "برنامه مخازن مستقل": "Independent stock tank plan",
+  "A تا H": "A–H",
+  "محلول مادر": "Stock solution",
+  "آب حامل": "Carrier water",
+  "جرم کل کود": "Total fertilizer mass",
+  "گرم": "g",
+  "گرم در لیتر": "g/L",
+  "موازنهٔ حجم و جرم صرفاً فیزیکی است و تأیید حلالیت مخلوط محسوب نمی‌شود.": "The volume and mass balance is physical only; it does not establish mixture solubility.",
+  "کنترل بومی HydroBuddy:": "Native HydroBuddy check:",
+  "اثرانگشت فایل اجرایی": "Executable hash",
+  "پاسخ سرویس محاسبات خواندنی نیست.": "The calculation service response is unreadable.",
+  "ارتباط با سرویس محاسبات برقرار نشد.": "Unable to reach the calculation service.",
   "هیدروپونیک باز": "Open hydroponic system",
   "هیدروپونیک بسته": "Closed hydroponic system",
   "بستر خنثی": "Inert soilless substrate",
@@ -214,6 +240,15 @@ export function LanguageProvider({children}: {children: ReactNode}) {
     document.title = locale.title;
     try { localStorage.setItem(storageKey, language); } catch { /* Storage may be disabled. */ }
   }, [language]);
+
+  useEffect(() => {
+    const change = (event: Event) => {
+      const next = (event as CustomEvent<unknown>).detail;
+      if (next === "fa" || next === "en") setLanguage(next);
+    };
+    window.addEventListener("agrinesro:language", change);
+    return () => window.removeEventListener("agrinesro:language", change);
+  }, []);
 
   const t = (label: string) => language === "en" ? english[label] ?? label : label;
   return <LanguageContext.Provider value={{language, setLanguage, t}}>{children}</LanguageContext.Provider>;
