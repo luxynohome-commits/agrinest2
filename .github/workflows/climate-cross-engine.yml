@@ -22,7 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          gh release download Agrinestro-Climate --repo "$env:GITHUB_REPOSITORY" --pattern Agrinestro-Climate-Sources.zip --dir "$env:RUNNER_TEMP"
+          gh release download Agrinestfail --repo "$env:GITHUB_REPOSITORY" --pattern Agrinestro-Climate-Sources.zip --dir "$env:RUNNER_TEMP"
           if ($LASTEXITCODE -ne 0) { throw 'Release download failed' }
       - name: Install Plus and verify real simulation
         shell: pwsh

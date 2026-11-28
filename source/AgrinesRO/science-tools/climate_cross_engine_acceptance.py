@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 
 from fastapi.testclient import TestClient
-from scientific_api import app
+from climate_api import app
 from chronos_runner import run_external
 from climate_release_acceptance import EPW
 from fetch_chronos_weights import digest

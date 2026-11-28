@@ -406,7 +406,7 @@ def validate_formula_selection(request):
 
 @router.get("/api/v1/crops")
 def crops():
-    return json.loads((Path(__file__).parent/"climate_core/data/crop_catalog.json").read_text(encoding="utf-8"))
+    return json.loads((Path(__file__).parent/"data/nutrition_crop_catalog.json").read_text(encoding="utf-8"))
 @router.get("/api/v1/catalog")
 def native_catalog():
     try: return catalog()

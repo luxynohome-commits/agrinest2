@@ -36,7 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download Agrinestro-Climate --repo "$env:GITHUB_REPOSITORY" --pattern Agrinestro-Climate-Sources.zip --dir "$env:RUNNER_TEMP"
+          gh release download Agrinestfail --repo "$env:GITHUB_REPOSITORY" --pattern Agrinestro-Climate-Sources.zip --dir "$env:RUNNER_TEMP"
           if ($LASTEXITCODE -ne 0) { throw 'Release download failed' }
           $zip = Join-Path $env:RUNNER_TEMP 'Agrinestro-Climate-Sources.zip'
           if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '4cd5b11795ed47dbafcd7725868d83feaa1a2b6d23d7014591dd2d6fa343f497') { throw 'Release SHA256 mismatch' }

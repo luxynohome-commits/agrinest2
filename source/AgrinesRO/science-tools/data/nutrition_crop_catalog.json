@@ -1,0 +1,1840 @@
+{
+  "crops": {
+    "bell_pepper": {
+      "name_fa": "فلفل دلمه‌ای",
+      "stages": [
+        "transplant",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "automatic_target_profile": null,
+      "crop_group": "legacy_crop",
+      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "tomato": {
+      "name_fa": "گوجه‌فرنگی",
+      "stages": [
+        "transplant",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "automatic_target_profile": null,
+      "crop_group": "legacy_crop",
+      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "eggplant": {
+      "name_fa": "بادمجان",
+      "stages": [
+        "transplant",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "automatic_target_profile": null,
+      "crop_group": "legacy_crop",
+      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cucumber": {
+      "name_fa": "خیار",
+      "stages": [
+        "transplant",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "automatic_target_profile": null,
+      "crop_group": "legacy_crop",
+      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "lettuce": {
+      "name_fa": "کاهو",
+      "stages": [
+        "transplant",
+        "vegetative",
+        "head_formation",
+        "harvest"
+      ],
+      "automatic_target_profile": null,
+      "crop_group": "legacy_crop",
+      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cabbage": {
+      "name_fa": "کلم",
+      "stages": [
+        "transplant",
+        "vegetative",
+        "head_formation",
+        "harvest"
+      ],
+      "automatic_target_profile": null,
+      "crop_group": "legacy_crop",
+      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "strawberry": {
+      "name_fa": "توت‌فرنگی",
+      "stages": [
+        "transplant",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "automatic_target_profile": null,
+      "crop_group": "legacy_crop",
+      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "blueberry": {
+      "name_fa": "بلوبری",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "automatic_target_profile": null,
+      "crop_group": "legacy_crop",
+      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "chili_pepper": {
+      "name_fa": "فلفل تند",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "zucchini": {
+      "name_fa": "کدو سبز",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "pumpkin": {
+      "name_fa": "کدو تنبل",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "watermelon": {
+      "name_fa": "هندوانه",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "melon": {
+      "name_fa": "خربزه",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cantaloupe": {
+      "name_fa": "طالبی",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "squash": {
+      "name_fa": "کدو",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "okra": {
+      "name_fa": "بامیه",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "sweet_corn": {
+      "name_fa": "ذرت شیرین",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "tomatillo": {
+      "name_fa": "فیسالیس مکزیکی",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "physalis": {
+      "name_fa": "فیسالیس",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_fill",
+        "harvest"
+      ],
+      "crop_group": "fruit_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "spinach": {
+      "name_fa": "اسفناج",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "arugula": {
+      "name_fa": "روکولا",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "chard": {
+      "name_fa": "برگ چغندر",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "parsley": {
+      "name_fa": "جعفری",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cilantro": {
+      "name_fa": "گشنیز",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "basil": {
+      "name_fa": "ریحان",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "dill": {
+      "name_fa": "شوید",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "mint": {
+      "name_fa": "نعناع",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "celery": {
+      "name_fa": "کرفس",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "endive": {
+      "name_fa": "کاسنی فرنگی",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "harvest"
+      ],
+      "crop_group": "leaf_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "broccoli": {
+      "name_fa": "بروکلی",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "head_formation",
+        "harvest"
+      ],
+      "crop_group": "head_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cauliflower": {
+      "name_fa": "گل کلم",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "head_formation",
+        "harvest"
+      ],
+      "crop_group": "head_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "brussels_sprouts": {
+      "name_fa": "کلم بروکسل",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "head_formation",
+        "harvest"
+      ],
+      "crop_group": "head_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "bok_choy": {
+      "name_fa": "پاک‌چوی",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "head_formation",
+        "harvest"
+      ],
+      "crop_group": "head_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "kale": {
+      "name_fa": "کلم کیل",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "head_formation",
+        "harvest"
+      ],
+      "crop_group": "head_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "carrot": {
+      "name_fa": "هویج",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "storage_root_development",
+        "harvest"
+      ],
+      "crop_group": "root_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "radish": {
+      "name_fa": "تربچه",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "storage_root_development",
+        "harvest"
+      ],
+      "crop_group": "root_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "beet": {
+      "name_fa": "چغندر خوراکی",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "storage_root_development",
+        "harvest"
+      ],
+      "crop_group": "root_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "turnip": {
+      "name_fa": "شلغم",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "storage_root_development",
+        "harvest"
+      ],
+      "crop_group": "root_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "sugar_beet": {
+      "name_fa": "چغندرقند",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "storage_root_development",
+        "harvest"
+      ],
+      "crop_group": "root_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "onion": {
+      "name_fa": "پیاز",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "bulb_development",
+        "harvest"
+      ],
+      "crop_group": "bulb_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "garlic": {
+      "name_fa": "سیر",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "bulb_development",
+        "harvest"
+      ],
+      "crop_group": "bulb_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "shallot": {
+      "name_fa": "موسیر",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "bulb_development",
+        "harvest"
+      ],
+      "crop_group": "bulb_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "potato": {
+      "name_fa": "سیب‌زمینی",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "tuber_initiation",
+        "tuber_bulking",
+        "harvest"
+      ],
+      "crop_group": "tuber_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "sweet_potato": {
+      "name_fa": "سیب‌زمینی شیرین",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "tuber_initiation",
+        "tuber_bulking",
+        "harvest"
+      ],
+      "crop_group": "tuber_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cassava": {
+      "name_fa": "کاساوا",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "tuber_initiation",
+        "tuber_bulking",
+        "harvest"
+      ],
+      "crop_group": "tuber_annual",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "wheat": {
+      "name_fa": "گندم",
+      "stages": [
+        "sowing",
+        "emergence",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "cereal",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "barley": {
+      "name_fa": "جو",
+      "stages": [
+        "sowing",
+        "emergence",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "cereal",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "rice": {
+      "name_fa": "برنج",
+      "stages": [
+        "sowing",
+        "emergence",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "cereal",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "maize": {
+      "name_fa": "ذرت دانه‌ای",
+      "stages": [
+        "sowing",
+        "emergence",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "cereal",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "sorghum": {
+      "name_fa": "سورگوم",
+      "stages": [
+        "sowing",
+        "emergence",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "cereal",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "millet": {
+      "name_fa": "ارزن",
+      "stages": [
+        "sowing",
+        "emergence",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "cereal",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "oats": {
+      "name_fa": "یولاف",
+      "stages": [
+        "sowing",
+        "emergence",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "cereal",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "rye": {
+      "name_fa": "چاودار",
+      "stages": [
+        "sowing",
+        "emergence",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "cereal",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "soybean": {
+      "name_fa": "سویا",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "chickpea": {
+      "name_fa": "نخود",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "lentil": {
+      "name_fa": "عدس",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "faba_bean": {
+      "name_fa": "باقلا",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "common_bean": {
+      "name_fa": "لوبیا",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "pea": {
+      "name_fa": "نخودفرنگی",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "mung_bean": {
+      "name_fa": "ماش",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cowpea": {
+      "name_fa": "لوبیا چشم‌بلبلی",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "peanut": {
+      "name_fa": "بادام‌زمینی",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "pod_set",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "grain_legume",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "sunflower": {
+      "name_fa": "آفتابگردان",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "oilseed",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "canola": {
+      "name_fa": "کلزا",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "oilseed",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "sesame": {
+      "name_fa": "کنجد",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "oilseed",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cotton": {
+      "name_fa": "پنبه",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "oilseed",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "flax": {
+      "name_fa": "کتان",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "oilseed",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "safflower": {
+      "name_fa": "گلرنگ",
+      "stages": [
+        "sowing",
+        "emergence",
+        "vegetative",
+        "flowering",
+        "seed_fill",
+        "maturity",
+        "harvest"
+      ],
+      "crop_group": "oilseed",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "alfalfa": {
+      "name_fa": "یونجه",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "cutting",
+        "regrowth"
+      ],
+      "crop_group": "forage",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "clover": {
+      "name_fa": "شبدر",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "cutting",
+        "regrowth"
+      ],
+      "crop_group": "forage",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "forage_sorghum": {
+      "name_fa": "سورگوم علوفه‌ای",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "cutting",
+        "regrowth"
+      ],
+      "crop_group": "forage",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "ryegrass": {
+      "name_fa": "چمن رای‌گراس",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "cutting",
+        "regrowth"
+      ],
+      "crop_group": "forage",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "apple": {
+      "name_fa": "سیب",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "pear": {
+      "name_fa": "گلابی",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "peach": {
+      "name_fa": "هلو",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "nectarine": {
+      "name_fa": "شلیل",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "plum": {
+      "name_fa": "آلو",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "apricot": {
+      "name_fa": "زردآلو",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cherry": {
+      "name_fa": "گیلاس",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "pomegranate": {
+      "name_fa": "انار",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "fig": {
+      "name_fa": "انجیر",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "persimmon": {
+      "name_fa": "خرمالو",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "kiwifruit": {
+      "name_fa": "کیوی",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "almond": {
+      "name_fa": "بادام",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "walnut": {
+      "name_fa": "گردو",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "pistachio": {
+      "name_fa": "پسته",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "hazelnut": {
+      "name_fa": "فندق",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "pecan": {
+      "name_fa": "پکان",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "perennial_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "olive": {
+      "name_fa": "زیتون",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "citrus_orange": {
+      "name_fa": "پرتقال",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "citrus_mandarin": {
+      "name_fa": "نارنگی",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "citrus_lemon": {
+      "name_fa": "لیموترش",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "lime": {
+      "name_fa": "لایم",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "banana": {
+      "name_fa": "موز",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "mango": {
+      "name_fa": "انبه",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "avocado": {
+      "name_fa": "آووکادو",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "guava": {
+      "name_fa": "گواوا",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "papaya": {
+      "name_fa": "پاپایا",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "coffee": {
+      "name_fa": "قهوه",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "cacao": {
+      "name_fa": "کاکائو",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "evergreen_fruit",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "grape": {
+      "name_fa": "انگور",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "veraison",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "vine",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "passion_fruit": {
+      "name_fa": "پشن‌فروت",
+      "stages": [
+        "dormancy",
+        "budbreak",
+        "flowering",
+        "fruit_set",
+        "veraison",
+        "harvest",
+        "postharvest"
+      ],
+      "crop_group": "vine",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "date_palm": {
+      "name_fa": "نخل خرما",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "palm",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "coconut": {
+      "name_fa": "نارگیل",
+      "stages": [
+        "vegetative",
+        "flowering",
+        "fruit_set",
+        "fruit_growth",
+        "ripening",
+        "harvest"
+      ],
+      "crop_group": "palm",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "rose": {
+      "name_fa": "رز",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "harvest"
+      ],
+      "crop_group": "ornamental",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "chrysanthemum": {
+      "name_fa": "داوودی",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "harvest"
+      ],
+      "crop_group": "ornamental",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "gerbera": {
+      "name_fa": "ژربرا",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "harvest"
+      ],
+      "crop_group": "ornamental",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "carnation": {
+      "name_fa": "میخک",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "harvest"
+      ],
+      "crop_group": "ornamental",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "orchid": {
+      "name_fa": "ارکیده",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "harvest"
+      ],
+      "crop_group": "ornamental",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "tulip": {
+      "name_fa": "لاله",
+      "stages": [
+        "establishment",
+        "vegetative",
+        "flowering",
+        "harvest"
+      ],
+      "crop_group": "ornamental",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "tea": {
+      "name_fa": "چای",
+      "stages": [
+        "vegetative",
+        "harvest",
+        "regrowth"
+      ],
+      "crop_group": "perennial_leaf",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    },
+    "asparagus": {
+      "name_fa": "مارچوبه",
+      "stages": [
+        "vegetative",
+        "harvest",
+        "regrowth"
+      ],
+      "crop_group": "perennial_leaf",
+      "stage_schema_status": "generic_workflow_not_phenology_calibrated",
+      "automatic_target_profile": null,
+      "automatic_climate_targets": null,
+      "validated_growth_model": null
+    }
+  },
+  "systems": {
+    "soil_fertigation": [
+      "soil"
+    ],
+    "soilless_inert": [
+      "perlite",
+      "rockwool",
+      "pumice",
+      "gravel"
+    ],
+    "soilless_organic": [
+      "cocopeat",
+      "peat",
+      "bark"
+    ],
+    "hydroponic_open": [
+      "NFT",
+      "DWC",
+      "aeroponics",
+      "perlite",
+      "rockwool"
+    ],
+    "hydroponic_closed": [
+      "NFT",
+      "DWC",
+      "aeroponics",
+      "perlite",
+      "rockwool",
+      "cocopeat"
+    ],
+    "field_irrigated": [
+      "soil"
+    ],
+    "field_rainfed": [
+      "soil"
+    ],
+    "orchard_irrigated": [
+      "soil"
+    ],
+    "orchard_rainfed": [
+      "soil"
+    ],
+    "protected_soil": [
+      "soil"
+    ],
+    "container_soil": [
+      "soil",
+      "potting_mix"
+    ]
+  },
+  "notes": "Expanded broad discovery catalog; original crop stages retained. Unsupported pathways must not receive invented formulas.",
+  "catalog_scope": "Crop selection and stage vocabulary ONLY. These entries do NOT assert validated fertilizer rates, crop climate thresholds, crop models, or cultivar-specific parameters."
+}

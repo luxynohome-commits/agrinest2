@@ -81,7 +81,7 @@ def install_env(env, interpreter, *packages):
 
 def api_test(engine, stage):
     from fastapi.testclient import TestClient
-    from scientific_api import app
+    from climate_api import app
     with TestClient(app) as client:
         if engine == "chronos":
             from datetime import datetime, timedelta, timezone
@@ -107,7 +107,7 @@ def api_test(engine, stage):
                 assert response.status_code == 200, (backend, response.status_code, response.text)
                 result = response.json()
                 assert result["holdout_count"] == 2 and result["field_use_approved"] is False
-                print(backend + " real forecast and holdout through central API passed", flush=True)
+                print(backend + " real forecast and holdout through independent climate API passed", flush=True)
         else:
             if engine == "gym":
                 name = "GreenLight-Gym2"
@@ -126,7 +126,7 @@ def api_test(engine, stage):
                 assert result["completed_steps"] == 4
             else:
                 assert result["days"] == 1 and result["weather_sha256"] == digest(stage / EPW)
-            print(name + " real simulation through central API passed", flush=True)
+            print(name + " real simulation through independent climate API passed", flush=True)
         print(json.dumps(result, allow_nan=False), flush=True)
 
 def main():
