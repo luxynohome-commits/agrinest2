@@ -105,3 +105,9 @@ def readiness(response: Response):
     return {**response_trace(), "status": "ready" if ready else "unavailable",
             "scope": "climate_physics", "backends": {"climate_physics": "executed" if ready else "unavailable"},
             "field_use_approved": False}
+
+
+@app.get("/v1/health")
+def health():
+    return {"status": "service_running", "service": "climate",
+            "external_backends_verified": False, "field_use_approved": False}

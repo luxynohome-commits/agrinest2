@@ -61,7 +61,14 @@ class NutritionScreen extends StatefulWidget {
 
 class _NutritionScreenState extends State<NutritionScreen> {
   static const configuredUrl = String.fromEnvironment('AGRINESRO_URL');
-  final address = TextEditingController(text: configuredUrl);
+  static const configuredClimateUrl = String.fromEnvironment('AGRINESRO_CLIMATE_URL');
+  static const configuredSoilUrl = String.fromEnvironment('AGRINESRO_SOIL_URL');
+  final addresses = [
+    TextEditingController(text: configuredUrl),
+    TextEditingController(text: configuredClimateUrl),
+    TextEditingController(text: configuredSoilUrl),
+  ];
+  TextEditingController get address => addresses[selectedModule];
   WebViewController? web;
   String? problem;
   bool loading = false;
@@ -95,7 +102,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
   @override
   void dispose() {
     pageDeadline?.cancel();
-    address.dispose();
+    for (final controller in addresses) { controller.dispose(); }
     super.dispose();
   }
 
@@ -157,8 +164,14 @@ class _NutritionScreenState extends State<NutritionScreen> {
 
   void selectModule(int module) {
     if (selectedModule == module) return;
-    setState(() => selectedModule = module);
-    if (web != null || address.text.trim().isNotEmpty) submit();
+    pageDeadline?.cancel();
+    setState(() {
+      selectedModule = module;
+      web = null;
+      loading = false;
+      problem = null;
+    });
+    if (address.text.trim().isNotEmpty) submit();
   }
 
   void submit() {
@@ -219,7 +232,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                     TextField(
                       controller: address,
                       decoration: const InputDecoration(
-                        labelText: 'نشانی سرویس',
+                        labelText: 'نشانی HTTPS سرویس مستقل انتخاب‌شده',
                       ),
                       keyboardType: TextInputType.url,
                       textDirection: TextDirection.ltr,

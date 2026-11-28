@@ -1,0 +1,27 @@
+name: iOS platform build verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'source/AgrinesRO/nutrition-mobile/**'
+      - '.github/workflows/ios-platform-build.yml'
+permissions:
+  contents: read
+jobs:
+  ios-simulator-build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: source/AgrinesRO/nutrition-mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build ios --simulator --debug --no-codesign
