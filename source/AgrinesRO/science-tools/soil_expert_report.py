@@ -22,7 +22,7 @@ def texture_class(sand,silt,clay):
     if clay>=40 and sand<=45 and silt<40:return "clay"
     return None
 
-def expert_report(rows, metrics, table, findings, plan, report, threshold_results=()):
+def expert_report(rows, metrics, table, findings, plan, report, threshold_results=(), operational=()):
     titles=["شیمی خاک و محیط ریشه","فیزیک خاک و مدیریت آب","حاصلخیزی و ذخیره عناصر","تفسیر تفصیلی عناصر","تداخل‌های تغذیه‌ای","تفسیر اختصاصی محصول و مرحله رشد","کودها و مواد اصلاحی","کنترل کیفیت و اطلاعات ناقص","برنامه اجرایی و پایش","جمع‌بندی کارشناسی"]
     sections=[dict(number=i+1,title_fa=t,items=[]) for i,t in enumerate(titles)]
     def add(i,code,title,evidence,meaning,action,source,priority=3):
@@ -81,6 +81,11 @@ def expert_report(rows, metrics, table, findings, plan, report, threshold_result
         add(4,"nutrient_"+k,t["name_fa"],evidence,meaning,action,t["source"] or "fertility",2 if state=="high" and k=="B" else 3)
         if state=="low" or state=="high":
             add(7,"option_"+k,t["name_fa"],evidence,"اصلاح با توجه به شوری، روش و نیاز محصول است؛ تشخیص آزمایشگاه بدون مرجع مستقل قطعی نیست.",action,"fertilizer")
+    for op in operational:
+        msg=op["context_fa"]+(" اختلاف بین مراجع هم‌روش مشاهده شد." if op["disagreement"] else "")
+        add(4,"operational_"+op["key"],op["key"]+"؛ جمع‌بندی عملیاتی چندمرجعی",f"{op['value']:g} {op['unit']}؛ {op['status_fa']}؛ {op['ranges_fa']}.",msg,op["action_fa"],op["source"],2 if op["status"]=="high" else 3)
+        for risk in op["possible_toxicity_screens"]:
+            add(5,"risk_"+risk["rule_id"],op["key"]+"؛ خطر احتمالی سمیت",risk["label_fa"],"مرجع خارجی هم‌روش؛ به معنی سمیت قطعی نمونه نیست.","pH، بافت گیاه و علائم بررسی؛ مصرف تقویتی بازبینی شود.",risk["source"],2)
     for tr in threshold_results:
         if tr["applicability"] not in {"reference_applied","regional_screen","comparison_only"}:continue
         active=tr["applicability"]!="comparison_only"

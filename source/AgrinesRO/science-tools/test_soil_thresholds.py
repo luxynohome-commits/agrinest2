@@ -61,3 +61,25 @@ class ThresholdBankTests(unittest.TestCase):
         for hco3,expected in [(4,"rsc_low"),(5.25,"rsc_marginal"),(6.5,"rsc_marginal"),(6.6,"rsc_high")]:
             d={k:{"value":v,"unit":"meq/L"} for k,v in (("Ca",2),("Mg",2),("CO3",0),("HCO3",hco3))}
             out=water_thresholds({"measurements":d});r=next(x for x in out["results"] if x["key"]=="RSC");self.assertEqual(r["status"],expected);self.assertEqual(len(out["iran_lab_comparison"]),3)
+
+    def test_operational_k_unknown_and_matching(self):
+        for method,mode in [("unknown","provisional_assumed_method"),("acetic_acid","matched_reference"),("ammonium_acetate","method_matched_screen")]:
+            out=diagnose_manual({"profile":"fao_mediterranean_greenhouse","measurements":{"K":self.row(1000,method)}})
+            r=out["operational_assessment"][0]
+            self.assertEqual(r["mode"],mode)
+            if method=="ammonium_acetate":
+                self.assertEqual(self.find(out,"nmsu_K")["status"],"excessive")
+            else:self.assertEqual(r["status"],"high")
+            self.assertTrue(any(x["code"]=="operational_K" for x in out["expert_sections"][3]["items"]))
+    def test_yara_samples_never_thresholds(self):
+        self.assertEqual(len(BANK["yara_examples"]),2)
+        self.assertTrue(all(not x["active"] for x in BANK["yara_examples"]))
+        self.assertFalse(any(r["source"].startswith("yara_") for r in BANK["soil_rules"]))
+    def test_nmsu_risk_and_ucd(self):
+        out=diagnose_manual({"crop":"pepper","measurements":{"Cu":self.row(13,"dtpa"),"K":self.row(1000,"ammonium_acetate")}})
+        self.assertEqual(self.find(out,"nmsu_risk_Cu")["status"],"possible_toxicity")
+        self.assertEqual(self.find(out,"ucd_solanaceous_k")["status"],"response_unlikely")
+        self.assertEqual(len(next(x for x in out["operational_assessment"] if x["key"]=="Cu")["possible_toxicity_screens"]),1)
+    def test_osu_corrected_mg(self):
+        out=diagnose_manual({"measurements":{"Mg":self.row(250,"ammonium_acetate")}})
+        self.assertEqual(self.find(out,"osu_Mg")["status"],"medium")

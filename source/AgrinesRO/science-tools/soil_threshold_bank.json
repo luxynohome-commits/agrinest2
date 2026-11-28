@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "as_of": "2026-11-28",
   "sources": {
     "iran_k_2025": {
@@ -145,6 +145,54 @@
       "url": "https://applications.emro.who.int/imemrf/Iran_J_Environ_Health_Sci_Eng/Iran_J_Environ_Health_Sci_Eng_2006_3_4_285_288.pdf",
       "location": "Table 1, RSC",
       "scope": "مقایسه پژوهشی تاریخی آب آبیاری؛ نه استاندارد قانونی جاری"
+    },
+    "yara_rape": {
+      "title": "Yara Megalab — sample soil report, oilseed rape, 2014",
+      "url": "https://s3-eu-west-1.amazonaws.com/yara-links/o8d4.pdf",
+      "location": "Example soil report, page 3",
+      "scope": "نمونه گزارش کلزا؛ مقادیر هدف نقطه‌ای، روش استخراج نامشخص، نه بازه و نه حد سمیت"
+    },
+    "yara_2025": {
+      "title": "YaraVita / YaraAmplix UK guide 2025",
+      "url": "https://www.yara.ie/siteassets/crop-nutrition/media/uk/uk-product-brochures/micronutrients/yaravita-handbook-uk-2025.pdf",
+      "location": "pp. 85–86",
+      "scope": "گستره شاخص‌های خاک، زیست‌شناسی، ماده آلی و CEC؛ بانک حدود عددی کامل منتشر نشده"
+    },
+    "yara_cacao": {
+      "title": "Yara Megalab Ecuador, sample soil report",
+      "url": "https://www.yara.com.co/siteassets/ecuador/cacao/ejemplo-analisis-de-suelos.pdf",
+      "location": "p. 1",
+      "scope": "نمونه گزارش کاکائو؛ روش استخراج مشخص نیست، مقادیر نمونه حدود کالیبراسیون نیستند"
+    },
+    "ucdavis": {
+      "title": "University of California Vegetable Research and Information Center, Soil testing for nutrient availability (2007)",
+      "url": "https://vric.ucdavis.edu/sites/g/files/dgvnsk17751/files/crop-resources/2025-11/fertilization_Soiltestingfornutrientavailability2007.pdf",
+      "location": "pp. 4–6",
+      "scope": "راهنمای سبزیجات کالیفرنیا؛ احتمال پاسخ به کود، نه حدود سمیت"
+    },
+    "nmsu": {
+      "title": "New Mexico State University Circular 676, Interpreting Soil Tests",
+      "url": "https://pubs.nmsu.edu/_circulars/CR676/",
+      "location": "Tables 8–11, 18–23, 26",
+      "scope": "خاک نیومکزیکو؛ مقایسه عملیاتی، نه کالیبراسیون ایران؛ خطر احتمالی جدا از بیشبود"
+    },
+    "ufifas": {
+      "title": "University of Florida IFAS CV002, Standardized Nutrient Recommendations for Vegetable Crop Production",
+      "url": "https://ask.ifas.ufl.edu/publication/CV002",
+      "location": "Tables 1–2",
+      "scope": "خاک معدنی سبزیجات فلوریدا؛ Mehlich-3 و pH مشخص"
+    },
+    "arkansas": {
+      "title": "University of Arkansas FSA2118, Understanding the Numbers on Your Soil Test Report",
+      "url": "https://www.uaex.uada.edu/publications/pdf/FSA-2118.pdf",
+      "location": "Table 1, pp. 1–2",
+      "scope": "خاک معدنی، عمدتاً زراعت و علوفه، Mehlich-3؛ حدود عمومی Ca/Mg/S/Mn/Cu"
+    },
+    "udel": {
+      "title": "University of Delaware, Interpreting Soil Phosphorus and Potassium Tests (2025)",
+      "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/interpreting-soil-phosphorus-and-potassium-tests/",
+      "location": "Tables 1, 3, 4",
+      "scope": "شاخص FIV، نه ppm؛ برای کالیبراسیون محلی دلاور"
     }
   },
   "soil_rules": [
@@ -918,32 +966,6 @@
       "toxicity_threshold": null
     },
     {
-      "id": "osu_Ca",
-      "key": "Ca",
-      "method": "ammonium_acetate",
-      "unit": "mg/kg_dry_soil",
-      "source": "osu",
-      "bands": [
-        {
-          "max": 1000,
-          "status": "low",
-          "inclusive": false
-        },
-        {
-          "max": 2000,
-          "status": "medium",
-          "inclusive": true
-        },
-        {
-          "max": null,
-          "status": "high",
-          "inclusive": false
-        }
-      ],
-      "scope": "external_comparison",
-      "toxicity_threshold": null
-    },
-    {
       "id": "osu_Mg",
       "key": "Mg",
       "method": "ammonium_acetate",
@@ -956,7 +978,7 @@
           "inclusive": false
         },
         {
-          "max": 180,
+          "max": 300,
           "status": "medium",
           "inclusive": true
         },
@@ -977,18 +999,28 @@
       "source": "osu",
       "bands": [
         {
+          "max": 0.2,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
           "max": 0.5,
           "status": "low",
           "inclusive": false
         },
         {
-          "max": 2,
+          "max": 1,
           "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "high",
           "inclusive": true
         },
         {
           "max": null,
-          "status": "high",
+          "status": "excessive",
           "inclusive": false
         }
       ],
@@ -1092,6 +1124,851 @@
       "scope": "greenhouse_texture",
       "texture_group": "fine",
       "interpretation_kind": "relative_rating",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ucd_Zn",
+      "key": "Zn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 1.5,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_Fe",
+      "key": "Fe",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 10,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_Mn",
+      "key": "Mn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 1.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 3,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_Cu",
+      "key": "Cu",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 1,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_B",
+      "key": "B",
+      "method": "hot_water",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 0.1,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 0.2,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_warm_p",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 15,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 25,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "pepper",
+        "tomato",
+        "potato",
+        "cucumber",
+        "melon",
+        "zucchini"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_lettuce_p",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 40,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 60,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "lettuce",
+        "celery"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_cool_p",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 25,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 35,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "cabbage",
+        "broccoli",
+        "onion",
+        "carrot",
+        "spinach"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_solanaceous_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 150,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 200,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "pepper",
+        "tomato",
+        "potato"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_cucurbit_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 80,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 120,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "cucumber",
+        "melon",
+        "zucchini"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_cool_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 100,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 150,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "lettuce",
+        "cabbage",
+        "broccoli",
+        "onion",
+        "carrot",
+        "spinach"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_celery_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 150,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 200,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "celery"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "nmsu_P",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 5,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 10,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 20,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 40,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "excessive",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "potential_problem_above": 100
+    },
+    {
+      "id": "nmsu_K",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 150,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 250,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 800,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "excessive",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "potential_problem_above": 800
+    },
+    {
+      "id": "nmsu_risk_Zn",
+      "key": "Zn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 10,
+          "status": "below_risk_screen",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "possible_toxicity",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "possible_toxicity_threshold": 10,
+      "interpretation_kind": "risk_screen"
+    },
+    {
+      "id": "nmsu_risk_Cu",
+      "key": "Cu",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 12,
+          "status": "below_risk_screen",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "possible_toxicity",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "possible_toxicity_threshold": 12,
+      "interpretation_kind": "risk_screen"
+    },
+    {
+      "id": "nmsu_risk_Mn",
+      "key": "Mn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 4,
+          "status": "below_risk_screen",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "possible_toxicity",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "possible_toxicity_threshold": 4,
+      "interpretation_kind": "risk_screen"
+    },
+    {
+      "id": "nmsu_Fe",
+      "key": "Fe",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 2.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 4.5,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": 10,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "above_sufficiency",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "nmsu_B",
+      "key": "B",
+      "method": "hot_water",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 0.1,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 0.25,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 0.5,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": 2,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": 6,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "above_published_range",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "potential_problem_above": 6
+    },
+    {
+      "id": "uf_P",
+      "key": "P",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "ufifas",
+      "bands": [
+        {
+          "max": 25,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 45,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "uf_K",
+      "key": "K",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "ufifas",
+      "bands": [
+        {
+          "max": 35,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 60,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "uf_Mg",
+      "key": "Mg",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "ufifas",
+      "bands": [
+        {
+          "max": 20,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 40,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Ca",
+      "key": "Ca",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 400,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Mg",
+      "key": "Mg",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 30,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Mn",
+      "key": "Mn",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 40,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Cu",
+      "key": "Cu",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 1,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_K",
+      "key": "K",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 61,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 90,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 130,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": 175,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_P",
+      "key": "P",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 16,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 25,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 35,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": 50,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Zn",
+      "key": "Zn",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 1.6,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 3,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 4,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 8,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
       "toxicity_threshold": null
     }
   ],
@@ -1517,5 +2394,155 @@
       "source": "iran_lab_practice",
       "practice": "روش آزمون، مرحله رشد، اقلیم و سابقه مدیریت در توصیه دخیل‌اند."
     }
-  ]
+  ],
+  "yara_examples": [
+    {
+      "source": "yara_rape",
+      "crop": "oilseed rape",
+      "unit": "ppm",
+      "method": null,
+      "rows": [
+        {
+          "key": "P",
+          "value": 35,
+          "guideline": 16,
+          "status": "high"
+        },
+        {
+          "key": "K",
+          "value": 141,
+          "guideline": 121,
+          "status": "normal"
+        },
+        {
+          "key": "Mg",
+          "value": 220,
+          "guideline": 100,
+          "status": "high"
+        },
+        {
+          "key": "Ca",
+          "value": 4465,
+          "guideline": 1600,
+          "status": "normal"
+        },
+        {
+          "key": "S",
+          "value": 19,
+          "guideline": 15,
+          "status": "normal"
+        },
+        {
+          "key": "Mn",
+          "value": 21,
+          "guideline": 45,
+          "status": "very_low"
+        },
+        {
+          "key": "Cu",
+          "value": 2.8,
+          "guideline": 2.1,
+          "status": "normal"
+        },
+        {
+          "key": "B",
+          "value": 0.1,
+          "guideline": 2.1,
+          "status": "very_low"
+        },
+        {
+          "key": "Zn",
+          "value": 6,
+          "guideline": 4.1,
+          "status": "normal"
+        },
+        {
+          "key": "Mo",
+          "value": 0.01,
+          "guideline": 0.6,
+          "status": "very_low"
+        },
+        {
+          "key": "Fe",
+          "value": 114,
+          "guideline": 50,
+          "status": "normal"
+        },
+        {
+          "key": "Na",
+          "value": 29,
+          "guideline": 90,
+          "status": "very_low"
+        }
+      ],
+      "active": false
+    },
+    {
+      "source": "yara_cacao",
+      "crop": "cacao",
+      "method": null,
+      "active": false,
+      "rows": [
+        {
+          "key": "K",
+          "value": 0.73,
+          "unit": "cmolc/kg",
+          "status": "high"
+        },
+        {
+          "key": "Ca",
+          "value": 8.66,
+          "unit": "cmolc/kg",
+          "status": "high"
+        },
+        {
+          "key": "Mg",
+          "value": 1.94,
+          "unit": "cmolc/kg",
+          "status": "high"
+        },
+        {
+          "key": "S",
+          "value": 2,
+          "unit": "ppm",
+          "status": "low"
+        },
+        {
+          "key": "B",
+          "value": 0.87,
+          "unit": "ppm",
+          "status": "high"
+        },
+        {
+          "key": "Cu",
+          "value": 4,
+          "unit": "ppm",
+          "status": "normal"
+        },
+        {
+          "key": "Fe",
+          "value": 421,
+          "unit": "ppm",
+          "status": "high"
+        },
+        {
+          "key": "Mn",
+          "value": 29,
+          "unit": "ppm",
+          "status": "normal"
+        },
+        {
+          "key": "Zn",
+          "value": 1.8,
+          "unit": "ppm",
+          "status": "low"
+        }
+      ]
+    }
+  ],
+  "operational_policy": {
+    "unknown_method": "provisional_fao_screen",
+    "known_method": "prioritize applicable Iran/crop profile then FAO then method-matched regional and external screening; no averaging",
+    "toxicity": "separate potential risk, do not infer actual plant injury"
+  }
 }

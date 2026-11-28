@@ -3,7 +3,7 @@ from math import isfinite
 import json
 from pathlib import Path
 from soil_expert_report import expert_report
-from soil_threshold_engine import soil_thresholds, sodium_report, BANK as THRESHOLD_BANK
+from soil_threshold_engine import soil_thresholds, sodium_report, operational_assessment, BANK as THRESHOLD_BANK
 
 FAO = "https://www.fao.org/4/i3284e/i3284e.pdf#page=260"
 IRAN = "https://pubmed.ncbi.nlm.nih.gov/37318653/"
@@ -548,8 +548,9 @@ def diagnose_manual(report):
     measurement_table = farmer_measurement_table(rows,profile,metrics,findings,action_plan,nutrient_review)
     threshold_results = soil_thresholds(rows,report)
     sodium = sodium_report(rows,metrics)
-    expert_sections = expert_report(rows,metrics,measurement_table,findings,action_plan,report,threshold_results)
-    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"sodium_report":sodium,
+    operational = operational_assessment(rows,threshold_results)
+    expert_sections = expert_report(rows,metrics,measurement_table,findings,action_plan,report,threshold_results,operational)
+    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"operational_assessment":operational,"sodium_report":sodium,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
