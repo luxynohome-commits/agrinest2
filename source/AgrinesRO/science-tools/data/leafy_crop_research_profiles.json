@@ -24,6 +24,8 @@
       "Zn": 0.009807,
       "Mo": 0.047975
     },
+    "source_only": true,
+    "bank_blocker": "Native acceptance with the tested fertilizer set missed nitrate-N (+36.763 mg/L) and Ca (-27.468 mg/L); boron target is ambiguous in the original print.",
     "field_use_approved": false
   },
   "CROPKING-ROMAINE-NFT-TABLE2": {
