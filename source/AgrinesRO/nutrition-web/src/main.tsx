@@ -187,6 +187,7 @@ function App() {
   const [singleWater, setSingleWater] = useState("well");
   const [waterPreview, setWaterPreview] = useState<WaterEvidence>();
   const [previewBusy, setPreviewBusy] = useState(false);
+  const waterRevision=useRef(0);
   const waterIds = bothWaters ? ["well","RO"] : [singleWater];
   const [stockAssignmentMode, setStockAssignmentMode] = useState("manual");
   const [tankMode, setTankMode] = useState(0);
@@ -222,7 +223,7 @@ function App() {
   useEffect(() => () => active.current?.abort(), []);
 
   function clearCalculation() {
-    setReview(undefined); setWaterPreview(undefined);
+    waterRevision.current++; setReview(undefined); setWaterPreview(undefined);
   }
 
   function resetFormula() {
@@ -271,14 +272,16 @@ function App() {
     setPreviewBusy(true); setError(""); setWaterPreview(undefined);
     try {
       const data = new FormData(form);
-      setWaterPreview(await request<WaterEvidence>("/api/v1/nutrition/water-preview", waterPayload(form,data)));
+      const revision=waterRevision.current;
+      const result=await request<WaterEvidence>("/api/v1/nutrition/water-preview", waterPayload(form,data));
+      if (revision===waterRevision.current) setWaterPreview(result);
     } catch (e) {setError((e as Error).message);}
     finally {setPreviewBusy(false);}
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (active.current) return;
+    if (active.current || previewBusy) return;
     setReview(undefined);  setError("");
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -287,6 +290,10 @@ function App() {
       const value = data.get("target-" + id);
       return value === "" || value === null ? [] : [[id, {value_mg_l: Number(value)}]];
     }));
+    if (!catalog || !catalog.crops[crop]?.stages.includes(stage) || !catalog.systems[system]?.includes(substrate)) {
+      setError("محصول، مرحله رشد، روش و بستر کشت را بررسی کنید."); return;
+    }
+    if (formula && !loadedFormula) {setError("ابتدا اهداف فرمول انتخاب‌شده را بارگذاری کنید."); return;}
     if (!Object.keys(userTargets).length || !selected.length) {
       setError("حداقل یک هدف غذایی و یک کود انتخاب کنید."); return;
     }
@@ -357,10 +364,10 @@ function App() {
             setSystem(e.target.value); setSubstrate(catalog.systems[e.target.value]?.[0] ?? ""); resetFormula();
           }}>{Object.entries(systems).map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
           <label>بستر<select name="substrate" value={substrate} onChange={e => {setSubstrate(e.target.value); resetFormula();}} required>
-            {catalog.systems[system]?.map(item => <option key={item}>{item}</option>)}</select></label>
+            {catalog.systems[system]?.map(item => <option key={item} value={item}>{substrateLabels[item] || item}</option>)}</select></label>
           <label>مرحله رشد<select name="growth-stage" value={stage} onChange={e => {setStage(e.target.value); resetFormula();}} required>
             <option value="">انتخاب مرحله</option>
-            {catalog.crops[crop]?.stages.map(item => <option key={item}>{item}</option>)}
+            {catalog.crops[crop]?.stages.map(item => <option key={item} value={item}>{formulaStageLabels[item] || item}</option>)}
           </select></label>
         </div>
         {system === "soil_fertigation" && <p className="hint">کودآبیاری خاکی با اهداف محلول انتخابی محاسبه می‌شود؛ تفسیر آزمایش خاک در بخش مستقل است.</p>}
@@ -438,7 +445,7 @@ function App() {
             {tankIds.map(tank => <option key={tank}>{tank}</option>)}</select>
         </label>)}</div>}
       </fieldset>
-      <div className="actions"><button disabled={busy}>محاسبه نسخه HydroBuddy</button>
+      <div className="actions"><button disabled={busy || previewBusy}>محاسبه نسخه HydroBuddy</button>
         {busy && active.current && <button type="button" className="secondary" onClick={() => active.current?.abort()}>لغو</button>}
         {busy && <span role="status">در حال دریافت نتیجه</span>}</div>
     </form>}

@@ -41,6 +41,44 @@ def climate_load_manual(zone_id: str, start: str, end: str, station_id: str | No
     except (OSError, sqlite3.Error):
         raise HTTPException(503, "Climate journal unavailable") from None
 
+@research_router.get("/api/v1/climate/manual-series")
+def climate_manual_series(zone_id: str, station_id: str, start: str, end: str,
+                          calibrated_at: str, calibration_reference: str, evaluated_at: str,
+                          max_gap_minutes: float = 30, max_age_minutes: float = 30):
+    """Explicit projection from the full manual journal to the existing forecast contract."""
+    from .climate_monitor import _stamp
+    if not station_id.strip() or len(calibration_reference.strip())<8 or len(calibration_reference)>500:
+        raise HTTPException(422, "Named station and documented calibration required")
+    if not 1<=max_gap_minutes<=240 or not 1<=max_age_minutes<=10080:
+        raise HTTPException(422, "Invalid timing limits")
+    try:
+        cal=_stamp(calibrated_at,"calibrated_at")
+        evaluation=_stamp(evaluated_at,"evaluated_at")
+        data=manual_journal().load(zone_id,station_id,start,end,5000)
+        if data["truncated"]:
+            raise ValueError("Select a smaller history range")
+        rows=[]
+        for item in data["readings"]:
+            r=ManualClimateReading.model_validate(item)
+            row={"timestamp":r.timestamp,"zone_id":zone_id.strip(),"sensor_id":station_id.strip()}
+            for k in ("air_temp_c","rh_percent","leaf_temp_c","ppfd_umol_m2_s","co2_ppm"):
+                v=getattr(r,k)
+                if v is not None: row[k]=v
+            rows.append(row)
+        if not rows:
+            raise ValueError("No manual readings in selected interval")
+        if cal>_stamp(rows[0]["timestamp"],"first") or evaluation<_stamp(rows[-1]["timestamp"],"last"):
+            raise ValueError("Calibration must precede history and evaluation must follow it")
+        payload={"observations":rows,"evaluated_at":evaluated_at,
+                 "sensor_provenance":{zone_id.strip()+"/"+station_id.strip():{"calibrated_at":calibrated_at,"calibration_reference":calibration_reference.strip()}},
+                 "max_gap_minutes":max_gap_minutes,"max_age_minutes":max_age_minutes}
+        return {"climate":payload,"analysis":analyze_climate_timeseries(payload),
+                "source":"manual_journal_projection","field_use_approved":False}
+    except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+        raise HTTPException(422,str(exc)) from exc
+    except (OSError,sqlite3.Error):
+        raise HTTPException(503,"Climate journal unavailable") from None
+
 class Payload(BaseModel):
     model_config={"extra":"forbid"}
     data:dict

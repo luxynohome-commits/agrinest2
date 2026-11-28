@@ -34,6 +34,7 @@
 <div class="fields"><label>مدل<select id="forecast-backend"><option>Chronos-2</option><option>Chronos-T5</option></select></label>
 <label>متغیر<select id="forecast-series"><option value="temperature">دما °C</option><option value="relative_humidity">رطوبت نسبی %</option></select></label>
 <label>افق (تعداد فاصله نمونه‌برداری)<input type="number" id="forecast-horizon" min="1" max="64" step="1" value="4"></label></div>
+<details><summary>انتقال تاریخچه واقعی ذخیره‌شده به مدل</summary><div class="fields"><label>تاریخ کالیبراسیون دستگاه<input id="cal-at" type="datetime-local"></label><label>مرجع کالیبراسیون<input id="cal-ref" maxlength="500"></label><label>زمان ارزیابی<input id="eval-at" type="datetime-local"></label><label>حداکثر فاصله نمونه (دقیقه)<input id="max-gap" type="number" min="1" max="240" value="30"></label><label>حداکثر قدمت داده (دقیقه)<input id="max-age" type="number" min="1" max="10080" value="30"></label></div><p>ناحیه، شناسه محل و بازه تاریخچه از فرم ثبت و بازیابی بالا گرفته می‌شوند. بدون کالیبراسیون مستند، پیش‌بینی اجرا نمی‌شود.</p><button id="prepare-forecast" class="outline">انتقال تاریخچه به پیش‌بینی</button><p id="prepare-status" role="status"></p></details>
 <button id="forecast-run">پیش‌بینی</button> <button id="forecast-holdout" class="outline">آزمون گذشته‌نگر</button>
 <p id="forecast-status" role="status" class="small"></p>
 <div class="scroll"><table><thead><tr><th>زمان UTC</th><th>P10</th><th>P50</th><th>P90</th><th>مشاهده واقعی</th></tr></thead><tbody id="forecast-rows"></tbody></table></div></section>
@@ -130,6 +131,17 @@ const response=await fetch('/api/v1/climate/unified',{method:'POST',headers:{'Co
 const result=await response.json();if(!response.ok)throw Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
 $('unified-output').textContent=JSON.stringify(result,null,2);$('unified-status').textContent='نتیجه پژوهشی؛ بدون تأیید میدانی';
 }catch(error){$('unified-status').textContent='خطا: '+error.message;}finally{button.disabled=false;}
+});
+$('prepare-forecast').addEventListener('click',async()=>{
+const b=$('prepare-forecast');b.disabled=true;
+try{
+const zone=$('zone').value.trim(),station=$('sensor').value.trim(),ref=$('cal-ref').value.trim();
+if(!zone||!station||ref.length<8||!$('cal-at').value||!$('eval-at').value||!$('history-start').value||!$('history-end').value)throw Error('ناحیه، محل، بازه تاریخچه و کالیبراسیون مستند لازم است');
+const q=new URLSearchParams({zone_id:zone,station_id:station,start:offsetIso($('history-start').value),end:offsetIso($('history-end').value),calibrated_at:offsetIso($('cal-at').value),calibration_reference:ref,evaluated_at:offsetIso($('eval-at').value),max_gap_minutes:$('max-gap').value,max_age_minutes:$('max-age').value});
+const r=await fetch('/api/v1/climate/manual-series?'+q);const out=await r.json();if(!r.ok)throw Error(typeof out.detail==='string'?out.detail:JSON.stringify(out.detail));
+$('json').value=JSON.stringify(out.climate,null,2);rows=out.climate.observations.slice();$('counter').textContent=rows.length+' قرائت در مجموعه';show(out.analysis);
+$('prepare-status').textContent=rows.length+' قرائت واقعی منتقل شد؛ اجرای Chronos جداگانه انجام می‌شود.';
+}catch(e){$('prepare-status').textContent='خطا: '+e.message;}finally{b.disabled=false;}
 });
 $('forecast-run').addEventListener('click',()=>forecast(false));$('forecast-holdout').addEventListener('click',()=>forecast(true));
 $('add').addEventListener('click',()=>{try{add()}catch(err){$('status').textContent=err.message}});$('run').addEventListener('click',run);$('analyze').addEventListener('click',run);$('clear').addEventListener('click',()=>{rows=[];$('json').value='';$('counter').textContent='۰ قرائت در مجموعه';$('status').textContent='پاک شد'});

@@ -222,6 +222,10 @@ def batch_cost(formulation, masses, volume_l):
 
 def solve(request):
     f=request["formulation"]
+    if request.get("water_input_contract")=="farmer_v1":
+        validate_farmer_context(f)
+        if not all(isinstance(request.get(k),str) and request[k].strip() for k in ("batch_id","zone_id")):
+            raise ValueError("Batch and zone identifiers are required")
     provenance = validate_formula_selection(request)
     excluded = {"stock_delivery_audit", "chemistry_feedback", "stock_screen_water_l_by_tank", "soil_context"}
     if excluded.intersection(request) or excluded.intersection(f):
@@ -344,6 +348,8 @@ def solve(request):
         "final_solution_l": volume,
         "fertilizer_masses_kg": masses,
         "stock_plan": stock_plan}
+    dossier["batch_id"]=request.get("batch_id")
+    dossier["zone_id"]=request.get("zone_id")
     return {"status":"native_result_requires_review","backend":"HydroBuddy Studio V4.2 native Pascal",
       "binary_sha256":binary_sha,"field_use_approved":False,"final_prescription":False,
       "target_provenance":provenance,
@@ -440,6 +446,19 @@ def profile_revision(row):
 
 def profile_targets(row):
     return {k:{"value_mg_l":number(v)} for k,v in row["elemental_mg_l"].items() if k in ELEMENTS}
+
+def validate_farmer_context(f):
+    data=crops()
+    crop,system,substrate,stage=(f.get(k) for k in ("crop","system","substrate","growth_stage"))
+    if crop not in data["crops"] or stage not in data["crops"][crop]["stages"]:
+        raise ValueError("Select a valid crop and growth stage")
+    if system not in data["systems"] or substrate not in data["systems"][system]:
+        raise ValueError("Substrate must match the selected production system")
+    reference=f.get("targets_reference")
+    if not isinstance(reference,str) or len(reference.strip())<6:
+        raise ValueError("Document the source of nutrient targets")
+    if f.get("production_environment") not in (None,"greenhouse","open_field","orchard"):
+        raise ValueError("Invalid production environment")
 
 def validate_formula_selection(request):
     selection=request.get("formula_selection")
