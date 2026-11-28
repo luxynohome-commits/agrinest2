@@ -142,7 +142,7 @@ function WaterReport({evidence}: {evidence:WaterEvidence}) {
   </details>;
 }
 
-function Result({review, catalog}: {review: Review; catalog: Catalog}) {
+function Result({review, catalog}: {review: Review; catalog?: Catalog}) {
   const {t} = useLanguage();
   const stages = review.result.stages;
   const data = stages.nutrition_dossier;
@@ -162,7 +162,7 @@ function Result({review, catalog}: {review: Review; catalog: Catalog}) {
     {data?.final_solution_l !== undefined && <>
       <p>{t("حجم نهایی")} <bdi>{data.final_solution_l}</bdi> {t("لیتر")} · {t("pH محاسباتی")} <bdi>{data.modeled_final_ph ?? t("نامشخص")}</bdi>
         {" · "}{t("EC تخمینی (dS/m)")} <bdi>{data.estimated_ec_ds_m ?? t("نامشخص")}</bdi></p>
-      {data.crop_context && <p>{t("مشخصات کشت: محصول")} <bdi>{t(catalog.crops[data.crop_context.crop]?.name_fa || data.crop_context.crop)}</bdi> · {t("روش")} <bdi>{t(systems[data.crop_context.system] || data.crop_context.system)}</bdi>
+      {data.crop_context && <p>{t("مشخصات کشت: محصول")} <bdi>{t(catalog?.crops[data.crop_context.crop]?.name_fa || data.crop_context.crop)}</bdi> · {t("روش")} <bdi>{t(systems[data.crop_context.system] || data.crop_context.system)}</bdi>
         {" · "}{t("بستر")} <bdi>{t(substrateLabels[data.crop_context.substrate] || data.crop_context.substrate)}</bdi> · {t("مرحله")} <bdi>{t(formulaStageLabels[data.crop_context.growth_stage] || data.crop_context.growth_stage)}</bdi>
         {data.crop_context.production_environment && <> · {t("محیط")} <bdi>{t(data.crop_context.production_environment)}</bdi></>}</p>}
       <p>{t("مرجع اهداف")} <bdi>{data.target_reference}</bdi></p>
