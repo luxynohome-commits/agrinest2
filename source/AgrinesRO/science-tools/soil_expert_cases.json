@@ -1,0 +1,297 @@
+[
+  {
+    "sample_metadata": {
+      "lab_number": "7281",
+      "texture_reported": "شنی لومی"
+    },
+    "sample_depth_cm": [
+      0,
+      30
+    ],
+    "lab_reference_profile": "royan_report_examples",
+    "measurements": {
+      "EC": {
+        "value": 2.85,
+        "unit": "dS/m",
+        "method": "saturated_paste_extract_25c"
+      },
+      "pH": {
+        "value": 7.44,
+        "unit": "pH",
+        "method": "saturated_paste_extract",
+        "lab_status": "alkaline"
+      },
+      "OC": {
+        "value": 0.39,
+        "unit": "%",
+        "method": "walkley_black",
+        "lab_status": "low"
+      },
+      "N_total": {
+        "value": 0.04,
+        "unit": "%",
+        "method": "kjeldahl",
+        "lab_status": "low"
+      },
+      "P": {
+        "value": 48.16,
+        "unit": "mg/kg_dry_soil",
+        "method": "olsen",
+        "lab_status": "adequate"
+      },
+      "K": {
+        "value": 300,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "low",
+        "instrument": "Flame Photometric"
+      },
+      "Zn": {
+        "value": 4.89,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "adequate",
+        "instrument": "Atomic Absorption"
+      },
+      "Fe": {
+        "value": 3.18,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "low",
+        "instrument": "Atomic Absorption"
+      },
+      "Cu": {
+        "value": 0.84,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "low",
+        "instrument": "Atomic Absorption"
+      },
+      "Mn": {
+        "value": 5.77,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "low",
+        "instrument": "Atomic Absorption"
+      },
+      "TNV": {
+        "value": 3,
+        "unit": "%",
+        "method": "back_titration",
+        "lab_status": "noncalcareous"
+      },
+      "sand": {
+        "value": 82,
+        "unit": "%",
+        "method": "hydrometer"
+      },
+      "clay": {
+        "value": 6,
+        "unit": "%",
+        "method": "hydrometer"
+      },
+      "silt": {
+        "value": 12,
+        "unit": "%",
+        "method": "hydrometer"
+      }
+    }
+  },
+  {
+    "sample_metadata": {
+      "lab_number": "7283",
+      "texture_reported": "شنی لومی"
+    },
+    "sample_depth_cm": [
+      0,
+      30
+    ],
+    "lab_reference_profile": "royan_report_examples",
+    "measurements": {
+      "EC": {
+        "value": 2.38,
+        "unit": "dS/m",
+        "method": "saturated_paste_extract_25c"
+      },
+      "pH": {
+        "value": 7.52,
+        "unit": "pH",
+        "method": "saturated_paste_extract",
+        "lab_status": "alkaline"
+      },
+      "OC": {
+        "value": 0.43,
+        "unit": "%",
+        "method": "walkley_black",
+        "lab_status": "low"
+      },
+      "N_total": {
+        "value": 0.04,
+        "unit": "%",
+        "method": "kjeldahl",
+        "lab_status": "low"
+      },
+      "P": {
+        "value": 49.74,
+        "unit": "mg/kg_dry_soil",
+        "method": "olsen",
+        "lab_status": "adequate"
+      },
+      "K": {
+        "value": 355,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "adequate",
+        "instrument": "Flame Photometric"
+      },
+      "Zn": {
+        "value": 3.96,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "adequate",
+        "instrument": "Atomic Absorption"
+      },
+      "Fe": {
+        "value": 8.32,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "adequate",
+        "instrument": "Atomic Absorption"
+      },
+      "Cu": {
+        "value": 1.04,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "adequate",
+        "instrument": "Atomic Absorption"
+      },
+      "Mn": {
+        "value": 3.12,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "low",
+        "instrument": "Atomic Absorption"
+      },
+      "TNV": {
+        "value": 7.5,
+        "unit": "%",
+        "method": "back_titration",
+        "lab_status": "noncalcareous"
+      },
+      "sand": {
+        "value": 76,
+        "unit": "%",
+        "method": "hydrometer"
+      },
+      "clay": {
+        "value": 10,
+        "unit": "%",
+        "method": "hydrometer"
+      },
+      "silt": {
+        "value": 14,
+        "unit": "%",
+        "method": "hydrometer"
+      }
+    }
+  },
+  {
+    "sample_metadata": {
+      "lab_number": "7282",
+      "texture_reported": "لومی شنی"
+    },
+    "sample_depth_cm": [
+      0,
+      30
+    ],
+    "lab_reference_profile": "royan_report_examples",
+    "measurements": {
+      "EC": {
+        "value": 7.92,
+        "unit": "dS/m",
+        "method": "saturated_paste_extract_25c",
+        "lab_status": "saline"
+      },
+      "pH": {
+        "value": 8,
+        "unit": "pH",
+        "method": "saturated_paste_extract",
+        "lab_status": "alkaline"
+      },
+      "OC": {
+        "value": 3.74,
+        "unit": "%",
+        "method": "walkley_black",
+        "lab_status": "adequate"
+      },
+      "N_total": {
+        "value": 0.37,
+        "unit": "%",
+        "method": "kjeldahl",
+        "lab_status": "adequate"
+      },
+      "P": {
+        "value": 202.67,
+        "unit": "mg/kg_dry_soil",
+        "method": "olsen",
+        "lab_status": "high"
+      },
+      "K": {
+        "value": 800,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "high",
+        "instrument": "Flame Photometric"
+      },
+      "Zn": {
+        "value": 6.55,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "high",
+        "instrument": "Atomic Absorption"
+      },
+      "Fe": {
+        "value": 14.85,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "high",
+        "instrument": "Atomic Absorption"
+      },
+      "Cu": {
+        "value": 3.94,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "high",
+        "instrument": "Atomic Absorption"
+      },
+      "Mn": {
+        "value": 25.22,
+        "unit": "mg/kg_dry_soil",
+        "method": "unknown",
+        "lab_status": "high",
+        "instrument": "Atomic Absorption"
+      },
+      "TNV": {
+        "value": 24.5,
+        "unit": "%",
+        "method": "back_titration",
+        "lab_status": "noncalcareous"
+      },
+      "sand": {
+        "value": 66,
+        "unit": "%",
+        "method": "hydrometer"
+      },
+      "clay": {
+        "value": 10,
+        "unit": "%",
+        "method": "hydrometer"
+      },
+      "silt": {
+        "value": 24,
+        "unit": "%",
+        "method": "hydrometer"
+      }
+    }
+  }
+]

@@ -2,6 +2,7 @@
 from math import isfinite
 import json
 from pathlib import Path
+from soil_expert_report import expert_report
 
 FAO = "https://www.fao.org/4/i3284e/i3284e.pdf#page=260"
 IRAN = "https://pubmed.ncbi.nlm.nih.gov/37318653/"
@@ -346,8 +347,10 @@ def diagnose_manual(report):
 
     Missing metadata is allowed but flagged. No numeric fertilizer prescription.
     """
-    if not isinstance(report, dict) or set(report) - {"measurements","crop","stage","sample_depth_cm","profile","sample_metadata"}:
+    if not isinstance(report, dict) or set(report) - {"measurements","crop","stage","sample_depth_cm","profile","sample_metadata","lab_reference_profile"}:
         raise ValueError("Invalid manual soil report")
+    if report.get("lab_reference_profile") not in (None,"royan_report_examples"):
+        raise ValueError("Unsupported lab reference profile")
     metadata = report.get("sample_metadata", {})
     if not isinstance(metadata,dict) or set(metadata)-{"lab_number","sample_name","sample_date","texture_reported"} or any(not isinstance(v,str) or not v.strip() or len(v)>200 for v in metadata.values()):
         raise ValueError("Invalid sample metadata")
@@ -551,7 +554,9 @@ def diagnose_manual(report):
     metrics = extract_diagnostics(rows, report.get("crop"), add)
     findings.sort(key=lambda row:row["priority"])
     action_plan = farmer_action_plan(rows, metrics, findings, report.get("crop"))
-    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":farmer_measurement_table(rows,profile,metrics,findings,action_plan,nutrient_review),
+    measurement_table = farmer_measurement_table(rows,profile,metrics,findings,action_plan,nutrient_review)
+    expert_sections = expert_report(rows,metrics,measurement_table,findings,action_plan,report)
+    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
