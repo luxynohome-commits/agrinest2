@@ -66,7 +66,21 @@ test("N10 UI shows the four delivery choices and eight independent A-H inputs", 
 
 test("formula selection displays source and context before loading", () => {
   const source=readFileSync(new URL("../src/main.tsx", import.meta.url),"utf8");
-  assert.ok(source.includes("{item.title} — {item.source} — {formulaContext(item, catalog)}"));
+  assert.ok(source.includes("{item.title} — {item.source} — {formulaContext(item, catalog, t)}"));
   assert.ok(source.includes("فرمول پایه؛ مرحله اختصاصی تأیید نشده"));
   assert.ok(source.includes("item.source_record_id"));
+});
+
+test("bilingual source contract covers scientific labels and preserves live language changes", () => {
+  const source = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
+  const locale = readFileSync(new URL("../src/language.tsx", import.meta.url), "utf8");
+  const keys = [...locale.matchAll(/^\s*"([^"]+)":/gm)].map(match => match[1]);
+  assert.equal(keys.length, new Set(keys).size, "No duplicate translation keys");
+  for (const [, key] of source.matchAll(/\bt\("([^"]+)"\)/g)) {
+    assert.ok(keys.includes(key), "Missing translation: " + key);
+  }
+  assert.match(locale, /document\.documentElement\.dir = locale\.direction/);
+  assert.match(locale, /addEventListener\("agrinesro:language", change\)/);
+  assert.match(source, /t\(sulfurSpeciesLabels\[s\] \?\? s\)/);
+  assert.match(source, /item\.systems\.map\(id=>t\(systems\[id\] \|\| id\)\)/);
 });
