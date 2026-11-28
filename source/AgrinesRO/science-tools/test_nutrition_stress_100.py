@@ -143,6 +143,11 @@ class Stress(unittest.TestCase):
         self.assertIsNone(d["modeled_final_ph"])
         check = audit(req, d["fertilizer_masses_kg"], self.root, d["modeled_elements_mg_l"])
         self.assertTrue(check["native_comparison_within_0_05_mg_l"], check["native_difference_mg_l"])
+        # Regression: the API must not quantize small-batch masses to 1 mg.
+        # Recomputed concentrations must agree with unrounded native outputs.
+        if req["formulation"]["volume_l"] == 1:
+            self.assertLessEqual(max(abs(v) for v in check["native_difference_mg_l"].values()), 0.001,
+                                 check["native_difference_mg_l"])
         for k, row in d["water_target_comparison"].items():
             self.assertAlmostEqual(row["minimum_water_excess_mg_l"],
                                    max(0, row["reported_water_mg_l"] - row["target_mg_l"]))

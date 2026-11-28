@@ -2648,7 +2648,15 @@ if RadioButton13.Checked then
 
           StringGrid2.Cells[NAME_IDX,i+1] := (name_array[i][0]);
           StringGrid2.Cells[SOURCE_IDX,i+1] := (name_array[i][2]);
-          if IsLiquid[0][i] = 0 then  StringGrid2.Cells[AMOUNT_IDX,i+1] := (FloatToStr(round2(solutions[i] * weight_factor+ preloaded_weight[i] * weight_factor, 3)) );
+          if IsLiquid[0][i] = 0 then
+          begin
+            // Native API must preserve the solver's unrounded gram mass.
+            // The interactive display retains its original three-decimal format.
+            if GetEnvironmentVariable('AGRINESRO_NATIVE_JOB') = '1' then
+              StringGrid2.Cells[AMOUNT_IDX,i+1] := FloatToStrF((solutions[i]+preloaded_weight[i])*weight_factor, ffGeneral, 16, 0)
+            else
+              StringGrid2.Cells[AMOUNT_IDX,i+1] := FloatToStr(round2(solutions[i] * weight_factor+ preloaded_weight[i] * weight_factor, 3));
+          end;
           if IsLiquid[0][i] = 1 then  StringGrid2.Cells[AMOUNT_IDX,i+1] := (FloatToStr(round2(solutions[i] + preloaded_weight[i], 3)) );
           StringGrid2.Cells[COST_IDX,i+1] := FloatToStr(round2(0.001 * (solutions[i] + preloaded_weight[i]) * cost[i] * MaterialPriceMassFactor(IsLiquid[0][i], IsLiquid[1][i], name_array[i][0]), 1));
 
@@ -2708,7 +2716,12 @@ if RadioButton13.Checked then
           StringGrid2.Cells[NAME_IDX,i+1] := (name_array[i][0]);
           StringGrid2.Cells[SOURCE_IDX,i+1] := (name_array[i][2]);
           if IsLiquid[0][i] = 0 then
-            StringGrid2.Cells[AMOUNT_IDX,i+1] := FloatToStr(round2(preloaded_weight[i] * weight_factor, 3))
+            begin
+              if GetEnvironmentVariable('AGRINESRO_NATIVE_JOB') = '1' then
+                StringGrid2.Cells[AMOUNT_IDX,i+1] := FloatToStrF(preloaded_weight[i]*weight_factor, ffGeneral, 16, 0)
+              else
+                StringGrid2.Cells[AMOUNT_IDX,i+1] := FloatToStr(round2(preloaded_weight[i] * weight_factor, 3));
+            end
           else
             StringGrid2.Cells[AMOUNT_IDX,i+1] := (FloatToStr(round2( preloaded_weight[i], 3)));
           StringGrid2.Cells[COST_IDX,i+1] := FloatToStr(round2(0.001 * preloaded_weight[i] * cost[i] * MaterialPriceMassFactor(IsLiquid[0][i], IsLiquid[1][i], name_array[i][0]), 1));
@@ -2777,7 +2790,12 @@ if RadioButton13.Checked then
       test := waterquality[i];;
 
       if prev_conc = 'ppm' then
-      StringGrid1.Cells[1,i+1] := (FloatToStr(round2((1/conc_factor[i])*(Result[i] + test), 3)));
+      begin
+        if GetEnvironmentVariable('AGRINESRO_NATIVE_JOB') = '1' then
+          StringGrid1.Cells[1,i+1] := FloatToStrF((1/conc_factor[i])*(Result[i] + test), ffGeneral, 16, 0)
+        else
+          StringGrid1.Cells[1,i+1] := FloatToStr(round2((1/conc_factor[i])*(Result[i] + test), 3));
+      end;
 
       if prev_conc <> 'ppm' then
       StringGrid1.Cells[1,i+1] := (FloatToStrF((1/conc_factor[i])*(Result[i] + test), ffExponent, 4, 2));
