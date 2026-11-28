@@ -20,7 +20,7 @@ const formulaStageLabels: Record<string,string> = {
   fruit_fill:"پر شدن میوه", harvest:"برداشت", head_formation:"تشکیل سر"
 };
 function formulaContext(item: FormulaOption, catalog: Catalog, t: (label: string) => string): string {
-  return [catalog.crops[item.crop]?.name_fa || item.crop,
+  return [t(catalog.crops[item.crop]?.name_fa || item.crop),
     item.systems.map(id=>t(systems[id] || id)).join(" / "),
     item.substrates.map(id=>t(substrateLabels[id] || id)).join(" / "),
     item.stage_verified ? item.stages.map(id=>t(formulaStageLabels[id] || id)).join(" / ") :
@@ -219,6 +219,52 @@ function Result({review}: {review: Review}) {
     <button type="button" onClick={download}>{t("دریافت پرونده JSON")}</button>
     <button type="button" className="secondary" onClick={() => window.print()}>{t("چاپ / ذخیره PDF")}</button>
     <small>{t("شناسه پیگیری")} <bdi>{review.trace_id}</bdi></small>
+  </section>;
+}
+
+type ReferenceRecord = {
+  formula_id: string; source_id: string; source_title?: string; source_publisher?: string;
+  source_page?: number; formula_type: string; stage_en?: string; substrate_en?: string;
+  selectable_for_research_draft: boolean; active_profile_id?: string; selection_blocker?: string;
+};
+
+function ReferenceBankPanel({crop}: {crop: string}) {
+  const {language, t} = useLanguage();
+  const en = language === "en";
+  const [opened, setOpened] = useState(false);
+  const [records, setRecords] = useState<ReferenceRecord[]>();
+  const [failure, setFailure] = useState(false);
+  useEffect(() => {
+    setRecords(undefined); setFailure(false);
+    if (!opened) return;
+    const controller = new AbortController();
+    const query = new URLSearchParams({crop});
+    request<{formulas: ReferenceRecord[]}>(`/api/v1/nutrition/reference-bank?${query}`, undefined, controller.signal)
+      .then(data => {if (!controller.signal.aborted) setRecords(data.formulas);})
+      .catch(() => {if (!controller.signal.aborted) setFailure(true);});
+    return () => controller.abort();
+  }, [crop, opened]);
+  const blockers: Record<string, string> = {
+    "Root-zone target is not a delivered fertigation formula": "هدف ناحیه ریشه، فرمول محلول تحویلی کودآبیاری نیست.",
+    "Total nitrogen needs a documented nitrate/ammonium split": "نیتروژن کل به تفکیک مستند نیترات و آمونیوم نیاز دارد.",
+    "Crop context or scientific validation not yet complete": "انطباق شرایط کشت یا اعتبارسنجی علمی هنوز کامل نیست."
+  };
+  return <section>
+    <button type="button" className="secondary" aria-expanded={opened} onClick={() => setOpened(v=>!v)}>
+      {en ? "Scientific formula reference bank" : "بانک مرجع علمی فرمول‌ها"}
+    </button>
+    {opened && <div className="notice">
+      <p>{en ? "Published references for the selected crop. This list is read-only; use the context-filtered selector above to load a calculation target." : "مراجع منتشرشده برای محصول انتخابی. این فهرست فقط خواندنی است؛ برای بارگذاری هدف محاسبه از انتخاب‌گر منطبق با شرایط کشت در بالا استفاده کنید."}</p>
+      {failure ? <p role="alert">{en ? "Reference bank unavailable. Close and reopen to retry." : "بانک مرجع در دسترس نیست. برای تلاش مجدد فهرست را ببندید و باز کنید."}</p> :
+       !records ? <p role="status">{en ? "Loading references…" : "در حال بارگذاری مراجع…"}</p> :
+       <><p>{en ? "Reference records" : "رکوردهای مرجع"}: {records.length}</p>
+       {records.map(row => <details key={row.formula_id}>
+         <summary><bdi>{row.formula_id}</bdi> — {row.selectable_for_research_draft ? (en ? "Linked research profile" : "دارای پروفایل پژوهشی متصل") : (en ? "Reference only" : "صرفاً مرجع")}</summary>
+         <p>{t("منبع علمی:")} <bdi>{row.source_id}</bdi> · {row.source_publisher || row.source_title || ""} {row.source_page != null && <> · {t("صفحه")} {row.source_page}</>}</p>
+         {row.active_profile_id && <p>{t("شناسه فرمول")} <bdi>{row.active_profile_id}</bdi></p>}
+         {row.selection_blocker && <p>{en ? row.selection_blocker : blockers[row.selection_blocker] || "نیازمند بررسی علمی؛ قابل بارگذاری نیست."}</p>}
+       </details>)}</>}
+    </div>}
   </section>;
 }
 
@@ -455,6 +501,7 @@ function App() {
           <button type="button" className="secondary" disabled={!formula || !stage} onClick={loadFormula}>{t("بارگذاری اهداف مرجع")}</button>
         </div>
         {contextError && <p className="error">{t(contextError)}</p>}
+        <ReferenceBankPanel crop={crop} />
         {options.filter(item=>item.id===formula).map(item => <div key={item.id} className="notice">
           <p><strong>{t("منبع علمی:")}</strong> {item.source}</p>
           <p><strong>{t("کاربرد فرمول:")}</strong> {formulaContext(item, catalog, t)}</p>
