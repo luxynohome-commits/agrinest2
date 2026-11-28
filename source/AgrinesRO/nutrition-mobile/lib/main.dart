@@ -76,13 +76,13 @@ class _NutritionScreenState extends State<NutritionScreen> {
   bool loading = false;
   int selectedModule = 0;
   Timer? pageDeadline;
-  String language = WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'en' ? 'en' : 'fa';
+  String language = 'fa'; // Product default; user can explicitly select English.
   String tr(String label) => uiText(language, label);
 
   Future<void> switchLanguage() async {
     setState(() => language = language == 'fa' ? 'en' : 'fa');
     final controller = web;
-    if (controller != null && selectedModule == 0 && !loading) {
+    if (controller != null && selectedModule != 2 && !loading) {
       try {
         await controller.runJavaScript("window.dispatchEvent(new CustomEvent('agrinesro:language', {detail: '$language'}));");
       } catch (_) {
@@ -166,8 +166,8 @@ class _NutritionScreenState extends State<NutritionScreen> {
           },
         ),
       );
-      final page = url.path == '/nutrition/'
-          ? url.replace(queryParameters: {...url.queryParameters, 'lang': language})
+      final page = url.path == '/nutrition/' || url.path == '/climate'
+          ? url.replace(queryParameters: {...url.queryParameters, 'ui_lang': language})
           : url;
       await controller.loadRequest(page);
     } catch (_) {
