@@ -19,12 +19,12 @@ const formulaStageLabels: Record<string,string> = {
   transplant:"نشاکاری", vegetative:"رشد رویشی", flowering:"گل‌دهی", fruit_set:"تشکیل میوه",
   fruit_fill:"پر شدن میوه", harvest:"برداشت", head_formation:"تشکیل سر"
 };
-function formulaContext(item: FormulaOption, catalog: Catalog): string {
+function formulaContext(item: FormulaOption, catalog: Catalog, t: (label: string) => string): string {
   return [catalog.crops[item.crop]?.name_fa || item.crop,
-    item.systems.map(id=>systems[id] || id).join(" / "),
-    item.substrates.map(id=>substrateLabels[id] || id).join(" / "),
-    item.stage_verified ? item.stages.map(id=>formulaStageLabels[id] || id).join(" / ") :
-      "فرمول پایه؛ مرحله اختصاصی تأیید نشده"].join(" · ");
+    item.systems.map(id=>t(systems[id] || id)).join(" / "),
+    item.substrates.map(id=>t(substrateLabels[id] || id)).join(" / "),
+    item.stage_verified ? item.stages.map(id=>t(formulaStageLabels[id] || id)).join(" / ") :
+      t("فرمول پایه؛ مرحله اختصاصی تأیید نشده")].join(" · ");
 }
 const targetNames = ["NO3_N", "NH4_N", "P", "K", "Ca", "Mg", "S", "Na", "Cl",
   "Fe", "Mn", "Zn", "Cu", "B", "Mo", "Si"];
@@ -48,39 +48,39 @@ function WaterFields({id, title}: {id: string; title: string}) {
     <div className="grid">
       <label>{t("مرجع برگه آزمایش")}<input name={id + "-ref"} required /></label>
       <label>{t("شناسه گزارش")}<input name={id + "-report"} required /></label>
-      <label>pH (اگر گزارش شده)<input name={id + "-ph"} type="number" min="0" max="14" step="any" /></label>
-      <label>دمای آب °C (اگر گزارش شده)<input name={id + "-temp"} type="number" min="0" max="60" step="any" /></label>
+      <label>{t("pH (اگر گزارش شده)")}<input name={id + "-ph"} type="number" min="0" max="14" step="any" /></label>
+      <label>{t("دمای آب °C (اگر گزارش شده)")}<input name={id + "-temp"} type="number" min="0" max="60" step="any" /></label>
       <label>{t("EC آب")}<input name={id + "-ec"} type="number" min="0" step="any" /></label>
-      <label>واحد EC<select name={id + "-ec-unit"}><option>dS/m</option><option>mS/cm</option><option>µS/cm</option><option>mS/m</option></select></label>
+      <label>{t("واحد EC")}<select name={id + "-ec-unit"}><option>dS/m</option><option>mS/cm</option><option>µS/cm</option><option>mS/m</option></select></label>
       <label>{t("مبنای دمایی EC")}<select name={id + "-ec-basis"} value={ecBasis} onChange={e => setEcBasis(e.target.value)}>
         <option value="unknown">{t("در برگه مشخص نشده")}</option><option value="at_25c">{t("گزارش‌شده در ۲۵ °C")}</option><option value="raw">{t("خام در دمای اندازه‌گیری")}</option>
       </select></label>
       {ecBasis === "raw" && <>
-        <label>ضریب خطی جبران دستگاه (%/°C)<input name={id + "-ec-coeff"} type="number" min="0" step="any" /></label>
-        <label>مرجع ضریب و دامنهٔ معتبر آن<input name={id + "-ec-coeff-ref"} /></label>
+        <label>{t("ضریب خطی جبران دستگاه (%/°C)")}<input name={id + "-ec-coeff"} type="number" min="0" step="any" /></label>
+        <label>{t("مرجع ضریب و دامنهٔ معتبر آن")}<input name={id + "-ec-coeff-ref"} /></label>
       </>}
-      <label>چگالی آب kg/L (اختیاری)<input name={id + "-density"} type="number" min="0.000001" step="any" />
-        <span className="hint">برای ppm بر مبنای mg/kg؛ در صورت خالی بودن، موتور تقریب ۱ kg/L را با هشدار به کار می‌برد.</span>
+      <label>{t("چگالی آب kg/L (اختیاری)")}<input name={id + "-density"} type="number" min="0.000001" step="any" />
+        <span className="hint">{t("برای ppm بر مبنای mg/kg؛ در صورت خالی بودن، موتور تقریب ۱ kg/L را با هشدار به کار می‌برد.")}</span>
       </label>
-      <label>قلیائیت mg/L بر حسب CaCO₃<input name={id + "-alk"} type="number" min="0" step="any" />
-        <span className="hint">اگر HCO₃ یا CO₃ را در جدول وارد می‌کنید، این خانه را خالی بگذارید.</span>
+      <label>{t("قلیائیت mg/L بر حسب CaCO₃")}<input name={id + "-alk"} type="number" min="0" step="any" />
+        <span className="hint">{t("اگر HCO₃ یا CO₃ را در جدول وارد می‌کنید، این خانه را خالی بگذارید.")}</span>
       </label>
     </div>
-    <p className="hint">برای گوگرد، شکل نوشته‌شده روی برگه را انتخاب کنید. مقدار SO₄ به S تبدیل می‌شود. مقدار جرمی SO₄-S یا S مستقیماً بر مبنای S خوانده می‌شود. برای یک نمونه فقط یکی را وارد کنید.</p>
+    <p className="hint">{t("برای گوگرد، شکل نوشته‌شده روی برگه را انتخاب کنید. مقدار SO₄ به S تبدیل می‌شود. مقدار جرمی SO₄-S یا S مستقیماً بر مبنای S خوانده می‌شود. برای یک نمونه فقط یکی را وارد کنید.")}</p>
     {rows.map(row => <div className="reading" key={row} data-reading={id}>
       <label>{t("گونه شیمیایی")}<select data-species defaultValue="" required>
         <option value="" disabled>{t("انتخاب")}</option>
-        {species.map(s => <option key={s} value={s}>{sulfurSpeciesLabels[s] ?? s}</option>)}
+        {species.map(s => <option key={s} value={s}>{t(sulfurSpeciesLabels[s] ?? s)}</option>)}
       </select></label>
       <label>{t("غلظت")}<input data-value type="number" min="0" step="any" required /></label>
       <label>{t("واحد")}<select data-unit><option>mg/L</option><option>ppm</option><option>µmol/L</option><option>mmol/L</option><option>meq/L</option><option>ug/L</option></select></label>
-      <label>روش آزمایش (در صورت درج در برگه)<input data-method /></label>
+      <label>{t("روش آزمایش (در صورت درج در برگه)")}<input data-method /></label>
       <button type="button" className="secondary" disabled={rows.length === 1}
         onClick={() => setRows(items => items.filter(i => i !== row))}>{t("حذف")}</button>
     </div>)}
     <button type="button" className="secondary" disabled={rows.length >= 22}
-      onClick={() => { const id = next.current++; setRows(items => [...items, id]); }}>افزودن اندازه‌گیری</button>
-    <label className="check"><input type="checkbox" name={id + "-confirmed"} required /> اعداد را با برگه آزمایش تطبیق دادم</label>
+      onClick={() => { const id = next.current++; setRows(items => [...items, id]); }}>{t("افزودن اندازه‌گیری")}</button>
+    <label className="check"><input type="checkbox" name={id + "-confirmed"} required /> {t("اعداد را با برگه آزمایش تطبیق دادم")}</label>
   </fieldset>;
 }
 
@@ -124,21 +124,21 @@ function readWater(form: HTMLFormElement, data: FormData, id: string) {
 
 function WaterReport({evidence}: {evidence:WaterEvidence}) {
   const {t} = useLanguage();
-  return <details open><summary>گزارش ورودی آب به موتور</summary>
+  return <details open><summary>{t("گزارش ورودی آب به موتور")}</summary>
     {evidence.sources.map(source=><div key={source.id}><bdi>{source.id}: {(source.fraction*100).toFixed(2)}%</bdi>
-      {source.conductivity && <p>EC گزارش‌شده <bdi>{source.conductivity.reported_ds_m}</bdi> dS/m
-        {" · "}دمای اندازه‌گیری <bdi>{source.conductivity.measurement_temperature_c ?? "نامشخص"}</bdi> °C
-        {" · "}EC در ۲۵ °C <bdi>{source.conductivity.ec_25c_ds_m?.toPrecision(5) ?? "نامعین"}</bdi> dS/m
-        {source.conductivity.status === "linear_correction" && " · برآورد با ضریب خطی مستند"}
-        {source.conductivity.status === "reported_at_25c" && " · جبران‌شده در گزارش"}
-        {source.conductivity.status === "missing_correction_inputs" && " · دما یا ضریب مستند لازم است"}
-        {source.conductivity.status === "basis_unknown" && " · مبنای دمایی گزارش نامشخص است"}</p>}
-      <p>عناصر گزارش‌نشده: <bdi>{source.unreported_elements.join(", ") || "—"}</bdi></p></div>)}
-    <table><thead><tr><th>عنصر</th><th>ورودی مخلوط mg/L</th></tr></thead><tbody>
+      {source.conductivity && <p>{t("EC گزارش‌شده")} <bdi>{source.conductivity.reported_ds_m}</bdi> dS/m
+        {" · "}{t("دمای اندازه‌گیری")} <bdi>{source.conductivity.measurement_temperature_c ?? t("نامشخص")}</bdi> °C
+        {" · "}{t("EC در ۲۵ °C")} <bdi>{source.conductivity.ec_25c_ds_m?.toPrecision(5) ?? t("نامعین")}</bdi> dS/m
+        {source.conductivity.status === "linear_correction" && t(" · برآورد با ضریب خطی مستند")}
+        {source.conductivity.status === "reported_at_25c" && t(" · جبران‌شده در گزارش")}
+        {source.conductivity.status === "missing_correction_inputs" && t(" · دما یا ضریب مستند لازم است")}
+        {source.conductivity.status === "basis_unknown" && t(" · مبنای دمایی گزارش نامشخص است")}</p>}
+      <p>{t("عناصر گزارش‌نشده:")} <bdi>{source.unreported_elements.join(", ") || "—"}</bdi></p></div>)}
+    <table><thead><tr><th>{t("عنصر")}</th><th>{t("ورودی مخلوط mg/L")}</th></tr></thead><tbody>
     {Object.entries(evidence.native_water_input_mg_l).map(([id,v])=><tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{v.toPrecision(5)}</bdi></td></tr>)}
     </tbody></table>
-    {evidence.requires_missing_confirmation && <p className="notice">صفرهای مربوط به مقادیر گزارش‌نشده فرض محاسباتی‌اند، نه نتیجه آزمایش.</p>}
-    <p className="hint">pH، EC و قلیائیت به عنوان مستند ورودی نگه داشته می‌شوند؛ از این گزارش pH نهایی یا مقدار اسید استنباط نشود.</p>
+    {evidence.requires_missing_confirmation && <p className="notice">{t("صفرهای مربوط به مقادیر گزارش‌نشده فرض محاسباتی‌اند، نه نتیجه آزمایش.")}</p>}
+    <p className="hint">{t("pH، EC و قلیائیت به عنوان مستند ورودی نگه داشته می‌شوند؛ از این گزارش pH نهایی یا مقدار اسید استنباط نشود.")}</p>
   </details>;
 }
 
@@ -157,11 +157,11 @@ function Result({review}: {review: Review}) {
   return <section className="result" aria-live="polite">
     <h2>{t("دستور کودی HydroBuddy")}</h2>
     <p className="notice">{["engineering_dossier_requires_review","native_result_requires_review"].includes(data?.status)
-      ? "مقادیر زیر مستقیماً از HydroBuddy آمده‌اند؛ اعتبارسنجی میدانی و سازگاری محلول مادر تأیید نشده است."
-      : "پرونده قابل صدور نیست. وضعیت مراحل را بررسی کنید."}</p>
+      ? t("مقادیر زیر مستقیماً از HydroBuddy آمده‌اند؛ اعتبارسنجی میدانی و سازگاری محلول مادر تأیید نشده است.")
+      : t("پرونده قابل صدور نیست. وضعیت مراحل را بررسی کنید.")}</p>
     {data?.final_solution_l !== undefined && <>
-      <p>حجم نهایی <bdi>{data.final_solution_l}</bdi> لیتر · pH محاسباتی <bdi>{data.modeled_final_ph ?? "نامشخص"}</bdi>
-        {" · "}EC تخمینی (dS/m) <bdi>{data.estimated_ec_ds_m ?? "نامشخص"}</bdi></p>
+      <p>حجم نهایی <bdi>{data.final_solution_l}</bdi> لیتر · pH محاسباتی <bdi>{data.modeled_final_ph ?? t("نامشخص")}</bdi>
+        {" · "}EC تخمینی (dS/m) <bdi>{data.estimated_ec_ds_m ?? t("نامشخص")}</bdi></p>
       {data.crop_context && <p>مشخصات کشت: محصول <bdi>{data.crop_context.crop}</bdi> · روش <bdi>{data.crop_context.system}</bdi>
         {" · "}بستر <bdi>{data.crop_context.substrate}</bdi> · مرحله <bdi>{data.crop_context.growth_stage}</bdi>
         {data.crop_context.production_environment && <> · محیط <bdi>{data.crop_context.production_environment}</bdi></>}</p>}
@@ -169,8 +169,8 @@ function Result({review}: {review: Review}) {
       {data.cost_report && <p>هزینه مستند کود و آب: <bdi>{data.cost_report.total_batch_cost ?? "ناقص / نامشخص"} {data.cost_report.currency ?? ""}</bdi></p>}
       {review.target_provenance && <p>وضعیت مرجع <bdi>{review.target_provenance.origin}</bdi>{review.target_provenance.profile_id && <> · شناسه فرمول <bdi>{review.target_provenance.profile_id}</bdi></>}{review.target_provenance.revision_sha256 && <small> · <bdi>{review.target_provenance.revision_sha256}</bdi></small>}</p>}
       {data.water_input_evidence && <WaterReport evidence={data.water_input_evidence} />}
-      {data.water_target_comparison && <details open><summary>سهم آب در مقایسه با اهداف محلول</summary>
-        <table><thead><tr><th>عنصر</th><th>هدف mg/L</th><th>سهم گزارش‌شده آب mg/L</th><th>حداقل مازاد آب mg/L</th></tr></thead><tbody>
+      {data.water_target_comparison && <details open><summary>{t("سهم آب در مقایسه با اهداف محلول")}</summary>
+        <table><thead><tr><th>{t("عنصر")}</th><th>{t("هدف mg/L")}</th><th>{t("سهم گزارش‌شده آب mg/L")}</th><th>{t("حداقل مازاد آب mg/L")}</th></tr></thead><tbody>
           {Object.entries(data.water_target_comparison).map(([element, row]) =>
             <tr key={element}><td><bdi>{element}</bdi></td><td><bdi>{row.target_mg_l}</bdi></td>
               <td><bdi>{row.reported_water_mg_l.toPrecision(5)}</bdi>
@@ -178,12 +178,12 @@ function Result({review}: {review: Review}) {
               <td><bdi>{row.minimum_water_excess_mg_l.toPrecision(5)}</bdi></td></tr>)}
         </tbody></table>
         {(data.water_target_comparison.S?.minimum_water_excess_mg_l ?? 0) > 0 &&
-          <p className="notice">گوگرد آب به‌تنهایی از هدف بالاتر است. پیش از افزودن منابع سولفاتی، سهم آب، منبع جایگزین و تأمین سایر عناصر همراه را بررسی کنید.</p>}
+          <p className="notice">{t("گوگرد آب به‌تنهایی از هدف بالاتر است. پیش از افزودن منابع سولفاتی، سهم آب، منبع جایگزین و تأمین سایر عناصر همراه را بررسی کنید.")}</p>}
         {(data.water_target_comparison.B?.minimum_water_excess_mg_l ?? 0) > 0 &&
-          <p className="notice">بور آب به‌تنهایی از هدف بالاتر است. حذف کود بور این مازاد را برطرف نمی‌کند. مقدار بور منبع آب جایگزین و شرایط منطقه ریشه را بررسی کنید.</p>}
+          <p className="notice">{t("بور آب به‌تنهایی از هدف بالاتر است. حذف کود بور این مازاد را برطرف نمی‌کند. مقدار بور منبع آب جایگزین و شرایط منطقه ریشه را بررسی کنید.")}</p>}
       </details>}
-      <h3>{data.stock_plan?.tanks ? "جمع کود مصرفی" : "محلول مستقیم: مقدار کود برای حجم نهایی بالا"}</h3>
-      <table><thead><tr><th>کود</th><th>جرم kg</th></tr></thead><tbody>
+      <h3>{data.stock_plan?.tanks ? t("جمع کود مصرفی") : t("محلول مستقیم: مقدار کود برای حجم نهایی بالا")}</h3>
+      <table><thead><tr><th>{t("کود")}</th><th>{t("جرم kg")}</th></tr></thead><tbody>
         {Object.entries(data.fertilizer_masses_kg ?? {}).map(([id, mass]) =>
           <tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{mass}</bdi></td></tr>)}
       </tbody></table>
@@ -191,7 +191,7 @@ function Result({review}: {review: Review}) {
         <h3>برنامه مخازن مستقل {Object.keys(data.stock_plan.tanks).length === 8 ? "A تا H" : "محلول مادر"}</h3>
         <p>آب حامل <bdi>{data.stock_plan.carrier_water_l}</bdi> لیتر · جرم کل کود <bdi>{data.stock_plan.total_salt_g}</bdi> گرم.
           موازنهٔ حجم و جرم صرفاً فیزیکی است و تأیید حلالیت مخلوط محسوب نمی‌شود.</p>
-        <table><thead><tr><th>{t("مخزن")}</th><th>حجم نهایی محلول مادر L</th><th>تزریق L/m³</th><th>ظرفیت L / دما °C</th><th>کل نمک g/L</th><th>کود: جرم g و غلظت g/L</th></tr></thead>
+        <table><thead><tr><th>{t("مخزن")}</th><th>{t("حجم نهایی محلول مادر L")}</th><th>{t("تزریق L/m³")}</th><th>{t("ظرفیت L / دما °C")}</th><th>{t("کل نمک g/L")}</th><th>{t("کود: جرم g و غلظت g/L")}</th></tr></thead>
           <tbody>{Object.entries(data.stock_plan.tanks).map(([id, tank]) =>
             <tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{tank.stock_used_l}</bdi></td><td><bdi>{tank.injection_l_per_m3_final}</bdi></td>
               <td><bdi>{tank.capacity_l} / {tank.temperature_c}</bdi></td>
@@ -206,20 +206,20 @@ function Result({review}: {review: Review}) {
             <> · اثرانگشت فایل اجرایی <bdi>{data.native_hydrobuddy_stock_delivery.binary_sha256}</bdi></>}
         </p>}
       </>}
-      <table><thead><tr><th>عنصر</th><th>غلظت mg/L</th><th>انحراف mg/L</th></tr></thead><tbody>
+      <table><thead><tr><th>{t("عنصر")}</th><th>{t("غلظت mg/L")}</th><th>{t("انحراف mg/L")}</th></tr></thead><tbody>
         {Object.entries(data.modeled_elements_mg_l ?? {}).map(([id, value]) =>
           <tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{value}</bdi></td>
             <td><bdi>{data.target_deviation_mg_l?.[id] ?? "—"}</bdi></td></tr>)}
       </tbody></table>
     </>}
-    <details><summary>گزارش مراحل و هشدارها</summary>
+    <details><summary>{t("گزارش مراحل و هشدارها")}</summary>
       <dl>{Object.entries(stageLabels).map(([name, label]) => stages[name] &&
-        <div key={name}><dt>{label}</dt><dd><bdi>{stages[name].reason || stages[name].status}</bdi></dd></div>)}</dl>
+        <div key={name}><dt>{t(label)}</dt><dd><bdi>{stages[name].reason || stages[name].status}</bdi></dd></div>)}</dl>
       <ul>{data?.warnings?.map(warning => <li key={warning}><bdi>{warning}</bdi></li>)}</ul>
     </details>
     <button type="button" onClick={download}>{t("دریافت پرونده JSON")}</button>
     <button type="button" className="secondary" onClick={() => window.print()}>{t("چاپ / ذخیره PDF")}</button>
-    <small>شناسه پیگیری <bdi>{review.trace_id}</bdi></small>
+    <small>{t("شناسه پیگیری")} <bdi>{review.trace_id}</bdi></small>
   </section>;
 }
 
@@ -406,7 +406,7 @@ function App() {
         {Object.entries(languages).map(([code, locale]) => <option key={code} value={code} lang={code}>{locale.name}</option>)}
       </select></label></div><span className="brand">AGRINESRO</span><h1>{t("پرونده تغذیه")}</h1></header>
     <nav className="workspace-nav" aria-label={t("بخش‌های AgrinesRO")}><a href="/soil">{t("تفسیر مستقل آزمایش خاک")}</a></nav>
-    {catalogError && <p role="alert" className="error">{catalogError}</p>}
+    {catalogError && <p role="alert" className="error">{t(catalogError)}</p>}
     {!catalog ? !catalogError && <p role="status">{t("در حال دریافت فهرست کشت و کود")}</p> : <form onSubmit={submit} onChange={clearCalculation}>
       <nav className="section-nav" aria-label={t("بخش‌های فرم تغذیه")}>
         <a href="#crop-input">{t("کشت و حجم")}</a>
@@ -430,19 +430,19 @@ function App() {
             setSystem(e.target.value); setSubstrate(catalog.systems[e.target.value]?.[0] ?? ""); resetFormula();
           }}>{Object.entries(systems).map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
           <label>{t("بستر")}<select name="substrate" value={substrate} onChange={e => {setSubstrate(e.target.value); resetFormula();}} required>
-            {catalog.systems[system]?.map(item => <option key={item} value={item}>{substrateLabels[item] || item}</option>)}</select></label>
+            {catalog.systems[system]?.map(item => <option key={item} value={item}>{t(substrateLabels[item] || item)}</option>)}</select></label>
           <label>{t("مرحله رشد")}<select name="growth-stage" value={stage} onChange={e => {setStage(e.target.value); resetFormula();}} required>
             <option value="">{t("انتخاب مرحله")}</option>
-            {catalog.crops[crop]?.stages.map(item => <option key={item} value={item}>{formulaStageLabels[item] || item}</option>)}
+            {catalog.crops[crop]?.stages.map(item => <option key={item} value={item}>{t(formulaStageLabels[item] || item)}</option>)}
           </select></label>
         </div>
-        {system === "soil_fertigation" && <p className="hint">کودآبیاری خاکی با اهداف محلول انتخابی محاسبه می‌شود؛ تفسیر آزمایش خاک در بخش مستقل است.</p>}
+        {system === "soil_fertigation" && <p className="hint">{t("کودآبیاری خاکی با اهداف محلول انتخابی محاسبه می‌شود؛ تفسیر آزمایش خاک در بخش مستقل است.")}</p>}
       </fieldset>
       <fieldset id="water-input" disabled={busy}><legend>{t("آزمایش آب")}</legend>
         <label className="check"><input type="checkbox" checked={bothWaters}
           onChange={e => setBothWaters(e.target.checked)} /> {t("اختلاط آب چاه و RO")}</label>
         {!bothWaters && <label>{t("نوع آب")}<select value={singleWater} onChange={e=>setSingleWater(e.target.value)}><option value="well">{t("چاه / منبع اصلی")}</option><option value="RO">{t("آب RO")}</option></select></label>}
-        {bothWaters && <><label>{t("سهم آب چاه درصد")}<input name="well-percent" type="number" min="0" max="100" step="any" required /></label><p className="hint">سهم RO برابر با باقی‌مانده است. بهینه‌سازی خودکار نسبت به موتور متصل نیست.</p></>}
+        {bothWaters && <><label>{t("سهم آب چاه درصد")}<input name="well-percent" type="number" min="0" max="100" step="any" required /></label><p className="hint">{t("سهم RO برابر با باقی‌مانده است. بهینه‌سازی خودکار نسبت به موتور متصل نیست.")}</p></>}
         {waterIds.map(id=><WaterFields key={id} id={id} title={id==="RO"?t("آب RO"):t("آب چاه / منبع اصلی")} />)}
         <button type="button" disabled={previewBusy || busy} className="secondary" onClick={e=>{const form=e.currentTarget.form;if(form) void previewWater(form);}}>{t("بررسی و نمایش آب ورودی HydroBuddy")}</button>
         {waterPreview && <WaterReport evidence={waterPreview} />}
@@ -452,22 +452,22 @@ function App() {
         <div className="grid">
           <label>{t("فرمول مرجع")}<select name="formula-profile" value={formula} onChange={e => {resetFormula(); setFormula(e.target.value);}}>
             <option value="">{t("ورود دستی هدف یا انتخاب مرجع")}</option>
-            {options.map(item => <option key={item.id} value={item.id}>{item.title} — {item.source} — {formulaContext(item, catalog)}</option>)}</select></label>
+            {options.map(item => <option key={item.id} value={item.id}>{item.title} — {item.source} — {formulaContext(item, catalog, t)}</option>)}</select></label>
           <button type="button" className="secondary" disabled={!formula || !stage} onClick={loadFormula}>{t("بارگذاری اهداف مرجع")}</button>
         </div>
-        {contextError && <p className="error">{contextError}</p>}
+        {contextError && <p className="error">{t(contextError)}</p>}
         {options.filter(item=>item.id===formula).map(item => <div key={item.id} className="notice">
           <p><strong>{t("منبع علمی:")}</strong> {item.source}</p>
-          <p><strong>{t("کاربرد فرمول:")}</strong> {formulaContext(item, catalog)}</p>
-          {item.source_record_id && <p>شناسه رکورد مرجع: <bdi>{item.source_record_id}</bdi></p>}
+          <p><strong>{t("کاربرد فرمول:")}</strong> {formulaContext(item, catalog, t)}</p>
+          {item.source_record_id && <p>{t("شناسه رکورد مرجع:")} <bdi>{item.source_record_id}</bdi></p>}
           <p>
           {options.find(item => item.id === formula)?.source_pdf_page && <>
-            {" · "}صفحه <bdi>{options.find(item => item.id === formula)?.source_pdf_page}</bdi></>}
+            {" · "}{t("صفحه")} <bdi>{options.find(item => item.id === formula)?.source_pdf_page}</bdi></>}
           {options.find(item => item.id === formula)?.applicability && <>
-            {" · "}دامنه کاربرد: {options.find(item => item.id === formula)?.applicability}</>}
-          {" · "}نیازمند تأیید انطباق مرحله رشد، آزمایش آب و بستر</p></div>)}
+            {" · "}{t("دامنه کاربرد:")} {options.find(item => item.id === formula)?.applicability}</>}
+          {" · "}{t("نیازمند تأیید انطباق مرحله رشد، آزمایش آب و بستر")}</p></div>)}
         <label>{formulaModified ? t("مرجع اصلاح کارشناس") : t("منبع اهداف")}<input name="source-reference" value={reference} onChange={e => {setReference(e.target.value); if (loadedFormula) setFormulaModified(true);}} minLength={6} required /></label>
-        {loadedFormula && formulaModified && <p className="hint">هدف مرجع تغییر کرده است؛ مرجع اصلاح را جداگانه وارد کنید. نسخه مرجع در پرونده حفظ می‌شود.</p>}
+        {loadedFormula && formulaModified && <p className="hint">{t("هدف مرجع تغییر کرده است؛ مرجع اصلاح را جداگانه وارد کنید. نسخه مرجع در پرونده حفظ می‌شود.")}</p>}
         <div className="grid targets">{targetNames.map(id =>
           <label key={id}><bdi>{id} mg/L</bdi><input name={"target-" + id} type="number" min="0" step="any"
             value={targets[id]?.value_mg_l ?? ""} onChange={e => {
@@ -490,16 +490,16 @@ function App() {
       <fieldset id="cost-input" disabled={busy}><legend>{t("هزینه مستند (اختیاری)")}</legend>
         <div className="grid"><label>{t("ارز (کد سه حرفی)")}<input name="price-currency" maxLength={3} /></label>
         <label>{t("تاریخ قیمت")}<input name="price-date" type="date" /></label>
-        {waterIds.map(id=><label key={id}>قیمت آب {id} / m³<input name={"water-price-"+id} type="number" min="0" step="any" /></label>)}
-        {selected.map(id=><label key={id}>قیمت هر kg <bdi>{id}</bdi><input name={"price-"+id} type="number" min="0" step="any" /></label>)}</div>
+        {waterIds.map(id=><label key={id}>{t("قیمت آب")} {id} / m³<input name={"water-price-"+id} type="number" min="0" step="any" /></label>)}
+        {selected.map(id=><label key={id}>{t("قیمت هر kg")} <bdi>{id}</bdi><input name={"price-"+id} type="number" min="0" step="any" /></label>)}</div>
       </fieldset>
       <fieldset id="delivery-input" disabled={busy}><legend>{t("روش تحویل")}</legend>
         <label>{t("مخازن")}<select id="delivery-mode" name="delivery-mode" aria-label={t("مخازن")} value={tankMode} onChange={e => {setTankMode(Number(e.target.value)); setReview(undefined); }}>
           <option value={0}>{t("محلول مستقیم")}</option>
           <option value={1}>{t("یک مخزن مادر A")}</option>
           {[2, 8].map(n => <option key={n} value={n}>{n === 2 ? t("دو مخزن A و B") : t("یک تا هشت مخزن مستقل A تا H")}</option>)}</select></label>
-        {tankMode === 8 && <div className="grid">{tankNames.map(id => <label className="check" key={id}><input type="checkbox" checked={advancedChannels.includes(id)} disabled={advancedChannels.length===1 && advancedChannels.includes(id)} onChange={e => {setAdvancedChannels(old => e.target.checked ? [...old,id] : old.filter(t=>t!==id)); setReview(undefined); }}/>مخزن {id}</label>)}</div>}
-        {tankIds.map(id => <fieldset key={id}><legend>مخزن {id}</legend>
+        {tankMode === 8 && <div className="grid">{tankNames.map(id => <label className="check" key={id}><input type="checkbox" checked={advancedChannels.includes(id)} disabled={advancedChannels.length===1 && advancedChannels.includes(id)} onChange={e => {setAdvancedChannels(old => e.target.checked ? [...old,id] : old.filter(t=>t!==id)); setReview(undefined); }}/>{t("مخزن")} {id}</label>)}</div>}
+        {tankIds.map(id => <fieldset key={id}><legend>{t("مخزن")} {id}</legend>
           <div className="grid"><label>{t("ضریب رقیق‌سازی")}<input name={"factor" + id} type="number" min="1.01" step="any" required /></label>
             <label>{t("ظرفیت لیتر")}<input name={"capacity" + id} type="number" min="0.01" step="any" required /></label>
             <label>{t("دمای آب مخزن °C (برای ثبت در پرونده)")}<input name={"stock-temp" + id} type="number" min="0" max="60" step="any" required /></label>
@@ -516,7 +516,7 @@ function App() {
         {busy && active.current && <button type="button" className="secondary" onClick={() => active.current?.abort()}>{t("لغو")}</button>}
         {busy && <span role="status">{t("در حال دریافت نتیجه")}</span>}</div>
     </form>}
-    {error && <p role="alert" className="error">{error}</p>}
+    {error && <p role="alert" className="error">{t(error)}</p>}
     {review && <Result review={review} />}
   </main>;
 }
