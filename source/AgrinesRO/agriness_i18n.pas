@@ -77,7 +77,8 @@ begin
   if not IsPersianUI then Exit;
   LoadMaterials;
   i := MaterialDictionary.IndexOfName(OriginalName);
-  if i >= 0 then Result := MaterialDictionary.ValueFromIndex[i];
+  if (i >= 0) and (Trim(MaterialDictionary.ValueFromIndex[i]) <> '') then
+    Result := MaterialDictionary.ValueFromIndex[i];
 end;
 
 procedure LocalizeRunningForms;
@@ -90,10 +91,13 @@ var
   Prop: PPropInfo;
   procedure ApplyCaption(C: TComponent; const CaptionKey: String);
   begin
+    // Only registered static captions belong to this catalog. Dynamic results
+    // and unnamed controls are managed by their owning screen.
+    if (C.Name = '') or (Captions.IndexOfName(CaptionKey) < 0) then Exit;
     Prop := GetPropInfo(C,'Caption');
     if Prop = nil then Exit;
     if OriginalCaptions.IndexOfName(CaptionKey) < 0 then
-      OriginalCaptions.Values[CaptionKey] := GetStrProp(C,Prop);
+      OriginalCaptions.Add(CaptionKey+'='+GetStrProp(C,Prop));
     if IsPersianUI then begin
       Idx := OriginalCaptions.IndexOfName(CaptionKey);
       if Idx >= 0 then SetStrProp(C,Prop,OriginalCaptions.ValueFromIndex[Idx]);
