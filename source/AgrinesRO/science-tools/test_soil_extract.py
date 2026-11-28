@@ -1,0 +1,53 @@
+"""Independent soil extract regression using laboratory report 43993 and boundary fixtures."""
+import unittest
+from soil_interpreter import diagnose_manual
+
+def report():
+    def row(value, unit, method):
+        return dict(value=value,unit=unit,method=method)
+    r={"EC":row(4.3,"dS/m","saturated_paste_extract_25c"),
+       "pH":row(7.4,"pH","saturated_paste_extract"),"SP":row(52,"%","saturated_paste"),
+       "TNV":row(7,"%","unknown"),"OC":row(3.25,"%","unknown"),"N_total":row(.33,"%","unknown"),
+       "P":row(165,"mg/kg_dry_soil","unknown"),"K":row(1336,"mg/kg_dry_soil","unknown"),
+       "gypsum":row(0,"%","unknown"),"sand":row(52,"%","unknown"),"silt":row(28,"%","unknown"),"clay":row(20,"%","unknown")}
+    for key,v in {"Fe":14.9,"Zn":23.5,"Mn":131,"Cu":2.0,"B":5.6}.items():
+        r[key]=row(v,"mg/kg_dry_soil","unknown")
+    for key,v in {"Ca":46,"Mg":21,"Na":31.3,"Cl":30,"CO3":0,"HCO3":7.6,"SO4":58}.items():
+        r[key+"_extract"]=row(v,"meq/L","saturated_paste_extract")
+    r["SAR"]=row(5.4,"ratio","saturated_paste_extract")
+    return {"measurements":r,"sample_depth_cm":[0,30]}
+
+class SoilExtract(unittest.TestCase):
+    def test_lab_report(self):
+        out=diagnose_manual(report())
+        m=out["derived_metrics"]
+        self.assertAlmostEqual(m["SAR_calculated"],31.3/(33.5**.5))
+        self.assertEqual(m["salt_class"],"saline")
+        self.assertAlmostEqual(m["extract_RSC_meq_L"],-59.4)
+        self.assertAlmostEqual(m["extract_hardness_mg_L_as_CaCO3"],50.043*67)
+        self.assertNotIn("charge_balance_error_percent",m)
+        self.assertIsNone(out["numeric_fertilizer_recommendation"])
+        self.assertFalse(out["hydrobuddy_modified"])
+        self.assertEqual(len(out["measurements"]),25)
+    def test_crop_threshold(self):
+        d=report();d["crop"]="pepper"
+        self.assertEqual(diagnose_manual(d)["derived_metrics"]["crop_ece_threshold_ds_m"],1.5)
+    def test_sar_conflict(self):
+        d=report();d["measurements"]["SAR"]["value"]=20
+        out=diagnose_manual(d)
+        self.assertNotIn("salt_class",out["derived_metrics"])
+        self.assertIn("sar_conflict",{f["code"] for f in out["findings"]})
+    def test_esp_boundary(self):
+        d=report();d["measurements"]={"EC":d["measurements"]["EC"],"CEC":dict(value=20,unit="cmolc/kg",method="ammonium_acetate"),"Na_exchangeable":dict(value=3,unit="cmolc/kg",method="ammonium_acetate")}
+        self.assertEqual(diagnose_manual(d)["derived_metrics"]["salt_class"],"saline_sodic")
+    def test_unknown_method(self):
+        d=report()
+        for key in ("Ca_extract","Mg_extract","Na_extract","SAR"):
+            d["measurements"][key]["method"]="unknown"
+        self.assertNotIn("SAR_used",diagnose_manual(d)["derived_metrics"])
+    def test_unit_rejected(self):
+        d=report();d["measurements"]["Ca_extract"]["unit"]="mg/kg_dry_soil"
+        with self.assertRaises(ValueError): diagnose_manual(d)
+    def test_negative_rsc(self):
+        d=report();d["measurements"]["RSC"]=dict(value=-59.4,unit="meq/L",method="saturated_paste_extract")
+        self.assertEqual(diagnose_manual(d)["measurements"]["RSC"]["value"],-59.4)

@@ -93,6 +93,96 @@ NAMES = {"EC":"شوری", "pH":"پی‌اچ", "OC":"کربن آلی", "N_total":
          "Zn":"روی", "Cu":"مس", "B":"بور", "Ca":"کلسیم", "Mg":"منیزیم", "N":"نیتروژن",
          "NO3_N":"نیتروژن نیتراتی", "NH4_N":"نیتروژن آمونیومی", "S":"گوگرد", "Na":"سدیم",
          "Cl":"کلر", "Mo":"مولیبدن", "sand":"شن", "clay":"رس", "silt":"سیلت"}
+PROPERTIES.update({"SP":"%","gypsum":"%","CEC":"cmolc/kg","ESP":"%","Na_exchangeable":"cmolc/kg","SAR":"ratio","Ca_extract":"meq/L","Mg_extract":"meq/L","Na_extract":"meq/L","K_extract":"meq/L","Cl_extract":"meq/L","CO3_extract":"meq/L","HCO3_extract":"meq/L","SO4_extract":"meq/L","NO3_extract":"meq/L","RSC":"meq/L","hardness":"mg/L_as_CaCO3"})
+NAMES.update({"SP":"درصد اشباع","gypsum":"گچ","CEC":"ظرفیت تبادل کاتیونی (CEC)","ESP":"درصد سدیم تبادلی (ESP)","Na_exchangeable":"سدیم تبادلی","SAR":"نسبت جذب سدیم (SAR)","Ca_extract":"کلسیم محلول","Mg_extract":"منیزیم محلول","Na_extract":"سدیم محلول","K_extract":"پتاسیم محلول","Cl_extract":"کلراید محلول","CO3_extract":"کربنات محلول","HCO3_extract":"بی‌کربنات محلول","SO4_extract":"سولفات محلول","NO3_extract":"نیترات محلول","RSC":"کربنات سدیم باقیمانده (RSC)","hardness":"سختی کل عصاره"})
+SODICITY_SOURCE = "https://extension.oregonstate.edu/catalog/pnw-601-managing-salt-affected-soils-crop-production"
+CROP_SALT_SOURCE = "https://ask.ifas.ufl.edu/publication/SS117"
+HARDNESS_SOURCE = "https://www.usgs.gov/water-science-school/science/hardness-water"
+CROP_ECE = {"pepper":1.5,"bell pepper":1.5,"فلفل":1.5,"فلفل دلمه‌ای":1.5,
+            "tomato":2.5,"گوجه":2.5,"گوجه فرنگی":2.5,"گوجه‌فرنگی":2.5,
+            "cucumber":2.5,"خیار":2.5,"lettuce":1.3,"کاهو":1.3}
+
+def extract_diagnostics(rows, crop, add):
+    from math import sqrt, isclose
+    def value(key, method):
+        r = rows.get(key)
+        return r["value"] if r and r["method"] == method else None
+    def ext(key):
+        return value(key, "saturated_paste_extract")
+    metrics = {}
+    for key in ("SP","gypsum","CEC","ESP","Na_exchangeable","SAR","RSC","hardness",
+                "Ca_extract","Mg_extract","Na_extract","K_extract","Cl_extract","CO3_extract","HCO3_extract","SO4_extract","NO3_extract"):
+        if key in rows:
+            r = rows[key]
+            add(4, "reported_"+key, f"{NAMES[key]}: {r['value']:g} {r['unit']}؛ روش: {r['method']}.")
+    ca, mg, na = (ext(k+"_extract") for k in ("Ca","Mg","Na"))
+    sar = ext("SAR")
+    if ca is not None and mg is not None and na is not None:
+        if ca+mg > 0:
+            calculated = na/sqrt((ca+mg)/2)
+            metrics["SAR_calculated"] = calculated
+            if sar is not None and not isclose(sar, calculated, rel_tol=.03, abs_tol=.1):
+                add(2,"sar_conflict","SAR گزارش‌شده با یون‌های محلول سازگار نیست؛ واحد و روش آزمایش کنترل شود.",SODICITY_SOURCE)
+                sar = None
+            else:
+                sar = calculated
+        else:
+            add(2,"sar_undefined","به علت صفر بودن مجموع کلسیم و منیزیم، SAR از یون‌ها قابل محاسبه نیست.",SODICITY_SOURCE)
+    esp = value("ESP","ammonium_acetate")
+    cec = value("CEC","ammonium_acetate")
+    exch_na = value("Na_exchangeable","ammonium_acetate")
+    if cec is not None and exch_na is not None:
+        if cec>0 and exch_na<=cec:
+            calculated = 100*exch_na/cec
+            metrics["ESP_calculated_percent"] = calculated
+            if esp is not None and not isclose(esp,calculated,rel_tol=.03,abs_tol=.5):
+                add(2,"esp_conflict","ESP با سدیم تبادلی و CEC سازگار نیست؛ آزمایش بازبینی شود.",SODICITY_SOURCE)
+                esp = None
+            else:
+                esp=calculated
+        else:
+            add(2,"cec_conflict","CEC یا سدیم تبادلی برای محاسبه ESP نامعتبر است.",SODICITY_SOURCE)
+            esp=None
+    if sar is not None:
+        metrics["SAR_used"]=sar
+        add(2 if sar>=13 else 3 if sar>=5 else 4,"sar_status",
+            f"SAR = {sar:.2f}؛ "+("خطر سدیمی بودن بالا." if sar>=13 else "نیازمند بررسی ساختار و نفوذپذیری." if sar>=5 else "پایین‌تر از حد متداول خطر.")+
+            " تفسیر همراه شوری، بافت و ESP ضروری است.", SODICITY_SOURCE)
+    if esp is not None:
+        metrics["ESP_used_percent"]=esp
+        add(2 if esp>=15 else 4,"esp_status",f"ESP = {esp:.2f}٪؛ "+("در محدوده خطر سدیمی بودن." if esp>=15 else "پایین‌تر از آستانه متداول ۱۵٪."),SODICITY_SOURCE)
+    ec=value("EC","saturated_paste_extract_25c")
+    if ec is not None and (sar is not None or esp is not None):
+        flags=[v>=limit for v,limit in ((sar,13),(esp,15)) if v is not None]
+        if len(set(flags))>1:
+            add(2,"sodicity_disagreement","SAR و ESP از نظر طبقه‌بندی سازگار نیستند؛ طبقه قطعی تعیین نمی‌شود.",SODICITY_SOURCE)
+        else:
+            sodic=flags[0]
+            cls="saline_sodic" if ec>=4 and sodic else "sodic" if sodic else "saline" if ec>=4 else "below_classification_thresholds"
+            metrics["salt_class"]=cls
+            msg={"saline_sodic":"شور-سدیمی","sodic":"سدیمی","saline":"شور، زیر حد سدیمی در شاخص موجود","below_classification_thresholds":"زیر حدود عمومی طبقه‌بندی شور و سدیمی"}[cls]
+            add(2 if sodic or ec>=4 else 4,"salt_class","طبقه‌بندی مرجع: "+msg+"؛ حساسیت محصول جداگانه بررسی می‌شود.",SODICITY_SOURCE)
+    crop_key=(crop or "").strip().lower()
+    if ec is not None and crop_key in CROP_ECE:
+        limit=CROP_ECE[crop_key]
+        metrics["crop_ece_threshold_ds_m"]=limit
+        add(2 if ec>limit else 4,"crop_salinity",f"شوری {ec:g} در برابر آستانه مرجع محصول {limit:g} dS/m؛ "+
+            ("خطر کاهش عملکرد وجود دارد." if ec>limit else "از آستانه مرجع عبور نکرده است.")+" این آستانه تضمین عملکرد نیست.",CROP_SALT_SOURCE)
+    if ca is not None and mg is not None:
+        metrics["extract_hardness_mg_L_as_CaCO3"]=50.043*(ca+mg)
+        add(4,"extract_hardness",f"سختی محاسباتی عصاره: {metrics['extract_hardness_mg_L_as_CaCO3']:.1f} mg/L معادل CaCO3؛ معیار سختی آب آشامیدنی یا آبیاری برای تشخیص خاک استفاده نمی‌شود.",HARDNESS_SOURCE)
+        co3,hco3=ext("CO3_extract"),ext("HCO3_extract")
+        if co3 is not None and hco3 is not None:
+            metrics["extract_RSC_meq_L"]=co3+hco3-ca-mg
+            add(4,"extract_rsc",f"تفاضل کربنات و بی‌کربنات از کلسیم و منیزیم عصاره: {metrics['extract_RSC_meq_L']:.2f} meq/L؛ آستانه‌های RSC آب آبیاری به خاک تعمیم داده نمی‌شوند.")
+    # Only calculate full charge balance when all nine ions were explicitly measured.
+    cats=[ext(k+"_extract") for k in ("Ca","Mg","Na","K")]
+    ans=[ext(k+"_extract") for k in ("Cl","CO3","HCO3","SO4","NO3")]
+    if all(v is not None for v in cats+ans) and sum(cats+ans)>0:
+        metrics["charge_balance_error_percent"]=100*(sum(cats)-sum(ans))/sum(cats+ans)
+        add(3,"charge_balance",f"اختلاف توازن بار یون‌های گزارش‌شده: {metrics['charge_balance_error_percent']:.2f}٪؛ کنترل کیفیت تحلیلی، نه تشخیص مسمومیت.")
+    return metrics
+
 LAB_LABELS = {"low":"کمبود", "high":"مازاد", "adequate":"مطلوب", "noncalcareous":"غیرآهکی",
               "saline":"شور", "alkaline":"قلیایی"}
 
@@ -113,7 +203,7 @@ def diagnose_manual(report):
     for key, row in data.items():
         if not isinstance(row, dict) or not {"value","unit","method"} <= set(row) or set(row) - {"value","unit","method","lab_status","instrument"}:
             raise ValueError("Measurement requires value, unit and method")
-        v = numeric(row["value"], key)
+        v = float(row["value"]) if key == "RSC" and type(row["value"]) in (int,float) and isfinite(row["value"]) else numeric(row["value"], key)
         unit, method = row["unit"], row["method"]
         if not isinstance(unit,str) or not isinstance(method,str) or not method.strip():
             raise ValueError("Explicit unit and method required")
@@ -136,7 +226,7 @@ def diagnose_manual(report):
             add(1 if v >= 16 else 2 if v >= 4 else 4,"salinity",
                 f"شوری عصاره اشباع {v:g} dS/m: {label}." +
                 (" خطر تنش اسمزی و اختلال جذب آب؛ ابتدا عدد را تأیید و کیفیت آب، زهکشی و سدیم/کلر را بررسی کنید. افزایش عمومی کود توصیه نمی‌شود." if v >= 8 else ""), NRCS_EC)
-            if v >= 4:
+            if v >= 4 and "SAR" not in rows and "ESP" not in rows and not {"Ca_extract","Mg_extract","Na_extract"} <= rows.keys():
                 add(2,"sodicity_unknown","شوری به‌تنهایی سدیمی بودن خاک را اثبات نمی‌کند؛ SAR یا ESP و ترکیب یون‌ها لازم است.", SALINITY_GUIDE)
         else:
             add(3,"ec_method","روش یا دمای سنجش EC برای طبقه‌بندی عصاره اشباع تأیید نشده است.")
@@ -276,8 +366,9 @@ def diagnose_manual(report):
     if ec and ec["method"] == "saturated_paste_extract_25c" and ec["value"] >= 8:
         next_steps.append("ابتدا عدد شوری را با آزمایشگاه و نمونه‌برداری دوباره از عمق مشخص منطقه ریشه تأیید کنید. پیش از برنامه آبشویی، آب، زهکشی و خطر سدیمی بودن را بررسی کنید.")
     next_steps.append("قبل از تعدیل عددی محلول، روش استخراج، عمق، محصول و مرحله رشد، کالیبراسیون محلی و آب آبیاری را مشخص کنید. mg/kg خاک از mg/L محلول کسر نمی‌شود.")
+    metrics = extract_diagnostics(rows, report.get("crop"), add)
     findings.sort(key=lambda row:row["priority"])
-    return {"findings":findings,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,
+    return {"findings":findings,"derived_metrics":metrics,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
