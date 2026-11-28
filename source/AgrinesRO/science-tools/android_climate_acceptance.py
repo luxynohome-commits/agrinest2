@@ -20,6 +20,9 @@ def dump():
 def normalize(text):
     return " ".join("".join(char for char in text if unicodedata.category(char) != "Cf").split())
 
+def bounds(node):
+    return tuple(map(int, re.findall(r"-?\d+", node.attrib["bounds"])))
+
 def find(label, seconds=60, scroll=False, contains=False, editable=False):
     end=time.monotonic()+seconds
     while time.monotonic()<end:
@@ -28,7 +31,11 @@ def find(label, seconds=60, scroll=False, contains=False, editable=False):
             values = tuple(normalize(node.get(field) or "") for field in ("text", "content-desc"))
             match = any(label in x for x in values) if contains else label in values
             if match and (not editable or node.get("class") == "android.widget.EditText"):
-                return node
+                # WebView exposes offscreen nodes with empty or inverted
+                # rectangles. ADB taps on those coordinates miss the input.
+                x1, y1, x2, y2 = bounds(node)
+                if x1 < x2 and y1 < y2:
+                    return node
         if scroll:
             size=adb("shell","wm","size")
             w,h=map(int,re.findall(r"(\d+)x(\d+)",size)[-1])
@@ -39,7 +46,7 @@ def find(label, seconds=60, scroll=False, contains=False, editable=False):
 
 def tap(label,scroll=False,editable=False):
     node=find(label,scroll=scroll,contains=editable,editable=editable)
-    x1,y1,x2,y2=map(int,re.findall(r"\d+",node.attrib["bounds"]))
+    x1,y1,x2,y2=bounds(node)
     adb("shell","input","tap",str((x1+x2)//2),str((y1+y2)//2))
 
 def main():
@@ -54,7 +61,7 @@ def main():
         if re.search(r"mInputShown=true|mIsInputViewShown=true", adb("shell", "dumpsys", "input_method")):
             adb("shell","input","keyevent","4")
     tap("تحلیل همین قرائت دستی",scroll=True)
-    find("VPD برگ: 1.23 kPa",scroll=True,contains=True)
+    find("VPD برگ: 1.23 kPa",contains=True)
     root=dump()
     Path("android-climate-ui.xml").write_text(ET.tostring(root,encoding="unicode"),encoding="utf-8")
     with open("android-climate.png","wb") as output:
