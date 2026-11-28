@@ -84,3 +84,44 @@ small { display: block; margin-top: .55rem; color: #3d574a; overflow-wrap: anywh
   main { padding: .7rem .65rem 2rem; }
   fieldset, .result { padding: .75rem; }
 }
+
+/* Navigation and surfaces shared by the browser, desktop, and mobile WebView. */
+header {
+  background: linear-gradient(120deg, #123d30, #235d4b);
+  box-shadow: 0 .45rem 1.5rem #123d3020;
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+}
+header h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); }
+.workspace-nav { margin-block-end: 1rem; }
+.workspace-nav a, .section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .35rem .8rem;
+  color: #154231;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: .6rem;
+}
+.workspace-nav a { background: #e3eee6; }
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-block-end: 1.25rem;
+  padding: .35rem;
+  background: #e6efe8;
+  border: 1px solid #c5d7ca;
+  border-radius: .85rem;
+}
+.section-nav a:hover, .workspace-nav a:hover { background: #d4e7da; }
+form > fieldset, .result {
+  border-color: #c5d7ca;
+  box-shadow: 0 .2rem .8rem #172b2409;
+}
+form > fieldset { scroll-margin-block-start: 1rem; }
+form > fieldset:target { border-color: #287255; }
+@media print {
+  .workspace-nav { display: none; }
+  .result { box-shadow: none; }
+}

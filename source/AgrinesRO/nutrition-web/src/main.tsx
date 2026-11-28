@@ -396,10 +396,17 @@ function App() {
 
   return <main>
     <header><span className="brand">AGRINESRO</span><h1>پرونده تغذیه</h1></header>
-    <nav aria-label="بخش‌های AgrinesRO"><a href="/soil">تفسیر مستقل آزمایش خاک</a></nav>
+    <nav className="workspace-nav" aria-label="بخش‌های AgrinesRO"><a href="/soil">تفسیر مستقل آزمایش خاک</a></nav>
     {catalogError && <p role="alert" className="error">{catalogError}</p>}
     {!catalog ? !catalogError && <p role="status">در حال دریافت فهرست کشت و کود</p> : <form onSubmit={submit} onChange={clearCalculation}>
-      <fieldset disabled={busy}><legend>کشت و حجم محلول</legend>
+      <nav className="section-nav" aria-label="بخش‌های فرم تغذیه">
+        <a href="#crop-input">کشت و حجم</a>
+        <a href="#water-input">آزمایش آب</a>
+        <a href="#formula-input">فرمول و کود</a>
+        <a href="#cost-input">هزینه</a>
+        <a href="#delivery-input">روش تحویل</a>
+      </nav>
+      <fieldset id="crop-input" disabled={busy}><legend>کشت و حجم محلول</legend>
         <div className="grid">
           <label>شناسه بچ<input name="batch" required /></label>
           <label>شناسه زون<input name="zone" required /></label>
@@ -422,7 +429,7 @@ function App() {
         </div>
         {system === "soil_fertigation" && <p className="hint">کودآبیاری خاکی با اهداف محلول انتخابی محاسبه می‌شود؛ تفسیر آزمایش خاک در بخش مستقل است.</p>}
       </fieldset>
-      <fieldset disabled={busy}><legend>آزمایش آب</legend>
+      <fieldset id="water-input" disabled={busy}><legend>آزمایش آب</legend>
         <label className="check"><input type="checkbox" checked={bothWaters}
           onChange={e => setBothWaters(e.target.checked)} /> اختلاط آب چاه و RO</label>
         {!bothWaters && <label>نوع آب<select value={singleWater} onChange={e=>setSingleWater(e.target.value)}><option value="well">چاه / منبع اصلی</option><option value="RO">آب RO</option></select></label>}
@@ -432,7 +439,7 @@ function App() {
         {waterPreview && <WaterReport evidence={waterPreview} />}
         <label className="check"><input type="checkbox" name="accept-water-missing" /> اگر عنصر گزارش نشده باشد، می‌پذیرم فقط برای محاسبه آزمایشی موتور صفر فرض شود؛ این به معنای اندازه‌گیری صفر نیست.</label>
       </fieldset>
-      <fieldset disabled={busy}><legend>فرمول و مواد کودی</legend>
+      <fieldset id="formula-input" disabled={busy}><legend>فرمول و مواد کودی</legend>
         <div className="grid">
           <label>فرمول مرجع<select name="formula-profile" value={formula} onChange={e => {resetFormula(); setFormula(e.target.value);}}>
             <option value="">ورود دستی هدف یا انتخاب مرجع</option>
@@ -471,13 +478,13 @@ function App() {
               <bdi>{row.formula} · {id}</bdi></label>)}</div>
         </details>
       </fieldset>
-      <fieldset disabled={busy}><legend>هزینه مستند (اختیاری)</legend>
+      <fieldset id="cost-input" disabled={busy}><legend>هزینه مستند (اختیاری)</legend>
         <div className="grid"><label>ارز (کد سه حرفی)<input name="price-currency" maxLength={3} /></label>
         <label>تاریخ قیمت<input name="price-date" type="date" /></label>
         {waterIds.map(id=><label key={id}>قیمت آب {id} / m³<input name={"water-price-"+id} type="number" min="0" step="any" /></label>)}
         {selected.map(id=><label key={id}>قیمت هر kg <bdi>{id}</bdi><input name={"price-"+id} type="number" min="0" step="any" /></label>)}</div>
       </fieldset>
-      <fieldset disabled={busy}><legend>روش تحویل</legend>
+      <fieldset id="delivery-input" disabled={busy}><legend>روش تحویل</legend>
         <label>مخازن<select id="delivery-mode" name="delivery-mode" aria-label="مخازن" value={tankMode} onChange={e => {setTankMode(Number(e.target.value)); setReview(undefined); }}>
           <option value={0}>محلول مستقیم</option>
           <option value={1}>یک مخزن مادر A</option>
