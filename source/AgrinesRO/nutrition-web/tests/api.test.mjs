@@ -51,8 +51,8 @@ test("N10 UI shows the four delivery choices and eight independent A-H inputs", 
   // Source-contract guard; browser selection still requires E2E verification.
   const source = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
   assert.match(source, /const tankNames = \["A", "B", "C", "D", "E", "F", "G", "H"\]/);
-  assert.match(source, /<option value=\{0\}>محلول مستقیم<\/option>/);
-  assert.match(source, /<option value=\{1\}>یک مخزن مادر A<\/option>/);
+  assert.match(source, /<option value=\{0\}>\{t\("محلول مستقیم"\)\}<\/option>/);
+  assert.match(source, /<option value=\{1\}>\{t\("یک مخزن مادر A"\)\}<\/option>/);
   assert.match(source, /\[2, 8\]\.map\(n => <option/);
   assert.match(source, /"دو مخزن A و B"/);
   assert.match(source, /"یک تا هشت مخزن مستقل A تا H"/);

@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import type {FormEvent} from "react";
+import {LanguageProvider, useLanguage} from "./language";
 import {createRoot} from "react-dom/client";
 import {request} from "./api";
 import type {Catalog, FormulaOption, Review, Targets, WaterEvidence} from "./api";
@@ -38,20 +39,21 @@ const tankNames = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const stageLabels: Record<string, string> = {hydrobuddy_reference: "HydroBuddy", nutrition_dossier: "نسخه محاسبه‌شده"};
 
 function WaterFields({id, title}: {id: string; title: string}) {
+  const {t} = useLanguage();
   const [rows, setRows] = useState([0]);
   const next = useRef(1);
   const [ecBasis, setEcBasis] = useState("unknown");
   return <fieldset>
     <legend>{title}</legend>
     <div className="grid">
-      <label>مرجع برگه آزمایش<input name={id + "-ref"} required /></label>
-      <label>شناسه گزارش<input name={id + "-report"} required /></label>
+      <label>{t("مرجع برگه آزمایش")}<input name={id + "-ref"} required /></label>
+      <label>{t("شناسه گزارش")}<input name={id + "-report"} required /></label>
       <label>pH (اگر گزارش شده)<input name={id + "-ph"} type="number" min="0" max="14" step="any" /></label>
       <label>دمای آب °C (اگر گزارش شده)<input name={id + "-temp"} type="number" min="0" max="60" step="any" /></label>
-      <label>EC آب<input name={id + "-ec"} type="number" min="0" step="any" /></label>
+      <label>{t("EC آب")}<input name={id + "-ec"} type="number" min="0" step="any" /></label>
       <label>واحد EC<select name={id + "-ec-unit"}><option>dS/m</option><option>mS/cm</option><option>µS/cm</option><option>mS/m</option></select></label>
-      <label>مبنای دمایی EC<select name={id + "-ec-basis"} value={ecBasis} onChange={e => setEcBasis(e.target.value)}>
-        <option value="unknown">در برگه مشخص نشده</option><option value="at_25c">گزارش‌شده در ۲۵ °C</option><option value="raw">خام در دمای اندازه‌گیری</option>
+      <label>{t("مبنای دمایی EC")}<select name={id + "-ec-basis"} value={ecBasis} onChange={e => setEcBasis(e.target.value)}>
+        <option value="unknown">{t("در برگه مشخص نشده")}</option><option value="at_25c">{t("گزارش‌شده در ۲۵ °C")}</option><option value="raw">{t("خام در دمای اندازه‌گیری")}</option>
       </select></label>
       {ecBasis === "raw" && <>
         <label>ضریب خطی جبران دستگاه (%/°C)<input name={id + "-ec-coeff"} type="number" min="0" step="any" /></label>
@@ -66,15 +68,15 @@ function WaterFields({id, title}: {id: string; title: string}) {
     </div>
     <p className="hint">برای گوگرد، شکل نوشته‌شده روی برگه را انتخاب کنید. مقدار SO₄ به S تبدیل می‌شود. مقدار جرمی SO₄-S یا S مستقیماً بر مبنای S خوانده می‌شود. برای یک نمونه فقط یکی را وارد کنید.</p>
     {rows.map(row => <div className="reading" key={row} data-reading={id}>
-      <label>گونه شیمیایی<select data-species defaultValue="" required>
-        <option value="" disabled>انتخاب</option>
+      <label>{t("گونه شیمیایی")}<select data-species defaultValue="" required>
+        <option value="" disabled>{t("انتخاب")}</option>
         {species.map(s => <option key={s} value={s}>{sulfurSpeciesLabels[s] ?? s}</option>)}
       </select></label>
-      <label>غلظت<input data-value type="number" min="0" step="any" required /></label>
-      <label>واحد<select data-unit><option>mg/L</option><option>ppm</option><option>µmol/L</option><option>mmol/L</option><option>meq/L</option><option>ug/L</option></select></label>
+      <label>{t("غلظت")}<input data-value type="number" min="0" step="any" required /></label>
+      <label>{t("واحد")}<select data-unit><option>mg/L</option><option>ppm</option><option>µmol/L</option><option>mmol/L</option><option>meq/L</option><option>ug/L</option></select></label>
       <label>روش آزمایش (در صورت درج در برگه)<input data-method /></label>
       <button type="button" className="secondary" disabled={rows.length === 1}
-        onClick={() => setRows(items => items.filter(i => i !== row))}>حذف</button>
+        onClick={() => setRows(items => items.filter(i => i !== row))}>{t("حذف")}</button>
     </div>)}
     <button type="button" className="secondary" disabled={rows.length >= 22}
       onClick={() => { const id = next.current++; setRows(items => [...items, id]); }}>افزودن اندازه‌گیری</button>
@@ -121,6 +123,7 @@ function readWater(form: HTMLFormElement, data: FormData, id: string) {
 }
 
 function WaterReport({evidence}: {evidence:WaterEvidence}) {
+  const {t} = useLanguage();
   return <details open><summary>گزارش ورودی آب به موتور</summary>
     {evidence.sources.map(source=><div key={source.id}><bdi>{source.id}: {(source.fraction*100).toFixed(2)}%</bdi>
       {source.conductivity && <p>EC گزارش‌شده <bdi>{source.conductivity.reported_ds_m}</bdi> dS/m
@@ -140,6 +143,7 @@ function WaterReport({evidence}: {evidence:WaterEvidence}) {
 }
 
 function Result({review}: {review: Review}) {
+  const {t} = useLanguage();
   const stages = review.result.stages;
   const data = stages.nutrition_dossier;
   function download() {
@@ -151,7 +155,7 @@ function Result({review}: {review: Review}) {
     setTimeout(() => URL.revokeObjectURL(url), 0);
   }
   return <section className="result" aria-live="polite">
-    <h2>دستور کودی HydroBuddy</h2>
+    <h2>{t("دستور کودی HydroBuddy")}</h2>
     <p className="notice">{["engineering_dossier_requires_review","native_result_requires_review"].includes(data?.status)
       ? "مقادیر زیر مستقیماً از HydroBuddy آمده‌اند؛ اعتبارسنجی میدانی و سازگاری محلول مادر تأیید نشده است."
       : "پرونده قابل صدور نیست. وضعیت مراحل را بررسی کنید."}</p>
@@ -187,7 +191,7 @@ function Result({review}: {review: Review}) {
         <h3>برنامه مخازن مستقل {Object.keys(data.stock_plan.tanks).length === 8 ? "A تا H" : "محلول مادر"}</h3>
         <p>آب حامل <bdi>{data.stock_plan.carrier_water_l}</bdi> لیتر · جرم کل کود <bdi>{data.stock_plan.total_salt_g}</bdi> گرم.
           موازنهٔ حجم و جرم صرفاً فیزیکی است و تأیید حلالیت مخلوط محسوب نمی‌شود.</p>
-        <table><thead><tr><th>مخزن</th><th>حجم نهایی محلول مادر L</th><th>تزریق L/m³</th><th>ظرفیت L / دما °C</th><th>کل نمک g/L</th><th>کود: جرم g و غلظت g/L</th></tr></thead>
+        <table><thead><tr><th>{t("مخزن")}</th><th>حجم نهایی محلول مادر L</th><th>تزریق L/m³</th><th>ظرفیت L / دما °C</th><th>کل نمک g/L</th><th>کود: جرم g و غلظت g/L</th></tr></thead>
           <tbody>{Object.entries(data.stock_plan.tanks).map(([id, tank]) =>
             <tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{tank.stock_used_l}</bdi></td><td><bdi>{tank.injection_l_per_m3_final}</bdi></td>
               <td><bdi>{tank.capacity_l} / {tank.temperature_c}</bdi></td>
@@ -213,13 +217,14 @@ function Result({review}: {review: Review}) {
         <div key={name}><dt>{label}</dt><dd><bdi>{stages[name].reason || stages[name].status}</bdi></dd></div>)}</dl>
       <ul>{data?.warnings?.map(warning => <li key={warning}><bdi>{warning}</bdi></li>)}</ul>
     </details>
-    <button type="button" onClick={download}>دریافت پرونده JSON</button>
-    <button type="button" className="secondary" onClick={() => window.print()}>چاپ / ذخیره PDF</button>
+    <button type="button" onClick={download}>{t("دریافت پرونده JSON")}</button>
+    <button type="button" className="secondary" onClick={() => window.print()}>{t("چاپ / ذخیره PDF")}</button>
     <small>شناسه پیگیری <bdi>{review.trace_id}</bdi></small>
   </section>;
 }
 
 function App() {
+  const {language, setLanguage, t} = useLanguage();
   const [catalog, setCatalog] = useState<Catalog>();
   const [fertilizers, setFertilizers] = useState<Record<string, {formula: string}>>({});
   const [crop, setCrop] = useState("bell_pepper");
@@ -395,61 +400,65 @@ function App() {
   }
 
   return <main>
-    <header><span className="brand">AGRINESRO</span><h1>پرونده تغذیه</h1></header>
-    <nav className="workspace-nav" aria-label="بخش‌های AgrinesRO"><a href="/soil">تفسیر مستقل آزمایش خاک</a></nav>
+    <header><div className="language-control">
+      <label>{language === "fa" ? "زبان" : "Language"}<select value={language}
+        onChange={event => setLanguage(event.target.value === "en" ? "en" : "fa")}>
+        <option value="fa" lang="fa">فارسی</option><option value="en" lang="en">English</option>
+      </select></label></div><span className="brand">AGRINESRO</span><h1>{t("پرونده تغذیه")}</h1></header>
+    <nav className="workspace-nav" aria-label={t("بخش‌های AgrinesRO")}><a href="/soil">{t("تفسیر مستقل آزمایش خاک")}</a></nav>
     {catalogError && <p role="alert" className="error">{catalogError}</p>}
-    {!catalog ? !catalogError && <p role="status">در حال دریافت فهرست کشت و کود</p> : <form onSubmit={submit} onChange={clearCalculation}>
-      <nav className="section-nav" aria-label="بخش‌های فرم تغذیه">
-        <a href="#crop-input">کشت و حجم</a>
-        <a href="#water-input">آزمایش آب</a>
-        <a href="#formula-input">فرمول و کود</a>
-        <a href="#cost-input">هزینه</a>
-        <a href="#delivery-input">روش تحویل</a>
+    {!catalog ? !catalogError && <p role="status">{t("در حال دریافت فهرست کشت و کود")}</p> : <form onSubmit={submit} onChange={clearCalculation}>
+      <nav className="section-nav" aria-label={t("بخش‌های فرم تغذیه")}>
+        <a href="#crop-input">{t("کشت و حجم")}</a>
+        <a href="#water-input">{t("آزمایش آب")}</a>
+        <a href="#formula-input">{t("فرمول و کود")}</a>
+        <a href="#cost-input">{t("هزینه")}</a>
+        <a href="#delivery-input">{t("روش تحویل")}</a>
       </nav>
-      <fieldset id="crop-input" disabled={busy}><legend>کشت و حجم محلول</legend>
+      <fieldset id="crop-input" disabled={busy}><legend>{t("کشت و حجم محلول")}</legend>
         <div className="grid">
-          <label>شناسه بچ<input name="batch" required /></label>
-          <label>شناسه زون<input name="zone" required /></label>
-          <label>حجم نهایی لیتر<input name="volume" type="number" min="0.01" step="any" required /></label>
-          <label>سطح کشت m²<input name="area-m2" type="number" min="0.01" step="any" /></label>
-          <label>محیط تولید<select name="production-environment" defaultValue=""><option value="">مشخص نشده</option><option value="greenhouse">گلخانه</option><option value="open_field">فضای باز</option><option value="orchard">باغ</option></select></label>
-          <label>رقم<input name="cultivar" /></label>
-          <label>محصول<select name="crop" value={crop} onChange={e => {setCrop(e.target.value); setStage(""); resetFormula();}}>
+          <label>{t("شناسه بچ")}<input name="batch" required /></label>
+          <label>{t("شناسه زون")}<input name="zone" required /></label>
+          <label>{t("حجم نهایی لیتر")}<input name="volume" type="number" min="0.01" step="any" required /></label>
+          <label>{t("سطح کشت m²")}<input name="area-m2" type="number" min="0.01" step="any" /></label>
+          <label>{t("محیط تولید")}<select name="production-environment" defaultValue=""><option value="">{t("مشخص نشده")}</option><option value="greenhouse">{t("گلخانه")}</option><option value="open_field">{t("فضای باز")}</option><option value="orchard">{t("باغ")}</option></select></label>
+          <label>{t("رقم")}<input name="cultivar" /></label>
+          <label>{t("محصول")}<select name="crop" value={crop} onChange={e => {setCrop(e.target.value); setStage(""); resetFormula();}}>
             {Object.entries(catalog.crops).map(([id, crop]) => <option value={id} key={id}>{crop.name_fa}</option>)}
           </select></label>
-          <label>روش کشت<select name="system" value={system} onChange={e => {
+          <label>{t("روش کشت")}<select name="system" value={system} onChange={e => {
             setSystem(e.target.value); setSubstrate(catalog.systems[e.target.value]?.[0] ?? ""); resetFormula();
           }}>{Object.entries(systems).map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
-          <label>بستر<select name="substrate" value={substrate} onChange={e => {setSubstrate(e.target.value); resetFormula();}} required>
+          <label>{t("بستر")}<select name="substrate" value={substrate} onChange={e => {setSubstrate(e.target.value); resetFormula();}} required>
             {catalog.systems[system]?.map(item => <option key={item} value={item}>{substrateLabels[item] || item}</option>)}</select></label>
-          <label>مرحله رشد<select name="growth-stage" value={stage} onChange={e => {setStage(e.target.value); resetFormula();}} required>
-            <option value="">انتخاب مرحله</option>
+          <label>{t("مرحله رشد")}<select name="growth-stage" value={stage} onChange={e => {setStage(e.target.value); resetFormula();}} required>
+            <option value="">{t("انتخاب مرحله")}</option>
             {catalog.crops[crop]?.stages.map(item => <option key={item} value={item}>{formulaStageLabels[item] || item}</option>)}
           </select></label>
         </div>
         {system === "soil_fertigation" && <p className="hint">کودآبیاری خاکی با اهداف محلول انتخابی محاسبه می‌شود؛ تفسیر آزمایش خاک در بخش مستقل است.</p>}
       </fieldset>
-      <fieldset id="water-input" disabled={busy}><legend>آزمایش آب</legend>
+      <fieldset id="water-input" disabled={busy}><legend>{t("آزمایش آب")}</legend>
         <label className="check"><input type="checkbox" checked={bothWaters}
-          onChange={e => setBothWaters(e.target.checked)} /> اختلاط آب چاه و RO</label>
-        {!bothWaters && <label>نوع آب<select value={singleWater} onChange={e=>setSingleWater(e.target.value)}><option value="well">چاه / منبع اصلی</option><option value="RO">آب RO</option></select></label>}
-        {bothWaters && <><label>سهم آب چاه درصد<input name="well-percent" type="number" min="0" max="100" step="any" required /></label><p className="hint">سهم RO برابر با باقی‌مانده است. بهینه‌سازی خودکار نسبت به موتور متصل نیست.</p></>}
-        {waterIds.map(id=><WaterFields key={id} id={id} title={id==="RO"?"آب RO":"آب چاه / منبع اصلی"} />)}
-        <button type="button" disabled={previewBusy || busy} className="secondary" onClick={e=>{const form=e.currentTarget.form;if(form) void previewWater(form);}}>بررسی و نمایش آب ورودی HydroBuddy</button>
+          onChange={e => setBothWaters(e.target.checked)} /> {t("اختلاط آب چاه و RO")}</label>
+        {!bothWaters && <label>{t("نوع آب")}<select value={singleWater} onChange={e=>setSingleWater(e.target.value)}><option value="well">{t("چاه / منبع اصلی")}</option><option value="RO">{t("آب RO")}</option></select></label>}
+        {bothWaters && <><label>{t("سهم آب چاه درصد")}<input name="well-percent" type="number" min="0" max="100" step="any" required /></label><p className="hint">سهم RO برابر با باقی‌مانده است. بهینه‌سازی خودکار نسبت به موتور متصل نیست.</p></>}
+        {waterIds.map(id=><WaterFields key={id} id={id} title={id==="RO"?t("آب RO"):t("آب چاه / منبع اصلی")} />)}
+        <button type="button" disabled={previewBusy || busy} className="secondary" onClick={e=>{const form=e.currentTarget.form;if(form) void previewWater(form);}}>{t("بررسی و نمایش آب ورودی HydroBuddy")}</button>
         {waterPreview && <WaterReport evidence={waterPreview} />}
-        <label className="check"><input type="checkbox" name="accept-water-missing" /> اگر عنصر گزارش نشده باشد، می‌پذیرم فقط برای محاسبه آزمایشی موتور صفر فرض شود؛ این به معنای اندازه‌گیری صفر نیست.</label>
+        <label className="check"><input type="checkbox" name="accept-water-missing" /> {t("اگر عنصر گزارش نشده باشد، می‌پذیرم فقط برای محاسبه آزمایشی موتور صفر فرض شود؛ این به معنای اندازه‌گیری صفر نیست.")}</label>
       </fieldset>
-      <fieldset id="formula-input" disabled={busy}><legend>فرمول و مواد کودی</legend>
+      <fieldset id="formula-input" disabled={busy}><legend>{t("فرمول و مواد کودی")}</legend>
         <div className="grid">
-          <label>فرمول مرجع<select name="formula-profile" value={formula} onChange={e => {resetFormula(); setFormula(e.target.value);}}>
-            <option value="">ورود دستی هدف یا انتخاب مرجع</option>
+          <label>{t("فرمول مرجع")}<select name="formula-profile" value={formula} onChange={e => {resetFormula(); setFormula(e.target.value);}}>
+            <option value="">{t("ورود دستی هدف یا انتخاب مرجع")}</option>
             {options.map(item => <option key={item.id} value={item.id}>{item.title} — {item.source} — {formulaContext(item, catalog)}</option>)}</select></label>
-          <button type="button" className="secondary" disabled={!formula || !stage} onClick={loadFormula}>بارگذاری اهداف مرجع</button>
+          <button type="button" className="secondary" disabled={!formula || !stage} onClick={loadFormula}>{t("بارگذاری اهداف مرجع")}</button>
         </div>
         {contextError && <p className="error">{contextError}</p>}
         {options.filter(item=>item.id===formula).map(item => <div key={item.id} className="notice">
-          <p><strong>منبع علمی:</strong> {item.source}</p>
-          <p><strong>کاربرد فرمول:</strong> {formulaContext(item, catalog)}</p>
+          <p><strong>{t("منبع علمی:")}</strong> {item.source}</p>
+          <p><strong>{t("کاربرد فرمول:")}</strong> {formulaContext(item, catalog)}</p>
           {item.source_record_id && <p>شناسه رکورد مرجع: <bdi>{item.source_record_id}</bdi></p>}
           <p>
           {options.find(item => item.id === formula)?.source_pdf_page && <>
@@ -457,7 +466,7 @@ function App() {
           {options.find(item => item.id === formula)?.applicability && <>
             {" · "}دامنه کاربرد: {options.find(item => item.id === formula)?.applicability}</>}
           {" · "}نیازمند تأیید انطباق مرحله رشد، آزمایش آب و بستر</p></div>)}
-        <label>{formulaModified ? "مرجع اصلاح کارشناس" : "منبع اهداف"}<input name="source-reference" value={reference} onChange={e => {setReference(e.target.value); if (loadedFormula) setFormulaModified(true);}} minLength={6} required /></label>
+        <label>{formulaModified ? t("مرجع اصلاح کارشناس") : t("منبع اهداف")}<input name="source-reference" value={reference} onChange={e => {setReference(e.target.value); if (loadedFormula) setFormulaModified(true);}} minLength={6} required /></label>
         {loadedFormula && formulaModified && <p className="hint">هدف مرجع تغییر کرده است؛ مرجع اصلاح را جداگانه وارد کنید. نسخه مرجع در پرونده حفظ می‌شود.</p>}
         <div className="grid targets">{targetNames.map(id =>
           <label key={id}><bdi>{id} mg/L</bdi><input name={"target-" + id} type="number" min="0" step="any"
@@ -470,46 +479,46 @@ function App() {
                 return updated;
               });
             }} /></label>)}</div>
-        <label className="check"><input type="checkbox" name="accept-target-missing" /> می‌پذیرم اهداف خالی در رابط بومی HydroBuddy صفر ارسال شوند؛ نسخه نیازمند بررسی است.</label>
-        <details open><summary>انتخاب نمک‌های مرجع</summary>
+        <label className="check"><input type="checkbox" name="accept-target-missing" /> {t("می‌پذیرم اهداف خالی در رابط بومی HydroBuddy صفر ارسال شوند؛ نسخه نیازمند بررسی است.")}</label>
+        <details open><summary>{t("انتخاب نمک‌های مرجع")}</summary>
           <div className="grid salts">{Object.entries(fertilizers).map(([id, row]) =>
             <label key={id} className="check"><input type="checkbox" name="fertilizer" value={id} checked={selected.includes(id)}
               onChange={e => setSelected(old => e.target.checked ? [...old, id] : old.filter(x => x !== id))} />
               <bdi>{row.formula} · {id}</bdi></label>)}</div>
         </details>
       </fieldset>
-      <fieldset id="cost-input" disabled={busy}><legend>هزینه مستند (اختیاری)</legend>
-        <div className="grid"><label>ارز (کد سه حرفی)<input name="price-currency" maxLength={3} /></label>
-        <label>تاریخ قیمت<input name="price-date" type="date" /></label>
+      <fieldset id="cost-input" disabled={busy}><legend>{t("هزینه مستند (اختیاری)")}</legend>
+        <div className="grid"><label>{t("ارز (کد سه حرفی)")}<input name="price-currency" maxLength={3} /></label>
+        <label>{t("تاریخ قیمت")}<input name="price-date" type="date" /></label>
         {waterIds.map(id=><label key={id}>قیمت آب {id} / m³<input name={"water-price-"+id} type="number" min="0" step="any" /></label>)}
         {selected.map(id=><label key={id}>قیمت هر kg <bdi>{id}</bdi><input name={"price-"+id} type="number" min="0" step="any" /></label>)}</div>
       </fieldset>
-      <fieldset id="delivery-input" disabled={busy}><legend>روش تحویل</legend>
-        <label>مخازن<select id="delivery-mode" name="delivery-mode" aria-label="مخازن" value={tankMode} onChange={e => {setTankMode(Number(e.target.value)); setReview(undefined); }}>
-          <option value={0}>محلول مستقیم</option>
-          <option value={1}>یک مخزن مادر A</option>
-          {[2, 8].map(n => <option key={n} value={n}>{n === 2 ? "دو مخزن A و B" : "یک تا هشت مخزن مستقل A تا H"}</option>)}</select></label>
+      <fieldset id="delivery-input" disabled={busy}><legend>{t("روش تحویل")}</legend>
+        <label>{t("مخازن")}<select id="delivery-mode" name="delivery-mode" aria-label={t("مخازن")} value={tankMode} onChange={e => {setTankMode(Number(e.target.value)); setReview(undefined); }}>
+          <option value={0}>{t("محلول مستقیم")}</option>
+          <option value={1}>{t("یک مخزن مادر A")}</option>
+          {[2, 8].map(n => <option key={n} value={n}>{n === 2 ? t("دو مخزن A و B") : t("یک تا هشت مخزن مستقل A تا H")}</option>)}</select></label>
         {tankMode === 8 && <div className="grid">{tankNames.map(id => <label className="check" key={id}><input type="checkbox" checked={advancedChannels.includes(id)} disabled={advancedChannels.length===1 && advancedChannels.includes(id)} onChange={e => {setAdvancedChannels(old => e.target.checked ? [...old,id] : old.filter(t=>t!==id)); setReview(undefined); }}/>مخزن {id}</label>)}</div>}
         {tankIds.map(id => <fieldset key={id}><legend>مخزن {id}</legend>
-          <div className="grid"><label>ضریب رقیق‌سازی<input name={"factor" + id} type="number" min="1.01" step="any" required /></label>
-            <label>ظرفیت لیتر<input name={"capacity" + id} type="number" min="0.01" step="any" required /></label>
-            <label>دمای آب مخزن °C (برای ثبت در پرونده)<input name={"stock-temp" + id} type="number" min="0" max="60" step="any" required /></label>
-            <label>مرجع آب مخزن<input name={"stock-water" + id} minLength={8} required /></label></div>
+          <div className="grid"><label>{t("ضریب رقیق‌سازی")}<input name={"factor" + id} type="number" min="1.01" step="any" required /></label>
+            <label>{t("ظرفیت لیتر")}<input name={"capacity" + id} type="number" min="0.01" step="any" required /></label>
+            <label>{t("دمای آب مخزن °C (برای ثبت در پرونده)")}<input name={"stock-temp" + id} type="number" min="0" max="60" step="any" required /></label>
+            <label>{t("مرجع آب مخزن")}<input name={"stock-water" + id} minLength={8} required /></label></div>
         </fieldset>)}
-        {tankCount > 0 && <label>روش تخصیص کود<select value={stockAssignmentMode} onChange={e => setStockAssignmentMode(e.target.value)}><option value="manual">دستی</option><option value="optimize">خودکار با جداسازی کلسیم از فسفات و سولفات</option></select></label>}
-        {tankCount > 0 && <label className="check"><input type="checkbox" name="stock-same-water" required/>آب مخازن و آب حامل دارای مبنای آزمایش‌شده یکسان هستند.</label>}
+        {tankCount > 0 && <label>{t("روش تخصیص کود")}<select value={stockAssignmentMode} onChange={e => setStockAssignmentMode(e.target.value)}><option value="manual">{t("دستی")}</option><option value="optimize">{t("خودکار با جداسازی کلسیم از فسفات و سولفات")}</option></select></label>}
+        {tankCount > 0 && <label className="check"><input type="checkbox" name="stock-same-water" required/>{t("آب مخازن و آب حامل دارای مبنای آزمایش‌شده یکسان هستند.")}</label>}
         {tankCount > 0 && stockAssignmentMode === "manual" && <div className="grid">{selected.map(id => <label key={id}><bdi>{id}</bdi>
-          <select key={tankIds.join("")+id} name={"assignment-" + id} defaultValue="" required><option value="" disabled>انتخاب مخزن</option>
+          <select key={tankIds.join("")+id} name={"assignment-" + id} defaultValue="" required><option value="" disabled>{t("انتخاب مخزن")}</option>
             {tankIds.map(tank => <option key={tank}>{tank}</option>)}</select>
         </label>)}</div>}
       </fieldset>
-      <div className="actions"><button disabled={busy || previewBusy}>محاسبه نسخه HydroBuddy</button>
-        {busy && active.current && <button type="button" className="secondary" onClick={() => active.current?.abort()}>لغو</button>}
-        {busy && <span role="status">در حال دریافت نتیجه</span>}</div>
+      <div className="actions"><button disabled={busy || previewBusy}>{t("محاسبه نسخه HydroBuddy")}</button>
+        {busy && active.current && <button type="button" className="secondary" onClick={() => active.current?.abort()}>{t("لغو")}</button>}
+        {busy && <span role="status">{t("در حال دریافت نتیجه")}</span>}</div>
     </form>}
     {error && <p role="alert" className="error">{error}</p>}
     {review && <Result review={review} />}
   </main>;
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<LanguageProvider><App /></LanguageProvider>);

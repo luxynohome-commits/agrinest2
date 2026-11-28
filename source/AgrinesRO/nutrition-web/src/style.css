@@ -125,3 +125,6 @@ form > fieldset:target { border-color: #287255; }
   .workspace-nav { display: none; }
   .result { box-shadow: none; }
 }
+
+.language-control { float: inline-end; margin-inline-start: 1rem; }
+.language-control select { width: auto; color: #172b24; }
