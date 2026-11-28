@@ -59,6 +59,11 @@ const _english = <String, String>{
   'ارتباط امن با سرویس اقلیم برقرار نشد یا زمان پاسخ پایان یافت.': 'Secure climate service connection failed or timed out.',
   'ناحیه گلخانه را وارد کنید.': 'Enter the greenhouse zone.',
   'پایان بازه باید پس از شروع باشد.': 'The range end must be after its start.',
+  'دسترسی به سرویس مجاز نیست.': 'Access to the service is not authorized.',
+  'مسیر API اقلیم در این سرور موجود نیست.': 'The climate API is not available on this server.',
+  'قرائت دیگری در این زمان ثبت شده؛ بازنویسی مجاز نیست.': 'A different reading already exists at this time; overwriting is not permitted.',
+  'داده‌ها یا بازه زمانی معتبر نیستند.': 'The data or time range is invalid.',
+  'سرویس یا پایگاه داده اقلیم آماده نیست.': 'The climate service or database is unavailable.',
 };
 
-String uiText(String language, String label) => language == 'en' ? (_english[label] ?? label) : label;
+String uiText(String language, String label) => language == 'en' ? (_english[label] ?? (label.startsWith('خطای سرویس اقلیم (HTTP ') ? label.replaceFirst('خطای سرویس اقلیم', 'Climate service error') : label)) : label;
