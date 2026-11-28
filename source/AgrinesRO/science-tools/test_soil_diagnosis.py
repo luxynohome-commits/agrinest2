@@ -30,6 +30,16 @@ class SoilDiagnosisTests(unittest.TestCase):
         self.assertTrue({"carbonate_label_conflict","nutrient_P","unverified_K","unverified_Fe",
                          "unverified_Mn","unverified_Cu","unverified_Zn","depth_missing",
                          "missing_crop","missing_stage","texture_sum_ok","sodicity_unknown"} <= codes)
+        review = {row["element"]: row for row in result["nutrient_review"]}
+        self.assertEqual(set(review), {"P", "K", "N", "Ca"})
+        self.assertIn("53.28", review["P"]["evidence_fa"])
+        self.assertIn("فسفر تقویتی", review["P"]["action_fa"])
+        self.assertIn("860", review["K"]["evidence_fa"])
+        self.assertIn("ماده استخراج‌کننده", review["K"]["evidence_fa"])
+        self.assertIn("گزارش نشده‌اند", review["N"]["evidence_fa"])
+        self.assertIn("کلسیم قابل استخراج ثبت نشده", review["Ca"]["evidence_fa"])
+        self.assertTrue(all(row["solution_adjustment_mg_l"] is None for row in review.values()))
+        self.assertIn("شوری", result["next_steps_fa"][0])
         self.assertIsNone(result["numeric_fertilizer_recommendation"])
         self.assertTrue(result["manual_transfer_only"])
         self.assertFalse(result["hydrobuddy_modified"])

@@ -2,6 +2,7 @@ name: AgrinesRO Windows installer
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/agrinesro-windows-installer.yml'
 permissions:
@@ -55,7 +56,7 @@ jobs:
           $base = Join-Path $stage 'source/AgrinesRO'
           $dist = Join-Path $env:RUNNER_TEMP 'agrinesro-dist'
           Push-Location "$src/science-tools"
-          python -m PyInstaller --noconfirm --clean --onedir --contents-directory . --name AgrinesRO --distpath "$dist" --collect-submodules uvicorn --collect-submodules climate_core --hidden-import dashboard --hidden-import farm_brain --hidden-import climate_forecast_bridge --hidden-import chronos_runner --hidden-import greenlight_runner --hidden-import greenlightplus_runner nutrition_desktop.py
+          python -m PyInstaller --noconfirm --clean --onedir --contents-directory . --name AgrinesRO --distpath "$dist" --collect-submodules uvicorn --collect-submodules climate_core --hidden-import dashboard --hidden-import climate_forecast_bridge --hidden-import chronos_runner --hidden-import greenlight_runner --hidden-import greenlightplus_runner nutrition_desktop.py
           if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
           Pop-Location
           New-Item -ItemType Directory -Force $base | Out-Null
@@ -98,13 +99,34 @@ jobs:
               Start-Sleep -Seconds 1
             }
             if (!$url) { throw 'Installed app did not start' }
-            foreach ($path in @('', 'nutrition/', 'climate', 'soil', 'v1/catalog/fertilizers','v1/catalog/formulas')) {
+            foreach ($path in @('', 'nutrition/', 'soil', 'v1/catalog/fertilizers','v1/catalog/formulas')) {
               $r = Invoke-WebRequest -Uri "$url$path" -UseBasicParsing
               if ($r.StatusCode -ne 200) { throw "Failed route $path" }
             }
+            $ready = Invoke-RestMethod -Uri "${url}v1/readiness?module=nutrition_review"
+            if ($ready.backends.hydrobuddy -ne 'executed') { throw 'Installed HydroBuddy worker failed' }
             $payload = '{"measurements":{"EC":{"value":33,"unit":"dS/m","method":"saturated_paste_extract_25c"}}}'
             $r = Invoke-RestMethod -Uri "${url}v1/soil/interpret" -Method Post -ContentType 'application/json' -Body $payload
             if ($r.findings[0].code -ne 'salinity' -or $r.findings[0].priority -ne 1) { throw 'Soil API returned unexpected result' }
+          } finally {
+            Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
+          }
+          $p = Start-Process $exe -ArgumentList '--climate','--no-browser' -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          try {
+            $url = $null
+            for ($i = 0; $i -lt 60; $i++) {
+              if ($p.HasExited) { Get-Content $stderr; throw 'Installed climate service exited' }
+              $url = Get-Content $stdout -ErrorAction SilentlyContinue | Where-Object { $_ -match '^http://127\.0\.0\.1:\d+/climate$' } | Select-Object -First 1
+              if ($url) { break }
+              Start-Sleep -Seconds 1
+            }
+            if (!$url) { throw 'Installed climate service did not start' }
+            $origin = $url -replace '/climate$', ''
+            $health = Invoke-RestMethod -Uri "$origin/v1/health"
+            if ($health.service -ne 'climate') { throw 'Expected independent climate service' }
+            $reading = '{"timestamp":"2026-11-28T12:00:00+03:30","zone_id":"installer-test","air_temp_c":25,"rh_percent":50,"leaf_temp_c":23}'
+            $climate = Invoke-RestMethod -Uri "$origin/api/v1/climate/manual-reading" -Method Post -ContentType 'application/json' -Body $reading
+            if ([Math]::Abs($climate.physics.leaf_vpd_kpa - 1.22555) -gt 0.001) { throw 'Unexpected installed climate result' }
           } finally {
             Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
           }

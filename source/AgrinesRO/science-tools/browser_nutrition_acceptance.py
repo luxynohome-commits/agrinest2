@@ -61,7 +61,7 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         from playwright.sync_api import expect
         modes = page.get_by_role("combobox", name="مخازن", exact=True)
         expect(modes).to_have_count(1)
-        for mode in ("0", "2", "8"):
+        for mode in ("0", "1", "2", "8"):
             modes.select_option(mode)
             expect(modes).to_have_value(mode)
             expect(page.locator('input[name^="factor"]')).to_have_count(int(mode))
@@ -73,6 +73,32 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         expect(page.locator('input[name^="factor"]')).to_have_count(8)
         modes.select_option("0")
         page.locator('[name="growth-stage"]').select_option("vegetative")
+        system = page.locator('select[name="system"]')
+        substrate = page.locator('select[name="substrate"]')
+        crop = page.locator('select[name="crop"]')
+        stage = page.locator('select[name="growth-stage"]')
+        formula = page.locator('select[name="formula-profile"]')
+        for crop_id, system_id, substrate_id, stage_id, profile in (
+            ("bell_pepper", "soil_fertigation", "soil", "vegetative", "GREENHOUSE-V5-2026-PEPPER-SOIL"),
+            ("bell_pepper", "soilless_organic", "cocopeat", "fruit_fill", "YEO-2023-PAPRIKA-COIR-GROUPS-3-6"),
+            ("tomato", "soilless_inert", "perlite", "vegetative", "GREENHOUSE-V5-2026-TOMATO-INERT"),
+            ("lettuce", "hydroponic_open", "DWC", "vegetative", "GREENHOUSE-V5-2026-LETTUCE-AQUA"),
+        ):
+            crop.select_option(crop_id)
+            system.select_option(system_id)
+            substrate.select_option(substrate_id)
+            stage.select_option(stage_id)
+            formula.select_option(profile)
+            with page.expect_response(lambda r: r.url.endswith("/research-profile/draft")) as draft:
+                page.get_by_role("button", name="بارگذاری اهداف مرجع").click()
+            assert draft.value.status == 200, draft.value.text()
+            expect(page.locator('[name="source-reference"]')).to_have_value(draft.value.json()["targets_reference"])
+            assert draft.value.json()["targets"]
+        crop.select_option("bell_pepper")
+        system.select_option("soilless_inert")
+        substrate.select_option("perlite")
+        stage.select_option("vegetative")
+        expect(formula).to_have_value("")
         for name, value in {
             "batch": "acceptance-1", "zone": "test-zone", "volume": "1000",
             "well-ref": "engineering fixture", "well-report": "test-01",
@@ -104,6 +130,27 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
         assert json.loads(saved.value.path().read_text(encoding="utf-8")) == result
         print("Farmer form to native Pascal to downloaded dossier:", result["binary_sha256"],
               dossier["fertilizer_masses_kg"], dossier["modeled_elements_mg_l"]["K"], flush=True)
+        page.set_viewport_size({"width": 390, "height": 844})
+        for mode, channels in (("1", "A"), ("2", "AB"), ("8", "ABCDEFGH")):
+            modes.select_option(mode)
+            for tank in channels:
+                for name, value in (("factor", "100"), ("capacity", "15"),
+                                    ("stock-temp", "20"), ("stock-water", "engineering fixture")):
+                    page.locator(f'input[name="{name}{tank}"]').fill(value)
+            page.locator('input[name="stock-same-water"]').check()
+            page.locator('select[name="assignment-Potassium Nitrate"]').select_option("A")
+            with page.expect_response(lambda r: r.url.endswith("/v1/nutrition/review")) as stock:
+                page.get_by_role("button", name="محاسبه نسخه HydroBuddy").click()
+            assert stock.value.status == 200, stock.value.text()
+            stock_dossier = stock.value.json()["result"]["stages"]["nutrition_dossier"]
+            assert stock_dossier["fertilizer_masses_kg"] == dossier["fertilizer_masses_kg"]
+            plan = stock_dossier["stock_plan"]
+            assert set(plan["tanks"]) == set(channels)
+            assert math.isclose(plan["carrier_water_l"], 1000 - 10 * len(channels))
+            expect(page.locator(".result")).to_contain_text("Potassium Nitrate")
+            print("Narrow browser native stock plan:", channels, plan["carrier_water_l"],
+                  plan["tanks"]["A"]["injection_l_per_m3_final"], flush=True)
+        page.set_viewport_size({"width": 1280, "height": 900})
         page.screenshot(path=str(ROOT / "nutrition-browser.png"), full_page=True)
         def over_http(payload):
             result = page.evaluate("""async payload => {

@@ -44,11 +44,13 @@ class YaraPepperDelivery(unittest.TestCase):
                    "targets": draft["targets"], "targets_reference": draft["targets_reference"],
                    "fertilizers": [{"id": name} for name in ids],
                    "water_mix": {"mode":"fixed", "sources":[{"id":"test","fraction":1}]}},
+                   "formula_selection": {"profile_id": key, "revision_sha256": draft["revision_sha256"],
+                                         "user_confirmed_context": True},
                    "lab_sources":{"test":{"human_confirmed":True,
                    "lab_reference":"engineering fixture, not a farm analysis",
                    "observations":[{"analyte":k,"unit":"mg/L","value":v} for k,v in water.items()]}}}
         baseline = None
-        for mode, layout in (("direct", ""), ("AB", "ABBBAAABA"), ("ABCDEFGH", "ABCDEFGHH")):
+        for mode, layout in (("direct", ""), ("A", "A" * len(ids)), ("AB", "ABBBAAABA"), ("ABCDEFGH", "ABCDEFGHH")):
             payload = dict(request)
             if layout:
                 payload["stock"] = {"same_water_basis": True, "assignment_mode":"manual",
@@ -59,7 +61,9 @@ class YaraPepperDelivery(unittest.TestCase):
                     "stock_water_reference":dict.fromkeys(mode,"same engineering fixture")}
             result = client.post("/v1/nutrition/review", json=payload)
             self.assertEqual(result.status_code, 200, result.text)
-            d = result.json()["result"]["stages"]["nutrition_dossier"]
+            output = result.json()
+            self.assertEqual(output["target_provenance"]["profile_id"], key)
+            d = output["result"]["stages"]["nutrition_dossier"]
             self.assertEqual(d["final_solution_l"], 1000)
             masses = d["fertilizer_masses_kg"]
             self.assertGreater(sum(masses.values()), 0)

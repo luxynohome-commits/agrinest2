@@ -33,12 +33,12 @@ class PepperWaterAcceptance(unittest.TestCase):
                    "formulation":{**context,"growth_stage":"vegetative","targets_reference":loaded["targets_reference"],"volume_l":1000,"targets":targets,"fertilizers":[{"id":s} for s in salts],"water_mix":{"sources":[{"id":"sample","fraction":1}]}},
                    "lab_sources":{"sample":{"human_confirmed":True,"lab_reference":"21666; pH 6.00, EC 0.48 dS/m; NH3-N trace, Mn <0.01 mg/L; Mo unreported","observations":[{"analyte":k,"value":v,"unit":"mg/L"} for k,v in water.items()]}}}
         direct = None
-        for channels in ("","AB","ABC","ABCDEFGH"):
+        for channels in ("","A","AB","ABC","ABCDEFGH"):
             if channels:
                 request["stock"]={"same_water_basis":True,"assignment_mode":"manual",
                     "dilution_factor_by_tank":dict.fromkeys(channels,100),"capacity_l_by_tank":dict.fromkeys(channels,15),
                     "temperature_c_by_tank":dict.fromkeys(channels,20),"stock_water_reference":dict.fromkeys(channels,"sample 21666"),
-                    "assignment":{s:(channels[i%len(channels)] if len(channels)==8 else ("C" if len(channels)==3 and i==6 else "B" if i in (3,4,6) else "A")) for i,s in enumerate(salts)}}
+                    "assignment":{s:("A" if channels=="A" else channels[i%len(channels)] if len(channels)==8 else ("C" if len(channels)==3 and i==6 else "B" if i in (3,4,6) else "A")) for i,s in enumerate(salts)}}
             result=nutrition(request)["result"]["stages"]["nutrition_dossier"]
             masses=result["fertilizer_masses_kg"]
             # Same physical sample, alternative reported units, same native
@@ -120,11 +120,13 @@ class PepperWaterAcceptance(unittest.TestCase):
                    "observations":[{"analyte":k,"value":v,"unit":"mg/L"} for k,v in water.items()]}}}
         direct = None
         direct_elements = None
-        for channels in ("","AB","ABC","ABCDEFGH"):
+        for channels in ("","A","AB","ABC","ABCDEFGH"):
             with self.subTest(channels=channels or "direct"):
                 if channels:
                     assignment={s:("A" if i in (0,1,2,5) else "B") for i,s in enumerate(salts)}
-                    if len(channels)>2:
+                    if channels == "A":
+                        assignment = dict.fromkeys(salts, "A")
+                    elif len(channels)>2:
                         for i,s in enumerate(salts):
                             if assignment[s]!="A":
                                 assignment[s]=channels[1+(i%(len(channels)-1))]
@@ -170,7 +172,7 @@ class PepperWaterAcceptance(unittest.TestCase):
                    "lab_reference":"Synthetic zero-P/S water regression",
                    "observations":[{"analyte":k,"value":0,"unit":"mg/L"} for k in ("P","S","K")]}}}
         direct = None
-        for channels in ("","AB","ABC","ABCDEFGH"):
+        for channels in ("","A","AB","ABC","ABCDEFGH"):
             with self.subTest(channels=channels or "direct"):
                 if channels:
                     request["stock"]={"same_water_basis":True,"assignment_mode":"manual",

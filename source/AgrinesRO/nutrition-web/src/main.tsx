@@ -196,7 +196,7 @@ function App() {
   const [stockAssignmentMode, setStockAssignmentMode] = useState("manual");
   const [tankMode, setTankMode] = useState(0);
   const [advancedChannels, setAdvancedChannels] = useState<string[]>(tankNames);
-  const tankIds = tankMode === 0 ? [] : tankMode === 2 ? tankNames.slice(0, 2) : tankNames.filter(id => advancedChannels.includes(id));
+  const tankIds = tankMode === 0 ? [] : tankMode <= 2 ? tankNames.slice(0, tankMode) : tankNames.filter(id => advancedChannels.includes(id));
   const tankCount = tankIds.length;
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -434,6 +434,7 @@ function App() {
       <fieldset disabled={busy}><legend>روش تحویل</legend>
         <label>مخازن<select id="delivery-mode" name="delivery-mode" aria-label="مخازن" value={tankMode} onChange={e => {setTankMode(Number(e.target.value)); setReview(undefined); }}>
           <option value={0}>محلول مستقیم</option>
+          <option value={1}>یک مخزن مادر A</option>
           {[2, 8].map(n => <option key={n} value={n}>{n === 2 ? "دو مخزن A و B" : "یک تا هشت مخزن مستقل A تا H"}</option>)}</select></label>
         {tankMode === 8 && <div className="grid">{tankNames.map(id => <label className="check" key={id}><input type="checkbox" checked={advancedChannels.includes(id)} disabled={advancedChannels.length===1 && advancedChannels.includes(id)} onChange={e => {setAdvancedChannels(old => e.target.checked ? [...old,id] : old.filter(t=>t!==id)); setReview(undefined); }}/>مخزن {id}</label>)}</div>}
         {tankIds.map(id => <fieldset key={id}><legend>مخزن {id}</legend>

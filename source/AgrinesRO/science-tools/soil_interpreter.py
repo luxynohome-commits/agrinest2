@@ -81,6 +81,8 @@ def interpret(request):
 
 # Independent explanatory screening; manual values only, no HydroBuddy calls.
 NRCS_EC = "https://www.nrcs.usda.gov/sites/default/files/2025-04/Field-Book-for-Describing-and-Sampling-Soils-v4.pdf"
+SOIL_TEST_GUIDE = "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/interpreting-soil-phosphorus-and-potassium-tests/"
+N_TEST_GUIDE = "https://apps.ecology.wa.gov/publications/publications/9380.pdf"
 SALINITY_GUIDE = "https://extension.usu.edu/irrigation/research/managing-saline-and-sodic-soils"
 PROPERTIES = {"EC": "dS/m", "pH": "pH", "OC": "%", "N_total": "%", "TNV": "%",
               "sand": "%", "clay": "%", "silt": "%"}
@@ -194,7 +196,66 @@ def diagnose_manual(report):
         add(3,"depth_missing","عمق نمونه‌برداری گزارش نشده؛ نمایندگی نمونه برای منطقه ریشه نامشخص است.")
     elif not isinstance(depth,list) or len(depth)!=2 or not numeric(depth[0],"depth") < numeric(depth[1],"depth"):
         raise ValueError("Invalid sample depth")
+    nutrient_review = []
+    def review(element, evidence, action, follow_up, source):
+        nutrient_review.append({
+            "element": element, "name_fa": NAMES[element], "evidence_fa": evidence,
+            "action_fa": action, "follow_up_fa": follow_up, "source": source,
+            "solution_adjustment_mg_l": None,
+        })
+
+    phosphorus = rows.get("P")
+    phosphorus_finding = next((f for f in findings if f["code"] == "nutrient_P"), None)
+    if phosphorus_finding:
+        phosphorus_evidence = phosphorus_finding["message_fa"]
+    elif phosphorus:
+        phosphorus_evidence = f"فسفر {phosphorus['value']:g} mg/kg ثبت شده؛ انطباق روش و مرجع تأیید نشده است."
+    else:
+        phosphorus_evidence = "نتیجه فسفر ثبت نشده است."
+    phosphorus_action = "فسفر پایه را بازبینی کنید و افزودن فسفر تقویتی را تا بررسی کارشناس عقب بیندازید." if (
+        phosphorus_finding and phosphorus["value"] > (45 if profile == "iran_calcareous_olsen" else 40)
+    ) else "مقدار فسفر را بر پایه دامنه معتبر برای روش آزمایش و محصول بازبینی کنید."
+    review("P", phosphorus_evidence, phosphorus_action,
+           "برای مقدار قابل تعدیل، کالیبراسیون محصول، عمق مؤثر، هدف عملکرد و برنامه آبیاری لازم است.", SOIL_TEST_GUIDE)
+
+    potassium = rows.get("K")
+    potassium_finding = next((f for f in findings if f["code"] == "nutrient_K"), None)
+    if potassium_finding:
+        potassium_evidence = potassium_finding["message_fa"]
+    elif potassium:
+        potassium_evidence = f"پتاسیم {potassium['value']:g} mg/kg ثبت شده؛ ماده استخراج‌کننده و مرجع قابل انطباق لازم است."
+        if potassium.get("lab_status") == "high":
+            potassium_evidence += " آزمایشگاه آن را بالا گزارش کرده است."
+    else:
+        potassium_evidence = "نتیجه پتاسیم ثبت نشده است."
+    review("K", potassium_evidence,
+           "پیش از افزایش یا کاهش پتاسیم، نتیجه روش‌دار و نسبت کلسیم و منیزیم را بازبینی کنید.",
+           "نام عصاره‌گیر، کالیبراسیون کشت و در صورت نیاز آزمایش بافت گیاه را بگیرید؛ شعله‌سنجی ابزار خوانش است.", SOIL_TEST_GUIDE)
+
+    nitrogen = rows.get("N_total")
+    nitrogen_evidence = f"نیتروژن کل {nitrogen['value']:g}٪ است." if nitrogen else "نیتروژن کل ثبت نشده است."
+    mineral = [key for key in ("NO3_N", "NH4_N") if key in rows]
+    nitrogen_evidence += " داده ثبت‌شده نیتروژن معدنی: " + "، ".join(
+        f"{NAMES[key]} {rows[key]['value']:g} mg/kg" for key in mineral
+    ) + "." if mineral else " نیترات و آمونیوم خاک گزارش نشده‌اند."
+    review("N", nitrogen_evidence,
+           "برنامه نیتروژن را با توجه به مرحله کشت و سهم نیتروژن آب بازبینی کنید. نیتروژن کل مبنای افزایش یا کاهش عددی نیست.",
+           "نیترات-N و آمونیوم-N منطقه ریشه، عمق نمونه، حجم آبیاری و نیتروژن اندازه‌گیری‌شده آب لازم‌اند.", N_TEST_GUIDE)
+
+    calcium = rows.get("Ca")
+    calcium_evidence = f"کلسیم قابل استخراج {calcium['value']:g} mg/kg ثبت شده است." if calcium else "کلسیم قابل استخراج ثبت نشده است."
+    if "TNV" in rows:
+        calcium_evidence += f" آهک معادل {rows['TNV']['value']:g}٪ شاخص کربنات است."
+    review("Ca", calcium_evidence,
+           "برای تصمیم درباره کلسیم، کلسیم آب و خاک را جداگانه ارزیابی کنید. از روی آهک خاک دوز کلسیم یا گچ تعیین نمی‌شود.",
+           "کلسیم و منیزیم عصاره، سدیم و در صورت نیاز SAR/ESP، زهکشی و وضعیت محصول را بررسی کنید.", SALINITY_GUIDE)
+
+    next_steps = []
+    if ec and ec["method"] == "saturated_paste_extract_25c" and ec["value"] >= 8:
+        next_steps.append("ابتدا عدد شوری را با آزمایشگاه و نمونه‌برداری دوباره از عمق مشخص منطقه ریشه تأیید کنید. پیش از برنامه آبشویی، آب، زهکشی و خطر سدیمی بودن را بررسی کنید.")
+    next_steps.append("قبل از تعدیل عددی محلول، روش استخراج، عمق، محصول و مرحله رشد، کالیبراسیون محلی و آب آبیاری را مشخص کنید. mg/kg خاک از mg/L محلول کسر نمی‌شود.")
     findings.sort(key=lambda row:row["priority"])
-    return {"findings":findings,"manual_transfer_only":True,"hydrobuddy_modified":False,
+    return {"findings":findings,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,
+            "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
