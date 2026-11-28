@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'source/AgrinesRO/science-tools/soil_interpreter.py'
+      - 'source/AgrinesRO/science-tools/soil_expert*'
       - 'source/AgrinesRO/science-tools/soil_metals_reference.json'
       - 'source/AgrinesRO/science-tools/dashboard.py'
       - 'source/AgrinesRO/science-tools/test_soil*.py'
@@ -32,6 +33,9 @@ jobs:
       - name: Farmer browser acceptance with actual report 43993
         working-directory: source/AgrinesRO/science-tools
         run: python test_soil_farmer_browser.py
+      - name: Browser acceptance for all three actual Royan reports
+        working-directory: source/AgrinesRO/science-tools
+        run: python test_soil_expert_browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,3 +44,4 @@ jobs:
             source/AgrinesRO/science-tools/soil-farmer-output.json
             source/AgrinesRO/science-tools/soil-farmer-visible.txt
             source/AgrinesRO/science-tools/soil-farmer-report.png
+            source/AgrinesRO/science-tools/soil-expert-outputs/
