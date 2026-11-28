@@ -1,5 +1,7 @@
 """Standalone soil screening. Never converts soil mg/kg to solution mg/L."""
 from math import isfinite
+import json
+from pathlib import Path
 
 FAO = "https://www.fao.org/4/i3284e/i3284e.pdf#page=260"
 IRAN = "https://pubmed.ncbi.nlm.nih.gov/37318653/"
@@ -95,6 +97,9 @@ NAMES = {"EC":"شوری", "pH":"پی‌اچ", "OC":"کربن آلی", "N_total":
          "Cl":"کلر", "Mo":"مولیبدن", "sand":"شن", "clay":"رس", "silt":"سیلت"}
 PROPERTIES.update({"SP":"%","gypsum":"%","CEC":"cmolc/kg","ESP":"%","Na_exchangeable":"cmolc/kg","SAR":"ratio","Ca_extract":"meq/L","Mg_extract":"meq/L","Na_extract":"meq/L","K_extract":"meq/L","Cl_extract":"meq/L","CO3_extract":"meq/L","HCO3_extract":"meq/L","SO4_extract":"meq/L","NO3_extract":"meq/L","Mn_extract":"mg/L","RSC":"meq/L","hardness":"mg/L_as_CaCO3"})
 NAMES.update({"SP":"درصد اشباع","gypsum":"گچ","CEC":"ظرفیت تبادل کاتیونی (CEC)","ESP":"درصد سدیم تبادلی (ESP)","Na_exchangeable":"سدیم تبادلی","SAR":"نسبت جذب سدیم (SAR)","Ca_extract":"کلسیم محلول","Mg_extract":"منیزیم محلول","Na_extract":"سدیم محلول","K_extract":"پتاسیم محلول","Cl_extract":"کلراید محلول","CO3_extract":"کربنات محلول","HCO3_extract":"بی‌کربنات محلول","SO4_extract":"سولفات محلول","NO3_extract":"نیترات محلول","Mn_extract":"منگنز محلول","RSC":"کربنات سدیم باقیمانده (RSC)","hardness":"سختی کل عصاره"})
+METALS_BANK = json.loads(Path(__file__).with_name("soil_metals_reference.json").read_text(encoding="utf-8"))["rules"]
+PROPERTIES.update({k:"mg/kg_dry_soil" for k in METALS_BANK})
+NAMES.update({k:v["name_fa"] for k,v in METALS_BANK.items()})
 SODICITY_SOURCE = "https://extension.oregonstate.edu/catalog/pnw-601-managing-salt-affected-soils-crop-production"
 CROP_SALT_SOURCE = "https://ask.ifas.ufl.edu/publication/SS117"
 HARDNESS_SOURCE = "https://www.usgs.gov/water-science-school/science/hardness-water"
@@ -374,6 +379,21 @@ def diagnose_manual(report):
     if ec and ec["method"] == "saturated_paste_extract_25c" and ec["value"] >= 8:
         next_steps.append("ابتدا عدد شوری را با آزمایشگاه و نمونه‌برداری دوباره از عمق مشخص منطقه ریشه تأیید کنید. پیش از برنامه آبشویی، آب، زهکشی و خطر سدیمی بودن را بررسی کنید.")
     next_steps.append("قبل از تعدیل عددی محلول، روش استخراج، عمق، محصول و مرحله رشد، کالیبراسیون محلی و آب آبیاری را مشخص کنید. mg/kg خاک از mg/L محلول کسر نمی‌شود.")
+    for key, rule in METALS_BANK.items():
+        row = rows.get(key)
+        if row is None:
+            continue
+        name, value = rule["name_fa"], row["value"]
+        if row["method"] != rule["method"]:
+            add(3,"metal_unverified_"+key,f"{name}: {value:g} mg/kg؛ روش اندازه‌گیری کل یا گونه شیمیایی تأیید نشده، مقایسه عددی معتبر نیست.",rule["source"])
+            continue
+        limit = rule["limit_mg_kg_dry_soil"]
+        lead_note = " برای سرب ۶۱ حد غربالگری محافظه‌کارانه چندمسیره و ۷۰ حد موقت مسیر فقط خاک است." if key == "Pb_total" else ""
+        if value > limit:
+            add(1,"metal_high_"+key,f"{name}: {value:g} mg/kg؛ بالاتر از حد غربالگری خاک کشاورزی کانادا ({limit:g})."+lead_note+" نمونه را در آزمایشگاه معتبر تأیید کنید؛ منبع آلودگی، آب، کود و کمپوست را بررسی کنید و پیش از عرضه محصول خوراکی، آزمایش بافت خوراکی و نظر مرجع محلی را بگیرید. بدون ارزیابی تخصصی آبشویی یا تغییر pH انجام نشود.",rule["source"])
+            next_steps.append(f"برای {name} ارزیابی آلودگی و ایمنی محصول توسط متخصص انجام شود.")
+        else:
+            add(4,"metal_screen_"+key,f"{name}: {value:g} mg/kg؛ از حد غربالگری خاک کشاورزی کانادا ({limit:g}) عبور نکرده است."+lead_note+" این نتیجه تأیید سلامت محصول، نبود سمیت یا انطباق قانونی ایران نیست.",rule["source"])
     metrics = extract_diagnostics(rows, report.get("crop"), add)
     findings.sort(key=lambda row:row["priority"])
     return {"findings":findings,"derived_metrics":metrics,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,

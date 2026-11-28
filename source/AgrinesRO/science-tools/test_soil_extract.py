@@ -81,3 +81,24 @@ class SoilExtract(unittest.TestCase):
         self.assertIn("mn_extract_review", {f["code"] for f in out["findings"]})
         self.assertEqual(out["measurements"]["Mn"]["unit"], "mg/kg_dry_soil")
         self.assertEqual(out["measurements"]["Mn_extract"]["unit"], "mg/L")
+
+    def test_metals_screening_and_method_gate(self):
+        d = report()
+        d["measurements"]["Cd_total"] = dict(value=1.5,unit="mg/kg_dry_soil",method="validated_total_soil")
+        d["measurements"]["Pb_total"] = dict(value=61,unit="mg/kg_dry_soil",method="validated_total_soil")
+        d["measurements"]["Cr_VI"] = dict(value=5,unit="mg/kg_dry_soil",method="unknown")
+        out=diagnose_manual(d)
+        codes={f["code"] for f in out["findings"]}
+        self.assertIn("metal_high_Cd_total",codes)
+        self.assertIn("metal_screen_Pb_total",codes)
+        self.assertIn("metal_unverified_Cr_VI",codes)
+        self.assertNotIn("metal_high_Cr_VI",codes)
+        self.assertIsNone(out["numeric_fertilizer_recommendation"])
+
+    def test_every_metal_has_distinct_form_field(self):
+        from pathlib import Path
+        from soil_interpreter import METALS_BANK
+        source=Path(__file__).with_name("dashboard.py").read_text(encoding="utf-8")
+        form=source.split("const metalFields=",1)[1].split(";\n",1)[0]
+        import json
+        self.assertEqual(set(METALS_BANK),{row[0] for row in json.loads(form)})
