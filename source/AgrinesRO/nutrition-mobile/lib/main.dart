@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'climate_journal_screen.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -183,6 +184,20 @@ class _NutritionScreenState extends State<NutritionScreen> {
     }
   }
 
+  void openClimateJournal() {
+    final url = climateAddress(addresses[1].text);
+    if (url == null) {
+      setState(() => problem = 'نشانی HTTPS سرویس مستقل اقلیم را وارد کنید.');
+      return;
+    }
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: ClimateJournalScreen(origin: url),
+      ),
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     final controller = web;
@@ -201,6 +216,8 @@ class _NutritionScreenState extends State<NutritionScreen> {
           ),
         ),
         actions: [
+          if (selectedModule == 1)
+            IconButton(icon: const Icon(Icons.list_alt), tooltip: 'دفتر ثبت اقلیم', onPressed: openClimateJournal),
           if (controller != null)
             IconButton(
               icon: const Icon(Icons.settings),
@@ -240,7 +257,9 @@ class _NutritionScreenState extends State<NutritionScreen> {
                     ),
                     if (problem != null) Text(problem!),
                     const SizedBox(height: 12),
-                    FilledButton(onPressed: submit, child: const Text('اتصال')),
+                    if (selectedModule == 1)
+                      FilledButton(onPressed: openClimateJournal, child: const Text('ثبت و تحلیل دستی اقلیم')),
+                    FilledButton(onPressed: submit, child: Text(selectedModule == 1 ? 'داشبورد و موتورهای اقلیم' : 'اتصال')),
                   ],
                 ),
               ),
