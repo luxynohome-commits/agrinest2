@@ -79,13 +79,13 @@ class _NutritionScreenState extends State<NutritionScreen> {
   Future<void> switchLanguage() async {
     setState(() => language = language == 'fa' ? 'en' : 'fa');
     final controller = web;
-    if (controller != null && selectedModule != 2 && !loading) {
+    if (controller != null && !loading) {
       await syncPageLanguage(controller);
     }
   }
 
   Future<void> syncPageLanguage(WebViewController controller) async {
-    if (!mounted || web != controller || selectedModule == 2) return;
+    if (!mounted || web != controller) return;
     try {
         await controller.runJavaScript("window.dispatchEvent(new CustomEvent('agrinesro:language', {detail: '$language'}));");
     } catch (_) {
@@ -169,7 +169,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
           },
         ),
       );
-      final page = url.path == '/nutrition/' || url.path == '/climate'
+      final page = url.path == '/nutrition/' || url.path == '/climate' || url.path == '/soil'
           ? url.replace(queryParameters: {...url.queryParameters, 'ui_lang': language})
           : url;
       await controller.loadRequest(page);
