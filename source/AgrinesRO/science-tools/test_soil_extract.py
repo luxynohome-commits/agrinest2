@@ -137,3 +137,19 @@ class SoilExtract(unittest.TestCase):
     def test_salt_sensitive_crop_below_general_threshold(self):
         d=report();d["crop"]="pepper";d["measurements"]["EC"]["value"]=2
         self.assertIn("salt_management",{x["code"] for x in diagnose_manual(d)["farmer_action_plan"]})
+
+    def test_farmer_table_preserves_every_measured_value_and_method_gate(self):
+        d=report()
+        out=diagnose_manual(d)
+        table={x["key"]:x for x in out["farmer_measurement_table"]}
+        self.assertEqual(set(table),set(d["measurements"]))
+        self.assertEqual(table["P"]["value"],165)
+        self.assertIsNone(table["P"]["reference_fa"])
+        self.assertIn("olsen",table["P"]["conditional_reference_fa"])
+        self.assertIn("مازاد",table["P"]["lab_status_fa"])
+        self.assertEqual(table["gypsum"]["value"],0)
+        d["profile"]="iran_calcareous_olsen"
+        d["measurements"]["P"]["method"]="olsen"
+        table={x["key"]:x for x in diagnose_manual(d)["farmer_measurement_table"]}
+        self.assertEqual(table["P"]["reference_fa"],"26 تا 45")
+        self.assertEqual(table["P"]["status_fa"],"بیشتر از مرجع")

@@ -288,6 +288,59 @@ def farmer_action_plan(rows, metrics, findings, crop):
             "روش اندازه‌گیری کل یا گونه شیمیایی مطابق مرجع مشخص شود.", "https://ccme.ca/en/current-activities/canadian-environmental-quality-guidelines")
     return sorted(plan,key=lambda x:x["severity"])
 
+
+def farmer_measurement_table(rows, profile, metrics, findings, plan, review):
+    """Per-measurement report inspired by analytical report layout, not imported Yara crop thresholds."""
+    lookup={x["code"]:x for x in findings}
+    actions={x["code"]:x for x in plan}
+    reviews={x["element"]:x for x in review}
+    result=[]
+    for key,row in rows.items():
+        v=row["value"]
+        status="اندازه‌گیری ثبت شد"
+        reference=None
+        conditional=None
+        source=None
+        rule=RULES.get(key) if profile=="fao_mediterranean_greenhouse" else (("olsen",26,45) if profile=="iran_calcareous_olsen" and key=="P" else None)
+        if rule and row["method"]==rule[0]:
+            lo,hi=rule[1:]
+            reference=f"{lo:g} تا {hi:g}"
+            status="کمتر از مرجع" if v<lo else "بیشتر از مرجع" if v>hi else "در بازه مرجع"
+            source=FAO if profile=="fao_mediterranean_greenhouse" else IRAN
+        elif key in RULES:
+            m,lo,hi=RULES[key]
+            conditional=f"مرجع عمومی گلخانه {lo:g} تا {hi:g} فقط با روش {m} و پروفایل منطبق؛ حد قطعی این نمونه نیست."
+            source=FAO
+            status="روش یا پروفایل لازم است"
+        elif key=="EC" and row["method"]=="saturated_paste_extract_25c":
+            reference="آستانه عمومی شوری ۴؛ حساسیت محصول جداگانه"
+            status="شور" if v>=4 else "زیر آستانه عمومی شوری"
+            source=NRCS_EC
+        elif key=="pH":
+            status="بالاتر از خنثی" if v>7 else "پایین‌تر از خنثی" if v<7 else "خنثی"
+        elif key=="SAR" and "SAR_used" in metrics:
+            reference="آستانه متداول طبقه‌بندی سدیمی ۱۳"
+            status="بالاتر یا برابر آستانه" if metrics["SAR_used"]>=13 else "زیر آستانه سدیمی"
+            source=SODICITY_SOURCE
+        elif key in METALS_BANK:
+            m=METALS_BANK[key]
+            if row["method"]==m["method"]:
+                reference=f"حد غربالگری کانادا {m['limit_mg_kg_dry_soil']:g}"
+                status="بالاتر از حد غربالگری" if v>m["limit_mg_kg_dry_soil"] else "عبور نکرده از حد غربالگری"
+                source=m["source"]
+            else: status="روش اندازه‌گیری معتبر لازم است"
+        lab=LAB_LABELS.get(row.get("lab_status"))
+        if lab and reference is None: status="گزارش آزمایشگاه: "+lab+"؛ تفسیر مستقل مشروط"
+        mapping={"EC":"salt_management","SAR":"sodium_management","Mn":"manganese_method","sand":"loam_management","silt":"loam_management","clay":"loam_management"}
+        item=actions.get("excess_"+key) or actions.get("ion_"+key) or actions.get(mapping.get(key,"")) or actions.get("metal_high_"+key)
+        rv=reviews.get("N" if key=="N_total" else key)
+        f=lookup.get("nutrient_"+key) or lookup.get("unverified_"+key) or lookup.get("reported_"+key)
+        action=item["action_fa"] if item else rv["action_fa"] if rv else f["message_fa"] if f else "در ارزیابی ترکیبی خاک لحاظ شود؛ از این شاخص به تنهایی دوز کود تعیین نمی‌شود."
+        result.append(dict(key=key,name_fa=NAMES[key],value=v,unit=row["unit"],method=row["method"],status_fa=status,
+                           reference_fa=reference,conditional_reference_fa=conditional,lab_status_fa=lab,
+                           action_fa=action,source=source))
+    return result
+
 def diagnose_manual(report):
     """Qualitative Persian explanation with explicit method and provenance gates.
 
@@ -498,7 +551,7 @@ def diagnose_manual(report):
     metrics = extract_diagnostics(rows, report.get("crop"), add)
     findings.sort(key=lambda row:row["priority"])
     action_plan = farmer_action_plan(rows, metrics, findings, report.get("crop"))
-    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,
+    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":farmer_measurement_table(rows,profile,metrics,findings,action_plan,nutrient_review),
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
