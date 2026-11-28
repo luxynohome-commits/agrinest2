@@ -113,20 +113,3 @@ class ReferenceBankTests(unittest.TestCase):
         self.assertFalse(row["stage_verified"])
         self.assertEqual(row["source_record_id"],"YARA26-53")
         self.assertTrue(all(r["source_title"] for r in reference_bank()["formulas"]))
-
-
-class IcebergReferenceTests(unittest.TestCase):
-    def test_iceberg_failed_native_candidate_is_reference_only(self):
-        from fastapi.testclient import TestClient
-        from scientific_api import app
-
-        client = TestClient(app)
-        context = {"crop": "lettuce_iceberg", "system": "hydroponic_closed",
-                   "substrate": "aeroponics", "stage": "vegetative"}
-        key = "MARSIC-OSVALD-2002-ICEBERG-A"
-        options = client.get("/api/v1/nutrition/formula-options", params=context)
-        self.assertEqual(options.status_code, 200)
-        self.assertNotIn(key, {option["id"] for option in options.json()["options"]})
-        draft = client.post("/api/v1/research-profile/draft", json={"data": {
-            **context, "profile_id": key, "user_confirmed_context": True}})
-        self.assertEqual(draft.status_code, 422)

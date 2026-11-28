@@ -78,20 +78,6 @@
       "automatic_climate_targets": null,
       "validated_growth_model": null
     },
-    "lettuce_iceberg": {
-      "name_fa": "کاهو آیسبرگ",
-      "stages": [
-        "transplant",
-        "vegetative",
-        "head_formation",
-        "harvest"
-      ],
-      "automatic_target_profile": null,
-      "crop_group": "legacy_crop",
-      "stage_schema_status": "workflow_labels_not_cultivar_calibrated",
-      "automatic_climate_targets": null,
-      "validated_growth_model": null
-    },
     "lettuce_romaine": {
       "name_fa": "کاهو رسمی (رومین)",
       "stages": [
