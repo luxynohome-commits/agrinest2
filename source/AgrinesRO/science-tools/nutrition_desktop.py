@@ -8,16 +8,20 @@ import webbrowser
 
 import uvicorn
 
-from scientific_api import app, nutrition_ui
 
 
 def main():
-    if "--climate" not in sys.argv and not (nutrition_ui / "index.html").is_file():
+    if "--climate" in sys.argv:
+        # Dispatch before importing the nutrition service: independent process/runtime.
+        from climate_desktop import main as climate_main
+        return climate_main()
+    from scientific_api import app, nutrition_ui
+    if not (nutrition_ui / "index.html").is_file():
         raise SystemExit("Nutrition UI bundle is missing from this installation")
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
-        route = ("/climate" if "--climate" in sys.argv else "/soil" if "--soil" in sys.argv
+        route = ("/soil" if "--soil" in sys.argv
                  else "/nutrition/" if "--nutrition" in sys.argv or ("--no-browser" in sys.argv and "--home" not in sys.argv)
                  else "/")
         url = f"http://127.0.0.1:{port}{route}"

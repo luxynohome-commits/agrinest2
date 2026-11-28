@@ -208,7 +208,6 @@ begin
  end;
  case TComponent(Sender).Tag of
    403: begin OpenScienceTool('climate'); Exit end;
-   404: begin OpenScienceTool('chemistry'); Exit end;
    406: begin OpenNutrition; Exit end;
  end;
  if TComponent(Sender).Tag=0 then Exit; // Visual feedback only for future modules.
@@ -394,7 +393,7 @@ begin
  FLaunchCards[2]:=AddCard(FLaunchBody,827,246,250,252,'آزمایش آب','کیفیت آب موجود','card_water.png',8);
  FLaunchCards[3]:=AddCard(FLaunchBody,1091,246,250,252,'فرمول‌ها','منبع، مرحله و مقادیر','card_formulas.png',402);
  FLaunchCards[4]:=AddCard(FLaunchBody,299,513,250,266,'محلول مادر A/B','محاسبه در فرم اصلی','card_stock.png',3);
- FLaunchCards[5]:=AddCard(FLaunchBody,563,513,250,266,'شیمی تعادلی','اجرای PHREEQC','card_water.png',404);
+ FLaunchCards[5]:=AddCard(FLaunchBody,563,513,250,266,'راهنمای اقلیم','راهنمای تحلیل دستی','card_climate.png',403);
  FLaunchCards[6]:=AddCard(FLaunchBody,827,513,250,266,'اقلیم و VPD','دمای هوا و رطوبت','card_climate.png',403);
  FLaunchCards[7]:=AddCard(FLaunchBody,1091,513,250,266,'اختلاط آب چاه و RO','موازنه عناصر آب','card_water.png',405);
  AddText(FLaunchBody,30,800,1270,45,

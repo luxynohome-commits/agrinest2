@@ -11,7 +11,6 @@ __pycache__/
 .greenlightplus-venv/
 science-tools/vendor/models/
 science-tools/wheelhouse/
-science-tools/phreeqc-runtime/
-science-tools/iphreeqc-runtime/
+science-tools/*-runtime/
 science-tools/nutrition-web-dist/
 nutrition-web/node_modules/

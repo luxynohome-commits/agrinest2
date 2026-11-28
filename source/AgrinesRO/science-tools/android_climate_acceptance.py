@@ -16,12 +16,14 @@ def dump():
     adb("shell","uiautomator","dump","/sdcard/agrinesro-ci.xml")
     return ET.fromstring(adb("shell","cat","/sdcard/agrinesro-ci.xml"))
 
-def find(label, seconds=60, scroll=False):
+def find(label, seconds=60, scroll=False, contains=False, editable=False):
     end=time.monotonic()+seconds
     while time.monotonic()<end:
         root=dump()
         for node in root.iter("node"):
-            if label in (node.get("text"),node.get("content-desc")):
+            values = (node.get("text") or "", node.get("content-desc") or "")
+            match = any(label in x for x in values) if contains else label in values
+            if match and (not editable or node.get("class") == "android.widget.EditText"):
                 return node
         if scroll:
             size=adb("shell","wm","size")
@@ -30,8 +32,8 @@ def find(label, seconds=60, scroll=False):
         time.sleep(1)
     raise AssertionError("Visible UI element missing: "+label)
 
-def tap(label,scroll=False):
-    node=find(label,scroll=scroll)
+def tap(label,scroll=False,editable=False):
+    node=find(label,scroll=scroll,editable=editable)
     x1,y1,x2,y2=map(int,re.findall(r"\d+",node.attrib["bounds"]))
     adb("shell","input","tap",str((x1+x2)//2),str((y1+y2)//2))
 
@@ -39,17 +41,20 @@ def main():
     adb("reverse","tcp:8443","tcp:8443")
     adb("shell","am","start","-W","-n",PKG+"/.MainActivity")
     tap("اقلیم")
-    find("ثبت یک قرائت سنسور")
-    # Default dashboard inputs are 25 C and 65 percent RH.
-    tap("افزودن قرائت به مجموعه",scroll=True)
-    tap("تحلیل مجموعه",scroll=True)
-    find("1.11",scroll=True)
+    find("۱. ورود دستی قرائت اقلیم",scroll=True)
+    # Enter real test values explicitly; production form must remain blank.
+    for label,value in (("دمای هوای داخل (°C)","25"),("رطوبت نسبی داخل (%)","50"),("دمای برگ؛ اختیاری (°C)","23")):
+        tap(label,scroll=True,editable=True)
+        adb("shell","input","text",value)
+        adb("shell","input","keyevent","4")
+    tap("تحلیل همین قرائت دستی",scroll=True)
+    find("VPD برگ: 1.23 kPa",scroll=True,contains=True)
     root=dump()
     Path("android-climate-ui.xml").write_text(ET.tostring(root,encoding="unicode"),encoding="utf-8")
     with open("android-climate.png","wb") as output:
         subprocess.run(["adb","exec-out","screencap","-p"],stdout=output,check=True)
     assert adb("shell","pidof",PKG).strip()
-    print("Actual Android WebView climate VPD result: 1.11 kPa")
+    print("Actual Android WebView manual leaf VPD result: 1.23 kPa")
 
 if __name__=="__main__":
     main()

@@ -1,5 +1,6 @@
 """Launch only the independent climate API and its common web dashboard."""
 import socket
+import sys
 from threading import Thread
 from time import sleep
 import webbrowser
@@ -10,12 +11,16 @@ def main():
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
-        server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, access_log=False))
+        server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, access_log=False, log_config=None))
         def open_form():
             while not server.started and not server.should_exit:
                 sleep(0.05)
             if server.started:
-                webbrowser.open(f"http://127.0.0.1:{port}/climate")
+                url = f"http://127.0.0.1:{port}/climate"
+                if "--no-browser" in sys.argv:
+                    print(url, flush=True)
+                else:
+                    webbrowser.open(url)
         Thread(target=open_form, daemon=True).start()
         server.run(sockets=[listener])
 

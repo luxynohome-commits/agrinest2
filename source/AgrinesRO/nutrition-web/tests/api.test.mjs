@@ -18,12 +18,12 @@ test("shared request client: success and JSON request", async t => {
 test("shared request client: server validation, service error and malformed response", async t => {
   const responses = [
     json({detail:[{loc:["body","volume_l"],msg:"invalid volume"}]},422),
-    json({detail:"Managed PHREEQC unavailable"},503),
+    json({detail:"Requested backend unavailable"},503),
     new Response("<html>unavailable</html>", {status:502})
   ];
   t.mock.method(globalThis, "fetch", async () => responses.shift());
   await assert.rejects(request("/bad"), /invalid volume/);
-  await assert.rejects(request("/bad"), /Managed PHREEQC unavailable/);
+  await assert.rejects(request("/bad"), /Requested backend unavailable/);
   await assert.rejects(request("/bad"), /خواندنی نیست/);
 });
 const awaitAbort = (_,opts) => new Promise((resolve,reject) => {

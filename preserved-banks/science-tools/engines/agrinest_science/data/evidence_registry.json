@@ -1,7 +1,59 @@
 [
-  {"id":"NUTRIENT-SOLUTIONS-V5-2026","title":"Nutrient Solutions for Greenhouse Crops, version 5","authors":"Van der Lugt, Holwerda, Hora, Bugter, Hardeman & de Vries","year":2026,"document":"nutrient-solutions-for-greenhouse-crops-v5.pdf","domains":["fertigation","substrates","water_quality","hydroponics","soil"],"sections":"A: water and recipe calculations; B: crop/substrate target tables","role":"External expert reference. Crop and substrate recommendations require contextual suitability review."},
-  {"id":"USU-UTAH-HYDROPONIC-2024","title":"Utah Hydroponic Solutions","authors":"Bugbee & Langenfeld","year":2024,"document":"Utah Hydroponic Solutions(1).pdf","url":"https://digitalcommons.usu.edu/cpl_nutrients/2","domains":["hydroponics","mass_balance","environment"],"role":"Mass balance and tissue-driven reference; original continuously aerated solution system; not an automatic target for arbitrary substrates."},
-  {"id":"UF-IFAS-HS796","title":"Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida","authors":"George J. Hochmuth & Robert C. Hochmuth","year":null,"document":"pdf(1).pdf","domains":["hydroponics","tomato","growth_stage","well_water"],"role":"Source of stage-specific elemental solution concentrations, explicitly applicable only within source context."},
-  {"id":"FAO56-ET0","title":"Crop evapotranspiration — Guidelines for computing crop water requirements","authors":"Allen, Pereira, Raes & Smith","year":1998,"url":"https://www.fao.org/4/x0490e/x0490e00.htm","domains":["climate","ET0","irrigation"],"role":"Physical reference evapotranspiration, not crop-specific fertilizer demand."},
-  {"id":"USGS-PHREEQC","title":"PHREEQC Version 3 and IPhreeqc","authors":"USGS","year":null,"url":"https://www.usgs.gov/software/phreeqc-version-3","domains":["geochemistry","chemical_equilibrium","water_quality"],"role":"External thermodynamic executable and versioned database required for real equilibrium computations."}
+  {
+    "id": "NUTRIENT-SOLUTIONS-V5-2026",
+    "title": "Nutrient Solutions for Greenhouse Crops, version 5",
+    "authors": "Van der Lugt, Holwerda, Hora, Bugter, Hardeman & de Vries",
+    "year": 2026,
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "domains": [
+      "fertigation",
+      "substrates",
+      "water_quality",
+      "hydroponics",
+      "soil"
+    ],
+    "sections": "A: water and recipe calculations; B: crop/substrate target tables",
+    "role": "External expert reference. Crop and substrate recommendations require contextual suitability review."
+  },
+  {
+    "id": "USU-UTAH-HYDROPONIC-2024",
+    "title": "Utah Hydroponic Solutions",
+    "authors": "Bugbee & Langenfeld",
+    "year": 2024,
+    "document": "Utah Hydroponic Solutions(1).pdf",
+    "url": "https://digitalcommons.usu.edu/cpl_nutrients/2",
+    "domains": [
+      "hydroponics",
+      "mass_balance",
+      "environment"
+    ],
+    "role": "Mass balance and tissue-driven reference; original continuously aerated solution system; not an automatic target for arbitrary substrates."
+  },
+  {
+    "id": "UF-IFAS-HS796",
+    "title": "Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida",
+    "authors": "George J. Hochmuth & Robert C. Hochmuth",
+    "year": null,
+    "document": "pdf(1).pdf",
+    "domains": [
+      "hydroponics",
+      "tomato",
+      "growth_stage",
+      "well_water"
+    ],
+    "role": "Source of stage-specific elemental solution concentrations, explicitly applicable only within source context."
+  },
+  {
+    "id": "FAO56-ET0",
+    "title": "Crop evapotranspiration — Guidelines for computing crop water requirements",
+    "authors": "Allen, Pereira, Raes & Smith",
+    "year": 1998,
+    "url": "https://www.fao.org/4/x0490e/x0490e00.htm",
+    "domains": [
+      "climate",
+      "ET0",
+      "irrigation"
+    ],
+    "role": "Physical reference evapotranspiration, not crop-specific fertilizer demand."
+  }
 ]
