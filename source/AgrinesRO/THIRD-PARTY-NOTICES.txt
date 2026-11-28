@@ -1,0 +1,10 @@
+Agriness Nutrient Studio — modified edition, 2026-11-23
+
+Based on HydroBuddy v1.100 by Daniel Fernandez Pinto.
+Upstream source: https://github.com/danielfppps/hydrobuddy
+Original project: https://scienceinhydroponics.com
+
+Changes: Persian localization, correction to fixed quantities in A/B stock calculations, and Agriness branding.
+GPL license text: COPYING-GPL-2.txt. Third-party notices in individual source files are retained.
+
+Source concept reviewed: SYT.NPKTools / NPKTools, Anatoliy Yermakov (c) 2024, MIT, https://github.com/i7aket/NPKTools (upstream verified from original archive .git/config and README). Four calculation patterns are implemented in existing native Python HydroBuddy review rather than embedding an incompatible C# runtime. NPKTools reference solubility unit is g salt per liter water at 20 C, not g salt per liter final stock solution; never reuse its numerical limits without matched unit basis and provenance. Original NPKTools MIT notice preserved in archived full source; no C# source files copied into product in this change.

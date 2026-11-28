@@ -1,0 +1,66 @@
+object Form13: TForm13
+  Left = 853
+  Height = 143
+  Top = 415
+  Width = 353
+  BorderStyle = bsToolWindow
+  Caption = 'تنظیم قلیائیت'
+  ClientHeight = 143
+  ClientWidth = 353
+  FormStyle = fsStayOnTop
+  Position = poMainFormCenter
+  LCLVersion = '2.0.13.0'
+  object Label18: TLabel
+    Left = 25
+    Height = 15
+    Top = 24
+    Width = 113
+    Caption = 'قلیائیت کل (ppm)'
+    ParentColor = False
+  end
+  object Edit18: TEdit
+    Left = 192
+    Height = 23
+    Top = 24
+    Width = 144
+    TabOrder = 0
+    Text = '0'
+  end
+  object Button1: TButton
+    Left = 25
+    Height = 25
+    Hint = 'سهم غذایی مقدار اسید انتخابی لازم برای خنثی کردن قلیائیت کل آب ورودی را اضافه می‌کند'
+    Top = 96
+    Width = 311
+    Caption = 'افزودن سهم غذایی اسید به اهداف'
+    OnClick = Button1Click
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 1
+  end
+  object Label1: TLabel
+    Left = 25
+    Height = 15
+    Top = 56
+    Width = 120
+    Caption = 'اسید مصرفی برای خنثی‌سازی'
+    ParentColor = False
+  end
+  object ComboBox1: TComboBox
+    Left = 192
+    Height = 23
+    Top = 56
+    Width = 144
+    ItemHeight = 15
+    ItemIndex = 0
+    Items.Strings = (
+      'اسید فسفریک'
+      'اسید سولفوریک'
+      'اسید نیتریک'
+    )
+    OnChange = ComboBox1Change
+    Style = csDropDownList
+    TabOrder = 2
+    Text = 'اسید فسفریک'
+  end
+end

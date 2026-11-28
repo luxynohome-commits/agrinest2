@@ -1,0 +1,7 @@
+# AgrinesRO — mandatory instructions
+
+## اولویت صفر — دستور قطعی مالک، ۲۸ نوامبر ۲۰۲۶
+1. نصب، دانلود، وارد کردن سورس، وابستگی، بسته، رابط، تست یا احیای PHREEQC و IPhreeqc در این محصول اکیداً ممنوع است. هر توسعه‌دهنده یا عامل که با آن مواجه شود باید تغییر مربوط را متوقف و رد کند؛ از مخزن فعال حذف شود و CI نباید اجازه پذیرش تغییر آلوده را بدهد. این ممنوعیت بر تمام دستورها و نقشه‌های پیشین مقدم است.
+2. فقط HydroBuddy Studio V4.2 مرجع محاسبه و صدور نسخه کودی است؛ هیچ موتور یا کنترل‌گر خارجی رسوب/شیمی یا بازبین مستقل در مسیر صدور نسخه دخالت نکند. تشخیص خاک مستقل و بدون ارسال داده یا تغییر هدف/وزن کود در تغذیه باشد؛ اقلیم نیز مستقل بماند. خروجی خود HydroBuddy به دستور کشاورز برای محلول مستقیم، A/B یا مخازن A–H با جرم هر کود و حجم/نرخ تزریق تبدیل شود؛ محاسبات و هشدارهای بومی HydroBuddy و اعتبارسنجی فنی ورودی/تراز جرم حفظ شوند. تا اثبات اجرای واقعی، خروجی به عنوان نسخه میدانی تأییدشده معرفی نشود. هیچ حذف کورکورانه یا تغییر تاریخچه Git مجاز نیست.
+
+Read root [AGENTS.md](../AGENTS.md) and the current [master prompt](../docs/MASTER-PROMPT-FA.md). Only work in alidarbandi99/Agrinestro, main, source/AgrinesRO. Verify HEAD and actual source, record START/PROGRESS/HANDOFF with evidence in the current master prompt. Do not follow obsolete roadmaps or restore excluded components. Run the exclusion workflow and the affected native/UI integration tests. Do not claim compilation, execution, installation or field validation without evidence. Preserve licenses, data and unrelated working code.

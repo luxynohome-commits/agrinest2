@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0.0",
+  "composition_basis": "pure stoichiometric compound by mass, hydrate explicit",
+  "source": "atomic weight constants in aneu/constants.py; not a substitute for fertilizer assay",
+  "fertilizers": [
+    {
+      "id": "potassium_nitrate",
+      "name_fa": "نیترات پتاسیم",
+      "formula": "KNO3",
+      "molar_mass_g_mol": 101.1023,
+      "composition": {
+        "K": 0.38672018341818143,
+        "NO3_N": 0.13854284224987956
+      },
+      "default_group": "either",
+      "tags": [
+        "nitrate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "calcium_nitrate_tetrahydrate",
+      "name_fa": "نیترات کلسیم چهارآبه خالص",
+      "formula": "Ca(NO3)2·4H2O",
+      "molar_mass_g_mol": 236.14600000000002,
+      "composition": {
+        "Ca": 0.16971703945864,
+        "NO3_N": 0.11863000008469336
+      },
+      "default_group": "A",
+      "tags": [
+        "calcium",
+        "nitrate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "monopotassium_phosphate",
+      "name_fa": "مونوپتاسیم فسفات (MKP)",
+      "formula": "KH2PO4",
+      "molar_mass_g_mol": 136.084061998,
+      "composition": {
+        "K": 0.28730991290203123,
+        "P": 0.22760756508322932
+      },
+      "default_group": "B",
+      "tags": [
+        "phosphate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "monoammonium_phosphate",
+      "name_fa": "مونوآمونیوم فسفات (MAP)",
+      "formula": "NH4H2PO4",
+      "molar_mass_g_mol": 115.024761998,
+      "composition": {
+        "NH4_N": 0.12177377946014395,
+        "P": 0.26927907921720856
+      },
+      "default_group": "B",
+      "tags": [
+        "phosphate",
+        "ammonium"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "potassium_sulfate",
+      "name_fa": "سولفات پتاسیم",
+      "formula": "K2SO4",
+      "molar_mass_g_mol": 174.2526,
+      "composition": {
+        "K": 0.4487542797065869,
+        "S": 0.1839857769697554
+      },
+      "default_group": "B",
+      "tags": [
+        "sulfate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "magnesium_sulfate_heptahydrate",
+      "name_fa": "سولفات منیزیم هفت‌آبه",
+      "formula": "MgSO4·7H2O",
+      "molar_mass_g_mol": 246.466,
+      "composition": {
+        "Mg": 0.09861400761159754,
+        "S": 0.13007879382957488
+      },
+      "default_group": "B",
+      "tags": [
+        "sulfate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "magnesium_nitrate_hexahydrate",
+      "name_fa": "نیترات منیزیم شش‌آبه",
+      "formula": "Mg(NO3)2·6H2O",
+      "molar_mass_g_mol": 256.403,
+      "composition": {
+        "Mg": 0.09479218261876811,
+        "NO3_N": 0.10925769199268338
+      },
+      "default_group": "either",
+      "tags": [
+        "nitrate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "ammonium_sulfate",
+      "name_fa": "سولفات آمونیوم",
+      "formula": "(NH4)2SO4",
+      "molar_mass_g_mol": 132.13400000000001,
+      "composition": {
+        "NH4_N": 0.2120120483751343,
+        "S": 0.2426324791499538
+      },
+      "default_group": "B",
+      "tags": [
+        "ammonium",
+        "sulfate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "potassium_chloride",
+      "name_fa": "کلرید پتاسیم",
+      "formula": "KCl",
+      "molar_mass_g_mol": 74.54830000000001,
+      "composition": {
+        "K": 0.5244693708642584,
+        "Cl": 0.4755306291357415
+      },
+      "default_group": "either",
+      "tags": [
+        "chloride"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "calcium_chloride_dihydrate",
+      "name_fa": "کلرید کلسیم دوآبه",
+      "formula": "CaCl2·2H2O",
+      "molar_mass_g_mol": 147.008,
+      "composition": {
+        "Ca": 0.27262461906835,
+        "Cl": 0.4822866782760122
+      },
+      "default_group": "A",
+      "tags": [
+        "calcium",
+        "chloride"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "sodium_nitrate",
+      "name_fa": "نیترات سدیم",
+      "formula": "NaNO3",
+      "molar_mass_g_mol": 84.99376928,
+      "composition": {
+        "Na": 0.27048770133094635,
+        "NO3_N": 0.16480031558379193
+      },
+      "default_group": "either",
+      "tags": [
+        "sodium",
+        "nitrate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "boric_acid",
+      "name_fa": "اسید بوریک",
+      "formula": "H3BO3",
+      "molar_mass_g_mol": 61.831,
+      "composition": {
+        "B": 0.17483139525480745
+      },
+      "default_group": "B",
+      "tags": [
+        "boron"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "ferrous_sulfate_heptahydrate",
+      "name_fa": "سولفات آهن دوظرفیتی هفت‌آبه",
+      "formula": "FeSO4·7H2O",
+      "molar_mass_g_mol": 278.00600000000003,
+      "composition": {
+        "Fe": 0.2008769594900829,
+        "S": 0.11532125205930807
+      },
+      "default_group": "B",
+      "tags": [
+        "sulfate",
+        "iron_unchelated"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "manganese_sulfate_monohydrate",
+      "name_fa": "سولفات منگنز یک‌آبه",
+      "formula": "MnSO4·H2O",
+      "molar_mass_g_mol": 169.00904400000002,
+      "composition": {
+        "Mn": 0.3250597879247219,
+        "S": 0.1896939905772143
+      },
+      "default_group": "B",
+      "tags": [
+        "sulfate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "zinc_sulfate_heptahydrate",
+      "name_fa": "سولفات روی هفت‌آبه",
+      "formula": "ZnSO4·7H2O",
+      "molar_mass_g_mol": 287.541,
+      "composition": {
+        "Zn": 0.22737626981891276,
+        "S": 0.1114971430161264
+      },
+      "default_group": "B",
+      "tags": [
+        "sulfate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "copper_sulfate_pentahydrate",
+      "name_fa": "سولفات مس پنج‌آبه",
+      "formula": "CuSO4·5H2O",
+      "molar_mass_g_mol": 249.67700000000002,
+      "composition": {
+        "Cu": 0.2545128305771056,
+        "S": 0.12840590042334696
+      },
+      "default_group": "B",
+      "tags": [
+        "sulfate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    },
+    {
+      "id": "sodium_molybdate_dihydrate",
+      "name_fa": "مولیبدات سدیم دوآبه",
+      "formula": "Na2MoO4·2H2O",
+      "molar_mass_g_mol": 241.95553856,
+      "composition": {
+        "Na": 0.1900330070295044,
+        "Mo": 0.3965604613601617
+      },
+      "default_group": "B",
+      "tags": [
+        "sodium",
+        "molybdate"
+      ],
+      "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+      "commercial_product_verified": false
+    }
+  ]
+}

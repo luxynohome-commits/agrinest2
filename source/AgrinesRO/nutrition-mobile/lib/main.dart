@@ -1,0 +1,237 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+
+void main() => runApp(const NutritionApp());
+
+class NutritionApp extends StatelessWidget {
+  const NutritionApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'AgrinesRO',
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff14533f)),
+      useMaterial3: true,
+    ),
+    home: const Directionality(
+      textDirection: TextDirection.rtl,
+      child: NutritionScreen(),
+    ),
+  );
+}
+
+Uri? nutritionAddress(String value) => serviceAddress(value, '/nutrition/');
+
+Uri? soilAddress(String value) => serviceAddress(value, '/soil');
+
+Uri? climateAddress(String value) => serviceAddress(value, '/climate');
+
+Uri? serviceAddress(String value, String path) {
+  final uri = Uri.tryParse(value.trim());
+  if (uri == null ||
+      uri.scheme != 'https' ||
+      uri.host.isEmpty ||
+      uri.userInfo.isNotEmpty ||
+      uri.hasQuery ||
+      uri.hasFragment ||
+      (uri.path.isNotEmpty && uri.path != '/' && uri.path != '/nutrition/' && uri.path != '/climate' && uri.path != '/soil')) {
+    return null;
+  }
+  if (path != '/nutrition/' && path != '/climate' && path != '/soil') return null;
+  return uri.replace(path: path);
+}
+
+bool isNutritionOrigin(Uri origin, String location) {
+  final next = Uri.tryParse(location);
+  return next != null &&
+      next.scheme == 'https' &&
+      next.userInfo.isEmpty &&
+      next.host == origin.host &&
+      next.port == origin.port;
+}
+
+class NutritionScreen extends StatefulWidget {
+  const NutritionScreen({super.key});
+
+  @override
+  State<NutritionScreen> createState() => _NutritionScreenState();
+}
+
+class _NutritionScreenState extends State<NutritionScreen> {
+  static const configuredUrl = String.fromEnvironment('AGRINESRO_URL');
+  final address = TextEditingController(text: configuredUrl);
+  WebViewController? web;
+  String? problem;
+  bool loading = false;
+  int selectedModule = 0;
+  Timer? pageDeadline;
+
+  void armPageDeadline(WebViewController controller) {
+    pageDeadline?.cancel();
+    pageDeadline = Timer(const Duration(seconds: 30), () {
+      if (mounted && web == controller && loading) {
+        setState(() {
+          problem = 'مهلت باز کردن صفحه پایان یافت.';
+          loading = false;
+          web = null;
+        });
+      }
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final url = nutritionAddress(configuredUrl);
+    if (url != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) connect(url);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    pageDeadline?.cancel();
+    address.dispose();
+    super.dispose();
+  }
+
+  void connect(Uri url) {
+    final controller = WebViewController();
+    setState(() {
+      web = controller;
+      loading = true;
+      problem = null;
+    });
+    armPageDeadline(controller);
+    openPage(controller, url);
+  }
+
+  Future<void> openPage(WebViewController controller, Uri url) async {
+    try {
+      await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+      await controller.setNavigationDelegate(
+        NavigationDelegate(
+          onNavigationRequest: (request) {
+            return isNutritionOrigin(url, request.url)
+                ? NavigationDecision.navigate
+                : NavigationDecision.prevent;
+          },
+          onPageStarted: (_) {
+            if (mounted && web == controller) {
+              setState(() => loading = true);
+              armPageDeadline(controller);
+            }
+          },
+          onPageFinished: (_) {
+            if (mounted && web == controller) {
+              pageDeadline?.cancel();
+              setState(() => loading = false);
+            }
+          },
+          onWebResourceError: (error) {
+            if (error.isForMainFrame != false && mounted && web == controller) {
+              pageDeadline?.cancel();
+              setState(() {
+                problem = 'ارتباط با سرویس AgrinesRO برقرار نشد.';
+                loading = false;
+              });
+            }
+          },
+        ),
+      );
+      await controller.loadRequest(url);
+    } catch (_) {
+      if (mounted && web == controller) {
+        pageDeadline?.cancel();
+        setState(() {
+          problem = 'باز کردن صفحه ممکن نشد.';
+          loading = false;
+        });
+      }
+    }
+  }
+
+  void selectModule(int module) {
+    if (selectedModule == module) return;
+    setState(() => selectedModule = module);
+    if (web != null || address.text.trim().isNotEmpty) submit();
+  }
+
+  void submit() {
+    final url = selectedModule == 1 ? climateAddress(address.text) : selectedModule == 2 ? soilAddress(address.text) : nutritionAddress(address.text);
+    if (url == null) {
+      setState(() => problem = 'نشانی HTTPS سرویس AgrinesRO را وارد کنید.');
+    } else {
+      connect(url);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = web;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(['پرونده تغذیه', 'اقلیم هوشمند', 'آزمایش خاک'][selectedModule]),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(54),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              TextButton(onPressed: () => selectModule(0), child: const Text('تغذیه')),
+              TextButton(onPressed: () => selectModule(1), child: const Text('اقلیم')),
+              TextButton(onPressed: () => selectModule(2), child: const Text('آزمایش خاک')),
+            ]),
+          ),
+        ),
+        actions: [
+          if (controller != null)
+            IconButton(
+              icon: const Icon(Icons.settings),
+              tooltip: 'نشانی سرویس',
+              onPressed: () {
+                pageDeadline?.cancel();
+                setState(() {
+                  web = null;
+                  problem = null;
+                  loading = false;
+                });
+              },
+            ),
+        ],
+      ),
+      body: SafeArea(
+        child: controller != null && problem == null
+            ? Column(
+                children: [
+                  if (loading) const LinearProgressIndicator(),
+                  Expanded(child: WebViewWidget(controller: controller)),
+                ],
+              )
+            : Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: address,
+                      decoration: const InputDecoration(
+                        labelText: 'نشانی سرویس',
+                      ),
+                      keyboardType: TextInputType.url,
+                      textDirection: TextDirection.ltr,
+                      onSubmitted: (_) => submit(),
+                    ),
+                    if (problem != null) Text(problem!),
+                    const SizedBox(height: 12),
+                    FilledButton(onPressed: submit, child: const Text('اتصال')),
+                  ],
+                ),
+              ),
+      ),
+    );
+  }
+}

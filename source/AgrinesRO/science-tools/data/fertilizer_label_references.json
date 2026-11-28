@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "note": "Label reference only; percentages are elemental mass percentages as sold, not oxide values. Never assume unlisted ions are analytically zero; verify local label, lot, purity, price and native calculation before activation.",
+  "records": [
+    {
+      "name": "YaraTera Rexolin D12",
+      "chelate": "Fe-DTPA",
+      "guaranteed_elemental_percent_w_w": {
+        "Fe": 11.6
+      },
+      "source_url": "https://www.yara.com.au/crop-nutrition/fertiliser-products/yaratera/yaratera-rexolin-d12/",
+      "market_availability_iran": "unverified",
+      "native_dbf_activation": "pending",
+      "price_per_kg": null
+    },
+    {
+      "name": "YaraTera Rexolin Zn15",
+      "chelate": "Zn-EDTA",
+      "guaranteed_elemental_percent_w_w": {
+        "Zn": 14.8
+      },
+      "source_url": "https://www.yara.com.au/siteassets/crop-nutrition/media/uk/uk-product-brochures/liquid-fertilisers/speciality-product-range-brochure-2023-1.pdf",
+      "market_availability_iran": "unverified",
+      "native_dbf_activation": "pending",
+      "price_per_kg": null
+    },
+    {
+      "name": "YaraTera Rexolin Mn13",
+      "chelate": "Mn-EDTA",
+      "guaranteed_elemental_percent_w_w": {
+        "Mn": 12.8
+      },
+      "source_url": "https://www.yara.com.au/siteassets/crop-nutrition/media/uk/uk-product-brochures/liquid-fertilisers/speciality-product-range-brochure-2023-1.pdf",
+      "market_availability_iran": "unverified",
+      "native_dbf_activation": "pending",
+      "price_per_kg": null
+    },
+    {
+      "name": "YaraTera Rexolin APN",
+      "chelate": "DTPA/EDTA micronutrient mixture",
+      "guaranteed_elemental_percent_w_w": {
+        "Fe": 6,
+        "Zn": 1.3,
+        "Mn": 2.4,
+        "Cu": 0.25,
+        "B": 0.85,
+        "Mo": 0.25
+      },
+      "source_url": "https://www.yara.com.au/siteassets/brochures-techsheets/yaratera-rexolin-techsheet.pdf",
+      "market_availability_iran": "unverified",
+      "native_dbf_activation": "pending",
+      "price_per_kg": null
+    },
+    {
+      "name": "Haifa Micro Top Iron S",
+      "chelate": "Fe-DTPA",
+      "guaranteed_elemental_percent_w_w": {
+        "Fe": 11
+      },
+      "source_url": "https://www.haifa-group.com/haifa-micro-top-iron-s",
+      "market_availability_iran": "unverified",
+      "native_dbf_activation": "pending",
+      "price_per_kg": null
+    },
+    {
+      "name": "Haifa Micro Zn 15",
+      "chelate": "Zn-EDTA",
+      "guaranteed_elemental_percent_w_w": {
+        "Zn": 15
+      },
+      "source_url": "https://www.haifa-group.com/micronutrients-fertilizer-haifa-micro%E2%84%A2",
+      "market_availability_iran": "unverified",
+      "native_dbf_activation": "pending",
+      "price_per_kg": null
+    }
+  ]
+}

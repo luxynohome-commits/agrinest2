@@ -1,0 +1,18 @@
+{
+  "source_id":"UF-IFAS-HS796",
+  "source_page":4,
+  "region":"Florida, USA",
+  "crop":"tomato",
+  "substrates":["perlite","rockwool","NFT"],
+  "basis":"Delivered final nutrient solution ppm (mg/L), table 1; total nitrogen (N) must not be interpreted as nitrate-N without a validated fractionation",
+  "is_field_approved":false,
+  "stage_labels":["transplant_to_first_cluster","first_to_second_cluster","second_to_third_cluster","third_to_fifth_cluster","fifth_cluster_to_termination"],
+  "stage_values_mg_l":{
+    "N_total":[70,80,100,120,150],"P":[50,50,50,50,50],"K":[120,120,150,150,200],
+    "Ca":[150,150,150,150,150],"Mg":[40,40,40,50,50],"S":[50,50,50,60,60],
+    "Fe":[2.8,2.8,2.8,2.8,2.8],"Cu":[0.2,0.2,0.2,0.2,0.2],
+    "Mn":[0.8,0.8,0.8,0.8,0.8],"Zn":[0.3,0.3,0.3,0.3,0.3],
+    "B":[0.7,0.7,0.7,0.7,0.7],"Mo":[0.05,0.05,0.05,0.05,0.05]
+  },
+  "warning":"Research-derived regional reference; must not apply to pepper, soil, cocopeat, or another environment without agronomic assessment. N_total not NO3_N."
+}

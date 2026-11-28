@@ -1,0 +1,41 @@
+name: Owner priority zero - excluded component guard
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reject-excluded-component:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject forbidden source, references and dependencies
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, pathlib, zipfile
+          pattern = re.compile(rb'phreeqc|iphreeqc|phreeqpy|phreeqcrm|phreeqcpp', re.I)
+          policy_files = {'AGENTS.md', '.github/copilot-instructions.md', 'docs/MASTER-PROMPT-FA.md', '.github/workflows/owner-priority-zero.yml'}
+          violations = []
+          for raw in subprocess.check_output(['git', 'ls-files', '-z']).split(b'\x00'):
+              if not raw:
+                  continue
+              name = raw.decode('utf-8', 'surrogateescape')
+              path = pathlib.Path(name)
+              if pattern.search(raw):
+                  violations.append(name)
+              if name in policy_files or not path.is_file():
+                  continue
+              data = path.read_bytes()
+              if b'\x00' not in data and pattern.search(data):
+                  violations.append(name)
+              if path.suffix.lower() == '.zip':
+                  with zipfile.ZipFile(path) as archive:
+                      for entry in archive.namelist():
+                          if pattern.search(entry.encode('utf-8')):
+                              violations.append(name + ':' + entry)
+          if violations:
+              raise SystemExit('Excluded component detected; owner priority zero blocks acceptance:\n' + '\n'.join(sorted(set(violations))))
+          print('No excluded component detected in tracked paths, text or ZIP member names.')
+          PY

@@ -1,0 +1,1190 @@
+[
+  {
+    "formula": "KNO3",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "potassium_nitrate",
+        "elemental_percent": {
+          "K": 38.672018341818145,
+          "NO3-N": 13.854284224987957
+        },
+        "original": {
+          "id": "potassium_nitrate",
+          "name_fa": "نیترات پتاسیم",
+          "formula": "KNO3",
+          "molar_mass_g_mol": 101.1023,
+          "composition": {
+            "K": 0.38672018341818143,
+            "NO3_N": 0.13854284224987956
+          },
+          "default_group": "either",
+          "tags": [
+            "nitrate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "kno3",
+        "elemental_percent": {
+          "NO3-N": 13.854,
+          "K": 38.672
+        },
+        "original": {
+          "id": "kno3",
+          "name": "نیترات پتاسیم",
+          "formula": "KNO3",
+          "nutrients_percent": {
+            "NO3-N": 13.854,
+            "K": 38.672
+          },
+          "tank": "A",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "KNO3",
+        "elemental_percent": {
+          "K": 38.67213309331171,
+          "NO3-N": 13.854028604775376
+        },
+        "original": {
+          "formula": "KNO3",
+          "molar_mass": 101.102,
+          "atoms": {
+            "K": 39.0983,
+            "NO3_N": 14.0067
+          }
+        }
+      }
+    ]
+  },
+  {
+    "formula": "Ca(NO3)2·4H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "calcium_nitrate_tetrahydrate",
+        "elemental_percent": {
+          "Ca": 16.971703945864,
+          "NO3-N": 11.863000008469337
+        },
+        "original": {
+          "id": "calcium_nitrate_tetrahydrate",
+          "name_fa": "نیترات کلسیم چهارآبه خالص",
+          "formula": "Ca(NO3)2·4H2O",
+          "molar_mass_g_mol": 236.14600000000002,
+          "composition": {
+            "Ca": 0.16971703945864,
+            "NO3_N": 0.11863000008469336
+          },
+          "default_group": "A",
+          "tags": [
+            "calcium",
+            "nitrate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "ca_no3_4h2o",
+        "elemental_percent": {
+          "NO3-N": 11.863,
+          "Ca": 16.974
+        },
+        "original": {
+          "id": "ca_no3_4h2o",
+          "name": "نیترات کلسیم چهارآبه خالص",
+          "formula": "Ca(NO3)2·4H2O",
+          "nutrients_percent": {
+            "NO3-N": 11.863,
+            "Ca": 16.974
+          },
+          "tank": "A",
+          "notes": "با نیترات کلسیم تجاری 15.5% N یکسان نیست.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "CALCIUM_NITRATE_4H2O",
+        "elemental_percent": {
+          "Ca": 16.971781565320143,
+          "NO3-N": 11.862800182193206
+        },
+        "original": {
+          "formula": "Ca(NO3)2·4H2O",
+          "molar_mass": 236.14492,
+          "atoms": {
+            "Ca": 40.078,
+            "NO3_N": 28.0134
+          }
+        }
+      }
+    ]
+  },
+  {
+    "formula": "KH2PO4",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "monopotassium_phosphate",
+        "elemental_percent": {
+          "K": 28.73099129020312,
+          "P": 22.76075650832293
+        },
+        "original": {
+          "id": "monopotassium_phosphate",
+          "name_fa": "مونوپتاسیم فسفات (MKP)",
+          "formula": "KH2PO4",
+          "molar_mass_g_mol": 136.084061998,
+          "composition": {
+            "K": 0.28730991290203123,
+            "P": 0.22760756508322932
+          },
+          "default_group": "B",
+          "tags": [
+            "phosphate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "mkp",
+        "elemental_percent": {
+          "P": 22.761,
+          "K": 28.731
+        },
+        "original": {
+          "id": "mkp",
+          "name": "مونوپتاسیم فسفات",
+          "formula": "KH2PO4",
+          "nutrients_percent": {
+            "P": 22.761,
+            "K": 28.731
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "MKP",
+        "elemental_percent": {
+          "K": 28.73101662501811,
+          "P": 22.760776580090543
+        },
+        "original": {
+          "formula": "KH2PO4",
+          "molar_mass": 136.083942,
+          "atoms": {
+            "K": 39.0983,
+            "P": 30.973762
+          }
+        }
+      }
+    ]
+  },
+  {
+    "formula": "NH4H2PO4",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "monoammonium_phosphate",
+        "elemental_percent": {
+          "NH4-N": 12.177377946014396,
+          "P": 26.927907921720855
+        },
+        "original": {
+          "id": "monoammonium_phosphate",
+          "name_fa": "مونوآمونیوم فسفات (MAP)",
+          "formula": "NH4H2PO4",
+          "molar_mass_g_mol": 115.024761998,
+          "composition": {
+            "NH4_N": 0.12177377946014395,
+            "P": 0.26927907921720856
+          },
+          "default_group": "B",
+          "tags": [
+            "phosphate",
+            "ammonium"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "map",
+        "elemental_percent": {
+          "NH4-N": 12.177,
+          "P": 26.925
+        },
+        "original": {
+          "id": "map",
+          "name": "مونوآمونیوم فسفات",
+          "formula": "NH4H2PO4",
+          "nutrients_percent": {
+            "NH4-N": 12.177,
+            "P": 26.925
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "MAP",
+        "elemental_percent": {
+          "NH4-N": 12.177187003815948,
+          "P": 26.928062433384614
+        },
+        "original": {
+          "formula": "NH4H2PO4",
+          "molar_mass": 115.024102,
+          "atoms": {
+            "NH4_N": 14.0067,
+            "P": 30.973762
+          }
+        }
+      }
+    ]
+  },
+  {
+    "formula": "K2SO4",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "potassium_sulfate",
+        "elemental_percent": {
+          "K": 44.87542797065869,
+          "S": 18.39857769697554
+        },
+        "original": {
+          "id": "potassium_sulfate",
+          "name_fa": "سولفات پتاسیم",
+          "formula": "K2SO4",
+          "molar_mass_g_mol": 174.2526,
+          "composition": {
+            "K": 0.4487542797065869,
+            "S": 0.1839857769697554
+          },
+          "default_group": "B",
+          "tags": [
+            "sulfate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "k2so4",
+        "elemental_percent": {
+          "K": 44.874,
+          "S": 18.399
+        },
+        "original": {
+          "id": "k2so4",
+          "name": "سولفات پتاسیم",
+          "formula": "K2SO4",
+          "nutrients_percent": {
+            "K": 44.874,
+            "S": 18.399
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "POTASSIUM_SULFATE",
+        "elemental_percent": {
+          "K": 44.87414035313238,
+          "S": 18.4009190990809
+        },
+        "original": {
+          "formula": "K2SO4",
+          "molar_mass": 174.2576,
+          "atoms": {
+            "K": 78.1966,
+            "S": 32.065
+          }
+        }
+      }
+    ]
+  },
+  {
+    "formula": "MgSO4·7H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "magnesium_sulfate_heptahydrate",
+        "elemental_percent": {
+          "Mg": 9.861400761159754,
+          "S": 13.007879382957487
+        },
+        "original": {
+          "id": "magnesium_sulfate_heptahydrate",
+          "name_fa": "سولفات منیزیم هفت‌آبه",
+          "formula": "MgSO4·7H2O",
+          "molar_mass_g_mol": 246.466,
+          "composition": {
+            "Mg": 0.09861400761159754,
+            "S": 0.13007879382957488
+          },
+          "default_group": "B",
+          "tags": [
+            "sulfate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "mgso4_7h2o",
+        "elemental_percent": {
+          "Mg": 9.861,
+          "S": 13.006
+        },
+        "original": {
+          "id": "mgso4_7h2o",
+          "name": "سولفات منیزیم هفت‌آبه",
+          "formula": "MgSO4·7H2O",
+          "nutrients_percent": {
+            "Mg": 9.861,
+            "S": 13.006
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "MAGNESIUM_SULFATE_7H2O",
+        "elemental_percent": {
+          "Mg": 9.86123431737132,
+          "S": 13.009688475067325
+        },
+        "original": {
+          "formula": "MgSO4·7H2O",
+          "molar_mass": 246.47016000000002,
+          "atoms": {
+            "Mg": 24.305,
+            "S": 32.065
+          }
+        }
+      }
+    ]
+  },
+  {
+    "formula": "Mg(NO3)2·6H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "magnesium_nitrate_hexahydrate",
+        "elemental_percent": {
+          "Mg": 9.479218261876811,
+          "NO3-N": 10.925769199268338
+        },
+        "original": {
+          "id": "magnesium_nitrate_hexahydrate",
+          "name_fa": "نیترات منیزیم شش‌آبه",
+          "formula": "Mg(NO3)2·6H2O",
+          "molar_mass_g_mol": 256.403,
+          "composition": {
+            "Mg": 0.09479218261876811,
+            "NO3_N": 0.10925769199268338
+          },
+          "default_group": "either",
+          "tags": [
+            "nitrate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "mg_no3_6h2o",
+        "elemental_percent": {
+          "NO3-N": 10.925,
+          "Mg": 9.479
+        },
+        "original": {
+          "id": "mg_no3_6h2o",
+          "name": "نیترات منیزیم شش‌آبه",
+          "formula": "Mg(NO3)2·6H2O",
+          "nutrients_percent": {
+            "NO3-N": 10.925,
+            "Mg": 9.479
+          },
+          "tank": "A",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "MAGNESIUM_NITRATE_6H2O",
+        "elemental_percent": {
+          "Mg": 9.479267062524707,
+          "NO3-N": 10.925591439182458
+        },
+        "original": {
+          "formula": "Mg(NO3)2·6H2O",
+          "molar_mass": 256.40168,
+          "atoms": {
+            "Mg": 24.305,
+            "NO3_N": 28.0134
+          }
+        }
+      }
+    ]
+  },
+  {
+    "formula": "(NH4)2SO4",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "ammonium_sulfate",
+        "elemental_percent": {
+          "NH4-N": 21.20120483751343,
+          "S": 24.263247914995382
+        },
+        "original": {
+          "id": "ammonium_sulfate",
+          "name_fa": "سولفات آمونیوم",
+          "formula": "(NH4)2SO4",
+          "molar_mass_g_mol": 132.13400000000001,
+          "composition": {
+            "NH4_N": 0.2120120483751343,
+            "S": 0.2426324791499538
+          },
+          "default_group": "B",
+          "tags": [
+            "ammonium",
+            "sulfate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 3,
+        "id": "AMMONIUM_SULFATE",
+        "elemental_percent": {
+          "NH4-N": 21.20012181211873,
+          "S": 24.266312047291194
+        },
+        "original": {
+          "formula": "(NH4)2SO4",
+          "molar_mass": 132.13792,
+          "atoms": {
+            "NH4_N": 28.0134,
+            "S": 32.065
+          },
+          "note": "Ammonium and acidification risks require context review"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "KCl",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "potassium_chloride",
+        "elemental_percent": {
+          "K": 52.44693708642584,
+          "Cl": 47.55306291357415
+        },
+        "original": {
+          "id": "potassium_chloride",
+          "name_fa": "کلرید پتاسیم",
+          "formula": "KCl",
+          "molar_mass_g_mol": 74.54830000000001,
+          "composition": {
+            "K": 0.5244693708642584,
+            "Cl": 0.4755306291357415
+          },
+          "default_group": "either",
+          "tags": [
+            "chloride"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 3,
+        "id": "POTASSIUM_CHLORIDE",
+        "elemental_percent": {
+          "K": 52.444826582500916,
+          "Cl": 47.5551734174991
+        },
+        "original": {
+          "formula": "KCl",
+          "molar_mass": 74.5513,
+          "atoms": {
+            "K": 39.0983,
+            "Cl": 35.453
+          },
+          "note": "Chloride contribution must be evaluated against crop and water limits"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "CaCl2·2H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "calcium_chloride_dihydrate",
+        "elemental_percent": {
+          "Ca": 27.262461906835,
+          "Cl": 48.22866782760122
+        },
+        "original": {
+          "id": "calcium_chloride_dihydrate",
+          "name_fa": "کلرید کلسیم دوآبه",
+          "formula": "CaCl2·2H2O",
+          "molar_mass_g_mol": 147.008,
+          "composition": {
+            "Ca": 0.27262461906835,
+            "Cl": 0.4822866782760122
+          },
+          "default_group": "A",
+          "tags": [
+            "calcium",
+            "chloride"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 3,
+        "id": "CALCIUM_CHLORIDE_2H2O",
+        "elemental_percent": {
+          "Ca": 27.261393763413707,
+          "Cl": 48.23085947873178
+        },
+        "original": {
+          "formula": "CaCl2·2H2O",
+          "molar_mass": 147.01376000000002,
+          "atoms": {
+            "Ca": 40.078,
+            "Cl": 70.906
+          },
+          "note": "Chloride contribution and stock compatibility require review"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "NaNO3",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "sodium_nitrate",
+        "elemental_percent": {
+          "Na": 27.048770133094635,
+          "NO3-N": 16.480031558379192
+        },
+        "original": {
+          "id": "sodium_nitrate",
+          "name_fa": "نیترات سدیم",
+          "formula": "NaNO3",
+          "molar_mass_g_mol": 84.99376928,
+          "composition": {
+            "Na": 0.27048770133094635,
+            "NO3_N": 0.16480031558379193
+          },
+          "default_group": "either",
+          "tags": [
+            "sodium",
+            "nitrate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      }
+    ]
+  },
+  {
+    "formula": "H3BO3",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "boric_acid",
+        "elemental_percent": {
+          "B": 17.483139525480745
+        },
+        "original": {
+          "id": "boric_acid",
+          "name_fa": "اسید بوریک",
+          "formula": "H3BO3",
+          "molar_mass_g_mol": 61.831,
+          "composition": {
+            "B": 0.17483139525480745
+          },
+          "default_group": "B",
+          "tags": [
+            "boron"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "h3bo3",
+        "elemental_percent": {
+          "B": 17.48
+        },
+        "original": {
+          "id": "h3bo3",
+          "name": "اسید بوریک",
+          "formula": "H3BO3",
+          "nutrients_percent": {
+            "B": 17.48
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "BORIC_ACID",
+        "elemental_percent": {
+          "B": 17.483190421864048
+        },
+        "original": {
+          "formula": "H3BO3",
+          "molar_mass": 61.83082,
+          "atoms": {
+            "B": 10.81
+          },
+          "note": "Boron has narrow crop-specific toxicity margins"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "FeSO4·7H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "ferrous_sulfate_heptahydrate",
+        "elemental_percent": {
+          "Fe": 20.087695949008292,
+          "S": 11.532125205930807
+        },
+        "original": {
+          "id": "ferrous_sulfate_heptahydrate",
+          "name_fa": "سولفات آهن دوظرفیتی هفت‌آبه",
+          "formula": "FeSO4·7H2O",
+          "molar_mass_g_mol": 278.00600000000003,
+          "composition": {
+            "Fe": 0.2008769594900829,
+            "S": 0.11532125205930807
+          },
+          "default_group": "B",
+          "tags": [
+            "sulfate",
+            "iron_unchelated"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 3,
+        "id": "IRON_SULFATE_7H2O",
+        "elemental_percent": {
+          "Fe": 20.087395367133347,
+          "S": 11.533751140605798
+        },
+        "original": {
+          "formula": "FeSO4·7H2O",
+          "molar_mass": 278.01016,
+          "atoms": {
+            "Fe": 55.845,
+            "S": 32.065
+          },
+          "note": "Fe(II) oxidizes; not interchangeable with Fe-EDTA/DTPA/EDDHA"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "MnSO4·H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "manganese_sulfate_monohydrate",
+        "elemental_percent": {
+          "Mn": 32.50597879247219,
+          "S": 18.969399057721432
+        },
+        "original": {
+          "id": "manganese_sulfate_monohydrate",
+          "name_fa": "سولفات منگنز یک‌آبه",
+          "formula": "MnSO4·H2O",
+          "molar_mass_g_mol": 169.00904400000002,
+          "composition": {
+            "Mn": 0.3250597879247219,
+            "S": 0.1896939905772143
+          },
+          "default_group": "B",
+          "tags": [
+            "sulfate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "mnso4_h2o",
+        "elemental_percent": {
+          "Mn": 32.5,
+          "S": 18.95
+        },
+        "original": {
+          "id": "mnso4_h2o",
+          "name": "سولفات منگنز تک‌آبه",
+          "formula": "MnSO4·H2O",
+          "nutrients_percent": {
+            "Mn": 32.5,
+            "S": 18.95
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "MANGANESE_SULFATE_H2O",
+        "elemental_percent": {
+          "Mn": 32.50502266441076,
+          "S": 18.97181462256236
+        },
+        "original": {
+          "formula": "MnSO4·H2O",
+          "molar_mass": 169.01388,
+          "atoms": {
+            "Mn": 54.938,
+            "S": 32.065
+          },
+          "note": "Reference reagent, commercial assay required"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "ZnSO4·7H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "zinc_sulfate_heptahydrate",
+        "elemental_percent": {
+          "Zn": 22.737626981891275,
+          "S": 11.14971430161264
+        },
+        "original": {
+          "id": "zinc_sulfate_heptahydrate",
+          "name_fa": "سولفات روی هفت‌آبه",
+          "formula": "ZnSO4·7H2O",
+          "molar_mass_g_mol": 287.541,
+          "composition": {
+            "Zn": 0.22737626981891276,
+            "S": 0.1114971430161264
+          },
+          "default_group": "B",
+          "tags": [
+            "sulfate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 3,
+        "id": "ZINC_SULFATE_7H2O",
+        "elemental_percent": {
+          "Zn": 22.73729802998597,
+          "S": 11.151291852730193
+        },
+        "original": {
+          "formula": "ZnSO4·7H2O",
+          "molar_mass": 287.54516,
+          "atoms": {
+            "Zn": 65.38,
+            "S": 32.065
+          },
+          "note": "Reference reagent, commercial assay required"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "CuSO4·5H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "copper_sulfate_pentahydrate",
+        "elemental_percent": {
+          "Cu": 25.45128305771056,
+          "S": 12.840590042334696
+        },
+        "original": {
+          "id": "copper_sulfate_pentahydrate",
+          "name_fa": "سولفات مس پنج‌آبه",
+          "formula": "CuSO4·5H2O",
+          "molar_mass_g_mol": 249.67700000000002,
+          "composition": {
+            "Cu": 0.2545128305771056,
+            "S": 0.12840590042334696
+          },
+          "default_group": "B",
+          "tags": [
+            "sulfate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "cuso4_5h2o",
+        "elemental_percent": {
+          "Cu": 25.45,
+          "S": 12.84
+        },
+        "original": {
+          "id": "cuso4_5h2o",
+          "name": "سولفات مس پنج‌آبه",
+          "formula": "CuSO4·5H2O",
+          "nutrients_percent": {
+            "Cu": 25.45,
+            "S": 12.84
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "COPPER_SULFATE_5H2O",
+        "elemental_percent": {
+          "Cu": 25.450834543542292,
+          "S": 12.842366311627538
+        },
+        "original": {
+          "formula": "CuSO4·5H2O",
+          "molar_mass": 249.6814,
+          "atoms": {
+            "Cu": 63.546,
+            "S": 32.065
+          },
+          "note": "Copper toxicity risk; use measured trace-element targets"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "Na2MoO4·2H2O",
+    "variants": [
+      {
+        "engine": 1,
+        "id": "sodium_molybdate_dihydrate",
+        "elemental_percent": {
+          "Na": 19.00330070295044,
+          "Mo": 39.65604613601617
+        },
+        "original": {
+          "id": "sodium_molybdate_dihydrate",
+          "name_fa": "مولیبدات سدیم دوآبه",
+          "formula": "Na2MoO4·2H2O",
+          "molar_mass_g_mol": 241.95553856,
+          "composition": {
+            "Na": 0.1900330070295044,
+            "Mo": 0.3965604613601617
+          },
+          "default_group": "B",
+          "tags": [
+            "sodium",
+            "molybdate"
+          ],
+          "source": "stoichiometric calculation, pure hydrate; no commercial certificate of analysis",
+          "commercial_product_verified": false
+        }
+      },
+      {
+        "engine": 2,
+        "id": "na2moo4_2h2o",
+        "elemental_percent": {
+          "Mo": 39.65,
+          "Na": 19.0
+        },
+        "original": {
+          "id": "na2moo4_2h2o",
+          "name": "مولیبدات سدیم دوآبه",
+          "formula": "Na2MoO4·2H2O",
+          "nutrients_percent": {
+            "Mo": 39.65,
+            "Na": 19.0
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      },
+      {
+        "engine": 3,
+        "id": "SODIUM_MOLYBDATE_2H2O",
+        "elemental_percent": {
+          "Na": 19.003320034733687,
+          "Mo": 39.65608523557864
+        },
+        "original": {
+          "formula": "Na2MoO4·2H2O",
+          "molar_mass": 241.9553,
+          "atoms": {
+            "Na": 45.97954,
+            "Mo": 95.95
+          },
+          "note": "Reference reagent, commercial assay required"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "15.5% N / 19% Ca",
+    "variants": [
+      {
+        "engine": 2,
+        "id": "ca_no3_commercial",
+        "elemental_percent": {
+          "NO3-N": 14.4,
+          "NH4-N": 1.1,
+          "Ca": 19.0
+        },
+        "original": {
+          "id": "ca_no3_commercial",
+          "name": "نیترات کلسیم تجاری (نمونه برچسب)",
+          "formula": "15.5% N / 19% Ca",
+          "nutrients_percent": {
+            "NO3-N": 14.4,
+            "NH4-N": 1.1,
+            "Ca": 19.0
+          },
+          "tank": "A",
+          "notes": "فقط یک آنالیز نمونه؛ مشخصات کیسه واقعی باید تأیید شود.",
+          "analysis_status": "theoretical_or_example"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "Fe-DTPA",
+    "variants": [
+      {
+        "engine": 2,
+        "id": "fe_dtpa_11",
+        "elemental_percent": {
+          "Fe": 11.0
+        },
+        "original": {
+          "id": "fe_dtpa_11",
+          "name": "کلات آهن DTPA 11% (نمونه)",
+          "formula": "Fe-DTPA",
+          "nutrients_percent": {
+            "Fe": 11.0
+          },
+          "tank": "B",
+          "notes": "یک گرید نمونه است؛ برچسب محصول کنترل شود.",
+          "analysis_status": "theoretical_or_example"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "ZnSO4·H2O",
+    "variants": [
+      {
+        "engine": 2,
+        "id": "znso4_h2o",
+        "elemental_percent": {
+          "Zn": 36.43,
+          "S": 17.86
+        },
+        "original": {
+          "id": "znso4_h2o",
+          "name": "سولفات روی تک‌آبه",
+          "formula": "ZnSO4·H2O",
+          "nutrients_percent": {
+            "Zn": 36.43,
+            "S": 17.86
+          },
+          "tank": "B",
+          "notes": "آنالیز نظری ماده خالص؛ برای مصرف تجاری آنالیز برچسب و خلوص را وارد کنید.",
+          "analysis_status": "theoretical_or_example"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "NH4NO3",
+    "variants": [
+      {
+        "engine": 3,
+        "id": "AMMONIUM_NITRATE",
+        "elemental_percent": {
+          "NH4-N": 17.49915294639725,
+          "NO3-N": 17.49915294639725
+        },
+        "original": {
+          "formula": "NH4NO3",
+          "molar_mass": 80.04216,
+          "atoms": {
+            "NH4_N": 14.0067,
+            "NO3_N": 14.0067
+          },
+          "note": "Regulated fertilizer in many jurisdictions; no procurement guidance"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "(NH4)2HPO4",
+    "variants": [
+      {
+        "engine": 3,
+        "id": "DIAMMONIUM_PHOSPHATE",
+        "elemental_percent": {
+          "NH4-N": 21.213494518957468,
+          "P": 23.455265352241895
+        },
+        "original": {
+          "formula": "(NH4)2HPO4",
+          "molar_mass": 132.054622,
+          "atoms": {
+            "NH4_N": 28.0134,
+            "P": 30.973762
+          },
+          "note": "Ammonium/P ratio and alkalinity interactions require review"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "Ca(H2PO4)2·H2O",
+    "variants": [
+      {
+        "engine": 3,
+        "id": "MONOCALCIUM_PHOSPHATE_H2O",
+        "elemental_percent": {
+          "Ca": 15.899919831523533,
+          "P": 24.576093252192724
+        },
+        "original": {
+          "formula": "Ca(H2PO4)2·H2O",
+          "molar_mass": 252.064164,
+          "atoms": {
+            "Ca": 40.078,
+            "P": 61.947524
+          },
+          "note": "Do not assume fertilizer-grade superphosphate is chemically pure"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "K2HPO4",
+    "variants": [
+      {
+        "engine": 3,
+        "id": "DIPOTASSIUM_PHOSPHATE",
+        "elemental_percent": {
+          "K": 44.895601189204136,
+          "P": 17.783198580006367
+        },
+        "original": {
+          "formula": "K2HPO4",
+          "molar_mass": 174.174302,
+          "atoms": {
+            "K": 78.1966,
+            "P": 30.973762
+          },
+          "note": "Phosphate species and solution pH require thermodynamic review"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "5Ca(NO3)2·NH4NO3·10H2O",
+    "variants": [
+      {
+        "engine": 3,
+        "id": "CALCIUM_AMMONIUM_NITRATE_DOUBLE_SALT",
+        "elemental_percent": {
+          "Ca": 18.544019016674497,
+          "NO3-N": 14.257925159785426,
+          "NH4-N": 1.2961750145259479
+        },
+        "original": {
+          "formula": "5Ca(NO3)2·NH4NO3·10H2O",
+          "molar_mass": 1080.61796,
+          "atoms": {
+            "Ca": 200.39000000000001,
+            "NO3_N": 154.0737,
+            "NH4_N": 14.0067
+          },
+          "note": "Pure double-salt reference only; actual commercial calcium nitrate varies"
+        }
+      }
+    ]
+  },
+  {
+    "formula": "K2MoO4",
+    "variants": [
+      {
+        "engine": 3,
+        "id": "POTASSIUM_MOLYBDATE",
+        "elemental_percent": {
+          "K": 32.8360402548725,
+          "Mo": 40.2909853172007
+        },
+        "original": {
+          "formula": "K2MoO4",
+          "molar_mass": 238.14260000000002,
+          "atoms": {
+            "K": 78.1966,
+            "Mo": 95.95
+          },
+          "note": "Reference reagent, commercial assay required"
+        }
+      }
+    ]
+  }
+]

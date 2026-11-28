@@ -1,0 +1,1111 @@
+{
+  "USU-DICOT-2024-BASE": {
+    "title": "Utah Hydroponic Solutions: Dicots (base salts, excluding pH-control nitrogen)",
+    "source": "Bugbee & Langenfeld (2024), Utah Hydroponic Solutions, table 'Elemental Concentration for Dicots', document page 2 (PDF page 3)",
+    "document": "Utah Hydroponic Solutions(1).pdf",
+    "url": "https://digitalcommons.usu.edu/cpl_nutrients/2",
+    "applicability": "Continuously aerated deep liquid hydroponics, 25 cm, ambient CO2, ~40% RH; reference only for soilless substrates after adjustment",
+    "systems": [
+      "hydroponic_open",
+      "hydroponic_closed"
+    ],
+    "substrates": [
+      "DWC"
+    ],
+    "elemental_mg_l": {
+      "NO3_N": 84,
+      "P": 12,
+      "K": 141,
+      "Ca": 60,
+      "Mg": 19,
+      "S": 26,
+      "Fe": 0.39,
+      "Mn": 0.16,
+      "Zn": 0.2,
+      "B": 0.43,
+      "Cu": 0.25,
+      "Mo": 0.0096
+    },
+    "additional_unmodelled": {
+      "Si": 17,
+      "Ni": 0.0059,
+      "Cl_incidental": 0.22,
+      "Na_incidental": 0.49
+    },
+    "nitrogen_note": "The publication adds about 14 mg/L NO3-N through pH-control solution; NOT included in the base 84 mg/L target. Acid dose is not calculated here.",
+    "not_validated_for_crop_stage": true
+  },
+  "UF-IFAS-TOMATO-STAGES": {
+    "title": "UF/IFAS hydroponic tomatoes: Table 1, growth stages",
+    "source": "Hochmuth & Hochmuth, Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida, Table 1, printed p.4",
+    "document": "pdf(1).pdf",
+    "url": "https://edis.ifas.ufl.edu/",
+    "applicability": "Tomato in perlite, rockwool or NFT under Florida production context; stage-specific delivered solution",
+    "systems": [
+      "hydroponic_open",
+      "soilless_inert"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool",
+      "NFT"
+    ],
+    "crop": "tomato",
+    "stages": [
+      "transplant_to_first_cluster",
+      "first_to_second_cluster",
+      "second_to_third_cluster",
+      "third_to_fifth_cluster",
+      "fifth_cluster_to_termination"
+    ],
+    "data_file": "UF_IFAS_tomato_hydroponic_stages.json",
+    "nitrogen_note": "Table reports total N, not the nitrate-N/ammonium-N split; no automatic speciation is allowed."
+  },
+  "GREENHOUSE-V5-2026-PEPPER-INERT": {
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "url": null,
+    "crop": "bell_pepper",
+    "not_validated_for_crop_stage": true,
+    "source_table_column": "Nutrient solution fertigation, not root zone",
+    "note": "Base recipe before Start/Fruit Set/High Water/End Season adjustments. pH and EC are source reference values, not computed predictions.",
+    "title": "Sweet pepper, inert substrate, nutrient solution fertigation",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Sweet Pepper, INERT SUBSTRATE, printed/PDF page 51",
+    "applicability": "Greenhouse sweet pepper on inert substrate; fertigation solution, not root-zone target. Adjustments vary with stage and water use.",
+    "systems": [
+      "soilless_inert"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool"
+    ],
+    "reference_ec_ds_m": 2.2,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 14,
+      "NO3_N": 224,
+      "K": 264,
+      "Ca": 200,
+      "Mg": 36,
+      "S": 56,
+      "P": 39,
+      "Fe": 0.84,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.324,
+      "Cu": 0.064,
+      "Mo": 0.048
+    },
+    "warning": "Inert root-zone ppm and mmol entries appear inconsistent for some nutrients; only fertigation column used. Stage adjustments not automatically applied.",
+    "source_pdf_page": 51,
+    "reference_edition": "5 (2026)",
+    "previous_edition": "4 (2020)",
+    "root_zone_matrix": "root_zone_solution",
+    "root_zone_reference_ec_ds_m": 3,
+    "root_zone_reference_ph": 6,
+    "root_zone_comparison_blocker": "Source inert root-zone ppm column conflicts with its mmol/L column for K, Ca, Mg, nitrate and S. The delivered fertigation column is internally consistent; do not use root-zone numbers automatically.",
+    "source_section": "Sweet pepper / INERT SUBSTRATE; fertigation column verified against molar conversions; root-zone column needs source clarification",
+    "edition_change_note": "Inert root-zone sodium tolerance changes from <6 mmol/L (v4 2020) to <10 mmol/L (v5 2026). This is a tolerance, not fertilizer target.",
+    "publisher_attribution": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops v5; supported by Nouryon, SQM, Yara and Eurofins Agro (not a Yara-exclusive formula)"
+  },
+  "GREENHOUSE-V5-2026-PEPPER-ORGANIC": {
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "url": null,
+    "crop": "bell_pepper",
+    "not_validated_for_crop_stage": true,
+    "source_table_column": "Nutrient solution fertigation, not root zone",
+    "note": "Base recipe before Start/Fruit Set/High Water/End Season adjustments. pH and EC are source reference values, not computed predictions.",
+    "title": "Sweet pepper, organic substrate, nutrient solution fertigation",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Sweet Pepper, ORGANIC MATERIAL, printed/PDF page 52",
+    "applicability": "Greenhouse sweet pepper on peat/cocopeat; fertigation solution. Root-zone targets use 1:1.5 volume water extraction, not direct pore-water concentration.",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat",
+      "peat"
+    ],
+    "reference_ec_ds_m": 2.1,
+    "reference_ph": 5.3,
+    "root_zone_extraction_method": "1:1.5 volume extraction with water",
+    "elemental_mg_l": {
+      "NH4_N": 15,
+      "NO3_N": 224,
+      "K": 242,
+      "Ca": 210,
+      "Mg": 36,
+      "S": 56,
+      "P": 39,
+      "Fe": 1.68,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.324,
+      "Cu": 0.064,
+      "Mo": 0.048
+    },
+    "warning": "Cocopeat ion exchange and 1:1.5 extract interpretation require independent substrate data. Stage adjustments not applied.",
+    "source_pdf_page": 52,
+    "reference_edition": "5 (2026)",
+    "previous_edition": "4 (2020)",
+    "root_zone_matrix": "organic_substrate_water_extract",
+    "root_zone_reference_ec_ds_m": 1.4,
+    "root_zone_reference_ph": 5.8,
+    "root_zone_reference_mg_l": {
+      "NO3_N": 112,
+      "K": 117,
+      "Ca": 120,
+      "Mg": 36,
+      "S": 48,
+      "P": 22,
+      "Fe": 0.56,
+      "Mn": 0.165,
+      "Zn": 0.262,
+      "B": 0.27,
+      "Cu": 0.032,
+      "Mo": 0.029
+    },
+    "root_zone_limit_mg_l": {
+      "Na": {
+        "op": "<",
+        "value": 46
+      },
+      "Cl": {
+        "op": "<",
+        "value": 71
+      },
+      "NH4_N": {
+        "op": "<",
+        "value": 2
+      }
+    },
+    "source_section": "Sweet pepper / ORGANIC MATERIAL, root zone targets from 1:1.5 water volume extract; delivered solution targets separate",
+    "publisher_attribution": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops v5; supported by Nouryon, SQM, Yara and Eurofins Agro (not a Yara-exclusive formula)"
+  },
+  "GREENHOUSE-V5-2026-PEPPER-SOIL": {
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "url": null,
+    "crop": "bell_pepper",
+    "not_validated_for_crop_stage": true,
+    "source_table_column": "Nutrient solution fertigation, not root zone",
+    "note": "Base recipe before Start/Fruit Set/High Water/End Season adjustments. pH and EC are source reference values, not computed predictions.",
+    "title": "Sweet pepper, soil, nutrient solution fertigation",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Sweet Pepper, SOIL, printed/PDF page 53",
+    "applicability": "Greenhouse sweet pepper soil fertigation reference; root-zone targets refer to 1:2 volume water extract. Not a soil-test-calibrated fertilizer dose.",
+    "systems": [
+      "soil_fertigation"
+    ],
+    "substrates": [
+      "soil"
+    ],
+    "reference_ec_ds_m": 1.1,
+    "reference_ph": 5.3,
+    "root_zone_extraction_method": "1:2 volume extraction with water",
+    "requires_soil_calibration": true,
+    "elemental_mg_l": {
+      "NH4_N": 13,
+      "NO3_N": 118,
+      "K": 156,
+      "Ca": 80,
+      "Mg": 24,
+      "S": 32,
+      "P": 16,
+      "Fe": 0.28,
+      "Mn": 0.11,
+      "Zn": 0.065,
+      "B": 0.108,
+      "Cu": 0.019,
+      "Mo": 0
+    },
+    "warning": "Soil fertilizer budgets require measured soil and locally calibrated crop response; no automatic soil dosing.",
+    "source_pdf_page": 53,
+    "reference_edition": "5 (2026)",
+    "previous_edition": "4 (2020)",
+    "root_zone_matrix": "soil_water_extract",
+    "root_zone_reference_ec_ds_m": 1.1,
+    "root_zone_reference_ph": 6,
+    "root_zone_reference_mg_l": {
+      "NO3_N": 63,
+      "K": 78,
+      "Ca": 100,
+      "Mg": 29,
+      "S": 64,
+      "P": 3,
+      "Fe": 0.448,
+      "Mn": 0.055,
+      "Zn": 0.065,
+      "B": 0.108,
+      "Cu": 0.032,
+      "Mo": 0.029
+    },
+    "root_zone_limit_mg_l": {
+      "Na": {
+        "op": "<",
+        "value": 69
+      },
+      "Cl": {
+        "op": "<",
+        "value": 106
+      },
+      "NH4_N": {
+        "op": "<",
+        "value": 2
+      }
+    },
+    "source_section": "Sweet pepper / SOIL, root zone targets from 1:2 water volume extract; delivered solution targets separate",
+    "publisher_attribution": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops v5; supported by Nouryon, SQM, Yara and Eurofins Agro (not a Yara-exclusive formula)"
+  },
+  "GREENHOUSE-V5-2026-CUCUMBER-INERT": {
+    "title": "cucumber delivered nutrient solution, reference table",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), CUCUMBER, page 42, delivered fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "applicability": "cucumber in source specified substrate/water system; values are fertigation solution, not root-zone targets; seasonal adjustments in source are NOT automatically applied",
+    "systems": [
+      "soilless_inert"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool"
+    ],
+    "crop": "cucumber",
+    "elemental_mg_l": {
+      "NH4_N": 18,
+      "NO3_N": 224,
+      "K": 313,
+      "Ca": 160,
+      "Mg": 33,
+      "S": 44,
+      "P": 39,
+      "Fe": 0.84,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.27,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "reference_ec_ds_m": 2.2,
+    "reference_ph": 5.3,
+    "not_validated_for_crop_stage": true,
+    "warning": "Source start/fruit-set/high-water/end-season adjustments require explicit context and professional review; not automatic."
+  },
+  "GREENHOUSE-V5-2026-EGGPLANT-INERT": {
+    "title": "eggplant delivered nutrient solution, reference table",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), EGGPLANT, page 45, delivered fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "applicability": "eggplant in source specified substrate/water system; values are fertigation solution, not root-zone targets; seasonal adjustments in source are NOT automatically applied",
+    "systems": [
+      "soilless_inert"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool"
+    ],
+    "crop": "eggplant",
+    "elemental_mg_l": {
+      "NH4_N": 21,
+      "NO3_N": 217,
+      "K": 264,
+      "Ca": 130,
+      "Mg": 61,
+      "S": 48,
+      "P": 39,
+      "Fe": 0.84,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.378,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "reference_ec_ds_m": 2.1,
+    "reference_ph": 5.3,
+    "not_validated_for_crop_stage": true,
+    "warning": "Source start/fruit-set/high-water/end-season adjustments require explicit context and professional review; not automatic."
+  },
+  "GREENHOUSE-V5-2026-TOMATO-INERT": {
+    "title": "tomato delivered nutrient solution, reference table",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), TOMATO, page 54, delivered fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "applicability": "tomato in source specified substrate/water system; values are fertigation solution, not root-zone targets; seasonal adjustments in source are NOT automatically applied",
+    "systems": [
+      "soilless_inert"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool"
+    ],
+    "crop": "tomato",
+    "elemental_mg_l": {
+      "NH4_N": 17,
+      "NO3_N": 210,
+      "K": 371,
+      "Ca": 216,
+      "Mg": 58,
+      "S": 141,
+      "P": 47,
+      "Fe": 0.84,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.324,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "reference_ec_ds_m": 2.6,
+    "reference_ph": 5.3,
+    "not_validated_for_crop_stage": true,
+    "warning": "Source start/fruit-set/high-water/end-season adjustments require explicit context and professional review; not automatic."
+  },
+  "GREENHOUSE-V5-2026-LETTUCE-AQUA": {
+    "title": "lettuce delivered nutrient solution, reference table",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), LETTUCE, page 67, delivered fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "applicability": "lettuce in source specified substrate/water system; values are fertigation solution, not root-zone targets; seasonal adjustments in source are NOT automatically applied",
+    "systems": [
+      "hydroponic_open"
+    ],
+    "substrates": [
+      "DWC"
+    ],
+    "crop": "lettuce",
+    "elemental_mg_l": {
+      "NH4_N": 14,
+      "NO3_N": 224,
+      "K": 371,
+      "Ca": 180,
+      "Mg": 24,
+      "S": 64,
+      "P": 47,
+      "Fe": 2.24,
+      "Mn": 0.385,
+      "Zn": 0.458,
+      "B": 0.432,
+      "Cu": 0.064,
+      "Mo": 0.096
+    },
+    "reference_ec_ds_m": 2.2,
+    "reference_ph": 5.3,
+    "not_validated_for_crop_stage": true,
+    "warning": "Source start/fruit-set/high-water/end-season adjustments require explicit context and professional review; not automatic."
+  },
+  "GREENHOUSE-V5-2026-BLUEBERRY-ORGANIC": {
+    "title": "Blueberry organic delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Blueberry, ORGANIC, printed/PDF page 58, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 58,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "blueberry",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat",
+      "peat"
+    ],
+    "applicability": "Published delivered solution reference for blueberry in organic growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 1.3,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 14,
+      "NO3_N": 119,
+      "K": 102,
+      "Ca": 120,
+      "Mg": 24,
+      "S": 32,
+      "P": 34,
+      "Fe": 1.008,
+      "Mn": 0.413,
+      "Zn": 0.26,
+      "B": 0.22,
+      "Cu": 0.064,
+      "Mo": 0.048
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:1.5 volume extraction with water"
+  },
+  "GREENHOUSE-V5-2026-STRAWBERRY-INERT": {
+    "title": "Strawberry inert delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Strawberry, INERT, printed/PDF page 60, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 60,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "strawberry",
+    "systems": [
+      "soilless_inert"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool"
+    ],
+    "applicability": "Published delivered solution reference for strawberry in inert growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 1.6,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 14,
+      "NO3_N": 168,
+      "K": 188,
+      "Ca": 144,
+      "Mg": 36,
+      "S": 48,
+      "P": 31,
+      "Fe": 1.68,
+      "Mn": 0.55,
+      "Zn": 0.458,
+      "B": 0.108,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses."
+  },
+  "GREENHOUSE-V5-2026-STRAWBERRY-ORGANIC": {
+    "title": "Strawberry organic delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Strawberry, ORGANIC, printed/PDF page 61, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 61,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "strawberry",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat",
+      "peat"
+    ],
+    "applicability": "Published delivered solution reference for strawberry in organic growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 1.6,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 11,
+      "NO3_N": 165,
+      "K": 176,
+      "Ca": 150,
+      "Mg": 36,
+      "S": 48,
+      "P": 31,
+      "Fe": 1.68,
+      "Mn": 0.55,
+      "Zn": 0.458,
+      "B": 0.108,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:1.5 volume extraction with water"
+  },
+  "GREENHOUSE-V5-2026-STRAWBERRY-SOIL": {
+    "title": "Strawberry soil delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Strawberry, SOIL, printed/PDF page 62, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 62,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "strawberry",
+    "systems": [
+      "soil_fertigation"
+    ],
+    "substrates": [
+      "soil"
+    ],
+    "applicability": "Published delivered solution reference for strawberry in soil growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 1,
+    "reference_ph": 5.7,
+    "elemental_mg_l": {
+      "NH4_N": 11,
+      "NO3_N": 102,
+      "K": 117,
+      "Ca": 80,
+      "Mg": 24,
+      "S": 32,
+      "P": 16,
+      "Fe": 0.28,
+      "Mn": 0.11,
+      "Zn": 0.065,
+      "B": 0.108,
+      "Cu": 0.019,
+      "Mo": 0
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:2 volume extraction with water",
+    "requires_soil_calibration": true
+  },
+  "GREENHOUSE-V5-2026-CUCUMBER-ORGANIC": {
+    "title": "Cucumber organic delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Cucumber, ORGANIC, printed/PDF page 43, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 43,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "cucumber",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat",
+      "peat"
+    ],
+    "applicability": "Published delivered solution reference for cucumber in organic growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 2.2,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 14,
+      "NO3_N": 235,
+      "K": 313,
+      "Ca": 180,
+      "Mg": 36,
+      "S": 48,
+      "P": 39,
+      "Fe": 1.68,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.27,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:1.5 volume extraction with water"
+  },
+  "GREENHOUSE-V5-2026-CUCUMBER-SOIL": {
+    "title": "Cucumber soil delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Cucumber, SOIL, printed/PDF page 44, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 44,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "cucumber",
+    "systems": [
+      "soil_fertigation"
+    ],
+    "substrates": [
+      "soil"
+    ],
+    "applicability": "Published delivered solution reference for cucumber in soil growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 1,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 13,
+      "NO3_N": 111,
+      "K": 137,
+      "Ca": 80,
+      "Mg": 24,
+      "S": 32,
+      "P": 16,
+      "Fe": 0.28,
+      "Mn": 0.11,
+      "Zn": 0.065,
+      "B": 0.108,
+      "Cu": 0.019,
+      "Mo": 0
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:2 volume extraction with water",
+    "requires_soil_calibration": true
+  },
+  "GREENHOUSE-V5-2026-EGGPLANT-ORGANIC": {
+    "title": "Eggplant organic delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Eggplant, ORGANIC, printed/PDF page 46, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 46,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "eggplant",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat",
+      "peat"
+    ],
+    "applicability": "Published delivered solution reference for eggplant in organic growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 2.1,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 10,
+      "NO3_N": 217,
+      "K": 235,
+      "Ca": 150,
+      "Mg": 67,
+      "S": 48,
+      "P": 39,
+      "Fe": 0.84,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.378,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:1.5 volume extraction with water"
+  },
+  "GREENHOUSE-V5-2026-EGGPLANT-SOIL": {
+    "title": "Eggplant soil delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Eggplant, SOIL, printed/PDF page 47, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 47,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "eggplant",
+    "systems": [
+      "soil_fertigation"
+    ],
+    "substrates": [
+      "soil"
+    ],
+    "applicability": "Published delivered solution reference for eggplant in soil growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 1,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 13,
+      "NO3_N": 111,
+      "K": 137,
+      "Ca": 80,
+      "Mg": 24,
+      "S": 32,
+      "P": 16,
+      "Fe": 0.28,
+      "Mn": 0.11,
+      "Zn": 0.065,
+      "B": 0.108,
+      "Cu": 0.019,
+      "Mo": 0
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:2 volume extraction with water",
+    "requires_soil_calibration": true
+  },
+  "GREENHOUSE-V5-2026-TOMATO-ORGANIC": {
+    "title": "Tomato organic delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Tomato, ORGANIC, printed/PDF page 55, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 55,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "tomato",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat",
+      "peat"
+    ],
+    "applicability": "Published delivered solution reference for tomato in organic growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 2.6,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 14,
+      "NO3_N": 207,
+      "K": 364,
+      "Ca": 220,
+      "Mg": 58,
+      "S": 141,
+      "P": 47,
+      "Fe": 1.68,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.324,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:1.5 volume extraction with water"
+  },
+  "GREENHOUSE-V5-2026-TOMATO-SOIL": {
+    "title": "Tomato soil delivered nutrient solution reference",
+    "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Tomato, SOIL, printed/PDF page 56, fertigation column",
+    "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_pdf_page": 56,
+    "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+    "crop": "tomato",
+    "systems": [
+      "soil_fertigation"
+    ],
+    "substrates": [
+      "soil"
+    ],
+    "applicability": "Published delivered solution reference for tomato in soil growing system; not validated for local cultivars, stage or water",
+    "reference_ec_ds_m": 1.3,
+    "reference_ph": 5.3,
+    "elemental_mg_l": {
+      "NH4_N": 13,
+      "NO3_N": 132,
+      "K": 196,
+      "Ca": 80,
+      "Mg": 36,
+      "S": 48,
+      "P": 16,
+      "Fe": 0.28,
+      "Mn": 0.11,
+      "Zn": 0.065,
+      "B": 0.108,
+      "Cu": 0.019,
+      "Mo": 0
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+    "root_zone_extraction_method": "1:2 volume extraction with water",
+    "requires_soil_calibration": true
+  },
+  "YEO-2023-PAPRIKA-COIR-GROUPS-1-2": {
+    "title": "Yeo et al. 2023 — Paprika coir, Groups 1–2",
+    "source": "Yeo et al. (2023), Horticulturae 9(4), article 412, Table 5; DOI 10.3390/horticulturae9040412; preserved upstream Horticalc YAML",
+    "source_file": "third_party/Horticalc/upstream/Horticalc-main/data/nutrient_solutions/Yeo_2023_Paprika_NIHHS_Coir_Groups1_2.yml",
+    "url": "https://doi.org/10.3390/horticulturae9040412",
+    "crop": "bell_pepper",
+    "applicability": "Paprika/sweet pepper coir (cocopeat) nutrient solution, exact source groups Groups 1–2; no automatic mapping to local growth stage or irrigation scheme",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat"
+    ],
+    "source_phase_label": "Groups 1–2",
+    "elemental_mg_l": {
+      "NO3_N": 200,
+      "NH4_N": 13,
+      "P": 35,
+      "K": 227,
+      "Ca": 190,
+      "Mg": 33,
+      "S": 51,
+      "Fe": 1.68
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Research nutrient concentrations only. Unreported micronutrients are unknown, not zero. Match original source group, cultivar, water quality and environment before use. Not field validated."
+  },
+  "YEO-2023-PAPRIKA-COIR-GROUPS-3-6": {
+    "title": "Yeo et al. 2023 — Paprika coir, Groups 3–6",
+    "source": "Yeo et al. (2023), Horticulturae 9(4), article 412, Table 5; DOI 10.3390/horticulturae9040412; preserved upstream Horticalc YAML",
+    "source_file": "third_party/Horticalc/upstream/Horticalc-main/data/nutrient_solutions/Yeo_2023_Paprika_NIHHS_Coir_Groups3_6.yml",
+    "url": "https://doi.org/10.3390/horticulturae9040412",
+    "crop": "bell_pepper",
+    "applicability": "Paprika/sweet pepper coir (cocopeat) nutrient solution, exact source groups Groups 3–6; no automatic mapping to local growth stage or irrigation scheme",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat"
+    ],
+    "source_phase_label": "Groups 3–6",
+    "elemental_mg_l": {
+      "NO3_N": 190,
+      "NH4_N": 15,
+      "P": 33,
+      "K": 217,
+      "Ca": 162,
+      "Mg": 33,
+      "S": 43,
+      "Fe": 1.68
+    },
+    "not_validated_for_crop_stage": true,
+    "warning": "Research nutrient concentrations only. Unreported micronutrients are unknown, not zero. Match original source group, cultivar, water quality and environment before use. Not field validated."
+  },
+  "YARA26-48": {
+    "title": "ملون – هیدروپونیک – بستر خنثی (مانند پشم سنگ یا پرلیت) – راهنمای یارا و همکاران ۲۰۲۶",
+    "crop": "melon",
+    "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro, Nutrient Solutions for Greenhouse Crops v5 (2026), p. 48",
+    "source_pdf_page": 48,
+    "document": "AGRINESRO_FORMULA_BANK_UNIFIED_2026.sqlite",
+    "applicability": "ملون – هیدروپونیک – بستر خنثی (مانند پشم سنگ یا پرلیت) – راهنمای یارا و همکاران ۲۰۲۶",
+    "systems": [
+      "soilless_inert"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool"
+    ],
+    "not_validated_for_crop_stage": true,
+    "elemental_mg_l": {
+      "Cl": 0,
+      "NH4_N": 18,
+      "K": 313,
+      "Ca": 160,
+      "Mg": 34,
+      "NO3_N": 224,
+      "S": 45,
+      "P": 39,
+      "Fe": 0.84,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.27,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "reference_ph": 5.3,
+    "reference_ec_ds_m": 2.2
+  },
+  "YARA26-49": {
+    "title": "ملون – هیدروپونیک – بستر آلی (مانند کوکوپیت یا پیت) – راهنمای یارا و همکاران ۲۰۲۶",
+    "crop": "melon",
+    "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro, Nutrient Solutions for Greenhouse Crops v5 (2026), p. 49",
+    "source_pdf_page": 49,
+    "document": "AGRINESRO_FORMULA_BANK_UNIFIED_2026.sqlite",
+    "applicability": "ملون – هیدروپونیک – بستر آلی (مانند کوکوپیت یا پیت) – راهنمای یارا و همکاران ۲۰۲۶",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "cocopeat",
+      "peat"
+    ],
+    "not_validated_for_crop_stage": true,
+    "elemental_mg_l": {
+      "NH4_N": 14,
+      "K": 293,
+      "Ca": 190,
+      "Mg": 30,
+      "NO3_N": 228,
+      "S": 48,
+      "P": 39,
+      "Fe": 0.84,
+      "Mn": 0.55,
+      "Zn": 0.327,
+      "B": 0.27,
+      "Cu": 0.048,
+      "Mo": 0.048
+    },
+    "reference_ph": 5.3,
+    "reference_ec_ds_m": 2.2
+  },
+  "YARA26-MELON-SOIL": {
+    "title": "Melon, soil fertigation, basal delivered nutrient solution (2026, p.50)",
+    "crop": "melon",
+    "systems": [
+      "soil_fertigation"
+    ],
+    "substrates": [
+      "soil"
+    ],
+    "source": "Van der Lugt et al.; Nouryon, Eurofins Agro, SQM, Yara. Nutrient Solutions for Greenhouse Crops, 5th edition (January 2026), printed p.50",
+    "source_pdf_page": 50,
+    "source_record_id": "YARA26-MELON-SOIL",
+    "document": "nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+    "url": "https://int.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+    "source_table_column": "Soil, delivered fertigation base solution; not soil extract or crop fertilizer rate",
+    "applicability": "Protected melon soil fertigation. Basal solution concentration only, NOT a soil-test-derived application rate. Stage, region, water/soil and local cultivar require independent agronomist review.",
+    "source_measurement_basis": "N and macronutrients as elemental mg/L of final aqueous solution; source micronutrients in ug/L divided by 1000 to mg/L; fertilizer nutrient totals not oxides",
+    "source_verification": "Owner's agrinest_yara_2026_verified_transcription_part1.csv; source-transcribed; publication and farm context need independent review",
+    "original_micronutrients_ug_l": {
+      "Fe": 280,
+      "Mn": 110,
+      "Zn": 65,
+      "B": 108,
+      "Cu": 19,
+      "Mo": 0
+    },
+    "requires_soil_calibration": true,
+    "not_validated_for_crop_stage": true,
+    "reference_ph": 5.3,
+    "reference_ec_ds_m": 1,
+    "elemental_mg_l": {
+      "NH4_N": 11,
+      "NO3_N": 102,
+      "K": 156,
+      "Ca": 60,
+      "Mg": 24,
+      "S": 32,
+      "P": 16,
+      "Fe": 0.28,
+      "Mn": 0.11,
+      "Zn": 0.065,
+      "B": 0.108,
+      "Cu": 0.019,
+      "Mo": 0
+    },
+    "warning": "Research/reference only. A soil nutrient dose requires local validated soil analysis, extraction method, calibrated nutrient budget, confirmed water chemistry, crop stage and expert review. No automatic kg/ha conversion or field-use approval.",
+    "field_use_approved": false
+  },
+  "BLUEBERRY-2024-TABLE1-T1": {
+    "title": "Blueberry experiment I, treatment T1",
+    "source": "Frontiers in Plant Science (2024), DOI 10.3389/fpls.2024.1438811, Table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11536338/",
+    "crop": "blueberry",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "peat_coir_perlite_1_1_1"
+    ],
+    "growth_stage": "seedling_establishment_experimental",
+    "reference_ph": 4.8,
+    "source_only": true,
+    "field_use_approved": false,
+    "source_mmol_l": {
+      "NH4_N": 0,
+      "NO3_N": 15,
+      "P": 1,
+      "K": 6,
+      "Ca": 5,
+      "Mg": 2.8
+    },
+    "reference_elemental_mg_l": {
+      "NH4_N": 0,
+      "NO3_N": 210.1005,
+      "P": 30.9738,
+      "K": 234.5898,
+      "Ca": 200.39,
+      "Mg": 68.054
+    },
+    "warning": "Experimental treatments, not five recommended commercial recipes. Sulfur and micronutrients not extracted; incomplete for solver. No transfer to pure substrates or other stages without evidence."
+  },
+  "BLUEBERRY-2024-TABLE1-T2": {
+    "title": "Blueberry experiment I, treatment T2",
+    "source": "Frontiers in Plant Science (2024), DOI 10.3389/fpls.2024.1438811, Table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11536338/",
+    "crop": "blueberry",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "peat_coir_perlite_1_1_1"
+    ],
+    "growth_stage": "seedling_establishment_experimental",
+    "reference_ph": 4.8,
+    "source_only": true,
+    "field_use_approved": false,
+    "source_mmol_l": {
+      "NH4_N": 1.3,
+      "NO3_N": 16,
+      "P": 1.3,
+      "K": 8,
+      "Ca": 4,
+      "Mg": 2
+    },
+    "reference_elemental_mg_l": {
+      "NH4_N": 18.20871,
+      "NO3_N": 224.1072,
+      "P": 40.26594,
+      "K": 312.7864,
+      "Ca": 160.312,
+      "Mg": 48.61
+    },
+    "warning": "Experimental treatments, not five recommended commercial recipes. Sulfur and micronutrients not extracted; incomplete for solver. No transfer to pure substrates or other stages without evidence."
+  },
+  "BLUEBERRY-2024-TABLE1-T3": {
+    "title": "Blueberry experiment I, treatment T3",
+    "source": "Frontiers in Plant Science (2024), DOI 10.3389/fpls.2024.1438811, Table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11536338/",
+    "crop": "blueberry",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "peat_coir_perlite_1_1_1"
+    ],
+    "growth_stage": "seedling_establishment_experimental",
+    "reference_ph": 4.8,
+    "source_only": true,
+    "field_use_approved": false,
+    "source_mmol_l": {
+      "NH4_N": 7.3,
+      "NO3_N": 8,
+      "P": 1.3,
+      "K": 4.2,
+      "Ca": 4,
+      "Mg": 2.6
+    },
+    "reference_elemental_mg_l": {
+      "NH4_N": 102.24891,
+      "NO3_N": 112.0536,
+      "P": 40.26594,
+      "K": 164.21286,
+      "Ca": 160.312,
+      "Mg": 63.193
+    },
+    "warning": "Experimental treatments, not five recommended commercial recipes. Sulfur and micronutrients not extracted; incomplete for solver. No transfer to pure substrates or other stages without evidence."
+  },
+  "BLUEBERRY-2024-TABLE1-T4": {
+    "title": "Blueberry experiment I, treatment T4",
+    "source": "Frontiers in Plant Science (2024), DOI 10.3389/fpls.2024.1438811, Table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11536338/",
+    "crop": "blueberry",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "peat_coir_perlite_1_1_1"
+    ],
+    "growth_stage": "seedling_establishment_experimental",
+    "reference_ph": 4.8,
+    "source_only": true,
+    "field_use_approved": false,
+    "source_mmol_l": {
+      "NH4_N": 3.5,
+      "NO3_N": 12.7,
+      "P": 0.8,
+      "K": 3.5,
+      "Ca": 4.6,
+      "Mg": 2.9
+    },
+    "reference_elemental_mg_l": {
+      "NH4_N": 49.02345,
+      "NO3_N": 177.88509,
+      "P": 24.77904,
+      "K": 136.84405,
+      "Ca": 184.3588,
+      "Mg": 70.4845
+    },
+    "warning": "Experimental treatments, not five recommended commercial recipes. Sulfur and micronutrients not extracted; incomplete for solver. No transfer to pure substrates or other stages without evidence."
+  },
+  "BLUEBERRY-2024-TABLE1-T5": {
+    "title": "Blueberry experiment I, treatment T5",
+    "source": "Frontiers in Plant Science (2024), DOI 10.3389/fpls.2024.1438811, Table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11536338/",
+    "crop": "blueberry",
+    "systems": [
+      "soilless_organic"
+    ],
+    "substrates": [
+      "peat_coir_perlite_1_1_1"
+    ],
+    "growth_stage": "seedling_establishment_experimental",
+    "reference_ph": 4.8,
+    "source_only": true,
+    "field_use_approved": false,
+    "source_mmol_l": {
+      "NH4_N": 3.8,
+      "NO3_N": 4.8,
+      "P": 1,
+      "K": 3,
+      "Ca": 2.4,
+      "Mg": 1.1
+    },
+    "reference_elemental_mg_l": {
+      "NH4_N": 53.22546,
+      "NO3_N": 67.23216,
+      "P": 30.9738,
+      "K": 117.2949,
+      "Ca": 96.1872,
+      "Mg": 26.7355
+    },
+    "warning": "Experimental treatments, not five recommended commercial recipes. Sulfur and micronutrients not extracted; incomplete for solver. No transfer to pure substrates or other stages without evidence."
+  },
+  "CORNELL-CEA-2013-LETTUCE-POND": {
+    "title": "Cornell CEA lettuce pond solution",
+    "source": "Cornell CEA Hydroponic Lettuce Handbook (2013), Appendix, PDF pages 47–48",
+    "url": "https://cea.cals.cornell.edu/files/2019/06/Cornell-CEA-Lettuce-Handbook-.pdf",
+    "crop": "lettuce",
+    "systems": [
+      "hydroponic_closed"
+    ],
+    "substrates": [
+      "DWC"
+    ],
+    "growth_stage": "transplant_to_harvest",
+    "reference_ec_ds_m": 1.2,
+    "source_only": true,
+    "field_use_approved": false,
+    "reference_elemental_mg_l": {
+      "N_total": 125,
+      "P": 31,
+      "K": 215,
+      "Ca": 84,
+      "Mg": 24,
+      "S": 35,
+      "Fe": 0.94,
+      "Mn": 0.14,
+      "B": 0.16,
+      "Cu": 0.03,
+      "Zn": 0.13,
+      "Mo": 0.03
+    },
+    "warning": "Source reports total N only; do not invent nitrate/ammonium fractions. RO pond solution, not a soil or coco recipe."
+  }
+}

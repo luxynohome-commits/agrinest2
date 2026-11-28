@@ -1,0 +1,49 @@
+name: Real climate release acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/climate-release-acceptance.yml'
+      - 'source/AgrinesRO/science-tools/climate_release_acceptance.py'
+      - 'source/AgrinesRO/Install-Chronos-Release.ps1'
+      - 'source/AgrinesRO/science-tools/chronos_runner.py'
+      - 'source/AgrinesRO/science-tools/climate_forecast_bridge.py'
+permissions:
+  contents: read
+jobs:
+  climate:
+    name: Install and execute ${{ matrix.engine }}
+    runs-on: windows-2022
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chronos
+            python: '3.11'
+          - engine: gym
+            python: '3.11'
+          - engine: plus
+            python: '3.10'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Download uploaded release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download Agrinestro-Climate --repo "$env:GITHUB_REPOSITORY" --pattern Agrinestro-Climate-Sources.zip --dir "$env:RUNNER_TEMP"
+          if ($LASTEXITCODE -ne 0) { throw 'Release download failed' }
+          $zip = Join-Path $env:RUNNER_TEMP 'Agrinestro-Climate-Sources.zip'
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '4cd5b11795ed47dbafcd7725868d83feaa1a2b6d23d7014591dd2d6fa343f497') { throw 'Release SHA256 mismatch' }
+      - name: Install central API dependencies
+        run: python -m pip install -r source/AgrinesRO/science-tools/requirements-api.in
+      - name: Extract verified package, install actual engine, execute central API
+        shell: pwsh
+        run: |
+          python source/AgrinesRO/science-tools/climate_release_acceptance.py (Join-Path $env:RUNNER_TEMP 'Agrinestro-Climate-Sources.zip') (Join-Path $env:RUNNER_TEMP 'climate-extracted') '${{ matrix.engine }}'
+          if ($LASTEXITCODE -ne 0) { throw 'Climate acceptance failed' }

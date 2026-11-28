@@ -1,0 +1,56 @@
+[
+  {
+    "page": 1,
+    "file": "assets/guide/fa/H1.jpg",
+    "sha256": "8ea7f5dfbf3a2113f641fe551029132b449a9576829533320f46d51baa2d1ba8",
+    "bytes": 587677
+  },
+  {
+    "page": 2,
+    "file": "assets/guide/fa/H2.jpg",
+    "sha256": "8ebd78f7736888f9b54ca0066290eb394c8ca40ecf61469d02807999615ae332",
+    "bytes": 784518
+  },
+  {
+    "page": 3,
+    "file": "assets/guide/fa/H3.jpg",
+    "sha256": "600cf23613a380d4d566a269ee5535b9612bf25104108bf885afcf6e4adfaa4b",
+    "bytes": 746442
+  },
+  {
+    "page": 4,
+    "file": "assets/guide/fa/H4.jpg",
+    "sha256": "4ca7be9a76fe4b0ae15dec6d1997ff94605d8e5a5254577114630f131e740a60",
+    "bytes": 625858
+  },
+  {
+    "page": 5,
+    "file": "assets/guide/fa/H5.jpg",
+    "sha256": "22819b68fe4d466b85b5b44c2dc92ea914e0771abda25f5de1890cc0a9032ce9",
+    "bytes": 678843
+  },
+  {
+    "page": 6,
+    "file": "assets/guide/fa/H6.jpg",
+    "sha256": "84756d308bef99aa24aa2177f2055e31e21d1ed44745739c7b1925add5b1cd53",
+    "bytes": 705758
+  },
+  {
+    "page": 7,
+    "file": "assets/guide/fa/H7.jpg",
+    "sha256": "ef15fb2719ab1813a4e2821816e14288e70354fea9ee0352034d551d75f47888",
+    "bytes": 691087
+  },
+  {
+    "page": 8,
+    "file": "assets/guide/fa/H8.jpg",
+    "sha256": "e626283264d33505e09aceb516149322c3c5a9548d0374b62a265bea5893150e",
+    "bytes": 673529
+  },
+  {
+    "page": 9,
+    "file": "assets/guide/fa/H9.jpg",
+    "sha256": "178b11b6f9745f08e728c1dc72db8dd563ba0513c9d933a267a3c004a8f3a69e",
+    "bytes": 827459
+  }
+]

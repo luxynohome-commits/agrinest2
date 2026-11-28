@@ -1,0 +1,21 @@
+name: Independent soil interpreter
+on:
+  push:
+    paths:
+      - 'source/AgrinesRO/science-tools/soil_interpreter.py'
+      - 'source/AgrinesRO/science-tools/test_soil_diagnosis.py'
+      - '.github/workflows/soil-diagnosis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  soil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run real sample and independent regression
+        working-directory: source/AgrinesRO/science-tools
+        run: python test_soil_diagnosis.py -v

@@ -1,0 +1,11 @@
+{
+  "observations": [
+    {"timestamp":"2026-11-16T08:00:00+03:30","zone_id":"block-A","sensor_id":"station-1","air_temp_c":25.0,"rh_percent":68.0,"leaf_temp_c":23.0,"ppfd_umol_m2_s":420,"co2_ppm":540},
+    {"timestamp":"2026-11-16T08:15:00+03:30","zone_id":"block-A","sensor_id":"station-1","air_temp_c":25.3,"rh_percent":65.0,"leaf_temp_c":23.2,"ppfd_umol_m2_s":500,"co2_ppm":520},
+    {"timestamp":"2026-11-16T08:30:00+03:30","zone_id":"block-A","sensor_id":"station-1","air_temp_c":25.6,"rh_percent":63.0,"leaf_temp_c":23.5,"ppfd_umol_m2_s":565,"co2_ppm":505}
+  ],
+  "crop":"bell_pepper",
+  "growth_stage":"vegetative",
+  "system":"soil_fertigation",
+  "site_elevation_m":500
+}

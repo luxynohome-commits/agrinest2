@@ -1,0 +1,1840 @@
+object Form1: TForm1
+  Left = 401
+  Height = 686
+  Top = 496
+  Width = 831
+  BorderIcons = [biSystemMenu, biMinimize, biMaximize]
+  BorderStyle = bsSizeable
+  WindowState = wsMaximized
+  Caption = 'Agrinest Nutrient Studio'
+  ClientHeight = 686
+  ClientWidth = 831
+  DragKind = dkDock
+  OnClose = FormClose
+  OnCreate = FormCreate
+  ParentBiDiMode = False
+  Position = poDesktopCenter
+  LCLVersion = '2.0.13.0'
+  Visible = True
+  object BrandBar: TPanel
+    Align = alTop
+    Height = 48
+    Color = $48351B
+    ParentColor = False
+    BevelOuter = bvNone
+    object ProductName: TLabel
+      Align = alLeft
+      BorderSpacing.Left = 24
+      Layout = tlCenter
+      Caption = 'Agrinest Nutrient Studio'
+      Font.Name = 'Segoe UI'
+      Font.Height = -19
+      Font.Style = [fsBold]
+      Font.Color = clWhite
+      ParentFont = False
+    end
+    object ProductArea: TLabel
+      Align = alRight
+      BorderSpacing.Right = 24
+      Layout = tlCenter
+      Caption = 'محاسبه و تهیهٔ محلول غذایی'
+      Font.Name = 'Segoe UI'
+      Font.Height = -15
+      Font.Color = $D5EECB
+      ParentFont = False
+    end
+  end
+  object PageControl1: TPageControl
+    Left = 0
+    Height = 686
+    Top = 0
+    Width = 834
+    Align = alClient
+    ActivePage = TabSheet1
+    TabHeight = 30
+    TabWidth = 122
+    Font.Name = 'Segoe UI'
+    Font.Height = -13
+    ParentFont = False
+    TabIndex = 1
+    TabOrder = 0
+    OnExit = PageControl1Exit
+    object TabSheet4: TTabSheet
+      Caption = 'راهنما'
+      ClientHeight = 645
+      ClientWidth = 826
+      object GuideNavigation: TListBox
+        Align = alRight
+        Width = 178
+        BorderSpacing.Around = 12
+        BiDiMode = bdRightToLeft
+        ParentBiDiMode = False
+        Font.Name = 'Segoe UI'
+        Font.Height = -14
+        ParentFont = False
+        ItemHeight = 32
+        OnSelectionChange = GuideSelectionChange
+        TabOrder = 0
+      end
+      object GuideHeader: TPanel
+        Align = alTop
+        Height = 66
+        BorderSpacing.Around = 12
+        BevelOuter = bvNone
+        Color = $EAF4EE
+        ParentColor = False
+        TabOrder = 1
+        object GuideLogo: TImage
+          Align = alRight
+          Width = 42
+          BorderSpacing.Around = 10
+          Center = True
+          Proportional = True
+          Stretch = True
+        end
+        object GuideHeading: TLabel
+          Align = alClient
+          Alignment = taRightJustify
+          Layout = tlCenter
+          BorderSpacing.Around = 10
+          Font.Name = 'Segoe UI'
+          Font.Height = -21
+          Font.Style = [fsBold]
+          Font.Color = $304C13
+          ParentFont = False
+        end
+      end
+      object GuideMemo: TMemo
+        Align = alClient
+        BorderSpacing.Around = 12
+        Alignment = taRightJustify
+        BiDiMode = bdRightToLeft
+        ParentBiDiMode = False
+        Font.Name = 'Segoe UI'
+        Font.Height = -16
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        WordWrap = True
+        TabOrder = 2
+      end
+    end
+    object TabSheet1: TTabSheet
+      Caption = 'صفحهٔ اصلی'
+      ClientHeight = 645
+      ClientWidth = 826
+      OnContextPopup = TabSheet1ContextPopup
+      ParentShowHint = False
+      ShowHint = True
+      object View1: TScrollBox
+        Align = alClient
+        BorderStyle = bsNone
+        Color = $EAF1ED
+        ParentColor = False
+        OnResize = PageViewportResize
+        object Surface1: TPanel
+          ParentBackground = False
+          Left = 0
+          Top = 0
+          Width = 990
+          Height = 654
+          BevelOuter = bvNone
+          Color = $FAFCFA
+          ParentColor = False
+      object CalculatorLogo: TImage
+        Left = 882
+        Top = 12
+        Width = 50
+        Height = 42
+        Center = True
+        Proportional = True
+        Stretch = True
+      end
+      object Label1: TLabel
+        Left = 53
+        Height = 15
+        Top = 100
+        Width = 59
+        Caption = 'N (NO3-)'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label4: TLabel
+        Left = 103
+        Height = 15
+        Top = 196
+        Width = 8
+        Caption = 'K'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label3: TLabel
+        Left = 104
+        Height = 15
+        Top = 164
+        Width = 8
+        Caption = 'P'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label5: TLabel
+        Left = 90
+        Height = 15
+        Top = 228
+        Width = 22
+        Caption = 'Mg'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label6: TLabel
+        Left = 95
+        Height = 15
+        Top = 260
+        Width = 17
+        Caption = 'Ca'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label7: TLabel
+        Left = 104
+        Height = 15
+        Top = 292
+        Width = 7
+        Caption = 'S'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label8: TLabel
+        Left = 97
+        Height = 15
+        Top = 324
+        Width = 14
+        Caption = 'Fe'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label10: TLabel
+        Left = 97
+        Height = 15
+        Top = 388
+        Width = 17
+        Caption = 'Zn'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label11: TLabel
+        Left = 103
+        Height = 15
+        Top = 424
+        Width = 8
+        Caption = 'B'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label12: TLabel
+        Left = 94
+        Height = 15
+        Top = 452
+        Width = 18
+        Caption = 'Cu'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label14: TLabel
+        Left = 96
+        Height = 15
+        Top = 516
+        Width = 22
+        Caption = 'Mo'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label15: TLabel
+        Left = 97
+        Height = 15
+        Top = 548
+        Width = 18
+        Caption = 'Na'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label13: TLabel
+        Left = 98
+        Height = 15
+        Top = 484
+        Width = 11
+        Caption = 'Si'
+        ParentColor = False
+        ParentFont = False
+        Visible = False
+      end
+      object Label16: TLabel
+        Left = 98
+        Height = 15
+        Top = 580
+        Width = 13
+        Caption = 'Cl'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label33: TLabel
+        Left = 65
+        Height = 15
+        Top = 40
+        Width = 52
+        Caption = 'عنصر'
+        ParentColor = False
+        ParentFont = False
+          Font.Color = $275D19
+      end
+      object Label26: TLabel
+        Left = 168
+        Height = 15
+        Top = 40
+        Width = 42
+        Caption = 'هدف '
+        ParentColor = False
+        ParentFont = False
+          Font.Color = $275D19
+      end
+      object RLabel1: TLabel
+        Left = 305
+        Height = 15
+        Top = 100
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel3: TLabel
+        Left = 305
+        Height = 15
+        Top = 164
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel4: TLabel
+        Left = 305
+        Height = 15
+        Top = 196
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel5: TLabel
+        Left = 305
+        Height = 15
+        Top = 228
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel6: TLabel
+        Left = 305
+        Height = 15
+        Top = 260
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel7: TLabel
+        Left = 305
+        Height = 15
+        Top = 292
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel8: TLabel
+        Left = 305
+        Height = 15
+        Top = 324
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel9: TLabel
+        Left = 305
+        Height = 15
+        Top = 356
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel10: TLabel
+        Left = 305
+        Height = 15
+        Top = 388
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel12: TLabel
+        Left = 305
+        Height = 15
+        Top = 452
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel13: TLabel
+        Left = 305
+        Height = 15
+        Top = 484
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel14: TLabel
+        Left = 305
+        Height = 15
+        Top = 516
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel15: TLabel
+        Left = 305
+        Height = 15
+        Top = 548
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel16: TLabel
+        Left = 305
+        Height = 15
+        Top = 580
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label27: TLabel
+        Left = 293
+        Height = 15
+        Top = 40
+        Width = 38
+        Caption = 'نتیجه'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label29: TLabel
+        Left = 168
+        Height = 15
+        Top = 60
+        Width = 80
+        Caption = 'غلظت (ppm)'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label32: TLabel
+        Left = 292
+        Height = 15
+        Top = 60
+        Width = 40
+        Caption = '(ppm)'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label9: TLabel
+        Left = 86
+        Height = 15
+        Top = 356
+        Width = 22
+        Caption = 'Mn'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel11: TLabel
+        Left = 305
+        Height = 15
+        Top = 420
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Label2: TLabel
+        Left = 53
+        Height = 15
+        Top = 132
+        Width = 62
+        Caption = 'N (NH4+)'
+        ParentColor = False
+        ParentFont = False
+      end
+      object RLabel2: TLabel
+        Left = 305
+        Height = 15
+        Top = 132
+        Width = 7
+        Caption = '0'
+        ParentColor = False
+        ParentFont = False
+      end
+      object Edit1: TEdit
+        Left = 158
+        Height = 23
+        Top = 96
+        Width = 106
+        ParentFont = False
+        TabOrder = 0
+        Text = '210'
+      end
+      object Edit3: TEdit
+        Left = 158
+        Height = 23
+        Top = 160
+        Width = 106
+        ParentFont = False
+        TabOrder = 2
+        Text = '31'
+      end
+      object Edit4: TEdit
+        Left = 158
+        Height = 23
+        Top = 192
+        Width = 106
+        ParentFont = False
+        TabOrder = 3
+        Text = '235'
+      end
+      object Edit5: TEdit
+        Left = 158
+        Height = 23
+        Top = 224
+        Width = 106
+        ParentFont = False
+        TabOrder = 4
+        Text = '48'
+      end
+      object Edit6: TEdit
+        Left = 158
+        Height = 23
+        Top = 256
+        Width = 106
+        ParentFont = False
+        TabOrder = 5
+        Text = '200'
+      end
+      object Edit7: TEdit
+        Left = 158
+        Height = 23
+        Top = 288
+        Width = 106
+        ParentFont = False
+        TabOrder = 6
+        Text = '64'
+      end
+      object Edit8: TEdit
+        Left = 158
+        Height = 23
+        Top = 320
+        Width = 106
+        ParentFont = False
+        TabOrder = 7
+        Text = '2.9'
+      end
+      object Edit9: TEdit
+        Left = 158
+        Height = 23
+        Top = 352
+        Width = 106
+        ParentFont = False
+        TabOrder = 8
+        Text = '0.5'
+      end
+      object Edit10: TEdit
+        Left = 158
+        Height = 23
+        Top = 384
+        Width = 106
+        ParentFont = False
+        TabOrder = 9
+        Text = '0.05'
+      end
+      object Edit12: TEdit
+        Left = 158
+        Height = 23
+        Top = 448
+        Width = 106
+        ParentFont = False
+        TabOrder = 11
+        Text = '0.02'
+      end
+      object Edit13: TEdit
+        Left = 158
+        Height = 23
+        Top = 480
+        Width = 106
+        ParentFont = False
+        TabOrder = 12
+        Text = '0.0'
+      end
+      object Edit14: TEdit
+        Left = 158
+        Height = 23
+        Top = 512
+        Width = 106
+        ParentFont = False
+        TabOrder = 13
+        Text = '0.05'
+      end
+      object Edit15: TEdit
+        Left = 158
+        Height = 23
+        Top = 544
+        Width = 106
+        ParentFont = False
+        TabOrder = 14
+        Text = '0'
+      end
+      object Edit16: TEdit
+        Left = 158
+        Height = 23
+        Top = 576
+        Width = 106
+        ParentFont = False
+        TabOrder = 15
+        Text = '0'
+      end
+      object Panel1: TPanel
+          ParentBackground = False
+          Color = $E3F0E8
+          ParentColor = False
+        Left = 374
+        Height = 102
+        Top = 516
+        Width = 577
+        ClientHeight = 102
+        ClientWidth = 577
+        ParentFont = False
+        TabOrder = 16
+        object Label31: TLabel
+          Left = 28
+          Height = 15
+          Top = 8
+          Width = 104
+          Caption = 'نوع محاسبه'
+          ParentColor = False
+          Font.Color = $275D19
+          ParentFont = False
+        end
+        object RadioButton4: TRadioButton
+          Left = 29
+          Height = 19
+          Top = 40
+          Width = 209
+          Caption = 'ورود غلظت‌های هدف'
+          Checked = True
+          OnChange = RadioButton4Change
+          TabOrder = 1
+          TabStop = True
+        end
+        object RadioButton5: TRadioButton
+          Left = 29
+          Height = 19
+          Top = 64
+          Width = 215
+          Caption = 'محاسبهٔ غلظت از وزن‌ها'
+          OnChange = RadioButton5Change
+          TabOrder = 0
+        end
+        object Button10: TButton
+          Left = 298
+          Height = 25
+          Hint = 'وزن‌های محاسبه‌شده را برای استفاده در محاسبهٔ غلظت از وزن ذخیره می‌کند'
+          Top = 64
+          Width = 238
+          Caption = 'ذخیرهٔ وزن‌های محاسبه‌شده'
+          Enabled = False
+          OnClick = Button10Click
+          TabOrder = 2
+        end
+        object Button2: TBitBtn
+          Left = 298
+          Height = 32
+          Hint = 'برای اجرای محاسبه این دکمه را بزنید'
+          Top = 20
+          Width = 238
+          Caption = 'انجام محاسبه'
+          Font.Style = [fsBold]
+          Glyph.Data = {
+            460E0000424D460E00000000000036000000280000001E0000001E0000000100
+            200000000000100E000064000000640000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000005110910170300030B00000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00040806082108420CE41223134B000000060000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            000000000000000000000000000000000000010101030400001711421BC00345
+            0FFF0E4117D80000001300000002000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000402000016124723AF04511BFF05501CFE04511BFF1440
+            22950000000F0101010000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000060800
+            032116512FBB085D2CFF095C2DFF095C2DFF095C2DFE0B5C2DFE19211D490000
+            0009000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000000000000000000010000000C0A06072D15643FDE0B6B3DFF0B6A
+            3DFE136E42FF1D754BFF0F6D3FFF0B6A3DFF0E6B3FF50B100E2E000000050000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0006000000131B322A5C12794EEC0F7D4EFF0F7D4EFE178154FF36926BFF5091
+            76E92C8D63FF107E4FFE0F7D4EFF176A4AD50900001B02020203000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            000000000000000000000000000000000000000000061722203824775CAB1995
+            67FF12915FFE12915FFE149161FF269A6DFE41A37DF12E24293840A57FFF1E96
+            66FE12915FFE129360FF1A664CAC000000130000000200000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            000000000000000000002612170948AC91D029B389FE30B48CFF23A87AFE1BA4
+            74FF22A779FF22A87AFF24735A7E000000082C9D7ABD25A97BFF19A374FF16A2
+            71FF16A675FF1F5A4C9800000014000000020000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000007000005465F593A61C4ACEF6BD0B4FF48C19EFE3FBD99FE21A6
+            81E300000008000000004A40453028B991FF28B68DFF19B186FF18B186FE19B0
+            86FF234B438A0000001300000002000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000002B020D0D5FA7987A76D8C2FF4DCFAFFF20866F73000000020000
+            00000000000038A0899B2DC29CFF23BF98FF1ABC94FF1ABD94FE1ABB95FF215E
+            528E000000130101010300000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000003917201F43B6A0AE0000000400000000000000001D242300434B
+            4D212ABE9BFE2EC19BFF1EBC93FF19BB91FF19BB91FE19BE95FF1F715EA50700
+            0020000000090000000100000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000011161500000000000000000000000000000000014673695E2FB6
+            8EFF29B38AFE1AAE82FF18AE81FF18AE81FF18B184FF1D8A6DE310231E430204
+            0410000000010000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000000000000000000000E1816000A05060A36A383D42EA87CFF21A3
+            75FF159F6DFF159E6DFF159E6DFE159F6EFF169B6CFC1C665042000000010000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000000000000000000003D1623192C986FEF309B70FE1B9162FF138C
+            5CFF128C5CFF128C5CFE138E5EFF1F1F211D0000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000002110C0244766353298B60FF2A885FFE177D50FF107A4BFF0F79
+            4AFF16744CED0900000A00000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000141755E6A3B8963FF287951FF136C40FF0B6639FF16613BDB0000
+            0008000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00044A79617E50926BFF448861FE177242FF155F37E300000009000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            000000000000000000000000000000000000000000000000000000000002467A
+            5B82639672FF578E69FE156734F8110002100000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000000000000000000000000000000000000000000006178645C83A5
+            88F530783FFF1907141900000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000236373617618A63C31E30
+            1E1C000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            000000000000000000000000000000000000000000000E000D00000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000000000000000000
+            00000000000000000000
+          }
+          OnClick = Button2Click
+          ParentFont = False
+          TabOrder = 3
+        end
+      end
+      object Panel2: TPanel
+          ParentBackground = False
+          Color = $E3F0E8
+          ParentColor = False
+        Left = 374
+        Height = 106
+        Top = 400
+        Width = 577
+        ClientHeight = 106
+        ClientWidth = 577
+        ParentFont = False
+        TabOrder = 17
+        object Label28: TLabel
+          Left = 28
+          Height = 15
+          Top = 8
+          Width = 161
+          Caption = 'روش تهیهٔ محلول'
+          ParentColor = False
+          Font.Color = $275D19
+          ParentFont = False
+        end
+        object RadioButton6: TRadioButton
+          Left = 28
+          Height = 19
+          Hint = 'برای محاسبهٔ محلول‌های مادر A و B این گزینه را انتخاب کنید '
+          Top = 36
+          Width = 211
+          Caption = 'محلول‌های مادر A و B'
+          OnChange = RadioButton6Change
+          TabOrder = 2
+        end
+        object RadioButton7: TRadioButton
+          Left = 266
+          Height = 19
+          Hint = 'برای افزودن مستقیم نمک‌ها به مخزن این گزینه را انتخاب کنید'
+          Top = 36
+          Width = 120
+          Caption = 'افزودن مستقیم'
+          Checked = True
+          OnChange = RadioButton7Change
+          TabOrder = 0
+          TabStop = True
+        end
+        object Edit17: TEdit
+          Left = 182
+          Height = 23
+          Hint = 'این مقدار نسبت غلظت محلول‌های مادر به غلظت نهایی مخزن را تعیین می‌کند'
+          Top = 64
+          Width = 204
+          Enabled = False
+          TabOrder = 1
+          Text = '100'
+        end
+        object Button22: TButton
+          Left = 371
+          Height = 24
+          Hint = 'عنصری را که در محاسبات درجهٔ آزادی دارد انتخاب کنید'
+          Top = 0
+          Width = 203
+          Caption = 'انتخاب درجهٔ آزادی'
+          OnClick = Button22Click
+          TabOrder = 3
+        end
+        object Label30: TLabel
+          Left = 28
+          Height = 15
+          Hint = 'نسبت غلظت محلول مادر به محلول نهایی'
+          Top = 68
+          Width = 134
+          Caption = 'ضریب تغلیظ'
+          ParentColor = False
+        end
+      end
+      object Panel3: TPanel
+          ParentBackground = False
+          Color = $E3F0E8
+          ParentColor = False
+        Left = 374
+        Height = 112
+        Top = 280
+        Width = 224
+        ClientHeight = 112
+        ClientWidth = 224
+        ParentFont = False
+        TabOrder = 18
+        object Label17: TLabel
+          Left = 40
+          Height = 15
+          Top = 8
+          Width = 48
+          Caption = 'حجم'
+          ParentColor = False
+          Font.Color = $275D19
+          ParentFont = False
+        end
+        object Edit18: TEdit
+          Left = 40
+          Height = 23
+          Hint = 'حجم مورد استفاده در محاسبه، معادل حجم مخزن یا حجم محلول مادر بسته به نوع محاسبه'
+          Top = 28
+          Width = 157
+          TabOrder = 0
+          Text = '100'
+        end
+        object RadioButton1: TRadioButton
+          Left = 133
+          Height = 19
+          Hint = 'واحد حجم ورودی را به لیتر تغییر می‌دهد'
+          Top = 56
+          Width = 58
+          Caption = 'لیتر'
+          Checked = True
+          OnChange = RadioButton1Change
+          TabOrder = 1
+          TabStop = True
+        end
+        object RadioButton2: TRadioButton
+          Left = 40
+          Height = 19
+          Hint = 'واحد حجم ورودی را به گالن تغییر می‌دهد'
+          Top = 56
+          Width = 71
+          Caption = 'گالن'
+          OnChange = RadioButton2Change
+          TabOrder = 2
+        end
+        object RadioButton3: TRadioButton
+          Left = 37
+          Height = 19
+          Hint = 'واحد حجم ورودی را به متر مکعب تغییر می‌دهد (هر متر مکعب برابر با ۱۰۰۰ لیتر است)'
+          Top = 80
+          Width = 108
+          Caption = 'متر مکعب'
+          OnChange = RadioButton3Change
+          TabOrder = 3
+        end
+      end
+      object Button5: TButton
+        Left = 554
+        Height = 25
+        Top = 7
+        Width = 106
+        Caption = 'ایجاد پایگاه داده'
+        Enabled = False
+        OnClick = Button5Click
+        ParentFont = False
+        TabOrder = 19
+        Visible = False
+      end
+      object Edit11: TEdit
+        Left = 158
+        Height = 23
+        Top = 416
+        Width = 106
+        ParentFont = False
+        TabOrder = 10
+        Text = '0.5'
+      end
+      object Button3: TButton
+        Left = 451
+        Height = 25
+        Top = 7
+        Width = 109
+        Caption = 'افزودن بانک مزرعه'
+        Enabled = False
+        OnClick = Button3Click
+        ParentFont = False
+        TabOrder = 20
+        Visible = False
+      end
+      object CheckBox1: TCheckBox
+        Left = 110
+        Height = 19
+        Top = 7
+        Width = 88
+        Caption = 'فعال‌سازی پایگاه داده'
+        OnChange = CheckBox1Change
+        ParentFont = False
+        TabOrder = 21
+        Visible = False
+      end
+      object Edit2: TEdit
+        Left = 158
+        Height = 23
+        Top = 128
+        Width = 106
+        ParentFont = False
+        TabOrder = 1
+        Text = '0'
+      end
+      object Panel4: TPanel
+          ParentBackground = False
+          Color = $E3F0E8
+          ParentColor = False
+        Left = 768
+        Height = 72
+        Top = 280
+        Width = 184
+        ClientHeight = 72
+        ClientWidth = 184
+        ParentFont = False
+        TabOrder = 22
+        object Label19: TLabel
+          Left = 49
+          Height = 15
+          Top = 8
+          Width = 68
+          Caption = 'واحد جرم'
+          ParentColor = False
+          Font.Color = $275D19
+          ParentFont = False
+        end
+        object RadioButton8: TRadioButton
+          Left = 10
+          Height = 19
+          Hint = 'واحد جرم خروجی را روی گرم تنظیم می‌کند'
+          Top = 32
+          Width = 65
+          Caption = 'گرم'
+          Checked = True
+          OnChange = RadioButton8Change
+          TabOrder = 0
+          TabStop = True
+        end
+        object RadioButton9: TRadioButton
+          Left = 85
+          Height = 19
+          Hint = 'واحد جرم خروجی را روی اونس تنظیم می‌کند'
+          Top = 32
+          Width = 72
+          Caption = 'اونس'
+          OnChange = RadioButton9Change
+          TabOrder = 1
+        end
+      end
+      object Panel5: TPanel
+          ParentBackground = False
+          Color = $E3F0E8
+          ParentColor = False
+        Left = 374
+        Height = 176
+        Top = 96
+        Width = 577
+        ClientHeight = 176
+        ClientWidth = 577
+        ParentFont = False
+        TabOrder = 23
+        object Button7: TButton
+          Left = 269
+          Height = 25
+          Top = 46
+          Width = 295
+          Caption = 'آنالیز ماده'
+          OnClick = Button7Click
+          TabOrder = 0
+        end
+        object Button8: TButton
+          Left = 269
+          Height = 24
+          Hint = 'باز کردن پنجرهٔ تنظیم پارامترهای کیفیت آب'
+          Top = 79
+          Width = 295
+          Caption = 'تنظیم کیفیت آب'
+          OnClick = Button8Click
+          TabOrder = 1
+        end
+        object Button4: TButton
+          Left = 18
+          Height = 25
+          Hint = 'غلظت‌های فعلی را به‌عنوان یک فرمول در پایگاه داده ذخیره می‌کند'
+          Top = 78
+          Width = 228
+          Caption = 'ذخیرهٔ فرمول در پایگاه'
+          OnClick = Button4Click
+          OnResize = Button4Resize
+          TabOrder = 2
+        end
+        object Button6: TButton
+          Left = 18
+          Height = 25
+          Hint = 'فرمول انتخاب‌شده را از پایگاه داده حذف می‌کند'
+          Top = 46
+          Width = 228
+          Caption = 'حذف فرمول از پایگاه'
+          OnClick = Button6Click
+          TabOrder = 3
+        end
+        object ComboBox1: TComboBox
+          Left = 18
+          Height = 23
+          Top = 142
+          Width = 228
+          ItemHeight = 15
+          OnChange = ComboBox1Change
+          OnSelect = ComboBox1Select
+          Sorted = True
+          TabOrder = 4
+          Text = 'انتخاب فرمول از پایگاه'
+        end
+        object Button9: TButton
+          Left = 269
+          Height = 25
+          Hint = 'باز کردن پنجرهٔ تنظیم دقت ابزار اندازه‌گیری'
+          Top = 110
+          Width = 295
+          Caption = 'تنظیم دقت ابزار'
+          OnClick = Button9Click
+          TabOrder = 5
+        end
+        object Button1: TButton
+          Left = 269
+          Height = 24
+          Hint = 'مواد مورد استفاده در محاسبه را انتخاب کنید'
+          Top = 16
+          Width = 295
+          Caption = 'انتخاب مواد'
+          Color = clInactiveBorder
+          Font.Style = [fsBold]
+          OnClick = Button1Click
+          ParentFont = False
+          ParentShowHint = False
+          ShowHint = True
+          TabOrder = 6
+        end
+        object Edit19: TEdit
+          Left = 18
+          Height = 23
+          Hint = 'نام دلخواه فرمول را اینجا وارد کنید'
+          Top = 16
+          Width = 228
+          TabOrder = 8
+          Text = 'نام فرمول غذایی را وارد کنید'
+        end
+        object Button18: TButton
+          Left = 18
+          Height = 25
+          Top = 110
+          Width = 228
+          Caption = 'ذخیرهٔ مقادیر فعلی به‌عنوان پیش‌فرض'
+          OnClick = Button18Click
+          TabOrder = 7
+        end
+        object Button21: TButton
+          Left = 269
+          Height = 25
+          Hint = 'باز کردن پنجرهٔ تجزیهٔ بافت گیاه'
+          Top = 142
+          Width = 295
+          Caption = 'تجزیهٔ بافت گیاه'
+          OnClick = Button21Click
+          TabOrder = 9
+        end
+      end
+      object CheckBox3: TCheckBox
+        Left = 672
+        Height = 19
+        Hint = 'با انتخاب این گزینه پنجره‌های اطلاع‌رسانی محاسبات غیرفعال می‌شوند'
+        Top = 73
+        Width = 127
+        Caption = 'غیرفعال‌سازی پیام‌ها'
+        OnChange = CheckBox3Change
+        ParentFont = False
+        TabOrder = 24
+      end
+      object CheckBox5: TCheckBox
+        Left = 823
+        Height = 19
+        Hint = 'با انتخاب این گزینه برنامه در پنجرهٔ کوچک باز می‌شود'
+        Top = 73
+        Width = 115
+        Caption = 'پنجرهٔ کوچک'
+        OnChange = CheckBox5Change
+        TabOrder = 25
+      end
+      object Panel8: TPanel
+          ParentBackground = False
+          Color = $E3F0E8
+          ParentColor = False
+        Left = 610
+        Height = 112
+        Top = 280
+        Width = 144
+        ClientHeight = 112
+        ClientWidth = 144
+        TabOrder = 26
+        object Label34: TLabel
+          Left = 0
+          Height = 15
+          Top = 8
+          Width = 127
+          Caption = 'واحد غلظت'
+          ParentColor = False
+          Font.Color = $275D19
+          ParentFont = False
+        end
+        object RadioButton10: TRadioButton
+          Left = 10
+          Height = 19
+          Top = 40
+          Width = 54
+          Caption = 'ppm'
+          Checked = True
+          OnChange = RadioButton10Change
+          TabOrder = 3
+          TabStop = True
+        end
+        object RadioButton11: TRadioButton
+          Left = 10
+          Height = 19
+          Top = 72
+          Width = 37
+          Caption = 'M'
+          OnChange = RadioButton11Change
+          TabOrder = 0
+        end
+        object RadioButton12: TRadioButton
+          Left = 77
+          Height = 19
+          Top = 40
+          Width = 50
+          Caption = 'mM'
+          OnChange = RadioButton12Change
+          TabOrder = 1
+        end
+        object RadioButton13: TRadioButton
+          Left = 77
+          Height = 19
+          Top = 72
+          Width = 48
+          Caption = 'mN'
+          OnChange = RadioButton13Change
+          TabOrder = 2
+        end
+      end
+      object Button23: TButton
+        Left = 658
+        Height = 25
+        Top = 7
+        Width = 90
+        Caption = 'ثبت دادهٔ مزرعه'
+        OnClick = Button23Click
+        TabOrder = 27
+        Visible = False
+      end
+      object Button24: TButton
+        Left = 374
+        Height = 25
+        Top = 7
+        Width = 90
+        Caption = 'ثبت مقادیر'
+        OnClick = Button24Click
+        TabOrder = 28
+        Visible = False
+      end
+      object ComboBox3: TComboBox
+        Left = 53
+        Height = 23
+        Top = 480
+        Width = 64
+        ItemHeight = 15
+        ItemIndex = 0
+        Items.Strings = (
+          'Si'
+          'SiO2'
+        )
+        OnChange = ComboBox3Change
+        Style = csDropDownList
+        TabOrder = 29
+        Text = 'Si'
+      end
+      object Button15: TButton
+        Left = 374
+        Height = 18
+        Top = 74
+        Width = 144
+        Caption = 'صفر کردن همهٔ اهداف'
+        OnClick = Button15Click
+        TabOrder = 31
+      end
+      object Panel9: TPanel
+          ParentBackground = False
+          Color = $E3F0E8
+          ParentColor = False
+        Left = 768
+        Height = 55
+        Top = 336
+        Width = 184
+        ClientHeight = 55
+        ClientWidth = 184
+        ParentFont = False
+        TabOrder = 32
+        object Label25: TLabel
+          Left = 49
+          Height = 15
+          Top = 8
+          Width = 61
+          Caption = 'مدل EC'
+          ParentColor = False
+          Font.Color = $275D19
+          ParentFont = False
+        end
+        object RadioButton14: TRadioButton
+          Left = 10
+          Height = 19
+          Hint = 'مدل برآورد EC با استفاده از هدایت مولی حدی'
+          Top = 32
+          Width = 68
+          Caption = 'LMCv2'
+          Checked = True
+          OnChange = RadioButton8Change
+          TabOrder = 0
+          TabStop = True
+        end
+        object RadioButton15: TRadioButton
+          Left = 85
+          Height = 19
+          Hint = 'مدل تجربی بر پایهٔ داده‌های آزمایشگاهی است. بهترین عملکرد را زمانی دارد که عناصر پرمصرف فقط از این مواد تأمین شوند:'#13#10#13#10'نیترات کلسیم کشاورزی'#13#10'سولفات پتاسیم'#13#10'مونوپتاسیم فسفات'#13#10'سولفات منیزیم هفت‌آبه'#13#10'سولفات آمونیوم'
+          Top = 32
+          Width = 83
+          Caption = 'تجربی'
+          OnChange = RadioButton9Change
+          TabOrder = 1
+        end
+      end
+        end
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = 'نتایج'
+      ClientHeight = 645
+      ClientWidth = 826
+      Font.Height = -11
+      ParentFont = False
+      object View2: TScrollBox
+        Align = alClient
+        BorderStyle = bsNone
+        Color = $F1F4F2
+        ParentColor = False
+        OnResize = PageViewportResize
+        object Surface2: TPanel
+          Left = 0
+          Top = 0
+          Width = 990
+          Height = 654
+          BevelOuter = bvNone
+          Color = clWhite
+          ParentColor = False
+      object ResultsLogo: TImage
+        Left = 893
+        Top = 273
+        Width = 43
+        Height = 36
+        Center = True
+        Proportional = True
+        Stretch = True
+      end
+      object Label20: TLabel
+        Left = 542
+        Height = 104
+        Top = 320
+        Width = 389
+        AutoSize = False
+        Caption = 'توضیحات مربوط به محاسبات اینجا نمایش داده می‌شود'
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentColor = False
+        ParentFont = False
+        Alignment = taRightJustify
+        BiDiMode = bdRightToLeft
+        ParentBiDiMode = False
+        WordWrap = True
+      end
+      object Label21: TLabel
+        Left = 563
+        Height = 13
+        Top = 448
+        Width = 118
+        Caption = 'هدایت الکتریکی برآوردی '
+        ParentColor = False
+      end
+      object Panel6: TPanel
+          Color = $F0F7F3
+          ParentColor = False
+        Left = 547
+        Height = 56
+        Hint = 'EC برآورد مدل است. دقت به ترکیب محلول و شرایط اندازه‌گیری وابسته است.'
+        Top = 472
+        Width = 158
+        Caption = 'EC = 0'
+        Font.CharSet = ANSI_CHARSET
+        Font.Color = clBlack
+        Font.Height = -16
+        Font.Name = 'Times New Roman'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+        OnClick = Panel6Click
+      end
+      object Button13: TBitBtn
+        Left = 67
+        Height = 32
+        Hint = 'داده‌های این صفحه را برای بررسی یا چاپ در نرم‌افزار صفحه‌گسترده به CSV صادر می‌کند'
+        Top = 600
+        Width = 158
+        Caption = 'خروجی CSV'
+        Glyph.Data = {
+          460E0000424D460E00000000000036000000280000001E0000001E0000000100
+          200000000000100E000064000000640000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000000000040000000E1000101B00000013000000090000
+          0002000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000040000
+          00110405042919311B8A053D07FB123814C11A1C1A4601020122000000100000
+          0005000000010000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000000000040000001112000A211038179C044610F82151
+          28D303460FFF1F4C25C8265B2DE813521EF30C3514A420091B32000000150000
+          000C000000030000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000010101030000
+          000F1709112D0D411E98296339F83A6E47B14D66523E16000F272E6D3FFF1141
+          1F85000000027C867F364777538D2E653CDF19562CD210391E7A140A0F1E0000
+          0002000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000011016131B19492E8E146033F94D81
+          60B04431401A00000000000000001F0D18291F6C3FFF144B2A86000000080000
+          000900000007000000005544502F1B683AEB114F2A8100000003000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000023D604E5917633DD10400011400000007000000100000
+          000E00000004200B1529106E40FF18543888040C08221B4B3596150B10390000
+          001D000000181C7148D31454357F000000030000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00033E63555A137049C30000001716000024156948B11660429E000000141E06
+          102C148253FF19563D8E1F62459D287554C03E8D6DE61F815AE7155039961C77
+          51DE155C3F830000000D00000002000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000008405E575D2183
+          61D41C71539E2E8A69DB387D636C319671D318634AA01300043E179565FF2167
+          4FBC169262FB0A1D16160000000067847B45479E7EAD54AA8AF42E8768D41447
+          38671200001D0000000500000000000000000000000000000000000000000000
+          0000000000000000000600000014122D2638428975B96EC6AAF04A8475680000
+          0002000804013800000F35A684E1235447AF1AA576FF199B70FF2B5448590000
+          00030000000000000000000000000000000263827C652FA47FEC1C906FF62300
+          000A000000000000000000000000000000000000000000000000000101031200
+          00232C8B77BB3ABB9DF4517D7353202C290B0000000100000000000000040000
+          001313070A3C24AA86F618B285FF1D9775E8150001420000001B0000000D0000
+          00030000000000000002000000153FAA8EE82A4F463F00000001000000010000
+          000000000000000000000000000000000000000000024C90846740C6AAFF1300
+          003B000000090405050100000004000000100C00002F1E816DA61DB08EF41ABD
+          95FF1ABD95FE1ABF96FF1CB490FF1D9E82D61E544A830A000026000000120000
+          00121F89728D25A789C300000013000000120000001100000009030504000000
+          000000000000000000000000000000000000729A92625FBCA8FB162825420000
+          0015110B0D33277665912FB99AFD21C29AFF19B98FFE19BA90FF19BA90FF19BA
+          90FF19BA90FE19BA90FE1AC095FF1DA181FB1D6F5BA1182E2A6321A888F11717
+          1857156551781C846AB8289A80EB290009150000000000000000000000000000
+          00000000000000000000000000015168644934B093FC295A4E9E2DB592FF2CBD
+          96FF2BBC95FE2CBC95FF27B88FFF18AC7FFF17AC7EFF17AC7EFF17AC7EFF18AC
+          7FFF18AC7FFF18AC7FFE18AC7FFF1AB082FF28A985F840AC90F04FA68FF146A0
+          8CA52100000D0000000103040400000000000000000000000000000000000000
+          00004259550000000006414B4A5D34B68CFF47B993FF51BB97FF4DB994FF43B6
+          8FFF37B289FF2BAF83FF19A171FF149B69FF189D6CFF20A171FF2FA67AFE41B1
+          87FF54AF8FF03A524C76378E71D84C8E7A8F3C655B1B00000002000000000000
+          0000000000000000000000000000000000000000000000000000020202010000
+          00143A9473C56BA78FB377A5967475B29CCB76C0A4FF70BD9FFF62B595FE4DAD
+          89FE42A983FF3FA57EFF3C9F78FE48A781FF56967ED8406B5CA3217152BC2C84
+          6494366053250000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000092542365858A384F81B09
+          111800000000000000002E04141B699C888575B298D570B094F968AD8FFF70B2
+          95FF72B196FC62957FE22F845FD42A8A62AE4C0C2416000000002C3632000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000011212122641916EFC2C4E3F5600000008000000010000
+          000000000000000000010000000B2327245473A68BFF3C373A3D0A0003100000
+          0006000000030000000100000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00004C795F7370A787FF4B6C58AA08000438000000160000000E000000050102
+          0203030A0621699A7DF055776268000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000023362A00000000006467
+          642C8BA693866D967ADC5E876ADC355C40880F090E34000000182F593B944B7E
+          5AD7000000080000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000493E4527859F89A7609168F258745BCE6D9973FF2A2D2923000000010000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000002030300000000000000
+          0002191C19085054512B5B745B5F000000030000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000FFFFFF000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000
+        }
+        OnClick = Button13Click
+        TabOrder = 1
+      end
+      object Button14: TBitBtn
+        Left = 542
+        Height = 33
+        Hint = 'نمایش جزئیات سهم هر ماده در ترکیب نهایی محلول'
+        Top = 544
+        Width = 389
+        Caption = 'تحلیل مجزای سهم هر ماده'
+        OnClick = Button14Click
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+      end
+      object Button12: TBitBtn
+        Left = 760
+        Height = 25
+        Hint = 'نمایش درصد ترکیب محلول‌های مادر '
+        Top = 472
+        Width = 172
+        Caption = 'آنالیز محلول مادر'
+        Enabled = False
+        OnClick = Button12Click
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 3
+      end
+      object Button25: TButton
+        Left = 760
+        Height = 24
+        Top = 504
+        Width = 172
+        Caption = 'تحلیل نسبت عناصر غذایی'
+        OnClick = Button25Click
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 4
+      end
+      object StringGrid1: TStringGrid
+        Left = 65
+        Height = 312
+        Top = 277
+        Width = 463
+        Columns = <        
+          item
+            Title.Caption = 'عنصر'
+          end        
+          item
+            Alignment = taCenter
+            Title.Alignment = taCenter
+            Title.Caption = 'نتیجه (ppm)'
+          end        
+          item
+            Alignment = taCenter
+            Title.Alignment = taCenter
+            Title.Caption = 'GE'
+            Width = 72
+          end        
+          item
+            Alignment = taCenter
+            Title.Alignment = taCenter
+            Title.Caption = 'IE'
+            Width = 72
+          end        
+          item
+            Alignment = taCenter
+            Title.Alignment = taCenter
+            Title.Caption = 'آب (ppm)'
+          end>
+        DefaultColWidth = 85
+        DefaultRowHeight = 18
+        FixedCols = 0
+        RowCount = 17
+        TabOrder = 5
+        TitleFont.Height = -11
+      end
+      object StringGrid2: TStringGrid
+        Left = 65
+        Height = 253
+        Top = 8
+        Width = 866
+        ColCount = 6
+        Columns = <        
+          item
+            ButtonStyle = cbsButtonColumn
+            ReadOnly = True
+            Title.Caption = 'نام ماده [پیوند]'
+          end        
+          item
+            Alignment = taCenter
+            ReadOnly = True
+            Title.Alignment = taCenter
+            Title.Caption = 'فرمول'
+          end        
+          item
+            Alignment = taCenter
+            Title.Alignment = taCenter
+            Title.Caption = 'مقدار [قابل ویرایش]'
+          end        
+          item
+            Alignment = taCenter
+            Title.Caption = 'واحد'
+            Width = 42
+          end        
+          item
+            Alignment = taCenter
+            ReadOnly = True
+            Title.Alignment = taCenter
+            Title.Caption = 'هزینهٔ تهیه'
+          end        
+          item
+            Title.Caption = 'منبع'
+            Visible = False
+          end>
+        DefaultColWidth = 170
+        DefaultRowHeight = 20
+        FixedCols = 0
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goEditing, goSmoothScroll]
+        RowCount = 1
+        TabOrder = 6
+        TitleFont.Height = -11
+        OnEditButtonClick = StringGrid2EditButtonClick
+        OnEditingDone = StringGrid2EditingDone
+      end
+      object Label18: TLabel
+        Left = 542
+        Height = 18
+        Top = 277
+        Width = 86
+        Caption = 'هزینهٔ کل'
+        Font.Height = -15
+        Font.Name = 'Sans'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object Button16: TButton
+        Left = 710
+        Height = 25
+        Top = 472
+        Width = 32
+        Caption = '+'
+        Font.CharSet = ANSI_CHARSET
+        Font.Color = clBlack
+        Font.Height = -21
+        Font.Name = 'Segoe UI'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        OnClick = Button16Click
+        ParentFont = False
+        TabOrder = 7
+      end
+      object Button17: TButton
+        Left = 710
+        Height = 25
+        Top = 503
+        Width = 32
+        Caption = '-'
+        Font.CharSet = ANSI_CHARSET
+        Font.Color = clBlack
+        Font.Height = -21
+        Font.Name = 'Segoe UI'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        OnClick = Button17Click
+        ParentFont = False
+        TabOrder = 8
+      end
+      object Button19: TBitBtn
+        Left = 758
+        Height = 25
+        Hint = 'درصد ترکیب مخلوط مواد جامد مصرفی را نشان می‌دهد'
+        Top = 440
+        Width = 173
+        Caption = 'آنالیز مخلوط ورودی'
+        Enabled = False
+        OnClick = Button19Click
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 9
+      end
+      object Button20: TButton
+        Left = 240
+        Height = 34
+        Hint = 'نتایج ppm را به غلظت‌های هدف صفحهٔ اصلی منتقل می‌کند'
+        Top = 600
+        Width = 173
+        Caption = 'انتقال نتایج به اهداف'
+        OnClick = Button20Click
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 10
+      end
+        end
+      end
+    end
+    object TabSheet3: TTabSheet
+      Caption = 'اگرینست'
+      ClientHeight = 645
+      ClientWidth = 826
+      object View3: TScrollBox
+        Align = alClient
+        BorderStyle = bsNone
+        Color = $F1F4F2
+        ParentColor = False
+        OnResize = PageViewportResize
+        object Surface3: TPanel
+          Left = 0
+          Top = 0
+          Width = 830
+          Height = 460
+          BevelOuter = bvNone
+          Color = clWhite
+          ParentColor = False
+      object AboutLogo: TImage
+        Left = 377
+        Top = 62
+        Width = 76
+        Height = 76
+        Center = True
+        Proportional = True
+        Stretch = True
+      end
+      object Label22: TLabel
+        Left = 80
+        Top = 158
+        Width = 670
+        Height = 42
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'Agrinest Nutrient Studio'
+        Font.Name = 'Segoe UI'
+        Font.Height = -28
+        Font.Style = [fsBold]
+        Font.Color = $304C13
+        ParentFont = False
+      end
+      object Label23: TLabel
+        Left = 90
+        Top = 218
+        Width = 650
+        Height = 30
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'محاسبه‌گر محلول غذایی برای هیدروپونیک و کشاورزی'
+        Font.Name = 'Segoe UI'
+        Font.Height = -18
+        ParentFont = False
+      end
+      object Label24: TLabel
+        Left = 105
+        Top = 265
+        Width = 620
+        Height = 54
+        Alignment = taCenter
+        BiDiMode = bdRightToLeft
+        ParentBiDiMode = False
+        AutoSize = False
+        WordWrap = True
+        Caption = 'وزن کودها، غلظت عناصر، محلول‌های مادر و برآورد هدایت الکتریکی'
+        Font.Name = 'Segoe UI'
+        Font.Height = -16
+        ParentFont = False
+      end
+      object WebsiteButton: TButton
+        Left = 327
+        Top = 332
+        Width = 176
+        Height = 38
+        Caption = 'agrinest.ir'
+        OnClick = WebsiteButtonClick
+        TabOrder = 0
+      end
+      object Button11: TButton
+        Left = 327
+        Top = 390
+        Width = 176
+        Height = 34
+        Caption = 'رفتن به محاسبه‌گر'
+        OnClick = Button11Click
+        TabOrder = 1
+      end
+        end
+      end
+    end
+  end
+  object LabelVersion: TLabel
+    Left = 408
+    Height = 15
+    Top = 384
+    Width = 15
+    Caption = '1.5'
+    ParentColor = False
+    Visible = False
+  end
+  object SaveDialog1: TSaveDialog
+    DefaultExt = '.csv'
+    Filter = '*.csv'
+    Left = 664
+    Top = 65496
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 56
+    Top = 40
+    object MenuItem2: TMenuItem
+      Caption = 'کپی'
+      OnClick = MenuItem2Click
+    end
+  end
+  object SelectDirectoryDialog1: TSelectDirectoryDialog
+    Left = 16
+    Top = 40
+  end
+end

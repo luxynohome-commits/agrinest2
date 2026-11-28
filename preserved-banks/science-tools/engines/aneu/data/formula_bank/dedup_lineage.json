@@ -1,0 +1,260 @@
+[
+  {
+    "canonical_id": "GH-V5-P51-BELL_PEPPER-INERT",
+    "origin": "ANEU 0.8.1 original crop_catalog.json",
+    "source_record": "pepper",
+    "note": "Original full-precision elemental conversion preserved separately; may differ from rounded published ppm"
+  },
+  {
+    "canonical_id": "GH-V5-P54-TOMATO-INERT",
+    "origin": "ANEU 0.8.1 original crop_catalog.json",
+    "source_record": "tomato",
+    "note": "Original full-precision elemental conversion preserved separately; may differ from rounded published ppm"
+  },
+  {
+    "canonical_id": "GH-V5-P42-CUCUMBER-INERT",
+    "origin": "ANEU 0.8.1 original crop_catalog.json",
+    "source_record": "cucumber",
+    "note": "Original full-precision elemental conversion preserved separately; may differ from rounded published ppm"
+  },
+  {
+    "canonical_id": "GH-V5-P45-EGGPLANT-INERT",
+    "origin": "ANEU 0.8.1 original crop_catalog.json",
+    "source_record": "eggplant",
+    "note": "Original full-precision elemental conversion preserved separately; may differ from rounded published ppm"
+  },
+  {
+    "canonical_id": "GH-V5-P60-STRAWBERRY-INERT",
+    "origin": "ANEU 0.8.1 original crop_catalog.json",
+    "source_record": "strawberry",
+    "note": "Original full-precision elemental conversion preserved separately; may differ from rounded published ppm"
+  },
+  {
+    "canonical_id": "GH-V5-P67-LETTUCE-WATER_AQUA",
+    "origin": "ANEU 0.8.1 original crop_catalog.json",
+    "source_record": "lettuce",
+    "note": "Original full-precision elemental conversion preserved separately; may differ from rounded published ppm"
+  },
+  {
+    "canonical_id": "GH-V5-P48-MELON-INERT",
+    "origin": "ANEU 0.8.1 original crop_catalog.json",
+    "source_record": "melon",
+    "note": "Original full-precision elemental conversion preserved separately; may differ from rounded published ppm"
+  },
+  {
+    "canonical_id": "GH-V5-P51-BELL_PEPPER-INERT",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v5_sweet_pepper_inert",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V5-P52-BELL_PEPPER-ORGANIC",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v5_sweet_pepper_organic_material",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V5-P53-BELL_PEPPER-SOIL",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v5_sweet_pepper_soil",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V5-P54-TOMATO-INERT",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v5_tomato_inert",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V5-P55-TOMATO-ORGANIC",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v5_tomato_organic_material",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V5-P56-TOMATO-SOIL",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v5_tomato_soil",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V5-P42-CUCUMBER-INERT",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v5_cucumber_inert",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V4-P50-BELL_PEPPER-INERT",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v4_sweet_pepper_inert",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V4-P51-BELL_PEPPER-ORGANIC",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v4_sweet_pepper_organic_material",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "GH-V4-P52-BELL_PEPPER-SOIL",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "yara_v4_sweet_pepper_soil",
+    "note": "Preserved upstream source row ID"
+  },
+  {
+    "canonical_id": "USU-DICOT-2024",
+    "origin": "AGRINEST Fusion 0.9",
+    "source_record": "usu_2024_dicots_general",
+    "note": "Fusion 98 mg/L nitrate-N includes source-conditional +14 mg/L pH-control contribution; canonical base remains 84"
+  },
+  {
+    "canonical_id": "USU-DICOT-2024",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "USU-DICOT-2024-BASE",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "UF-HS796-TOMATO-01",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "UF-IFAS-TOMATO-STAGES",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "UF-HS796-TOMATO-02",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "UF-IFAS-TOMATO-STAGES",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "UF-HS796-TOMATO-03",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "UF-IFAS-TOMATO-STAGES",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "UF-HS796-TOMATO-04",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "UF-IFAS-TOMATO-STAGES",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "UF-HS796-TOMATO-05",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "UF-IFAS-TOMATO-STAGES",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P51-BELL_PEPPER-INERT",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-PEPPER-INERT",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P52-BELL_PEPPER-ORGANIC",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-PEPPER-ORGANIC",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P53-BELL_PEPPER-SOIL",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-PEPPER-SOIL",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P42-CUCUMBER-INERT",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-CUCUMBER-INERT",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P43-CUCUMBER-ORGANIC",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-CUCUMBER-ORGANIC",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P44-CUCUMBER-SOIL",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-CUCUMBER-SOIL",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P45-EGGPLANT-INERT",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-EGGPLANT-INERT",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P46-EGGPLANT-ORGANIC",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-EGGPLANT-ORGANIC",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P47-EGGPLANT-SOIL",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-EGGPLANT-SOIL",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P54-TOMATO-INERT",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-TOMATO-INERT",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P55-TOMATO-ORGANIC",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-TOMATO-ORGANIC",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P56-TOMATO-SOIL",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-TOMATO-SOIL",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P67-LETTUCE-WATER_AQUA",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-LETTUCE-AQUA",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P58-BLUEBERRY-ORGANIC",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-BLUEBERRY-ORGANIC",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P60-STRAWBERRY-INERT",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-STRAWBERRY-INERT",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P61-STRAWBERRY-ORGANIC",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-STRAWBERRY-ORGANIC",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "GH-V5-P62-STRAWBERRY-SOIL",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "GREENHOUSE-V5-2026-STRAWBERRY-SOIL",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "HORTI-YEO-2023-PAPRIKA-NIHHS-COIR-GROUPS1-2",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "YEO-2023-PAPRIKA-COIR-GROUPS-1-2",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  },
+  {
+    "canonical_id": "HORTI-YEO-2023-PAPRIKA-NIHHS-COIR-GROUPS3-6",
+    "origin": "AGRINEST Science Engine 0.3.12 research_profiles.json",
+    "source_record": "YEO-2023-PAPRIKA-COIR-GROUPS-3-6",
+    "note": "Mapped underlying publication/table; any old engine interpretation and root-zone rules require separate audit"
+  }
+]

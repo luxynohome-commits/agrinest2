@@ -1,0 +1,38 @@
+name: Linux HydroBuddy native acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/AgrinesRO/hydrobuddy-studio/**'
+      - 'source/AgrinesRO/science-tools/**'
+      - '.github/workflows/hydrobuddy-native-linux.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install science API dependencies
+        run: python -m pip install -r source/AgrinesRO/science-tools/requirements-api.in
+      - name: Install Lazarus and FPC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fpc lazarus lcl-gtk2 lcl-utils xvfb xauth
+          fpc -iV
+          lazbuild --version
+      - name: Build the Pascal worker from this commit
+        run: |
+          git rev-parse HEAD
+          python source/AgrinesRO/science-tools/build_native_worker.py --output "$RUNNER_TEMP/hydrobuddy-native"
+      - name: Run science tests with the compiled worker
+        working-directory: source/AgrinesRO/science-tools
+        run: |
+          export AGRINESRO_NATIVE_RUNTIME="$RUNNER_TEMP/hydrobuddy-native"
+          python -m compileall -q .
+          xvfb-run -a python -m unittest discover -p 'test_*.py' -v

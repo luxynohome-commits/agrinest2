@@ -1,0 +1,33 @@
+name: Independent climate regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'source/AgrinesRO/science-tools/climate_core/**'
+      - 'source/AgrinesRO/science-tools/climate_forecast_bridge.py'
+      - 'source/AgrinesRO/science-tools/scientific_api.py'
+      - 'source/AgrinesRO/science-tools/climate_api.py'
+      - 'source/AgrinesRO/science-tools/climate_desktop.py'
+      - 'source/AgrinesRO/science-tools/test_climate_isolation.py'
+      - '.github/workflows/climate-independent.yml'
+permissions:
+  contents: read
+jobs:
+  climate:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r source/AgrinesRO/science-tools/requirements-api.in
+      - run: python source/AgrinesRO/science-tools/test_climate_independent.py
+      - run: python source/AgrinesRO/science-tools/test_climate_isolation.py
+      - name: Central climate API smoke
+        working-directory: source/AgrinesRO/science-tools
+        run: python -c "from fastapi.testclient import TestClient; from scientific_api import app; c=TestClient(app); assert c.get('/v1/readiness?module=climate_physics').status_code == 200; assert c.post('/v1/nutrition/review',json={}).status_code == 422; assert c.get('/climate').status_code == 200"
+      - name: Forecast dashboard and API validation gates
+        working-directory: source/AgrinesRO/science-tools
+        run: |
+          python -c "from fastapi.testclient import TestClient; from scientific_api import app; c=TestClient(app); h=c.get('/climate'); assert h.status_code==200; assert all(x in h.text for x in ('Chronos-2','Chronos-T5','forecast-holdout','/v1/climate/forecast')); assert all(c.post(p,json={}).status_code==422 for p in ('/v1/climate/forecast','/v1/climate/forecast/holdout'))"

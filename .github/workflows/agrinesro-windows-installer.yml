@@ -1,0 +1,117 @@
+name: AgrinesRO Windows installer
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agrinesro-windows-installer.yml'
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install compiler and installer tools
+        shell: pwsh
+        run: |
+          choco install lazarus nsis -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler install failed' }
+          $laz = @('C:\lazarus\lazbuild.exe','C:\Program Files\Lazarus\lazbuild.exe','C:\Program Files (x86)\Lazarus\lazbuild.exe') | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $laz) { $laz = (Get-Command lazbuild.exe -ErrorAction Stop).Source }
+          "LAZBUILD=$laz" >> $env:GITHUB_ENV
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) { $nsis = (Get-Command makensis.exe -ErrorAction Stop).Source }
+          "MAKENSIS=$nsis" >> $env:GITHUB_ENV
+      - name: Install Python dependencies
+        run: python -m pip install -r source/AgrinesRO/science-tools/requirements-api.in "pyinstaller>=6,<7"
+      - name: Build nutrition web interface
+        working-directory: source/AgrinesRO/nutrition-web
+        run: |
+          npm ci --ignore-scripts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+      - name: Build Windows native HydroBuddy worker
+        run: python source/AgrinesRO/science-tools/build_native_worker.py --lazbuild "$env:LAZBUILD" --output "$env:RUNNER_TEMP/native-runtime"
+      - name: Run soil tests and native acceptance
+        shell: pwsh
+        working-directory: source/AgrinesRO/science-tools
+        run: |
+          $env:AGRINESRO_NATIVE_RUNTIME = "$env:RUNNER_TEMP/native-runtime"
+          python -m unittest discover -p 'test_*.py' -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package Python service and application data
+        shell: pwsh
+        run: |
+          $root = (Get-Location).Path
+          $src = Join-Path $root 'source/AgrinesRO'
+          $stage = Join-Path $env:RUNNER_TEMP 'agrinesro-stage'
+          $base = Join-Path $stage 'source/AgrinesRO'
+          $dist = Join-Path $env:RUNNER_TEMP 'agrinesro-dist'
+          Push-Location "$src/science-tools"
+          python -m PyInstaller --noconfirm --clean --onedir --contents-directory . --name AgrinesRO --distpath "$dist" --collect-submodules uvicorn --collect-submodules climate_core --hidden-import dashboard --hidden-import farm_brain --hidden-import climate_forecast_bridge --hidden-import chronos_runner --hidden-import greenlight_runner --hidden-import greenlightplus_runner nutrition_desktop.py
+          if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
+          Pop-Location
+          New-Item -ItemType Directory -Force $base | Out-Null
+          Copy-Item "$dist/AgrinesRO" "$base/science-tools" -Recurse
+          Copy-Item "$src/science-tools/nutrition-web-dist" "$base/science-tools/" -Recurse
+          Copy-Item "$src/science-tools/data" "$base/science-tools/" -Recurse
+          New-Item -ItemType Directory -Force "$base/science-tools/climate_core" | Out-Null
+          Copy-Item "$src/science-tools/climate_core/data" "$base/science-tools/climate_core/" -Recurse
+          Copy-Item "$src/science-tools/climate_core/webui" "$base/science-tools/climate_core/" -Recurse
+          Copy-Item "$env:RUNNER_TEMP/native-runtime" "$base/native-runtime" -Recurse
+          Copy-Item "$src/hydrobuddy-studio" "$base/hydrobuddy-studio" -Recurse
+          New-Item -ItemType Directory -Force "$stage/preserved-banks/science-tools/engines/agrinest_science" | Out-Null
+          Copy-Item "$root/preserved-banks/science-tools/engines/agrinest_science/data" "$stage/preserved-banks/science-tools/engines/agrinest_science/" -Recurse
+          Copy-Item "$src/*txt" "$base/"
+          "STAGE=$stage" >> $env:GITHUB_ENV
+      - name: Compile NSIS setup
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'AgrinesRO-Setup.exe'
+          & "$env:MAKENSIS" "/DSTAGE=$env:STAGE" "/DOUTFILE=$out" "source/AgrinesRO/AgrinesRO-Setup.nsi"
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path $out)) { throw 'Setup generation failed' }
+          "SETUP=$out" >> $env:GITHUB_ENV
+      - name: Install and smoke test actual packaged app
+        shell: pwsh
+        run: |
+          $install = Join-Path $env:RUNNER_TEMP 'installed-agrinesro'
+          $p = Start-Process "$env:SETUP" -ArgumentList @('/S',"/D=$install") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Installation failed' }
+          $exe = "$install/source/AgrinesRO/science-tools/AgrinesRO.exe"
+          if (!(Test-Path $exe)) { throw 'Installed exe missing' }
+          $stdout = Join-Path $env:RUNNER_TEMP 'agrinesro-url.txt'
+          $stderr = Join-Path $env:RUNNER_TEMP 'agrinesro-error.txt'
+          $p = Start-Process $exe -ArgumentList '--home','--no-browser' -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          try {
+            $url = $null
+            for ($i=0; $i -lt 60; $i++) {
+              if ($p.HasExited) { Get-Content $stderr; throw 'Installed service exited' }
+              $url = Get-Content $stdout -ErrorAction SilentlyContinue | Where-Object { $_ -match '^http://127\.0\.0\.1:' } | Select-Object -First 1
+              if ($url) { break }
+              Start-Sleep -Seconds 1
+            }
+            if (!$url) { throw 'Installed app did not start' }
+            foreach ($path in @('', 'nutrition/', 'climate', 'soil', 'v1/catalog/fertilizers','v1/catalog/formulas')) {
+              $r = Invoke-WebRequest -Uri "$url$path" -UseBasicParsing
+              if ($r.StatusCode -ne 200) { throw "Failed route $path" }
+            }
+            $payload = '{"measurements":{"EC":{"value":33,"unit":"dS/m","method":"saturated_paste_extract_25c"}}}'
+            $r = Invoke-RestMethod -Uri "${url}v1/soil/interpret" -Method Post -ContentType 'application/json' -Body $payload
+            if ($r.findings[0].code -ne 'salinity' -or $r.findings[0].priority -ne 1) { throw 'Soil API returned unexpected result' }
+          } finally {
+            Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
+          }
+          Get-FileHash -Algorithm SHA256 "$env:SETUP" | Out-File "$env:RUNNER_TEMP/AgrinesRO-Setup-SHA256.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgrinesRO-Windows-Setup
+          path: |
+            ${{ runner.temp }}/AgrinesRO-Setup.exe
+            ${{ runner.temp }}/AgrinesRO-Setup-SHA256.txt

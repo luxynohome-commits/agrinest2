@@ -1,0 +1,296 @@
+CASE material-1-left
+MATERIAL Ammonium Chloride
+CASE material-1-add
+MATERIAL Ammonium Chloride|NH4Cl|1|0|26.191|0|0|0|0|0|0|0|0|0|0|0|0|0|66.272
+CASE material-1-right
+MATERIAL Ammonium Chloride
+CASE material-1-remove
+MATERIAL Ammonium Chloride
+CASE material-2-left
+MATERIAL Ammonium Dibasic Phosphate
+CASE material-2-add
+MATERIAL Ammonium Dibasic Phosphate|(NH4)2HPO4|1|0|21.217|23.451|0|0|0|0|0|0|0|0|0|0|0|0|0
+CASE material-2-right
+MATERIAL Ammonium Dibasic Phosphate
+CASE material-2-remove
+MATERIAL Ammonium Dibasic Phosphate
+CASE material-3-left
+MATERIAL Ammonium Monobasic Phosphate
+CASE material-3-add
+MATERIAL Ammonium Monobasic Phosphate|(NH4)H2PO4|1|0|12.18|26.924|0|0|0|0|0|0|0|0|0|0|0|0|0
+CASE material-3-right
+MATERIAL Ammonium Monobasic Phosphate
+CASE material-3-remove
+MATERIAL Ammonium Monobasic Phosphate
+CASE material-4-left
+MATERIAL Ammonium Sulfate
+CASE material-4-add
+MATERIAL Ammonium Sulfate|(NH4)2SO4|1|0|21.203|0|0|0|0|24.267|0|0|0|0|0|0|0|0|0
+CASE material-4-right
+MATERIAL Ammonium Sulfate
+CASE material-4-remove
+MATERIAL Ammonium Sulfate
+CASE material-5-left
+MATERIAL Boric Acid
+CASE material-5-add
+MATERIAL Boric Acid|H3BO3|1|0|0|0|0|0|0|0|0|0|0|17.482|0|0|0|0|0
+CASE material-5-right
+MATERIAL Boric Acid
+CASE material-5-remove
+MATERIAL Boric Acid
+CASE material-6-left
+MATERIAL Calcium Carbonate
+CASE material-6-add
+MATERIAL Calcium Carbonate|CaCO3|1|0|0|0|0|0|40.078|0|0|0|0|0|0|0|0|0|0
+CASE material-6-right
+MATERIAL Calcium Carbonate
+CASE material-6-remove
+MATERIAL Calcium Carbonate
+CASE material-7-left
+MATERIAL Calcium Monobasic Phosphate
+CASE material-7-add
+MATERIAL Calcium Monobasic Phosphate|Ca(H2PO4)2.H2O|1|0|0|24.779|0|0|16.029|0|0|0|0|0|0|0|0|0|0
+CASE material-7-right
+MATERIAL Calcium Monobasic Phosphate
+CASE material-7-remove
+MATERIAL Calcium Monobasic Phosphate
+CASE material-8-left
+MATERIAL Calcium Nitrate (ag grade)
+CASE material-8-add
+MATERIAL Calcium Nitrate (ag grade)|5Ca(NO3)2.NH4NO3.10H2O|1|14.4|1.1|0|0|0|19|0|0|0|0|0|0|0|0|0|0
+CASE material-8-right
+MATERIAL Calcium Nitrate (ag grade)
+CASE material-8-remove
+MATERIAL Calcium Nitrate (ag grade)
+CASE material-9-left
+MATERIAL Calcium Sulfate (Dihydrate)
+CASE material-9-add
+MATERIAL Calcium Sulfate (Dihydrate)|CaSO4.2H2O|1|0|0|0|0|0|23.28|18.62|0|0|0|0|0|0|0|0|0
+CASE material-9-right
+MATERIAL Calcium Sulfate (Dihydrate)
+CASE material-9-remove
+MATERIAL Calcium Sulfate (Dihydrate)
+CASE material-10-left
+MATERIAL CH - micro
+CASE material-10-add
+MATERIAL CH - micro|Ch micro|1|0|0|0|0|0|0|0|7|2|0.4|1.3|0.11|0|0.05|0|0
+CASE material-10-right
+MATERIAL CH - micro
+CASE material-10-remove
+MATERIAL CH - micro
+CASE material-11-left
+MATERIAL Copper EDTA
+CASE material-11-add
+MATERIAL Copper EDTA|CuEDTA|1|0|0|0|0|0|0|0|0|0|0|0|14|0|0|0|0
+CASE material-11-right
+MATERIAL Copper EDTA
+CASE material-11-remove
+MATERIAL Copper EDTA
+CASE material-12-left
+MATERIAL Copper Nitrate (Hexahydrate)
+CASE material-12-add
+MATERIAL Copper Nitrate (Hexahydrate)|Cu(NO3)2.6H2O|1|9.48|0|0|0|0|0|0|0|0|0|0|21.49|0|0|0|0
+CASE material-12-right
+MATERIAL Copper Nitrate (Hexahydrate)
+CASE material-12-remove
+MATERIAL Copper Nitrate (Hexahydrate)
+CASE material-13-left
+MATERIAL Copper Sulfate (pentahydrate)
+CASE material-13-add
+MATERIAL Copper Sulfate (pentahydrate)|CuSO4.5H2O|1|0|0|0|0|0|0|12.84|0|0|0|0|25.45|0|0|0|0
+CASE material-13-right
+MATERIAL Copper Sulfate (pentahydrate)
+CASE material-13-remove
+MATERIAL Copper Sulfate (pentahydrate)
+CASE material-14-left
+MATERIAL Iron DTPA
+CASE material-14-add
+MATERIAL Iron DTPA|FeDTPA|1|0|0|0|0|0|0|0|11|0|0|0|0|0|0|0|0
+CASE material-14-right
+MATERIAL Iron DTPA
+CASE material-14-remove
+MATERIAL Iron DTPA
+CASE material-15-left
+MATERIAL Iron EDDHA
+CASE material-15-add
+MATERIAL Iron EDDHA|FeEDDHA|1|0|0|0|0|0|0|0|6|0|0|0|0|0|0|0|0
+CASE material-15-right
+MATERIAL Iron EDDHA
+CASE material-15-remove
+MATERIAL Iron EDDHA
+CASE material-16-left
+MATERIAL Iron EDTA
+CASE material-16-add
+MATERIAL Iron EDTA|Fe(EDTA)|1|0|0|0|0|0|0|0|13|0|0|0|0|0|0|0|0
+CASE material-16-right
+MATERIAL Iron EDTA
+CASE material-16-remove
+MATERIAL Iron EDTA
+CASE material-17-left
+MATERIAL Iron II Sulfate (Hepahydrate)
+CASE material-17-add
+MATERIAL Iron II Sulfate (Hepahydrate)|FeSO4.7H2O|1|0|0|0|0|0|0|11.53|20.09|0|0|0|0|0|0|0|0
+CASE material-17-right
+MATERIAL Iron II Sulfate (Hepahydrate)
+CASE material-17-remove
+MATERIAL Iron II Sulfate (Hepahydrate)
+CASE material-18-left
+MATERIAL Magnesium Carbonate
+CASE material-18-add
+MATERIAL Magnesium Carbonate|MgCO3|1|0|0|0|0|28.831|0|0|0|0|0|0|0|0|0|0|0
+CASE material-18-right
+MATERIAL Magnesium Carbonate
+CASE material-18-remove
+MATERIAL Magnesium Carbonate
+CASE material-19-left
+MATERIAL Magnesium Sulfate (Heptahydrate)
+CASE material-19-add
+MATERIAL Magnesium Sulfate (Heptahydrate)|MgSO4.7H2O|1|0|0|0|0|9.86|0|13.01|0|0|0|0|0|0|0|0|0
+CASE material-19-right
+MATERIAL Magnesium Sulfate (Heptahydrate)
+CASE material-19-remove
+MATERIAL Magnesium Sulfate (Heptahydrate)
+CASE material-20-left
+MATERIAL Mg Nitrate
+CASE material-20-add
+MATERIAL Mg Nitrate|Mg(NO3)2|1|11|0|0|0|9.65|0|0|0|0|0|0|0|0|0|0|0
+CASE material-20-right
+MATERIAL Mg Nitrate
+CASE material-20-remove
+MATERIAL Mg Nitrate
+CASE material-21-left
+MATERIAL Mn EDTA
+CASE material-21-add
+MATERIAL Mn EDTA|MnEDTA|1|0|0|0|0|0|0|0|0|13|0|0|0|0|0|0|0
+CASE material-21-right
+MATERIAL Mn EDTA
+CASE material-21-remove
+MATERIAL Mn EDTA
+CASE material-22-left
+MATERIAL Phosphoric Acid (75%)
+CASE material-22-add
+MATERIAL Phosphoric Acid (75%)|H3PO4|0.75|0|0|31.61|0|0|0|0|0|0|0|0|0|0|0|0|0
+CASE material-22-right
+MATERIAL Phosphoric Acid (75%)
+CASE material-22-remove
+MATERIAL Phosphoric Acid (75%)
+CASE material-23-left
+MATERIAL Potassium Carbonate
+CASE material-23-add
+MATERIAL Potassium Carbonate|K2CO3|1|0|0|0|56.581|0|0|0|0|0|0|0|0|0|0|0|0
+CASE material-23-right
+MATERIAL Potassium Carbonate
+CASE material-23-remove
+MATERIAL Potassium Carbonate
+CASE material-24-left
+MATERIAL Potassium Chloride
+CASE material-24-add
+MATERIAL Potassium Chloride|KCl|1|0|0|0|52.448|0|0|0|0|0|0|0|0|0|0|0|47.552
+CASE material-24-right
+MATERIAL Potassium Chloride
+CASE material-24-remove
+MATERIAL Potassium Chloride
+CASE material-25-left
+MATERIAL Potassium Citrate
+CASE material-25-add
+MATERIAL Potassium Citrate|C6H5K3O7|1|0|0|0|38.2808916|0|0|0|0|0|0|0|0|0|0|0|0
+CASE material-25-right
+MATERIAL Potassium Citrate
+CASE material-25-remove
+MATERIAL Potassium Citrate
+CASE material-26-left
+MATERIAL Potassium Dibasic Phosphate
+CASE material-26-add
+MATERIAL Potassium Dibasic Phosphate|K2HPO4|1|0|0|17.781|44.897|0|0|0|0|0|0|0|0|0|0|0|0
+CASE material-26-right
+MATERIAL Potassium Dibasic Phosphate
+CASE material-26-remove
+MATERIAL Potassium Dibasic Phosphate
+CASE material-27-left
+MATERIAL Potassium Monobasic Phosphate
+CASE material-27-add
+MATERIAL Potassium Monobasic Phosphate|KH2PO4|1|0|0|22.758|28.732|0|0|0|0|0|0|0|0|0|0|0|0
+CASE material-27-right
+MATERIAL Potassium Monobasic Phosphate
+CASE material-27-remove
+MATERIAL Potassium Monobasic Phosphate
+CASE material-28-left
+MATERIAL Potassium Nitrate
+CASE material-28-add
+MATERIAL Potassium Nitrate|KNO3|1|13.856|0|0|38.67|0|0|0|0|0|0|0|0|0|0|0|0
+CASE material-28-right
+MATERIAL Potassium Nitrate
+CASE material-28-remove
+MATERIAL Potassium Nitrate
+CASE material-29-left
+MATERIAL Potassium Sulfate
+CASE material-29-add
+MATERIAL Potassium Sulfate|K2SO4|1|0|0|0|44.873|0|0|18.402|0|0|0|0|0|0|0|0|0
+CASE material-29-right
+MATERIAL Potassium Sulfate
+CASE material-29-remove
+MATERIAL Potassium Sulfate
+CASE material-30-left
+MATERIAL Si_test
+CASE material-30-add
+MATERIAL Si_test|Input Formula Here|1|0|0|0|0|0|0|0|0|0|0|0|0|10|0|0|0
+CASE material-30-right
+MATERIAL Si_test
+CASE material-30-remove
+MATERIAL Si_test
+CASE material-31-left
+MATERIAL Sodium Borate (Decahydrate) (borax)
+CASE material-31-add
+MATERIAL Sodium Borate (Decahydrate) (borax)|Na2B4O7.10H2O|1|0|0|0|0|0|0|0|0|0|0|11.34|0|0|0|12.06|0
+CASE material-31-right
+MATERIAL Sodium Borate (Decahydrate) (borax)
+CASE material-31-remove
+MATERIAL Sodium Borate (Decahydrate) (borax)
+CASE material-32-left
+MATERIAL Sodium Molybdate (Dihydrate)
+CASE material-32-add
+MATERIAL Sodium Molybdate (Dihydrate)|Na2MoO4.2H2O|1|0|0|0|0|0|0|0|0|0|0|0|0|0|39.65|19|0
+CASE material-32-right
+MATERIAL Sodium Molybdate (Dihydrate)
+CASE material-32-remove
+MATERIAL Sodium Molybdate (Dihydrate)
+CASE material-33-left
+MATERIAL Sodium Nitrate
+CASE material-33-add
+MATERIAL Sodium Nitrate|NaNO3|1|16.482|0|0|0|0|0|0|7|0|0|0|0|0|0|27.047|0
+CASE material-33-right
+MATERIAL Sodium Nitrate
+CASE material-33-remove
+MATERIAL Sodium Nitrate
+CASE material-34-left
+MATERIAL test_all
+CASE material-34-add
+MATERIAL test_all|Input Formula Here|1|1|2|3|4|5|6|7|8|14|9|10|11|15|12|13|16
+CASE material-34-right
+MATERIAL test_all
+CASE material-34-remove
+MATERIAL test_all
+CASE material-35-left
+MATERIAL Zinc Nitrate (Hexahydrate)
+CASE material-35-add
+MATERIAL Zinc Nitrate (Hexahydrate)|Zn(NO3)2.6H2O|1|9.42|0|0|0|0|0|0|0|0|21.98|0|0|0|0|0|0
+CASE material-35-right
+MATERIAL Zinc Nitrate (Hexahydrate)
+CASE material-35-remove
+MATERIAL Zinc Nitrate (Hexahydrate)
+CASE material-36-left
+MATERIAL Zinc Sulfate (Monohydrate)
+CASE material-36-add
+MATERIAL Zinc Sulfate (Monohydrate)|ZnSO4.H2O|1|0|0|0|0|0|0|17.86|0|0|36.44|0|0|0|0|0|0
+CASE material-36-right
+MATERIAL Zinc Sulfate (Monohydrate)
+CASE material-36-remove
+MATERIAL Zinc Sulfate (Monohydrate)
+CASE material-37-left
+MATERIAL Zn EDTA
+CASE material-37-add
+MATERIAL Zn EDTA|ZnEDTA|1|0|0|0|0|0|0|0|0|0|14|0|0|0|0|0|0
+CASE material-37-right
+MATERIAL Zn EDTA
+CASE material-37-remove
+MATERIAL Zn EDTA

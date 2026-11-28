@@ -1,0 +1,6 @@
+Windows runtime icon compatibility patch, not a chemical change.
+All seven ICO frames use BI_RGB compression=0 (not PNG).
+Precompiled RT_ICON and RT_GROUP_ICON match the ICO.
+NSIS installer stages EXE, refuses locked target, aborts without false success.
+Previous failure 'Bitmap with unknown compression (268435456)' needs a real Windows retest.
+Code signing/SmartScreen warning remains; do NOT bypass user security settings.

@@ -1,0 +1,68 @@
+{
+  "source_id": "UF-IFAS-HS368-table-1",
+  "url": "https://ask.ifas.ufl.edu/publication/HS368/pdf",
+  "source_page": 2,
+  "source_table": 1,
+  "crop": "bell_pepper",
+  "region": "Live Oak, Florida, USA",
+  "production_environment": "open shade structure",
+  "substrates": [
+    "composted pine bark"
+  ],
+  "basis": "Delivered hydroponic nutrient solution in mg/L. N is total elemental nitrogen; the table does not specify nitrate-N and ammonium-N fractions.",
+  "stage_labels": [
+    "transplant_to_first_flower",
+    "after_first_flower"
+  ],
+  "stage_values_mg_l": {
+    "N_total": [
+      80,
+      130
+    ],
+    "P": [
+      50,
+      50
+    ],
+    "K": [
+      120,
+      200
+    ],
+    "Ca": [
+      150,
+      150
+    ],
+    "Mg": [
+      40,
+      50
+    ],
+    "S": [
+      50,
+      60
+    ],
+    "Fe": [
+      2.8,
+      2.8
+    ],
+    "Cu": [
+      0.2,
+      0.2
+    ],
+    "Mn": [
+      0.8,
+      0.8
+    ],
+    "Zn": [
+      0.3,
+      0.3
+    ],
+    "B": [
+      0.7,
+      0.7
+    ],
+    "Mo": [
+      0.05,
+      0.05
+    ]
+  },
+  "is_field_approved": false
+}

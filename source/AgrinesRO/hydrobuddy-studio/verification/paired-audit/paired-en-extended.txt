@@ -1,0 +1,924 @@
+CASE extended-1-1
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|818|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|181.6|||0
+NUTRIENT K|995.6|||0
+NUTRIENT Mg|120|||0
+NUTRIENT Ca|684|||0
+NUTRIENT S|156|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=6.039 mS/cm
+CASE extended-1-2
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|409|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|90.8|||0
+NUTRIENT K|497.8|||0
+NUTRIENT Mg|60|||0
+NUTRIENT Ca|342|||0
+NUTRIENT S|78|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=3.446 mS/cm
+CASE extended-1-3
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|272.667|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|60.533|||0
+NUTRIENT K|331.867|||0
+NUTRIENT Mg|40|||0
+NUTRIENT Ca|228|||0
+NUTRIENT S|52|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=2.44 mS/cm
+CASE extended-1-4
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|204.5|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|45.4|||0
+NUTRIENT K|248.9|||0
+NUTRIENT Mg|30|||0
+NUTRIENT Ca|171|||0
+NUTRIENT S|39|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=1.898 mS/cm
+CASE extended-1-5
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|163.6|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|36.32|||0
+NUTRIENT K|199.12|||0
+NUTRIENT Mg|24|||0
+NUTRIENT Ca|136.8|||0
+NUTRIENT S|31.2|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=1.557 mS/cm
+CASE extended-1-6
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|136.333|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|30.267|||0
+NUTRIENT K|165.933|||0
+NUTRIENT Mg|20|||0
+NUTRIENT Ca|114|||0
+NUTRIENT S|26|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=1.322 mS/cm
+CASE extended-1-7
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|116.857|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|25.943|||0
+NUTRIENT K|142.229|||0
+NUTRIENT Mg|17.143|||0
+NUTRIENT Ca|97.714|||0
+NUTRIENT S|22.286|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=1.149 mS/cm
+CASE extended-2-1
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|818|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|181.6|||0
+NUTRIENT K|1000.6|||5
+NUTRIENT Mg|120|||0
+NUTRIENT Ca|684|||0
+NUTRIENT S|156|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=6.045 mS/cm
+CASE extended-2-2
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|409|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|90.8|||0
+NUTRIENT K|507.8|||10
+NUTRIENT Mg|60|||0
+NUTRIENT Ca|342|||0
+NUTRIENT S|78|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=3.459 mS/cm
+CASE extended-2-3
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|272.667|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|60.533|||0
+NUTRIENT K|346.867|||15
+NUTRIENT Mg|40|||0
+NUTRIENT Ca|228|||0
+NUTRIENT S|52|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=2.461 mS/cm
+CASE extended-2-4
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|204.5|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|45.4|||0
+NUTRIENT K|268.9|||20
+NUTRIENT Mg|30|||0
+NUTRIENT Ca|171|||0
+NUTRIENT S|39|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=1.927 mS/cm
+CASE extended-2-5
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|163.6|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|36.32|||0
+NUTRIENT K|224.12|||25
+NUTRIENT Mg|24|||0
+NUTRIENT Ca|136.8|||0
+NUTRIENT S|31.2|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=1.595 mS/cm
+CASE extended-2-6
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|136.333|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|30.267|||0
+NUTRIENT K|195.933|||30
+NUTRIENT Mg|20|||0
+NUTRIENT Ca|114|||0
+NUTRIENT S|26|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=1.368 mS/cm
+CASE extended-2-7
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|116.857|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|25.943|||0
+NUTRIENT K|177.229|||35
+NUTRIENT Mg|17.143|||0
+NUTRIENT Ca|97.714|||0
+NUTRIENT S|22.286|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=1.204 mS/cm
+CASE extended-3-1
+SALT KNO3 test|KNO3 test|50|oz|2.8
+SALT MKP test|MKP test|20|oz|2.3
+SALT Mg sulfate test|Mg sulfate test|30|oz|0.9
+SALT Ca nitrate test|Ca nitrate test|100|oz|5.7
+NUTRIENT N (NO3-)|6126.126|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|1360.03|||0
+NUTRIENT K|7456.199|||0
+NUTRIENT Mg|898.698|||0
+NUTRIENT Ca|5122.58|||0
+NUTRIENT S|1168.308|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=22.533 mS/cm
+CASE extended-3-2
+SALT KNO3 test|KNO3 test|50|oz|2.8
+SALT MKP test|MKP test|20|oz|2.3
+SALT Mg sulfate test|Mg sulfate test|30|oz|0.9
+SALT Ca nitrate test|Ca nitrate test|100|oz|5.7
+NUTRIENT N (NO3-)|11.595|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|2.574|||0
+NUTRIENT K|14.112|||0
+NUTRIENT Mg|1.701|||0
+NUTRIENT Ca|9.696|||0
+NUTRIENT S|2.211|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=0.129 mS/cm
+CASE extended-3-3
+SALT KNO3 test|KNO3 test|50|oz|2.8
+SALT MKP test|MKP test|20|oz|2.3
+SALT Mg sulfate test|Mg sulfate test|30|oz|0.9
+SALT Ca nitrate test|Ca nitrate test|100|oz|5.7
+NUTRIENT N (NO3-)|2042.042|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|453.343|||0
+NUTRIENT K|2485.4|||0
+NUTRIENT Mg|299.566|||0
+NUTRIENT Ca|1707.527|||0
+NUTRIENT S|389.436|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=11.772 mS/cm
+CASE extended-3-4
+SALT KNO3 test|KNO3 test|50|oz|2.8
+SALT MKP test|MKP test|20|oz|2.3
+SALT Mg sulfate test|Mg sulfate test|30|oz|0.9
+SALT Ca nitrate test|Ca nitrate test|100|oz|5.7
+NUTRIENT N (NO3-)|5.797|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|1.287|||0
+NUTRIENT K|7.056|||0
+NUTRIENT Mg|0.85|||0
+NUTRIENT Ca|4.848|||0
+NUTRIENT S|1.106|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=0.066 mS/cm
+CASE extended-3-5
+SALT KNO3 test|KNO3 test|50|oz|2.8
+SALT MKP test|MKP test|20|oz|2.3
+SALT Mg sulfate test|Mg sulfate test|30|oz|0.9
+SALT Ca nitrate test|Ca nitrate test|100|oz|5.7
+NUTRIENT N (NO3-)|1225.225|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|272.006|||0
+NUTRIENT K|1491.24|||0
+NUTRIENT Mg|179.74|||0
+NUTRIENT Ca|1024.516|||0
+NUTRIENT S|233.662|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=8.205 mS/cm
+CASE extended-3-6
+SALT KNO3 test|KNO3 test|50|oz|2.8
+SALT MKP test|MKP test|20|oz|2.3
+SALT Mg sulfate test|Mg sulfate test|30|oz|0.9
+SALT Ca nitrate test|Ca nitrate test|100|oz|5.7
+NUTRIENT N (NO3-)|3.865|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|0.858|||0
+NUTRIENT K|4.704|||0
+NUTRIENT Mg|0.567|||0
+NUTRIENT Ca|3.232|||0
+NUTRIENT S|0.737|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=0.044 mS/cm
+CASE extended-3-7
+SALT KNO3 test|KNO3 test|50|oz|2.8
+SALT MKP test|MKP test|20|oz|2.3
+SALT Mg sulfate test|Mg sulfate test|30|oz|0.9
+SALT Ca nitrate test|Ca nitrate test|100|oz|5.7
+NUTRIENT N (NO3-)|875.161|||0
+NUTRIENT N (NH4+)|0|||0
+NUTRIENT P|194.29|||0
+NUTRIENT K|1065.171|||0
+NUTRIENT Mg|128.385|||0
+NUTRIENT Ca|731.797|||0
+NUTRIENT S|166.901|||0
+NUTRIENT Fe|0|||0
+NUTRIENT Mn|0|||0
+NUTRIENT Zn|0|||0
+NUTRIENT B|0|||0
+NUTRIENT Cu|0|||0
+NUTRIENT Si|0|||0
+NUTRIENT Mo|0|||0
+NUTRIENT Na|0|||0
+NUTRIENT Cl|0|||0
+EC EC=6.364 mS/cm
+CASE extended-4-1
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|5.840E+01|||0
+NUTRIENT N (NH4+)|0.000E+00|||0
+NUTRIENT P|5.863E+00|||0
+NUTRIENT K|2.546E+01|||0
+NUTRIENT Mg|4.937E+00|||0
+NUTRIENT Ca|1.707E+01|||0
+NUTRIENT S|4.865E+00|||0
+NUTRIENT Fe|0.000E+00|||0
+NUTRIENT Mn|0.000E+00|||0
+NUTRIENT Zn|0.000E+00|||0
+NUTRIENT B|0.000E+00|||0
+NUTRIENT Cu|0.000E+00|||0
+NUTRIENT Si|0.000E+00|||0
+NUTRIENT Mo|0.000E+00|||0
+NUTRIENT Na|0.000E+00|||0
+NUTRIENT Cl|0.000E+00|||0
+EC EC=52.337 mS/cm
+CASE extended-4-2
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|2.920E+01|||0
+NUTRIENT N (NH4+)|0.000E+00|||0
+NUTRIENT P|8.794E+00|||0
+NUTRIENT K|1.273E+01|||0
+NUTRIENT Mg|4.937E+00|||0
+NUTRIENT Ca|1.707E+01|||0
+NUTRIENT S|4.865E+00|||0
+NUTRIENT Fe|0.000E+00|||0
+NUTRIENT Mn|0.000E+00|||0
+NUTRIENT Zn|0.000E+00|||0
+NUTRIENT B|0.000E+00|||0
+NUTRIENT Cu|0.000E+00|||0
+NUTRIENT Si|0.000E+00|||0
+NUTRIENT Mo|0.000E+00|||0
+NUTRIENT Na|0.000E+00|||0
+NUTRIENT Cl|0.000E+00|||0
+EC EC=26.366 mS/cm
+CASE extended-4-3
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|1.947E-02|||0
+NUTRIENT N (NH4+)|0.000E+00|||0
+NUTRIENT P|1.954E-03|||0
+NUTRIENT K|8.488E-03|||0
+NUTRIENT Mg|1.646E-03|||0
+NUTRIENT Ca|5.689E-03|||0
+NUTRIENT S|1.622E-03|||0
+NUTRIENT Fe|0.000E+00|||0
+NUTRIENT Mn|0.000E+00|||0
+NUTRIENT Zn|0.000E+00|||0
+NUTRIENT B|0.000E+00|||0
+NUTRIENT Cu|0.000E+00|||0
+NUTRIENT Si|0.000E+00|||0
+NUTRIENT Mo|0.000E+00|||0
+NUTRIENT Na|0.000E+00|||0
+NUTRIENT Cl|0.000E+00|||0
+EC EC=17.733 mS/cm
+CASE extended-4-4
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|1.460E+01|||0
+NUTRIENT N (NH4+)|0.000E+00|||0
+NUTRIENT P|1.466E+00|||0
+NUTRIENT K|6.366E+00|||0
+NUTRIENT Mg|1.234E+00|||0
+NUTRIENT Ca|4.267E+00|||0
+NUTRIENT S|1.216E+00|||0
+NUTRIENT Fe|0.000E+00|||0
+NUTRIENT Mn|0.000E+00|||0
+NUTRIENT Zn|0.000E+00|||0
+NUTRIENT B|0.000E+00|||0
+NUTRIENT Cu|0.000E+00|||0
+NUTRIENT Si|0.000E+00|||0
+NUTRIENT Mo|0.000E+00|||0
+NUTRIENT Na|0.000E+00|||0
+NUTRIENT Cl|0.000E+00|||0
+EC EC=13.384 mS/cm
+CASE extended-4-5
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|1.168E+01|||0
+NUTRIENT N (NH4+)|0.000E+00|||0
+NUTRIENT P|3.518E+00|||0
+NUTRIENT K|5.093E+00|||0
+NUTRIENT Mg|1.975E+00|||0
+NUTRIENT Ca|6.827E+00|||0
+NUTRIENT S|1.946E+00|||0
+NUTRIENT Fe|0.000E+00|||0
+NUTRIENT Mn|0.000E+00|||0
+NUTRIENT Zn|0.000E+00|||0
+NUTRIENT B|0.000E+00|||0
+NUTRIENT Cu|0.000E+00|||0
+NUTRIENT Si|0.000E+00|||0
+NUTRIENT Mo|0.000E+00|||0
+NUTRIENT Na|0.000E+00|||0
+NUTRIENT Cl|0.000E+00|||0
+EC EC=10.785 mS/cm
+CASE extended-4-6
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|9.733E-03|||0
+NUTRIENT N (NH4+)|0.000E+00|||0
+NUTRIENT P|9.772E-04|||0
+NUTRIENT K|4.244E-03|||0
+NUTRIENT Mg|8.229E-04|||0
+NUTRIENT Ca|2.844E-03|||0
+NUTRIENT S|8.108E-04|||0
+NUTRIENT Fe|0.000E+00|||0
+NUTRIENT Mn|0.000E+00|||0
+NUTRIENT Zn|0.000E+00|||0
+NUTRIENT B|0.000E+00|||0
+NUTRIENT Cu|0.000E+00|||0
+NUTRIENT Si|0.000E+00|||0
+NUTRIENT Mo|0.000E+00|||0
+NUTRIENT Na|0.000E+00|||0
+NUTRIENT Cl|0.000E+00|||0
+EC EC=9.059 mS/cm
+CASE extended-4-7
+SALT KNO3 test|KNO3 test|50|g|0.1
+SALT MKP test|MKP test|20|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100|g|0.2
+NUTRIENT N (NO3-)|8.343E+00|||0
+NUTRIENT N (NH4+)|0.000E+00|||0
+NUTRIENT P|8.376E-01|||0
+NUTRIENT K|3.638E+00|||0
+NUTRIENT Mg|7.053E-01|||0
+NUTRIENT Ca|2.438E+00|||0
+NUTRIENT S|6.950E-01|||0
+NUTRIENT Fe|0.000E+00|||0
+NUTRIENT Mn|0.000E+00|||0
+NUTRIENT Zn|0.000E+00|||0
+NUTRIENT B|0.000E+00|||0
+NUTRIENT Cu|0.000E+00|||0
+NUTRIENT Si|0.000E+00|||0
+NUTRIENT Mo|0.000E+00|||0
+NUTRIENT Na|0.000E+00|||0
+NUTRIENT Cl|0.000E+00|||0
+EC EC=7.82 mS/cm
+CASE extended-5-1
+SALT KNO3 test|KNO3 test|12.585|g|0
+SALT MKP test|MKP test|4.984|g|0
+SALT Mg sulfate test|Mg sulfate test|7.5|g|0
+SALT Ca nitrate test|Ca nitrate test|25.04|g|0.1
+NUTRIENT N (NO3-)|205.164|-0.2%|+/- 0.5%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|45.256|-0.3%|+/- 0.6%|0
+NUTRIENT K|250.014|0%|+/- 0.5%|0
+NUTRIENT Mg|30|0%|+/- 0.5%|0
+NUTRIENT Ca|171.274|0.2%|+/- 0.4%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.902 mS/cm
+CASE extended-5-2
+SALT KNO3 test|KNO3 test|25.339|g|0.1
+SALT MKP test|MKP test|9.936|g|0
+SALT Mg sulfate test|Mg sulfate test|15|g|0
+SALT Ca nitrate test|Ca nitrate test|50.16|g|0.1
+NUTRIENT N (NO3-)|205.828|-0.3%|+/- 0.2%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|45.111|-0.6%|+/- 0.3%|0
+NUTRIENT K|251.128|0.1%|+/- 0.3%|0
+NUTRIENT Mg|30|0%|+/- 0.3%|0
+NUTRIENT Ca|171.549|0.3%|+/- 0.2%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.907 mS/cm
+CASE extended-5-3
+SALT KNO3 test|KNO3 test|38.262|g|0.1
+SALT MKP test|MKP test|14.857|g|0.1
+SALT Mg sulfate test|Mg sulfate test|22.5|g|0
+SALT Ca nitrate test|Ca nitrate test|75.361|g|0.2
+NUTRIENT N (NO3-)|206.491|-0.5%|+/- 0.2%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.967|-1%|+/- 0.2%|0
+NUTRIENT K|252.242|0.1%|+/- 0.2%|0
+NUTRIENT Mg|30|0%|+/- 0.2%|0
+NUTRIENT Ca|171.823|0.5%|+/- 0.1%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.911 mS/cm
+CASE extended-5-4
+SALT KNO3 test|KNO3 test|51.354|g|0.1
+SALT MKP test|MKP test|19.746|g|0.1
+SALT Mg sulfate test|Mg sulfate test|30|g|0
+SALT Ca nitrate test|Ca nitrate test|100.642|g|0.2
+NUTRIENT N (NO3-)|207.155|-0.6%|+/- 0.1%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.823|-1.3%|+/- 0.1%|0
+NUTRIENT K|253.356|0.2%|+/- 0.1%|0
+NUTRIENT Mg|30|0%|+/- 0.1%|0
+NUTRIENT Ca|172.097|0.6%|+/- 0.1%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.916 mS/cm
+CASE extended-5-5
+SALT KNO3 test|KNO3 test|64.616|g|0.1
+SALT MKP test|MKP test|24.603|g|0.1
+SALT Mg sulfate test|Mg sulfate test|37.5|g|0
+SALT Ca nitrate test|Ca nitrate test|126.002|g|0.3
+NUTRIENT N (NO3-)|207.819|-0.8%|+/- 0.1%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.679|-1.6%|+/- 0.1%|0
+NUTRIENT K|254.471|0.2%|+/- 0.1%|0
+NUTRIENT Mg|30|0%|+/- 0.1%|0
+NUTRIENT Ca|172.371|0.8%|+/- 0.1%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.92 mS/cm
+CASE extended-5-6
+SALT KNO3 test|KNO3 test|78.047|g|0.2
+SALT MKP test|MKP test|29.428|g|0.1
+SALT Mg sulfate test|Mg sulfate test|45|g|0
+SALT Ca nitrate test|Ca nitrate test|151.443|g|0.3
+NUTRIENT N (NO3-)|208.483|-1%|+/- 0.1%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.534|-1.9%|+/- 0.1%|0
+NUTRIENT K|255.585|0.3%|+/- 0.1%|0
+NUTRIENT Mg|30|0%|+/- 0.1%|0
+NUTRIENT Ca|172.646|1%|+/- 0.1%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.925 mS/cm
+CASE extended-5-7
+SALT KNO3 test|KNO3 test|91.647|g|0.2
+SALT MKP test|MKP test|34.221|g|0.1
+SALT Mg sulfate test|Mg sulfate test|52.5|g|0.1
+SALT Ca nitrate test|Ca nitrate test|176.965|g|0.4
+NUTRIENT N (NO3-)|209.147|-1.1%|+/- 0.1%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.39|-2.2%|+/- 0.1%|0
+NUTRIENT K|256.699|0.3%|+/- 0.1%|0
+NUTRIENT Mg|30|0%|+/- 0.1%|0
+NUTRIENT Ca|172.92|1.1%|+/- 0.1%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.929 mS/cm
+CASE extended-6-1
+SALT B - KNO3 test|KNO3 test|50.339|g|0.1
+SALT B - MKP test|MKP test|19.936|g|0.1
+SALT B - Mg sulfate test|Mg sulfate test|30|g|0
+SALT A - Ca nitrate test|Ca nitrate test|100.16|g|0.2
+NUTRIENT N (NO3-)|205.164|-0.2%|+/- 0.1%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|45.256|-0.3%|+/- 0.1%|0
+NUTRIENT K|250.014|0%|+/- 0.1%|0
+NUTRIENT Mg|30|0%|+/- 0.1%|0
+NUTRIENT Ca|171.274|0.2%|+/- 0.1%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.902 mS/cm
+CASE extended-6-2
+SALT B - KNO3 test|KNO3 test|126.693|g|0.3
+SALT B - MKP test|MKP test|49.682|g|0.2
+SALT B - Mg sulfate test|Mg sulfate test|75|g|0.1
+SALT A - Ca nitrate test|Ca nitrate test|250.802|g|0.5
+NUTRIENT N (NO3-)|205.828|-0.3%|+/- 0%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|45.111|-0.6%|+/- 0.1%|0
+NUTRIENT K|251.128|0.1%|+/- 0.1%|0
+NUTRIENT Mg|30|0%|+/- 0.1%|0
+NUTRIENT Ca|171.549|0.3%|+/- 0%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.907 mS/cm
+CASE extended-6-3
+SALT B - KNO3 test|KNO3 test|229.57|g|0.5
+SALT B - MKP test|MKP test|89.142|g|0.4
+SALT B - Mg sulfate test|Mg sulfate test|135|g|0.1
+SALT A - Ca nitrate test|Ca nitrate test|452.165|g|0.9
+NUTRIENT N (NO3-)|206.491|-0.5%|+/- 0%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.967|-1%|+/- 0%|0
+NUTRIENT K|252.242|0.1%|+/- 0%|0
+NUTRIENT Mg|30|0%|+/- 0%|0
+NUTRIENT Ca|171.823|0.5%|+/- 0%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.911 mS/cm
+CASE extended-6-4
+SALT B - KNO3 test|KNO3 test|359.478|g|0.7
+SALT B - MKP test|MKP test|138.22|g|0.6
+SALT B - Mg sulfate test|Mg sulfate test|210|g|0.2
+SALT A - Ca nitrate test|Ca nitrate test|704.491|g|1.4
+NUTRIENT N (NO3-)|207.155|-0.6%|+/- 0%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.823|-1.3%|+/- 0%|0
+NUTRIENT K|253.356|0.2%|+/- 0%|0
+NUTRIENT Mg|30|0%|+/- 0%|0
+NUTRIENT Ca|172.097|0.6%|+/- 0%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.916 mS/cm
+CASE extended-6-5
+SALT B - KNO3 test|KNO3 test|516.926|g|1
+SALT B - MKP test|MKP test|196.822|g|0.8
+SALT B - Mg sulfate test|Mg sulfate test|300|g|0.3
+SALT A - Ca nitrate test|Ca nitrate test|1008.019|g|2
+NUTRIENT N (NO3-)|207.819|-0.8%|+/- 0%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.679|-1.6%|+/- 0%|0
+NUTRIENT K|254.471|0.2%|+/- 0%|0
+NUTRIENT Mg|30|0%|+/- 0%|0
+NUTRIENT Ca|172.371|0.8%|+/- 0%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.92 mS/cm
+CASE extended-6-6
+SALT B - KNO3 test|KNO3 test|702.42|g|1.4
+SALT B - MKP test|MKP test|264.852|g|1.1
+SALT B - Mg sulfate test|Mg sulfate test|405|g|0.4
+SALT A - Ca nitrate test|Ca nitrate test|1362.991|g|2.7
+NUTRIENT N (NO3-)|208.483|-1%|+/- 0%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.534|-1.9%|+/- 0%|0
+NUTRIENT K|255.585|0.3%|+/- 0%|0
+NUTRIENT Mg|30|0%|+/- 0%|0
+NUTRIENT Ca|172.646|1%|+/- 0%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.925 mS/cm
+CASE extended-6-7
+SALT B - KNO3 test|KNO3 test|916.468|g|1.8
+SALT B - MKP test|MKP test|342.214|g|1.4
+SALT B - Mg sulfate test|Mg sulfate test|525|g|0.5
+SALT A - Ca nitrate test|Ca nitrate test|1769.647|g|3.5
+NUTRIENT N (NO3-)|209.147|-1.1%|+/- 0%|0
+NUTRIENT N (NH4+)|0|0%|+/- 0%|0
+NUTRIENT P|44.39|-2.2%|+/- 0%|0
+NUTRIENT K|256.699|0.3%|+/- 0%|0
+NUTRIENT Mg|30|0%|+/- 0%|0
+NUTRIENT Ca|172.92|1.1%|+/- 0%|0
+NUTRIENT S|39|0%|+/- 0%|0
+NUTRIENT Fe|0|0%|+/- 0%|0
+NUTRIENT Mn|0|0%|+/- 0%|0
+NUTRIENT Zn|0|0%|+/- 0%|0
+NUTRIENT B|0|0%|+/- 0%|0
+NUTRIENT Cu|0|0%|+/- 0%|0
+NUTRIENT Si|0|0%|+/- 0%|0
+NUTRIENT Mo|0|0%|+/- 0%|0
+NUTRIENT Na|0|0%|+/- 0%|0
+NUTRIENT Cl|0|0%|+/- 0%|0
+EC EC=1.929 mS/cm

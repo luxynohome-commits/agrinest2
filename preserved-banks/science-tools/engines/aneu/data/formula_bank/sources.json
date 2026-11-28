@@ -1,0 +1,107 @@
+[
+  {
+    "source_key": "CORNELL-CEA2013",
+    "publisher": "Cornell University",
+    "title": "Hydroponic Lettuce Handbook",
+    "authors": "Melissa Brechner, A.J. Both and CEA Staff",
+    "year": 2013,
+    "url": "https://cea.cals.cornell.edu/files/2019/06/Cornell-CEA-Lettuce-Handbook-.pdf"
+  },
+  {
+    "source_key": "FUSION09",
+    "publisher": "AGRINEST Fusion 0.9",
+    "title": "Previous cross-source research snapshot",
+    "year": 2026,
+    "source_path": "AGRINEST_FUSION_0.9_RESEARCH_SOURCE_TESTED.zip",
+    "source_sha256": "8b76d15f8989fccb3833fa3b6904fa67c99b151f67240aa599400e5c024be643"
+  },
+  {
+    "source_key": "GH-V4",
+    "publisher": "Yara / SQM / Nouryon / Eurofins Agro",
+    "title": "Nutrient Solutions for Greenhouse Crops, v4",
+    "year": 2020,
+    "source_path": "article_micronutrients_nutrient_solutions_for_gree_241229_140306.pdf",
+    "source_sha256": "afb972631bbeb7835ab6c335b7ff19eb75b22770a4ad1042f90765a4e5baf1a5",
+    "url": null,
+    "source_type": "user_uploaded_pdf",
+    "field_validated": false
+  },
+  {
+    "source_key": "GH-V5",
+    "publisher": "Yara / SQM / Nouryon / Eurofins Agro",
+    "title": "Nutrient Solutions for Greenhouse Crops, v5",
+    "year": 2026,
+    "source_path": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_sha256": "56f603902549470340b7dde71a5e29c73cbb87dc27aac62d53eabc42003ea4a6",
+    "url": "https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+    "source_type": "user_uploaded_pdf",
+    "field_validated": false
+  },
+  {
+    "source_key": "HORTICALC",
+    "publisher": "Horticalc / cited research authors",
+    "title": "Horticalc original nutrient solution YAML collection",
+    "source_path": "02-Horticalc-FULL-SOURCE.zip",
+    "source_sha256": "ca6fd178ac30faeadefbecd5ffb63b66fd14a36e8e1fd076a0ef23e4a9909581",
+    "url": "https://github.com/onethree7/Horticalc",
+    "year": null
+  },
+  {
+    "source_key": "PSU-ORCHARD",
+    "publisher": "Penn State University",
+    "title": "Orchard Nutrition: An Overview",
+    "year": 2026,
+    "url": "https://extension.psu.edu/orchard-nutrition-an-overview",
+    "source_page": "Tables: Apples, Cherries"
+  },
+  {
+    "source_key": "PURDUE-HO309",
+    "publisher": "Purdue University",
+    "title": "Optimal Fertilizer Solution Concentration for Hydroponic Lettuce Production",
+    "authors": "Alexander Miller, Petrus Langenhoven, Krishna Nemali",
+    "year": 2020,
+    "url": "https://www.extension.purdue.edu/extmedia/HO/HO-309-W.pdf"
+  },
+  {
+    "source_key": "UF-CV002",
+    "publisher": "University of Florida IFAS",
+    "title": "Standardized Nutrient Recommendations for Vegetable Crop Production in Florida",
+    "authors": "Rao Mylavarapu, George Hochmuth, Guodong Liu",
+    "year": 2021,
+    "url": "https://edis.ifas.ufl.edu/publication/CV002/pdf",
+    "source_page": "Table 3 / pages 6-8"
+  },
+  {
+    "source_key": "UF-HS1113",
+    "publisher": "University of Florida IFAS",
+    "title": "Growing Bell Peppers in Soilless Culture",
+    "url": "https://edis.ifas.ufl.edu/publication/HS368/pdf",
+    "year": null
+  },
+  {
+    "source_key": "UF-HS787",
+    "publisher": "University of Florida IFAS",
+    "title": "Fertilizer Management for Greenhouse Vegetables, Vol 3",
+    "url": "https://edis.ifas.ufl.edu/publication/CV265/pdf",
+    "year": null
+  },
+  {
+    "source_key": "UF-HS796",
+    "publisher": "University of Florida IFAS",
+    "title": "Nutrient Solution Formulation for Hydroponic Tomatoes in Florida",
+    "year": null,
+    "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+    "source_path": "pdf.pdf",
+    "source_sha256": "50c1d26948ebdcc3fcd71df4e8c0404fc5031af85d421bdc7504e9cbfbda2115"
+  },
+  {
+    "source_key": "USU-2024",
+    "publisher": "Utah State University",
+    "title": "Utah Hydroponic Solutions",
+    "authors": "Bruce Bugbee and Noah Langenfeld",
+    "year": 2024,
+    "url": "https://digitalcommons.usu.edu/cpl_nutrients/2",
+    "source_path": "Utah Hydroponic Solutions.pdf",
+    "source_sha256": "c49351d67cab52eef5b7a43f59515c6602e4818c41420df32b124afb24bd53f1"
+  }
+]

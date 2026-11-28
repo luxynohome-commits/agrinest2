@@ -1,0 +1,31 @@
+{
+  "crop": "tomato",
+  "epw_path": "NLD_Amsterdam.062400_IWEC.epw",
+  "first_day": 91,
+  "days": 1,
+  "mature": true,
+  "parameters": {
+    "psi": 22,
+    "aFlr": 40000,
+    "aCov": 48400,
+    "hAir": 6.3,
+    "hGh": 6.905,
+    "aRoof": 4676,
+    "hVent": 1.3,
+    "cDgh": 0.75,
+    "lPipe": 1.25,
+    "phiExtCo2": 205714.2857142857,
+    "pBoil": 12000000,
+    "co2SpDay": 1000,
+    "tSpNight": 18.5,
+    "tSpDay": 19.5,
+    "rhMax": 87,
+    "ventHeatPband": 4,
+    "ventRhPband": 50,
+    "thScrRhPband": 10,
+    "lampsOn": 0,
+    "lampsOff": 18,
+    "lampsOffSun": 400,
+    "lampRadSumLimit": 10
+  }
+}

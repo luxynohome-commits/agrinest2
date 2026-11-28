@@ -1,0 +1,8 @@
+Agriness Nutrient Studio — modified edition, 2026-11-23
+
+Based on HydroBuddy v1.100 by Daniel Fernandez Pinto.
+Upstream source: https://github.com/danielfppps/hydrobuddy
+Original project: https://scienceinhydroponics.com
+
+Changes: Persian localization, correction to fixed quantities in A/B stock calculations, and Agriness branding.
+GPL license text: COPYING-GPL-2.txt. Third-party notices in individual source files are retained.

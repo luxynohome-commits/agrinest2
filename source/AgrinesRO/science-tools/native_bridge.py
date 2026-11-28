@@ -1,0 +1,490 @@
+"""Shared HydroBuddy V4.2 worker transport. No alternative optimizer."""
+from datetime import date
+from pathlib import Path
+from contextlib import closing
+import sqlite3
+import os, json, struct, math, re, shutil, subprocess, tempfile, hashlib
+from fastapi import APIRouter, HTTPException
+from pydantic import StrictBool, StrictStr
+from typing_extensions import NotRequired, TypedDict
+
+ROOT = Path(__file__).resolve().parent.parent
+STUDIO = ROOT / "hydrobuddy-studio"
+BANKS = ROOT.parent.parent / "preserved-banks"
+ELEMENTS = ("NO3_N","NH4_N","P","K","Mg","Ca","S","Fe","Mn","Zn","B","Cu","Si","Mo","Na","Cl")
+# Convert measured ion mass to elemental mass; equivalent weights only for defined ions.
+SPECIES = {k:(k,1.0,None) for k in ELEMENTS}
+SPECIES.update({"NO3":("NO3_N",14.0067/62.0049,1),"NH4":("NH4_N",14.0067/18.0385,1),
+ "SO4":("S",32.065/96.06,2),"PO4":("P",30.9738/94.9714,None),
+ "NO3-N":("NO3_N",1.0,1),"NH4-N":("NH4_N",1.0,1),"SO4-S":("S",1.0,2),"PO4-P":("P",1.0,None)})
+MASS = {"NO3":62.0049,"NH4":18.0385,"SO4":96.06,"PO4":94.9714,"NO3_N":14.0067,"NH4_N":14.0067,"NO3-N":14.0067,"NH4-N":14.0067,"SO4-S":32.065,"PO4-P":30.9738,"P":30.9738,"K":39.0983,"Ca":40.078,"Mg":24.305,"Na":22.98977,"Cl":35.45,"S":32.065,"Fe":55.845,"Mn":54.938,"Zn":65.38,"Cu":63.546,"B":10.81,"Mo":95.95,"Si":28.085}
+CHARGE = {"K":1,"Na":1,"Cl":1,"Ca":2,"Mg":2,"NO3_N":1,"NH4_N":1}
+router = APIRouter()
+def number(value):
+    if type(value) not in (int,float) or not math.isfinite(value) or value < 0:
+        raise ValueError("Nonnegative finite numeric value required")
+    return float(value)
+def dbf(path):
+    raw=path.read_bytes()
+    count,head,width=struct.unpack_from("<IHH",raw,4)
+    if raw[0]!=4 or len(raw)<head+count*width: raise ValueError("Invalid dBASE VII table")
+    fields={}; offset=1
+    for pos in range(68,head-1,48):
+        d=raw[pos:pos+48]; name=d[:32].split(b"\0",1)[0].decode("ascii")
+        fields[name]=(offset,d[33]); offset+=d[33]
+    if offset!=width: raise ValueError("Invalid DBF record width")
+    rows=[raw[head+i*width:head+(i+1)*width] for i in range(count)]
+    return raw[:head],fields,[r for r in rows if r[:1]==b" "]
+def field(row,fields,key):
+    o,n=fields[key]; return row[o:o+n].decode("cp850").strip()
+def catalog():
+    _,fields,rows=dbf(STUDIO/"substances_win.dbf")
+    result={}
+    for row in rows:
+        name=field(row,fields,"NAME")
+        if name in result: raise ValueError("Duplicate native material name")
+        result[name]={"formula":field(row,fields,"FORMULA")}
+    return result
+def make_selection(root,ids):
+    _,mf,rows=dbf(root/"substances_win.dbf")
+    header,uf,_=dbf(root/"substances_used_win.dbf")
+    index={field(r,mf,"NAME"):r for r in rows}
+    if set(uf)-set(mf)!={"WEIGHT"}: raise ValueError("Incompatible native DBF schemas")
+    output=[]
+    for name in ids:
+        if name not in index: raise ValueError("Unknown native fertilizer: "+name)
+        row=index[name]; rec=bytearray(b" ")
+        for key,(_,width) in uf.items():
+            if key=="WEIGHT": value=f"{0:{width}.8f}".encode("ascii")
+            else:
+                off,n=mf[key]; value=row[off:off+n]
+            if len(value)!=width: raise ValueError("Incompatible DBF width")
+            rec.extend(value)
+        output.append(rec)
+    header=bytearray(header); struct.pack_into("<I",header,4,len(output))
+    (root/"central-selected.dbf").write_bytes(header+b"".join(output)+b"\x1a")
+def water_panel(panel):
+    # Future OCR writes exactly this confirmed observation contract; it cannot bypass confirmation.
+    if panel.get("human_confirmed") is not True or not panel.get("lab_reference"):
+        raise ValueError("Water analysis must be human-confirmed and referenced")
+    result={}; ignored=[]
+    for row in panel["observations"]:
+        name=row["analyte"]; v=number(row["value"]); unit=row["unit"]
+        if name in ("pH","EC","HCO3","CO3"):
+            ignored.append(name); continue
+        if name not in SPECIES: raise ValueError("Unsupported water analyte: "+name)
+        key,factor,charge=SPECIES[name]
+        if key in result: raise ValueError("Duplicate elemental water reading: "+key)
+        if unit=="ug/L": v/=1000
+        elif unit=="mmol/L": v*=MASS[name]
+        elif unit in ("µmol/L", "μmol/L", "umol/L"): v*=MASS[name]/1000
+        elif unit=="ppm":
+            # ppm is mg/kg; a density of 1 kg/L is only a dilute-water approximation.
+            density=number(panel.get("density_kg_l",1.0))
+            if density<=0: raise ValueError("Positive water density required")
+            v*=density
+        elif unit=="meq/L":
+            z=charge or CHARGE.get(name)
+            if not z: raise ValueError("Ambiguous equivalent basis for "+name)
+            v*=MASS[name]/z
+        elif unit!="mg/L": raise ValueError("Unsupported concentration unit")
+        result[key]=v*factor
+    if not result: raise ValueError("At least one supported water measurement is required")
+    return result,ignored
+def runtime():
+    root=Path(os.environ.get("AGRINESRO_NATIVE_RUNTIME",str(ROOT/"native-runtime"))).resolve()
+    exe=root/("agriness_nutrient_studio.exe" if os.name=="nt" else "agriness_nutrient_studio")
+    if not exe.is_file(): raise RuntimeError("Native Studio worker not built or installed")
+    return root,exe
+def stock_contract(stock, ids, volume):
+    if stock is None: return None
+    if stock.get("same_water_basis") is not True:
+        raise ValueError("Confirm that stock and carrier share the analyzed water basis")
+    if "supplied_limits" in stock:
+        raise ValueError("External solubility limits are not part of the native prescription")
+    factors=stock["dilution_factor_by_tank"]; keys=set(factors)
+    count=len(keys)
+    if not 1<=count<=8 or not keys.issubset(set("ABCDEFGH")):
+        raise ValueError("Specify one to eight distinct active channels A through H")
+    if stock.get("assignment_mode","manual")!="manual":
+        raise ValueError("Native automatic stock assignment is not implemented; choose manual")
+    assignment=stock["assignment"]
+    if set(assignment)!=set(ids) or any(t not in keys for t in assignment.values()):
+        raise ValueError("Assign each selected fertilizer to exactly one tank")
+    if any(not name or any(c in name for c in "\t\r\n") for name in ids):
+        raise ValueError("Invalid native stock material name")
+    for key in ("capacity_l_by_tank","temperature_c_by_tank","stock_water_reference"):
+        if set(stock[key])!=keys: raise ValueError("Tank parameters must cover every channel")
+    tanks={}
+    for t in sorted(keys):
+        f=number(factors[t]); cap=number(stock["capacity_l_by_tank"][t]); temp=number(stock["temperature_c_by_tank"][t])
+        ref=stock["stock_water_reference"][t]
+        if f<=1 or cap<=0 or temp>60 or not isinstance(ref,str) or not ref.strip():
+            raise ValueError("Invalid factor, capacity, temperature or water reference: "+t)
+        if volume/f>cap+1e-8: raise ValueError("Tank capacity exceeded: "+t)
+        tanks[t]={"factor":f,"capacity_l":cap,"temperature_c":temp,"water_reference":ref}
+    if sum(volume/t["factor"] for t in tanks.values())>volume+1e-8:
+        raise ValueError("Total stock volume exceeds final solution")
+    return tanks,assignment
+
+def batch_cost(formulation, masses, volume_l):
+    """Value actual native masses and the final water volume on the confirmed common water basis."""
+    fertilizers = formulation["fertilizers"]
+    sources = formulation["water_mix"]["sources"]
+    context = formulation.get("price_context")
+    if context is None and not any("price_per_kg" in f for f in fertilizers) and not any("price_per_m3" in w for w in sources):
+        return None
+    if not isinstance(context, dict) or not re.fullmatch(r"[A-Z]{3}", str(context.get("currency", ""))):
+        raise ValueError("Provide a three-letter currency for batch prices")
+    valuation_date = context.get("valuation_date")
+    if not isinstance(valuation_date, str) or date.fromisoformat(valuation_date).isoformat() != valuation_date:
+        raise ValueError("Provide a valuation date in YYYY-MM-DD format")
+
+    def line_cost(row, price_key, quantity):
+        if price_key in row:
+            return number(row[price_key]) * quantity
+        return 0.0 if quantity == 0 else None
+
+    salts = {row["id"]: line_cost(row, "price_per_kg", masses[row["id"]]) for row in fertilizers}
+    water = {row["id"]: line_cost(row, "price_per_m3", volume_l * row["fraction"] / 1000) for row in sources}
+    costs = [*salts.values(), *water.values()]
+    return {"currency": context["currency"], "valuation_date": valuation_date,
+            "fertilizer_cost_by_id": salts, "water_cost_by_id": water,
+            "total_batch_cost": sum(costs) if None not in costs else None}
+
+def solve(request):
+    f=request["formulation"]
+    provenance = validate_formula_selection(request)
+    excluded = {"stock_delivery_audit", "chemistry_feedback", "stock_screen_water_l_by_tank", "soil_context"}
+    if excluded.intersection(request) or excluded.intersection(f):
+        raise ValueError("Soil diagnosis and independent review inputs are not part of the HydroBuddy prescription")
+    volume=number(f["volume_l"])
+    if volume<=0: raise ValueError("Positive solution volume required")
+    targets={}
+    for k,v in f["targets"].items():
+        if k not in ELEMENTS or set(v)!={"value_mg_l"}: raise ValueError("Unsupported target or constraints")
+        targets[k]=number(v["value_mg_l"])
+    if not any(targets.values()): raise ValueError("Nonzero targets required")
+    ids=[x["id"] for x in f["fertilizers"]]
+    if not ids or len(ids)!=len(set(ids)) or len(ids)>200: raise ValueError("Select unique native fertilizers")
+    stock=stock_contract(request.get("stock"),ids,volume)
+    mix=f["water_mix"]
+    if mix.get("mode","fixed")!="fixed": raise ValueError("Automatic water-ratio optimization not connected")
+    water={k:0.0 for k in ELEMENTS}; fraction=0.0; warnings=[]
+    source_ids = [source["id"] for source in mix["sources"]]
+    if len(set(source_ids)) != len(source_ids):
+        raise ValueError("Water source identifiers must be unique")
+    for source in mix["sources"]:
+        share=number(source["fraction"]); fraction+=share
+        panel=request["lab_sources"][source["id"]]
+        values,ignored=water_panel(panel)
+        for k,v in values.items(): water[k]+=share*v
+        missing=sorted(set(ELEMENTS)-values.keys())
+        if any(row.get("unit")=="ppm" for row in panel["observations"]) and "density_kg_l" not in panel:
+            warnings.append(source["id"]+": ppm converted using approximate dilute-water density 1 kg/L")
+        if missing: warnings.append(source["id"]+": unreported elements treated as zero for native calculation: "+", ".join(missing))
+        if ignored or panel.get("alkalinity_mg_l_as_caco3") is not None: warnings.append(source["id"]+": pH, EC and alkalinity are retained as input evidence, not modeled by the native 16-element calculation")
+    if not math.isclose(fraction,1,abs_tol=1e-8): raise ValueError("Water fractions must sum to one")
+    root,exe=runtime()
+    with tempfile.TemporaryDirectory(prefix="agrinesro-native-") as tmp:
+        job=Path(tmp)/"job"
+        shutil.copytree(root, job, ignore=shutil.ignore_patterns("central-output.tsv"))
+        make_selection(job,ids)
+        (job/"central-input.txt").write_text("\n".join(format(v,".16g") for v in [volume]+[targets.get(k,0) for k in ELEMENTS]+[water[k] for k in ELEMENTS])+"\n",encoding="ascii")
+        stock_path=job/"central-stock.txt"
+        stock_path.unlink(missing_ok=True)
+        if stock:
+            tank_defs,assignment=stock
+            stock_lines=[str(len(tank_defs)), "".join(tank_defs)]
+            for t in tank_defs.values(): stock_lines.extend([format(t["factor"],".16g"),format(t["capacity_l"],".16g")])
+            stock_lines.extend(name+"\t"+tank for name,tank in assignment.items())
+            stock_path.write_text("\n".join(stock_lines)+"\n",encoding="utf-8")
+        env=dict(os.environ,AGRINESRO_NATIVE_JOB="1",HOME=tmp,XDG_CONFIG_HOME=tmp,APPDATA=tmp,LOCALAPPDATA=tmp)
+        command=[str(job/exe.name),"--central-job"]
+        if os.name!="nt": command=["xvfb-run","-a"]+command
+        proc=subprocess.run(command,cwd=job,env=env,capture_output=True,timeout=120)
+        log=proc.stdout.decode("utf-8",errors="replace")
+        if proc.returncode or "HB_API_COMPLETED" not in log or not (job/"central-output.tsv").is_file():
+            errors=[x[13:] for x in log.splitlines() if x.startswith("HB_API_ERROR ")]
+            notices=[x[10:] for x in log.splitlines() if x.startswith("HB_NOTICE ")]
+            detail="; ".join((errors or notices)[-3:])
+            raise RuntimeError("Native calculation failed or returned incomplete output"+(": "+detail if detail else ""))
+        warnings.extend(x[10:] for x in log.splitlines() if x.startswith("HB_NOTICE "))
+        masses={}; nutrients={}; ec=None; tank_rows={}; salt_rows={}; carrier=None
+        nutrient_indices = {str(i): name for i, name in enumerate(ELEMENTS, start=1)}
+        for line in (job/"central-output.tsv").read_text(encoding="utf-8",errors="strict").splitlines():
+            parts=line.split("\t")
+            if parts[0]=="SALT" and len(parts)==4:
+                _,name,value,unit=parts
+                if name not in ids or name in masses: raise RuntimeError("Native material identity mismatch")
+                if unit!="g": raise ValueError("Liquid or non-gram materials need separate native unit display")
+                masses[name]=number(float(value))/1000
+            elif parts[0]=="NUTRIENT" and len(parts)==3:
+                if parts[1] not in nutrient_indices:
+                    raise RuntimeError("Unexpected native nutrient index")
+                key=nutrient_indices[parts[1]]
+                if key in nutrients: raise RuntimeError("Duplicate native nutrient")
+                nutrients[key]=number(float(parts[2]))
+            elif parts[0]=="TANK" and len(parts)==5 and stock:
+                _,t,used,total,conc=parts
+                if t not in tank_defs or t in tank_rows: raise RuntimeError("Unexpected native tank")
+                tank_rows[t]=(number(float(used)),number(float(total)),number(float(conc)))
+            elif parts[0]=="TANK_SALT" and len(parts)==5 and stock:
+                _,t,name,grams,conc=parts
+                if assignment.get(name)!=t or name in salt_rows: raise RuntimeError("Unexpected native salt assignment")
+                salt_rows[name]=(t,number(float(grams)),number(float(conc)))
+            elif parts[0]=="CARRIER" and len(parts)==2 and stock:
+                if carrier is not None: raise RuntimeError("Duplicate carrier volume")
+                carrier=number(float(parts[1]))
+            elif parts[0]=="EC" and len(parts)==2:
+                m=re.fullmatch(r"EC=([0-9.eE+-]+) mS/cm",parts[1])
+                if not m: raise RuntimeError("Invalid native EC output")
+                ec=number(float(m.group(1)))
+            else: raise RuntimeError("Unexpected native worker output")
+        if set(masses)!=set(ids) or set(nutrients)!=set(ELEMENTS) or ec is None:
+            raise RuntimeError("Incomplete native result")
+        stock_plan=None
+        if stock:
+            if set(tank_rows)!=set(tank_defs) or set(salt_rows)!=set(ids) or carrier is None:
+                raise RuntimeError("Incomplete native stock output; rebuild Pascal worker")
+            close=lambda a,b: math.isclose(a,b,rel_tol=1e-8,abs_tol=1e-7)
+            report={}
+            for t,(used,total,conc) in tank_rows.items():
+                cfg=tank_defs[t]
+                salts=[{"id":name,"total_g":g,"stock_g_l":c} for name,(tank,g,c) in salt_rows.items() if tank==t]
+                if not close(used,volume/cfg["factor"]) or used>cfg["capacity_l"]+1e-7 or not close(total,sum(x["total_g"] for x in salts)) or not close(conc,total/used):
+                    raise RuntimeError("Native stock volume or mass mismatch")
+                if any(not close(x["total_g"],masses[x["id"]]*1000) or not close(x["stock_g_l"],x["total_g"]/used) for x in salts):
+                    raise RuntimeError("Native stock salt mass mismatch")
+                report[t]={**cfg,"stock_used_l":used,"combined_salt_g_l":conc,"fertilizers":salts,
+                           "injection_l_per_m3_final":1000/cfg["factor"]}
+            if not close(carrier+sum(x["stock_used_l"] for x in report.values()),volume):
+                raise RuntimeError("Native final volume mismatch")
+            stock_plan={"carrier_water_l":carrier,"total_salt_g":sum(masses.values())*1000,"tanks":report,
+                        "basis":"finished stock volume; homogeneous fully dissolved stock; source water basis assumed; mixture and field delivery not verified"}
+        binary_sha=hashlib.sha256(exe.read_bytes()).hexdigest()
+    dossier={"status":"native_result_requires_review","final_solution_l":volume,"delivery":"direct",
+      "fertilizer_masses_kg":masses,"modeled_elements_mg_l":nutrients,
+      "target_deviation_mg_l":{k:nutrients[k]-v for k,v in targets.items()},
+      "estimated_ec_ds_m":ec,"modeled_final_ph":None,"target_reference":f.get("targets_reference"),
+      "crop_context":{k:f.get(k) for k in ("crop","system","substrate","growth_stage","production_environment")},
+      "warnings":warnings+["HydroBuddy native result, not independently verified or approved for field use."]}
+    cost = batch_cost(f, masses, volume)
+    if cost is not None:
+        dossier["cost_report"] = cost
+    if stock_plan is not None:
+        dossier["delivery"]="stock"
+        dossier["stock_plan"]=stock_plan
+        dossier["native_hydrobuddy_stock_delivery"]={"status":"native_mass_volume_plan_executed","binary_sha256":binary_sha,"field_use_approved":False}
+        dossier["warnings"].append("Stock plan assumes same analyzed water basis and full dissolution; actual water volume and solubility must be checked separately.")
+    # Direct representation of native output; no external reviewer or second solver.
+    dossier["prescription"] = {"engine": "HydroBuddy Studio V4.2 native Pascal",
+        "mode": "direct" if stock_plan is None else ("AB" if set(stock_plan["tanks"]) == {"A", "B"} else "multi_tank"),
+        "final_solution_l": volume,
+        "fertilizer_masses_kg": masses,
+        "stock_plan": stock_plan}
+    return {"status":"native_result_requires_review","backend":"HydroBuddy Studio V4.2 native Pascal",
+      "binary_sha256":binary_sha,"field_use_approved":False,"final_prescription":False,
+      "target_provenance":provenance,
+      "result":{"stages":{"hydrobuddy_reference":{"status":"executed"},"nutrition_dossier":dossier}}}
+# Stable legacy UI IDs mapped to the actual, preserved SQLite source rows.
+SQLITE_YARA_PROFILES = {
+    "YARA26-42":"GREENHOUSE-V5-2026-CUCUMBER-INERT",
+    "YARA26-43":"GREENHOUSE-V5-2026-CUCUMBER-ORGANIC",
+    "YARA26-44":"GREENHOUSE-V5-2026-CUCUMBER-SOIL",
+    "YARA26-45":"GREENHOUSE-V5-2026-EGGPLANT-INERT",
+    "YARA26-46":"GREENHOUSE-V5-2026-EGGPLANT-ORGANIC",
+    "YARA26-47":"GREENHOUSE-V5-2026-EGGPLANT-SOIL",
+    "YARA26-48":"YARA26-48",
+    "YARA26-49":"YARA26-49",
+    "YARA26-50":"YARA26-MELON-SOIL",
+    "YARA26-51":"GREENHOUSE-V5-2026-PEPPER-INERT",
+    "YARA26-52":"GREENHOUSE-V5-2026-PEPPER-ORGANIC",
+    "YARA26-53":"GREENHOUSE-V5-2026-PEPPER-SOIL",
+    "YARA26-54":"GREENHOUSE-V5-2026-TOMATO-INERT",
+    "YARA26-55":"GREENHOUSE-V5-2026-TOMATO-ORGANIC",
+    "YARA26-56":"GREENHOUSE-V5-2026-TOMATO-SOIL",
+    "YARA26-67":"GREENHOUSE-V5-2026-LETTUCE-AQUA",
+}
+YARA_REQUIRED = ("NO3_N","NH4_N","P","K","Mg","Ca","S","Fe","Mn","Zn","B","Cu","Mo")
+YARA_TRACE = {"Fe","Mn","Zn","B","Cu","Mo"}
+
+def formula_rows():
+    path = Path(__file__).resolve().parent / "data" / "AGRINESRO_FORMULA_BANK_UNIFIED_2026.sqlite"
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = {row["formula_id"]:dict(row) for row in conn.execute("SELECT * FROM formulas")}
+        blocked = {row[0] for row in conn.execute("SELECT formula_id FROM quality_flags WHERE issue NOT LIKE 'root_zone_%'")}
+    return rows, blocked
+
+def yara_sqlite_targets(row, prior, blocked):
+    # Only the delivered nutrient solution column; never root_zone_json or stock recipes.
+    if (row["source_id"] != "YARA-V5-2026" or row["formula_type"] != "nutrient_solution"
+        or row["stage_en"] != "base" or row["formula_id"] in blocked):
+        raise ValueError("Reference is not a checked base fertigation solution")
+    crop = {"sweet_pepper":"bell_pepper"}.get(row["crop_en"],row["crop_en"])
+    context = {"inert":("soilless_inert",{"perlite","rockwool"}),
+               "organic":("soilless_organic",{"cocopeat","peat"}),
+               "soil":("soil_fertigation",{"soil"}),
+               "water":("hydroponic_open",{"DWC"})}
+    system, substrates = context[row["substrate_en"]]
+    if crop != prior.get("crop") or system not in prior.get("systems",[]) or not set(prior.get("substrates",[])).issubset(substrates):
+        raise ValueError("SQLite and curated crop context disagree")
+    raw=json.loads(row["nutrients_json"])
+    old=prior["elemental_mg_l"]
+    targets={}
+    for k in YARA_REQUIRED:
+        value=number(float(raw[k]["mg_or_ug_per_L"])/(1000 if k in YARA_TRACE else 1))
+        if k not in old or not math.isclose(value,number(old[k]),abs_tol=1e-9):
+            raise ValueError("SQLite and curated target disagree: "+k)
+        targets[k]=value
+    # Optional elements are retained only if both source columns explicitly agree.
+    for k in ("Na","Cl","Si"):
+        cell=raw.get(k,{}).get("mg_or_ug_per_L")
+        if k in old and cell is not None:
+            value=number(float(cell))
+            if not math.isclose(value,number(old[k]),abs_tol=1e-9):
+                raise ValueError("SQLite optional target mismatch: "+k)
+            targets[k]=value
+    return targets
+
+def profiles():
+    profiles=json.loads((BANKS/"science-tools/engines/agrinest_science/data/research_profiles.json").read_text(encoding="utf-8"))
+    try:
+        rows, blocked=formula_rows()
+    except (OSError,sqlite3.Error) as exc:
+        raise HTTPException(503,"Unified formula bank unavailable") from exc
+    for key,legacy in SQLITE_YARA_PROFILES.items():
+        prior=profiles.get(legacy,{})
+        try:
+            row=rows[key]
+            targets=yara_sqlite_targets(row,prior,blocked)
+            profiles[legacy]={**prior,"elemental_mg_l":targets,
+                "source_record_id":key,"source_pdf_page":int(row["source_page"]),
+                "bank_qa_status":row["qa_status"],"bank_origin":"sqlite_delivered_solution",
+                "not_validated_for_crop_stage":True,"field_use_approved":False}
+        except (KeyError,ValueError,TypeError) as exc:
+            # No fallback to stale duplicate data if the primary record disagrees.
+            profiles[legacy]={**prior,"source_only":True,"source_record_id":key,
+                "bank_blocker":str(exc),"field_use_approved":False}
+    return profiles
+def eligible(row,crop,system,substrate,stage=None):
+    if not (row.get("crop")==crop and system in row.get("systems",[]) and substrate in row.get("substrates",[]) and not row.get("source_only",False) and row.get("elemental_mg_l")):
+        return False
+    stages = row.get("stages") or ([row["growth_stage"]] if row.get("growth_stage") else [])
+    return not stages or stage in stages
+
+def profile_revision(row):
+    return hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode("utf-8")).hexdigest()
+
+def profile_targets(row):
+    return {k:{"value_mg_l":number(v)} for k,v in row["elemental_mg_l"].items() if k in ELEMENTS}
+
+def validate_formula_selection(request):
+    selection=request.get("formula_selection")
+    if selection is None:
+        return {"origin":"manual","reference_verified":False}
+    if not isinstance(selection,dict):
+        raise ValueError("Invalid formula selection")
+    f=request["formulation"]
+    key=selection.get("profile_id")
+    row=profiles().get(key,{})
+    if selection.get("user_confirmed_context") is not True or not eligible(row,f.get("crop"),f.get("system"),f.get("substrate"),f.get("growth_stage")):
+        raise ValueError("Selected formula does not match crop, system, substrate or stage")
+    revision=profile_revision(row)
+    if selection.get("revision_sha256")!=revision:
+        raise ValueError("Formula revision changed; reload the reference")
+    override=selection.get("override_reference")
+    if override is not None:
+        if not isinstance(override,str) or len(override.strip())<6 or f.get("targets_reference")!=override:
+            raise ValueError("A documented expert override is required")
+    elif f["targets"]!=profile_targets(row) or f.get("targets_reference")!=row["source"]:
+        raise ValueError("Formula targets or source changed; reload or document an override")
+    return {"origin":"expert_override" if override else "research_profile","reference_verified":not bool(override),
+            "profile_id":key,"revision_sha256":revision,"stage_verified":bool(row.get("stages") or row.get("growth_stage")),
+            "field_use_approved":False}
+
+@router.get("/api/v1/crops")
+def crops():
+    return json.loads((Path(__file__).parent/"climate_core/data/crop_catalog.json").read_text(encoding="utf-8"))
+@router.get("/api/v1/catalog")
+def native_catalog():
+    try: return catalog()
+    except (OSError,ValueError,KeyError) as exc: raise HTTPException(503,"Native material bank unavailable") from exc
+@router.get("/api/v1/nutrition/formula-options")
+def options(crop:str,system:str,substrate:str,stage:str | None = None):
+    return {"options":[{"id":k,"title":v["title"],"source":v["source"],
+        "applicability":v.get("applicability"),"source_pdf_page":v.get("source_pdf_page"),
+        "source_record_id":v.get("source_record_id"),"crop":v["crop"],
+        "systems":v["systems"],"substrates":v["substrates"],
+        "stages":v.get("stages") or ([v["growth_stage"]] if v.get("growth_stage") else []),
+        "stage_verified":bool(v.get("stages") or v.get("growth_stage")),
+        "selectable_for_research_draft":True} for k,v in profiles().items() if eligible(v,crop,system,substrate,stage)]}
+class FormulaContext(TypedDict):
+    profile_id: StrictStr
+    crop: StrictStr
+    system: StrictStr
+    substrate: StrictStr
+    user_confirmed_context: StrictBool
+    stage: NotRequired[StrictStr | None]
+
+
+class FormulaDraftRequest(TypedDict):
+    data: FormulaContext
+
+
+@router.post("/api/v1/research-profile/draft")
+def draft(payload: FormulaDraftRequest):
+    d=payload["data"]; row=profiles().get(d["profile_id"],{})
+    if d.get("user_confirmed_context") is not True or not eligible(row,d["crop"],d["system"],d["substrate"],d.get("stage")):
+        raise HTTPException(422,"Reference context not confirmed or not supported")
+    return {"targets":profile_targets(row),
+      "targets_reference":row["source"],"warning":row.get("warning"),"revision_sha256":profile_revision(row),
+      "stage_verified":bool(row.get("stages") or row.get("growth_stage")),"field_use_approved":False}
+
+@router.get("/api/v1/nutrition/reference-bank")
+def reference_bank(crop: str | None = None):
+    path = Path(__file__).resolve().parent / "data" / "AGRINESRO_FORMULA_BANK_UNIFIED_2026.sqlite"
+    try:
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as conn:
+            conn.row_factory = sqlite3.Row
+            query = "SELECT * FROM formulas"
+            params = ()
+            if crop is not None:
+                query += " WHERE crop_en = ?"
+                params = ("sweet_pepper" if crop == "bell_pepper" else crop,)
+            rows = [dict(row) for row in conn.execute(query + " ORDER BY formula_id", params)]
+            sources = [dict(row) for row in conn.execute("SELECT * FROM sources ORDER BY source_id")]
+            # Keep published reference-only records separate from engine-selectable targets.
+            # Owner SQLite crop names and native UI names are not always identical.
+            aliases = {"sweet_pepper": "bell_pepper", "bell_pepper": "bell_pepper"}
+            profile_crop = aliases.get(crop, crop)
+            research = [
+                {"profile_id": key, **value,
+                 "selectable_for_research_draft": bool(value.get("elemental_mg_l")) and not value.get("source_only", False)}
+                for key, value in profiles().items()
+                if crop is None or value.get("crop") == profile_crop
+            ]
+            active = {p.get("source_record_id"):p for p in research
+                      if p.get("bank_origin")=="sqlite_delivered_solution" and p["selectable_for_research_draft"]}
+            source_by_id={r["source_id"]:r for r in sources}
+            for row in rows:
+                source=source_by_id[row["source_id"]]
+                row["source_title"]=source.get("title_fa") or source.get("title_en")
+                row["source_publisher"]=source.get("publisher")
+                row["source_year"]=source.get("pub_year")
+                row["source_url"]=source.get("url")
+                p=active.get(row["formula_id"])
+                row["selectable_for_research_draft"]=p is not None
+                row["active_profile_id"]=p["profile_id"] if p else None
+                if p:
+                    row["selection_blocker"]=None
+                elif row["formula_type"].startswith("soil_root_zone"):
+                    row["selection_blocker"]="Root-zone target is not a delivered fertigation formula"
+                elif row["source_id"]=="UF-IFAS-CV216":
+                    row["selection_blocker"]="Total nitrogen needs a documented nitrate/ammonium split"
+                else:
+                    row["selection_blocker"]="Crop context or scientific validation not yet complete"
+            return {"formulas": rows, "sources": sources, "research_profiles": research}
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Reference formula bank unavailable") from exc

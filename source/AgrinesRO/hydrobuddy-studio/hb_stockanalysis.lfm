@@ -1,0 +1,59 @@
+object Form8: TForm8
+  Left = 844
+  Height = 395
+  Top = 278
+  Width = 368
+  HorzScrollBar.Page = 412
+  HorzScrollBar.Range = 376
+  VertScrollBar.Page = 429
+  VertScrollBar.Range = 401
+  BorderStyle = bsToolWindow
+  Caption = 'آنالیز محلول مادر'
+  ClientHeight = 395
+  ClientWidth = 368
+  FormStyle = fsStayOnTop
+  LCLVersion = '2.0.13.0'
+  object Label3: TLabel
+    Left = 16
+    Height = 15
+    Top = 8
+    Width = 249
+    Caption = 'ترکیب زیر به‌صورت درصد وزنی‌ـ‌حجمی است'
+    ParentColor = False
+  end
+  object Button1: TButton
+    Left = 264
+    Height = 25
+    Top = 360
+    Width = 96
+    Caption = 'بستن'
+    OnClick = Button1Click
+    TabOrder = 0
+  end
+  object StringGrid1: TStringGrid
+    Left = 16
+    Height = 312
+    Top = 40
+    Width = 344
+    ColCount = 3
+    Columns = <    
+      item
+        Title.Caption = 'عنصر یا اکسید'
+      end    
+      item
+        Alignment = taCenter
+        Title.Alignment = taCenter
+        Title.Caption = 'محلول A'
+      end    
+      item
+        Alignment = taCenter
+        Title.Alignment = taCenter
+        Title.Caption = 'محلول B'
+      end>
+    DefaultColWidth = 110
+    DefaultRowHeight = 18
+    FixedCols = 0
+    RowCount = 17
+    TabOrder = 1
+  end
+end

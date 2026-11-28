@@ -1,0 +1,6026 @@
+{
+  "schema_version": 1,
+  "coverage": {
+    "V4.2": "included",
+    "Motor 1": "pending_source_archive",
+    "Motor 2": "included",
+    "Motor 3": "included",
+    "AGRINESRO_FORMULA_BANK_UNIFIED_2026": "included"
+  },
+  "records": [
+    {
+      "record": {
+        "NAME": "Strawberry Fruiting (growing edge)",
+        "N (NO3-)": "128.00000000",
+        "P": "58.00000000",
+        "K": "211.00000000",
+        "MG": "40.00000000",
+        "CA": "104.00000000",
+        "S": "54.00000000",
+        "B": "0.70000000",
+        "FE": "5.00000000",
+        "ZN": "0.25000000",
+        "CU": "0.07000000",
+        "MO": "0.05000000",
+        "MN": "2.00000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:2"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Lettuce General (Howard Resh)",
+        "N (NO3-)": "165.00000000",
+        "P": "50.00000000",
+        "K": "210.00000000",
+        "MG": "45.00000000",
+        "CA": "190.00000000",
+        "S": "65.00000000",
+        "B": "0.50000000",
+        "FE": "4.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.10000000",
+        "MO": "0.05000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "15.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:3"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Generic Dry Season (Howard Resh)",
+        "N (NO3-)": "177.00000000",
+        "P": "60.00000000",
+        "K": "200.00000000",
+        "MG": "36.00000000",
+        "CA": "250.00000000",
+        "S": "129.00000000",
+        "B": "0.50000000",
+        "FE": "5.00000000",
+        "ZN": "0.05000000",
+        "CU": "0.03000000",
+        "MO": "0.02000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "53.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:4"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Generic Wet Season (Howard Resh)",
+        "N (NO3-)": "115.00000000",
+        "P": "50.00000000",
+        "K": "150.00000000",
+        "MG": "50.00000000",
+        "CA": "150.00000000",
+        "S": "50.00000000",
+        "B": "0.50000000",
+        "FE": "5.00000000",
+        "ZN": "0.05000000",
+        "CU": "0.03000000",
+        "MO": "0.02000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "32.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:5"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Pepper (Howard Resh)",
+        "N (NO3-)": "190.00000000",
+        "P": "40.00000000",
+        "K": "340.00000000",
+        "MG": "50.00000000",
+        "CA": "170.00000000",
+        "S": "360.00000000",
+        "B": "0.33000000",
+        "FE": "5.00000000",
+        "ZN": "0.33000000",
+        "CU": "0.05000000",
+        "MO": "0.05000000",
+        "MN": "0.55000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "18.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:6"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:6"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomato (Howard Resh)",
+        "N (NO3-)": "140.00000000",
+        "P": "50.00000000",
+        "K": "352.00000000",
+        "MG": "50.00000000",
+        "CA": "180.00000000",
+        "S": "168.00000000",
+        "B": "0.30000000",
+        "FE": "5.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.07000000",
+        "MO": "0.03000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:7"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:7"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Cucumber (Howard Resh)",
+        "N (NO3-)": "140.00000000",
+        "P": "50.00000000",
+        "K": "350.00000000",
+        "MG": "50.00000000",
+        "CA": "200.00000000",
+        "S": "150.00000000",
+        "B": "0.30000000",
+        "FE": "3.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.07000000",
+        "MO": "0.03000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:8"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:8"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Lettuce 2 (Howard Resh)",
+        "N (NO3-)": "165.00000000",
+        "P": "50.00000000",
+        "K": "210.00000000",
+        "MG": "45.00000000",
+        "CA": "190.00000000",
+        "S": "113.00000000",
+        "B": "0.50000000",
+        "FE": "4.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.10000000",
+        "MO": "0.05000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "15.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:9"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:9"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Generic Grow (maximumyield)",
+        "N (NO3-)": "160.00000000",
+        "P": "30.00000000",
+        "K": "230.00000000",
+        "MG": "30.00000000",
+        "CA": "100.00000000",
+        "S": "60.00000000",
+        "B": "0.50000000",
+        "FE": "2.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.05000000",
+        "MO": "0.05000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:10"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:10"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Generic Bloom (maximumyield)",
+        "N (NO3-)": "130.00000000",
+        "P": "60.00000000",
+        "K": "300.00000000",
+        "MG": "30.00000000",
+        "CA": "100.00000000",
+        "S": "60.00000000",
+        "B": "0.50000000",
+        "FE": "2.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.05000000",
+        "MO": "0.05000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:11"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:11"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomato Stage.1 - 10-14 days (Howard Resh)",
+        "N (NO3-)": "100.00000000",
+        "P": "40.00000000",
+        "K": "200.00000000",
+        "MG": "20.00000000",
+        "CA": "100.00000000",
+        "S": "53.00000000",
+        "B": "0.30000000",
+        "FE": "3.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.07000000",
+        "MO": "0.03000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:12"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:12"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomato Stage.2 - first cluster (Howard Resh)",
+        "N (NO3-)": "130.00000000",
+        "P": "55.00000000",
+        "K": "300.00000000",
+        "MG": "33.00000000",
+        "CA": "150.00000000",
+        "S": "109.00000000",
+        "B": "0.30000000",
+        "FE": "3.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.07000000",
+        "MO": "0.03000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:13"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:13"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomato Stage.3 - to plant maturity (Howard Resh)",
+        "N (NO3-)": "180.00000000",
+        "P": "65.00000000",
+        "K": "400.00000000",
+        "MG": "45.00000000",
+        "CA": "400.00000000",
+        "S": "144.00000000",
+        "B": "0.30000000",
+        "FE": "3.00000000",
+        "ZN": "0.10000000",
+        "CU": "0.07000000",
+        "MO": "0.03000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:14"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:14"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Rice (Douglas Peckenpaugh)",
+        "N (NO3-)": "249.00000000",
+        "P": "58.00000000",
+        "K": "80.00000000",
+        "MG": "65.00000000",
+        "CA": "317.00000000",
+        "S": "87.00000000",
+        "B": "0.70000000",
+        "FE": "5.00000000",
+        "ZN": "0.40000000",
+        "CU": "0.07000000",
+        "MO": "0.05000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "100.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:15"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:15"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Melons (Douglas Peckenpaugh)",
+        "N (NO3-)": "215.00000000",
+        "P": "86.00000000",
+        "K": "343.00000000",
+        "MG": "85.00000000",
+        "CA": "175.00000000",
+        "S": "113.00000000",
+        "B": "0.70000000",
+        "FE": "6.80000000",
+        "ZN": "0.25000000",
+        "CU": "0.07000000",
+        "MO": "0.05000000",
+        "MN": "1.97000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:16"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:16"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tropical Lettuce (Douglas Peckenpaugh)",
+        "N (NO3-)": "190.00000000",
+        "P": "25.00000000",
+        "K": "98.00000000",
+        "MG": "25.00000000",
+        "CA": "216.00000000",
+        "S": "33.00000000",
+        "B": "0.70000000",
+        "FE": "4.90000000",
+        "ZN": "0.25000000",
+        "CU": "0.07000000",
+        "MO": "0.05000000",
+        "MN": "1.97000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:17"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:17"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Chilli (maximumyield)",
+        "N (NO3-)": "320.00000000",
+        "P": "103.00000000",
+        "K": "364.00000000",
+        "MG": "96.00000000",
+        "CA": "330.00000000",
+        "S": "174.00000000",
+        "B": "0.70000000",
+        "FE": "4.90000000",
+        "ZN": "0.25000000",
+        "CU": "0.07000000",
+        "MO": "0.05000000",
+        "MN": "1.97000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:18"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:24"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomatoes - till First Cluster (U of Florida)",
+        "N (NO3-)": "70.00000000",
+        "P": "50.00000000",
+        "K": "120.00000000",
+        "MG": "40.00000000",
+        "CA": "150.00000000",
+        "S": "50.00000000",
+        "B": "0.70000000",
+        "FE": "2.80000000",
+        "ZN": "0.30000000",
+        "CU": "0.20000000",
+        "MO": "0.05000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:19"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:18"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomatoes - Second Cluster (U of Florida)",
+        "N (NO3-)": "80.00000000",
+        "P": "50.00000000",
+        "K": "120.00000000",
+        "MG": "40.00000000",
+        "CA": "150.00000000",
+        "S": "50.00000000",
+        "B": "0.70000000",
+        "FE": "2.80000000",
+        "ZN": "0.30000000",
+        "CU": "0.20000000",
+        "MO": "0.05000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:20"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:19"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomatoes - Third Cluster (U of Florida)",
+        "N (NO3-)": "100.00000000",
+        "P": "50.00000000",
+        "K": "150.00000000",
+        "MG": "40.00000000",
+        "CA": "150.00000000",
+        "S": "50.00000000",
+        "B": "0.70000000",
+        "FE": "2.80000000",
+        "ZN": "0.30000000",
+        "CU": "0.20000000",
+        "MO": "0.05000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:21"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:20"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomatoes - Fourth Cluster (U of Florida)",
+        "N (NO3-)": "120.00000000",
+        "P": "50.00000000",
+        "K": "150.00000000",
+        "MG": "50.00000000",
+        "CA": "150.00000000",
+        "S": "60.00000000",
+        "B": "0.70000000",
+        "FE": "2.80000000",
+        "ZN": "0.30000000",
+        "CU": "0.20000000",
+        "MO": "0.05000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:22"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:21"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Tomatoes - to termination (U of Florida)",
+        "N (NO3-)": "150.00000000",
+        "P": "50.00000000",
+        "K": "200.00000000",
+        "MG": "50.00000000",
+        "CA": "150.00000000",
+        "S": "60.00000000",
+        "B": "0.70000000",
+        "FE": "2.80000000",
+        "ZN": "0.30000000",
+        "CU": "0.20000000",
+        "MO": "0.05000000",
+        "MN": "0.80000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:23"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:22"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Generic for Berries (Growing Edge)",
+        "N (NO3-)": "207.00000000",
+        "P": "55.00000000",
+        "K": "289.00000000",
+        "MG": "38.00000000",
+        "CA": "155.00000000",
+        "S": "51.00000000",
+        "B": "0.70000000",
+        "FE": "6.80000000",
+        "ZN": "0.25000000",
+        "CU": "0.07000000",
+        "MO": "0.05000000",
+        "MN": "1.97000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:24"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:23"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Hoagland solution",
+        "N (NO3-)": "210.00000000",
+        "P": "31.00000000",
+        "K": "235.00000000",
+        "MG": "49.00000000",
+        "CA": "200.00000000",
+        "S": "64.00000000",
+        "B": "0.50000000",
+        "FE": "2.90000000",
+        "ZN": "0.05000000",
+        "CU": "0.02000000",
+        "MO": "0.05000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:28"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Strawberry Drip Irrigation (schundler.com)",
+        "N (NO3-)": "80.00000000",
+        "P": "45.00000000",
+        "K": "100.00000000",
+        "MG": "50.00000000",
+        "CA": "200.00000000",
+        "S": "180.00000000",
+        "B": "0.50000000",
+        "FE": "3.00000000",
+        "ZN": "0.50000000",
+        "CU": "0.05000000",
+        "MO": "0.05000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:32"
+        },
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "DEFAULT",
+        "N (NO3-)": "210.00000000",
+        "P": "31.00000000",
+        "K": "235.00000000",
+        "MG": "49.00000000",
+        "CA": "200.00000000",
+        "S": "64.00000000",
+        "B": "0.50000000",
+        "FE": "2.90000000",
+        "ZN": "0.05000000",
+        "CU": "0.02000000",
+        "MO": "0.05000000",
+        "MN": "0.50000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_win.dbf:35"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Jack's Hydroponic (5-12-26) plus Ca-Nitrate",
+        "N (NO3-)": "150.00000000",
+        "P": "39.00000000",
+        "K": "162.00000000",
+        "MG": "47.00000000",
+        "CA": "139.00000000",
+        "S": "50.00000000",
+        "B": "0.38000000",
+        "FE": "2.30000000",
+        "ZN": "0.11000000",
+        "CU": "0.11300000",
+        "MO": "0.07500000",
+        "MN": "0.38000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:25"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "Modified Sonneveld",
+        "N (NO3-)": "150.00000000",
+        "P": "31.00000000",
+        "K": "210.00000000",
+        "MG": "24.00000000",
+        "CA": "90.00000000",
+        "S": "50.00000000",
+        "B": "0.16000000",
+        "FE": "1.00000000",
+        "ZN": "0.13000000",
+        "CU": "0.02300000",
+        "MO": "0.02400000",
+        "MN": "0.25000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:26"
+        }
+      ]
+    },
+    {
+      "record": {
+        "NAME": "UA CEAC Recipe",
+        "N (NO3-)": "189.00000000",
+        "P": "39.00000000",
+        "K": "341.00000000",
+        "MG": "48.00000000",
+        "CA": "170.00000000",
+        "S": "50.00000000",
+        "B": "0.28000000",
+        "FE": "2.00000000",
+        "ZN": "0.33000000",
+        "CU": "0.05000000",
+        "MO": "0.05000000",
+        "MN": "0.55000000",
+        "NA": "0.00000000",
+        "SI": "0.00000000",
+        "CL": "0.00000000",
+        "N (NH4+)": "0.00000000",
+        "UNITS": "ppm"
+      },
+      "origins": [
+        {
+          "source": "V4.2",
+          "id": "formulations_unix.dbf:27"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-pepper-inert",
+        "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, version 5 (Jan 2026), sweet pepper pp. 51–53",
+        "source_pages": "51-53",
+        "crop": "pepper",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 224,
+          "Mg": 36,
+          "S": 56,
+          "P": 39,
+          "NH4-N": 14,
+          "K": 264,
+          "Ca": 200
+        },
+        "target_vector_ready": true,
+        "source_transcription_independently_verified": false,
+        "field_use_approved": false,
+        "notes": [
+          "Yara targets transcribed in the previous version; original source numbers require second-person verification"
+        ]
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-pepper-inert"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-pepper-organic-substrate",
+        "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, version 5 (Jan 2026), sweet pepper pp. 51–53",
+        "source_pages": "51-53",
+        "crop": "pepper",
+        "system": "soilless",
+        "substrates": [
+          "coco",
+          "peat"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 224,
+          "Mg": 36,
+          "S": 56,
+          "P": 39,
+          "NH4-N": 15,
+          "K": 242,
+          "Ca": 210
+        },
+        "target_vector_ready": true,
+        "source_transcription_independently_verified": false,
+        "field_use_approved": false,
+        "notes": [
+          "Yara targets transcribed in the previous version; original source numbers require second-person verification"
+        ]
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-pepper-organic-substrate"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-pepper-soil",
+        "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, version 5 (Jan 2026), sweet pepper pp. 51–53",
+        "source_pages": "51-53",
+        "crop": "pepper",
+        "system": "soil",
+        "substrates": [
+          "soil"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 118,
+          "NH4-N": 13,
+          "K": 156,
+          "Ca": 80,
+          "Mg": 24,
+          "S": 32,
+          "P": 16
+        },
+        "target_vector_ready": true,
+        "source_transcription_independently_verified": false,
+        "field_use_approved": false,
+        "notes": [
+          "Yara targets transcribed in the previous version; original source numbers require second-person verification"
+        ]
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-pepper-soil"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-hs368-pepper-transplant_to_first_flower",
+        "title": "Growing Bell Peppers in Soilless Culture under Open Shade Structures",
+        "publisher": "University of Florida IFAS Extension",
+        "publication": "HS-1113 / HS368",
+        "url": "https://ask.ifas.ufl.edu/publication/HS368",
+        "table": "Table 1; composted pine bark; Live Oak, Florida",
+        "system": "soilless",
+        "substrate": "pine_bark",
+        "substrates": [
+          "pine_bark"
+        ],
+        "crop": "pepper",
+        "source_basis": "elemental mg/L except nitrogen is TOTAL N; NO3/NH4 split not published in this table",
+        "local_field_validated": false,
+        "phase": "transplant_to_first_flower",
+        "elements_mg_l": {
+          "N_TOTAL": 80,
+          "P": 50,
+          "K": 120,
+          "Ca": 150,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "target_vector_ready": false,
+        "notes": [
+          "TOTAL N cannot be fed to the solver as NO3-N",
+          "Published for one open-shade experiment in composted pine bark; no automatic transfer to coco, perlite or soil"
+        ]
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-hs368-pepper-transplant_to_first_flower"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-hs368-pepper-after_first_flower",
+        "title": "Growing Bell Peppers in Soilless Culture under Open Shade Structures",
+        "publisher": "University of Florida IFAS Extension",
+        "publication": "HS-1113 / HS368",
+        "url": "https://ask.ifas.ufl.edu/publication/HS368",
+        "table": "Table 1; composted pine bark; Live Oak, Florida",
+        "system": "soilless",
+        "substrate": "pine_bark",
+        "substrates": [
+          "pine_bark"
+        ],
+        "crop": "pepper",
+        "source_basis": "elemental mg/L except nitrogen is TOTAL N; NO3/NH4 split not published in this table",
+        "local_field_validated": false,
+        "phase": "after_first_flower",
+        "elements_mg_l": {
+          "N_TOTAL": 130,
+          "P": 50,
+          "K": 200,
+          "Ca": 150,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "target_vector_ready": false,
+        "notes": [
+          "TOTAL N cannot be fed to the solver as NO3-N",
+          "Published for one open-shade experiment in composted pine bark; no automatic transfer to coco, perlite or soil"
+        ]
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-hs368-pepper-after_first_flower"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-cv216-tomato-transplant_to_first_cluster",
+        "reference_id": "IFAS_TOMATO",
+        "crop": "tomato",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool",
+          "nft"
+        ],
+        "phase": "transplant_to_first_cluster",
+        "elements_mg_l": {
+          "N_TOTAL": 70,
+          "P": 50,
+          "K": 120,
+          "Ca": 150,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "authors": "G.J. Hochmuth & R.C. Hochmuth",
+          "publisher": "University of Florida IFAS Extension",
+          "title": "Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida",
+          "url": "https://edis.ifas.ufl.edu/publication/CV216",
+          "location": "Table 1, growth stages 1-5",
+          "basis": "Elemental ppm (mg/L) as published; N is total N, nitrate/ammonium split not given"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Florida greenhouse tomato; fertilizer water values depend on initial water Ca/Mg and acid inputs",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-cv216-tomato-transplant_to_first_cluster"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-cv216-tomato-first_to_second_cluster",
+        "reference_id": "IFAS_TOMATO",
+        "crop": "tomato",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool",
+          "nft"
+        ],
+        "phase": "first_to_second_cluster",
+        "elements_mg_l": {
+          "N_TOTAL": 80,
+          "P": 50,
+          "K": 120,
+          "Ca": 150,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "authors": "G.J. Hochmuth & R.C. Hochmuth",
+          "publisher": "University of Florida IFAS Extension",
+          "title": "Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida",
+          "url": "https://edis.ifas.ufl.edu/publication/CV216",
+          "location": "Table 1, growth stages 1-5",
+          "basis": "Elemental ppm (mg/L) as published; N is total N, nitrate/ammonium split not given"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Florida greenhouse tomato; fertilizer water values depend on initial water Ca/Mg and acid inputs",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-cv216-tomato-first_to_second_cluster"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-cv216-tomato-second_to_third_cluster",
+        "reference_id": "IFAS_TOMATO",
+        "crop": "tomato",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool",
+          "nft"
+        ],
+        "phase": "second_to_third_cluster",
+        "elements_mg_l": {
+          "N_TOTAL": 100,
+          "P": 50,
+          "K": 150,
+          "Ca": 150,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "authors": "G.J. Hochmuth & R.C. Hochmuth",
+          "publisher": "University of Florida IFAS Extension",
+          "title": "Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida",
+          "url": "https://edis.ifas.ufl.edu/publication/CV216",
+          "location": "Table 1, growth stages 1-5",
+          "basis": "Elemental ppm (mg/L) as published; N is total N, nitrate/ammonium split not given"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Florida greenhouse tomato; fertilizer water values depend on initial water Ca/Mg and acid inputs",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-cv216-tomato-second_to_third_cluster"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-cv216-tomato-third_to_fifth_cluster",
+        "reference_id": "IFAS_TOMATO",
+        "crop": "tomato",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool",
+          "nft"
+        ],
+        "phase": "third_to_fifth_cluster",
+        "elements_mg_l": {
+          "N_TOTAL": 120,
+          "P": 50,
+          "K": 150,
+          "Ca": 150,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "authors": "G.J. Hochmuth & R.C. Hochmuth",
+          "publisher": "University of Florida IFAS Extension",
+          "title": "Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida",
+          "url": "https://edis.ifas.ufl.edu/publication/CV216",
+          "location": "Table 1, growth stages 1-5",
+          "basis": "Elemental ppm (mg/L) as published; N is total N, nitrate/ammonium split not given"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Florida greenhouse tomato; fertilizer water values depend on initial water Ca/Mg and acid inputs",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-cv216-tomato-third_to_fifth_cluster"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-cv216-tomato-fifth_cluster_to_termination",
+        "reference_id": "IFAS_TOMATO",
+        "crop": "tomato",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool",
+          "nft"
+        ],
+        "phase": "fifth_cluster_to_termination",
+        "elements_mg_l": {
+          "N_TOTAL": 150,
+          "P": 50,
+          "K": 200,
+          "Ca": 150,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "authors": "G.J. Hochmuth & R.C. Hochmuth",
+          "publisher": "University of Florida IFAS Extension",
+          "title": "Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida",
+          "url": "https://edis.ifas.ufl.edu/publication/CV216",
+          "location": "Table 1, growth stages 1-5",
+          "basis": "Elemental ppm (mg/L) as published; N is total N, nitrate/ammonium split not given"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Florida greenhouse tomato; fertilizer water values depend on initial water Ca/Mg and acid inputs",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-cv216-tomato-fifth_cluster_to_termination"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "alabama-ces-cucumber-zero_to_14_days",
+        "reference_id": "AL_CUCUMBER",
+        "crop": "cucumber",
+        "system": "soilless",
+        "substrates": [
+          "greenhouse_substrate_unspecified"
+        ],
+        "phase": "zero_to_14_days",
+        "elements_mg_l": null,
+        "ranges_mg_l": {
+          "N_TOTAL": [
+            60,
+            80
+          ],
+          "P": [
+            23,
+            35
+          ],
+          "K": [
+            50,
+            70
+          ],
+          "Ca": [
+            60,
+            80
+          ],
+          "Mg": [
+            35,
+            40
+          ]
+        },
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Alabama Cooperative Extension System",
+          "title": "Greenhouse Cucumber Production",
+          "url": "https://www.aces.edu/blog/topics/crop-production/greenhouse-cucumber-production/",
+          "location": "Table 1, adapted from Gnayem (2006)",
+          "basis": "Elemental concentrations ppm (mg/L), ranges; N is total N"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Published stage-dependent ranges; missing other macro/micro values; not a complete formulation",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "alabama-ces-cucumber-zero_to_14_days"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "alabama-ces-cucumber-flowering_to_harvest",
+        "reference_id": "AL_CUCUMBER",
+        "crop": "cucumber",
+        "system": "soilless",
+        "substrates": [
+          "greenhouse_substrate_unspecified"
+        ],
+        "phase": "flowering_to_harvest",
+        "elements_mg_l": null,
+        "ranges_mg_l": {
+          "N_TOTAL": [
+            100,
+            120
+          ],
+          "P": [
+            25,
+            30
+          ],
+          "K": [
+            140,
+            160
+          ],
+          "Ca": [
+            80,
+            100
+          ],
+          "Mg": [
+            35,
+            40
+          ]
+        },
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Alabama Cooperative Extension System",
+          "title": "Greenhouse Cucumber Production",
+          "url": "https://www.aces.edu/blog/topics/crop-production/greenhouse-cucumber-production/",
+          "location": "Table 1, adapted from Gnayem (2006)",
+          "basis": "Elemental concentrations ppm (mg/L), ranges; N is total N"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Published stage-dependent ranges; missing other macro/micro values; not a complete formulation",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "alabama-ces-cucumber-flowering_to_harvest"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "alabama-ces-cucumber-after_first_harvest",
+        "reference_id": "AL_CUCUMBER",
+        "crop": "cucumber",
+        "system": "soilless",
+        "substrates": [
+          "greenhouse_substrate_unspecified"
+        ],
+        "phase": "after_first_harvest",
+        "elements_mg_l": null,
+        "ranges_mg_l": {
+          "N_TOTAL": [
+            120,
+            140
+          ],
+          "P": [
+            30,
+            40
+          ],
+          "K": [
+            160,
+            180
+          ],
+          "Ca": [
+            80,
+            100
+          ],
+          "Mg": [
+            35,
+            40
+          ]
+        },
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Alabama Cooperative Extension System",
+          "title": "Greenhouse Cucumber Production",
+          "url": "https://www.aces.edu/blog/topics/crop-production/greenhouse-cucumber-production/",
+          "location": "Table 1, adapted from Gnayem (2006)",
+          "basis": "Elemental concentrations ppm (mg/L), ranges; N is total N"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Published stage-dependent ranges; missing other macro/micro values; not a complete formulation",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "alabama-ces-cucumber-after_first_harvest"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-cv265-cucumber-seeding_to_first_fruit",
+        "reference_id": "IFAS_CUCUMBER",
+        "crop": "cucumber",
+        "system": "soilless",
+        "substrates": [
+          "hydroponic_unspecified"
+        ],
+        "phase": "seeding_to_first_fruit",
+        "elements_mg_l": {
+          "N_TOTAL": 133,
+          "P": 62,
+          "K": 150,
+          "Ca": 130,
+          "Mg": 50,
+          "S": 70,
+          "Fe": 2.5,
+          "B": 0.44,
+          "Cu": 0.05,
+          "Mn": 0.62,
+          "Zn": 0.09,
+          "Mo": 0.03
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "University of Florida IFAS Extension",
+          "title": "Fertilizer Management for Greenhouse Vegetables, Volume 3",
+          "url": "https://ask.ifas.ufl.edu/publication/CV265",
+          "location": "Table 4, Formula 2, J.B. Jones (1983)",
+          "basis": "Final solution elemental ppm (mg/L); N is total N"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "IFAS Table 4 values for two phases; parenthetical second-stage N and Ca",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-cv265-cucumber-seeding_to_first_fruit"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-cv265-cucumber-first_fruit_to_termination",
+        "reference_id": "IFAS_CUCUMBER",
+        "crop": "cucumber",
+        "system": "soilless",
+        "substrates": [
+          "hydroponic_unspecified"
+        ],
+        "phase": "first_fruit_to_termination",
+        "elements_mg_l": {
+          "N_TOTAL": 240,
+          "P": 62,
+          "K": 150,
+          "Ca": 260,
+          "Mg": 50,
+          "S": 70,
+          "Fe": 2.5,
+          "B": 0.44,
+          "Cu": 0.05,
+          "Mn": 0.62,
+          "Zn": 0.09,
+          "Mo": 0.03
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "University of Florida IFAS Extension",
+          "title": "Fertilizer Management for Greenhouse Vegetables, Volume 3",
+          "url": "https://ask.ifas.ufl.edu/publication/CV265",
+          "location": "Table 4, Formula 2, J.B. Jones (1983)",
+          "basis": "Final solution elemental ppm (mg/L); N is total N"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "IFAS Table 4 values for two phases; parenthetical second-stage N and Ca",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-cv265-cucumber-first_fruit_to_termination"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "cornell-2013-lettuce-dwc",
+        "reference_id": "CORNELL_LETTUCE",
+        "crop": "lettuce",
+        "system": "soilless",
+        "substrates": [
+          "dwc"
+        ],
+        "phase": "pond_growth",
+        "elements_mg_l": {
+          "N_TOTAL": 125,
+          "P": 31,
+          "K": 215,
+          "Ca": 84,
+          "Mg": 24,
+          "S": 35,
+          "Fe": 0.94,
+          "Mn": 0.14,
+          "Zn": 0.13,
+          "B": 0.16,
+          "Cu": 0.03,
+          "Mo": 0.03
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Cornell Controlled Environment Agriculture Program",
+          "title": "Hydroponic Lettuce Handbook, Brechner & Both et al. (2013)",
+          "url": "https://cea.cals.cornell.edu/files/2019/06/Cornell-CEA-Lettuce-Handbook-.pdf",
+          "location": "Appendix: Final Fertilizer Solution Concentrations",
+          "basis": "Elemental ppm (mg/L); N is total N"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Cornell floating pond lettuce production reference; nitrogen speciation not supplied",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "cornell-2013-lettuce-dwc"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "cornell-2016-lettuce-sonneveld",
+        "reference_id": "CORNELL_LEAFY",
+        "crop": "lettuce",
+        "system": "soilless",
+        "substrates": [
+          "hydroponic_unspecified"
+        ],
+        "phase": "base_solution",
+        "elements_mg_l": {
+          "N_TOTAL": 150,
+          "P": 31,
+          "K": 210,
+          "Ca": 90,
+          "Mg": 24,
+          "S": 32,
+          "Fe": 1,
+          "Mn": 0.25,
+          "Zn": 0.13,
+          "B": 0.16,
+          "Cu": 0.023,
+          "Mo": 0.024
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Cornell Controlled Environment Agriculture Program",
+          "title": "Growing Hydroponic Leafy Greens, Neil Mattson (2016)",
+          "url": "https://bpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/8/8824/files/2019/06/GPNOctober2016_LeafyGreens.pdf",
+          "location": "Table 1, Sonneveld lettuce solution as used by Cornell CEA",
+          "basis": "Elemental ppm (mg/L); N is total N"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Modified Sonneveld reference, not a universal DWC/NFT recipe",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "cornell-2016-lettuce-sonneveld"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "uf-ifas-cv265-leafy-reference",
+        "reference_id": "IFAS_LEAFY",
+        "crop": "lettuce",
+        "system": "soilless",
+        "substrates": [
+          "hydroponic_unspecified"
+        ],
+        "phase": "base_solution",
+        "elements_mg_l": {
+          "N_TOTAL": 200,
+          "P": 62,
+          "K": 150,
+          "Ca": 210,
+          "Mg": 50,
+          "S": 70,
+          "Fe": 2.5,
+          "B": 0.44,
+          "Cu": 0.05,
+          "Mn": 0.62,
+          "Zn": 0.09,
+          "Mo": 0.03
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "N_TOTAL",
+        "nitrate_ammonium_split_published": false,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "University of Florida IFAS Extension",
+          "title": "Fertilizer Management for Greenhouse Vegetables, Volume 3",
+          "url": "https://ask.ifas.ufl.edu/publication/CV265",
+          "location": "Table 5, Formula 3, leafy vegetables, J.B. Jones (1983)",
+          "basis": "Final solution elemental ppm (mg/L); N is total N"
+        },
+        "target_vector_ready": false,
+        "scope_and_limitations": [
+          "Leafy vegetables general reference, not cultivar-specific lettuce research",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "uf-ifas-cv265-leafy-reference"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-cucumber-inert",
+        "reference_id": "YARA_V5",
+        "crop": "cucumber",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 224,
+          "NH4-N": 18,
+          "K": 313,
+          "Ca": 160,
+          "Mg": 33,
+          "S": 44,
+          "P": 39
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 2.20 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 2.2,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-cucumber-inert"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-cucumber-organic",
+        "reference_id": "YARA_V5",
+        "crop": "cucumber",
+        "system": "soilless",
+        "substrates": [
+          "coco",
+          "peat"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 235,
+          "NH4-N": 14,
+          "K": 313,
+          "Ca": 180,
+          "Mg": 36,
+          "S": 48,
+          "P": 39
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 2.20 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 2.2,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-cucumber-organic"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-cucumber-soil",
+        "reference_id": "YARA_V5",
+        "crop": "cucumber",
+        "system": "soil",
+        "substrates": [
+          "soil"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 111,
+          "NH4-N": 13,
+          "K": 137,
+          "Ca": 80,
+          "Mg": 24,
+          "S": 32,
+          "P": 16
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 1.00 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 1,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-cucumber-soil"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-eggplant-inert",
+        "reference_id": "YARA_V5",
+        "crop": "eggplant",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 217,
+          "NH4-N": 21,
+          "K": 264,
+          "Ca": 130,
+          "Mg": 61,
+          "S": 48,
+          "P": 39
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 2.10 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 2.1,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-eggplant-inert"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-eggplant-organic",
+        "reference_id": "YARA_V5",
+        "crop": "eggplant",
+        "system": "soilless",
+        "substrates": [
+          "coco",
+          "peat"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 217,
+          "NH4-N": 10,
+          "K": 235,
+          "Ca": 150,
+          "Mg": 67,
+          "S": 48,
+          "P": 39
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 2.10 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 2.1,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-eggplant-organic"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-eggplant-soil",
+        "reference_id": "YARA_V5",
+        "crop": "eggplant",
+        "system": "soil",
+        "substrates": [
+          "soil"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 111,
+          "NH4-N": 13,
+          "K": 137,
+          "Ca": 80,
+          "Mg": 24,
+          "S": 32,
+          "P": 16
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 1.00 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 1,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-eggplant-soil"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-tomato-inert",
+        "reference_id": "YARA_V5",
+        "crop": "tomato",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 210,
+          "NH4-N": 17,
+          "K": 371,
+          "Ca": 216,
+          "Mg": 58,
+          "S": 141,
+          "P": 47
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 2.60 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 2.6,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-tomato-inert"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-tomato-organic",
+        "reference_id": "YARA_V5",
+        "crop": "tomato",
+        "system": "soilless",
+        "substrates": [
+          "coco",
+          "peat"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 207,
+          "NH4-N": 14,
+          "K": 364,
+          "Ca": 220,
+          "Mg": 58,
+          "S": 141,
+          "P": 47
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 2.60 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 2.6,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-tomato-organic"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-tomato-soil",
+        "reference_id": "YARA_V5",
+        "crop": "tomato",
+        "system": "soil",
+        "substrates": [
+          "soil"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 132,
+          "NH4-N": 13,
+          "K": 196,
+          "Ca": 80,
+          "Mg": 36,
+          "S": 48,
+          "P": 16
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 1.30 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 1.3,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-tomato-soil"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "yara-v5-melon-inert",
+        "reference_id": "YARA_V5",
+        "crop": "melon",
+        "system": "soilless",
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "phase": "base_not_stage_calibrated",
+        "elements_mg_l": {
+          "NO3-N": 224,
+          "NH4-N": 18,
+          "K": 313,
+          "Ca": 160,
+          "Mg": 34,
+          "S": 45,
+          "P": 39
+        },
+        "ranges_mg_l": null,
+        "nitrogen_basis": "SPECIATED",
+        "nitrate_ammonium_split_published": true,
+        "field_use_approved": false,
+        "source_transcription_independently_verified": false,
+        "source": {
+          "publisher": "Nouryon / Eurofins Agro / SQM / Yara / Van der Lugt et al.",
+          "title": "Nutrient Solutions for Greenhouse Crops, Version 5, January 2026",
+          "url": "https://www.yara.nl/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+          "location": "Section 14, Fertigation-solution table columns (not root-zone target columns)",
+          "basis": "Elemental mg/L; explicit NO3-N and NH4-N as elemental nitrogen"
+        },
+        "target_vector_ready": true,
+        "scope_and_limitations": [
+          "Reference EC approx 2.20 dS/m; this is a reference fertigation column, not extracted root-zone concentration",
+          "Research literature reference, not a universal feeding instruction",
+          "No direct equivalence between root-zone extracts, foliar mg/kg and feed concentrations"
+        ],
+        "comparison_only": true,
+        "reference_ec_ds_m": 2.2,
+        "source_text_web_crosschecked": true,
+        "requires_independent_second_person_verification": true
+      },
+      "origins": [
+        {
+          "source": "Motor 2",
+          "id": "yara-v5-melon-inert"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Utah Hydroponic Solutions: Dicots (base salts, excluding pH-control nitrogen)",
+        "source": "Bugbee & Langenfeld (2024), Utah Hydroponic Solutions, table 'Elemental Concentration for Dicots', document page 2 (PDF page 3)",
+        "document": "Utah Hydroponic Solutions(1).pdf",
+        "url": "https://digitalcommons.usu.edu/cpl_nutrients/2",
+        "applicability": "Continuously aerated deep liquid hydroponics, 25 cm, ambient CO2, ~40% RH; reference only for soilless substrates after adjustment",
+        "systems": [
+          "hydroponic_open",
+          "hydroponic_closed"
+        ],
+        "substrates": [
+          "DWC"
+        ],
+        "elemental_mg_l": {
+          "NO3_N": 84,
+          "P": 12,
+          "K": 141,
+          "Ca": 60,
+          "Mg": 19,
+          "S": 26,
+          "Fe": 0.39,
+          "Mn": 0.16,
+          "Zn": 0.2,
+          "B": 0.43,
+          "Cu": 0.25,
+          "Mo": 0.0096
+        },
+        "additional_unmodelled": {
+          "Si": 17,
+          "Ni": 0.0059,
+          "Cl_incidental": 0.22,
+          "Na_incidental": 0.49
+        },
+        "nitrogen_note": "The publication adds about 14 mg/L NO3-N through pH-control solution; NOT included in the base 84 mg/L target. Acid dose is not calculated here.",
+        "not_validated_for_crop_stage": true
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "USU-DICOT-2024-BASE"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "UF/IFAS hydroponic tomatoes: Table 1, growth stages",
+        "source": "Hochmuth & Hochmuth, Nutrient Solution Formulation for Hydroponic (Perlite, Rockwool, NFT) Tomatoes in Florida, Table 1, printed p.4",
+        "document": "pdf(1).pdf",
+        "url": "https://edis.ifas.ufl.edu/",
+        "applicability": "Tomato in perlite, rockwool or NFT under Florida production context; stage-specific delivered solution",
+        "systems": [
+          "hydroponic_open",
+          "soilless_inert"
+        ],
+        "substrates": [
+          "perlite",
+          "rockwool",
+          "NFT"
+        ],
+        "crop": "tomato",
+        "stages": [
+          "transplant_to_first_cluster",
+          "first_to_second_cluster",
+          "second_to_third_cluster",
+          "third_to_fifth_cluster",
+          "fifth_cluster_to_termination"
+        ],
+        "data_file": "UF_IFAS_tomato_hydroponic_stages.json",
+        "nitrogen_note": "Table reports total N, not the nitrate-N/ammonium-N split; no automatic speciation is allowed.",
+        "stage_data": {
+          "source_id": "UF-IFAS-HS796",
+          "source_page": 4,
+          "region": "Florida, USA",
+          "crop": "tomato",
+          "substrates": [
+            "perlite",
+            "rockwool",
+            "NFT"
+          ],
+          "basis": "Delivered final nutrient solution ppm (mg/L), table 1; total nitrogen (N) must not be interpreted as nitrate-N without a validated fractionation",
+          "is_field_approved": false,
+          "stage_labels": [
+            "transplant_to_first_cluster",
+            "first_to_second_cluster",
+            "second_to_third_cluster",
+            "third_to_fifth_cluster",
+            "fifth_cluster_to_termination"
+          ],
+          "stage_values_mg_l": {
+            "N_total": [
+              70,
+              80,
+              100,
+              120,
+              150
+            ],
+            "P": [
+              50,
+              50,
+              50,
+              50,
+              50
+            ],
+            "K": [
+              120,
+              120,
+              150,
+              150,
+              200
+            ],
+            "Ca": [
+              150,
+              150,
+              150,
+              150,
+              150
+            ],
+            "Mg": [
+              40,
+              40,
+              40,
+              50,
+              50
+            ],
+            "S": [
+              50,
+              50,
+              50,
+              60,
+              60
+            ],
+            "Fe": [
+              2.8,
+              2.8,
+              2.8,
+              2.8,
+              2.8
+            ],
+            "Cu": [
+              0.2,
+              0.2,
+              0.2,
+              0.2,
+              0.2
+            ],
+            "Mn": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8
+            ],
+            "Zn": [
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3
+            ],
+            "B": [
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7
+            ],
+            "Mo": [
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05
+            ]
+          },
+          "warning": "Research-derived regional reference; must not apply to pepper, soil, cocopeat, or another environment without agronomic assessment. N_total not NO3_N."
+        }
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "UF-IFAS-TOMATO-STAGES"
+        }
+      ]
+    },
+    {
+      "record": {
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "url": null,
+        "crop": "bell_pepper",
+        "not_validated_for_crop_stage": true,
+        "source_table_column": "Nutrient solution fertigation, not root zone",
+        "note": "Base recipe before Start/Fruit Set/High Water/End Season adjustments. pH and EC are source reference values, not computed predictions.",
+        "title": "Sweet pepper, inert substrate, nutrient solution fertigation",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Sweet Pepper, INERT SUBSTRATE, printed/PDF page 51",
+        "applicability": "Greenhouse sweet pepper on inert substrate; fertigation solution, not root-zone target. Adjustments vary with stage and water use.",
+        "systems": [
+          "soilless_inert"
+        ],
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "reference_ec_ds_m": 2.2,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "NO3_N": 224,
+          "K": 264,
+          "Ca": 200,
+          "Mg": 36,
+          "S": 56,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.324,
+          "Cu": 0.064,
+          "Mo": 0.048
+        },
+        "warning": "Inert root-zone ppm and mmol entries appear inconsistent for some nutrients; only fertigation column used. Stage adjustments not automatically applied.",
+        "source_pdf_page": 51,
+        "reference_edition": "5 (2026)",
+        "previous_edition": "4 (2020)",
+        "root_zone_matrix": "root_zone_solution",
+        "root_zone_reference_ec_ds_m": 3,
+        "root_zone_reference_ph": 6,
+        "root_zone_comparison_blocker": "Source inert root-zone ppm column conflicts with its mmol/L column for K, Ca, Mg, nitrate and S. The delivered fertigation column is internally consistent; do not use root-zone numbers automatically.",
+        "source_section": "Sweet pepper / INERT SUBSTRATE; fertigation column verified against molar conversions; root-zone column needs source clarification",
+        "edition_change_note": "Inert root-zone sodium tolerance changes from <6 mmol/L (v4 2020) to <10 mmol/L (v5 2026). This is a tolerance, not fertilizer target.",
+        "publisher_attribution": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops v5; supported by Nouryon, SQM, Yara and Eurofins Agro (not a Yara-exclusive formula)"
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-PEPPER-INERT"
+        }
+      ]
+    },
+    {
+      "record": {
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "url": null,
+        "crop": "bell_pepper",
+        "not_validated_for_crop_stage": true,
+        "source_table_column": "Nutrient solution fertigation, not root zone",
+        "note": "Base recipe before Start/Fruit Set/High Water/End Season adjustments. pH and EC are source reference values, not computed predictions.",
+        "title": "Sweet pepper, organic substrate, nutrient solution fertigation",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Sweet Pepper, ORGANIC MATERIAL, printed/PDF page 52",
+        "applicability": "Greenhouse sweet pepper on peat/cocopeat; fertigation solution. Root-zone targets use 1:1.5 volume water extraction, not direct pore-water concentration.",
+        "systems": [
+          "soilless_organic"
+        ],
+        "substrates": [
+          "cocopeat",
+          "peat"
+        ],
+        "reference_ec_ds_m": 2.1,
+        "reference_ph": 5.3,
+        "root_zone_extraction_method": "1:1.5 volume extraction with water",
+        "elemental_mg_l": {
+          "NH4_N": 15,
+          "NO3_N": 224,
+          "K": 242,
+          "Ca": 210,
+          "Mg": 36,
+          "S": 56,
+          "P": 39,
+          "Fe": 1.68,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.324,
+          "Cu": 0.064,
+          "Mo": 0.048
+        },
+        "warning": "Cocopeat ion exchange and 1:1.5 extract interpretation require independent substrate data. Stage adjustments not applied.",
+        "source_pdf_page": 52,
+        "reference_edition": "5 (2026)",
+        "previous_edition": "4 (2020)",
+        "root_zone_matrix": "organic_substrate_water_extract",
+        "root_zone_reference_ec_ds_m": 1.4,
+        "root_zone_reference_ph": 5.8,
+        "root_zone_reference_mg_l": {
+          "NO3_N": 112,
+          "K": 117,
+          "Ca": 120,
+          "Mg": 36,
+          "S": 48,
+          "P": 22,
+          "Fe": 0.56,
+          "Mn": 0.165,
+          "Zn": 0.262,
+          "B": 0.27,
+          "Cu": 0.032,
+          "Mo": 0.029
+        },
+        "root_zone_limit_mg_l": {
+          "Na": {
+            "op": "<",
+            "value": 46
+          },
+          "Cl": {
+            "op": "<",
+            "value": 71
+          },
+          "NH4_N": {
+            "op": "<",
+            "value": 2
+          }
+        },
+        "source_section": "Sweet pepper / ORGANIC MATERIAL, root zone targets from 1:1.5 water volume extract; delivered solution targets separate",
+        "publisher_attribution": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops v5; supported by Nouryon, SQM, Yara and Eurofins Agro (not a Yara-exclusive formula)"
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-PEPPER-ORGANIC"
+        }
+      ]
+    },
+    {
+      "record": {
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "url": null,
+        "crop": "bell_pepper",
+        "not_validated_for_crop_stage": true,
+        "source_table_column": "Nutrient solution fertigation, not root zone",
+        "note": "Base recipe before Start/Fruit Set/High Water/End Season adjustments. pH and EC are source reference values, not computed predictions.",
+        "title": "Sweet pepper, soil, nutrient solution fertigation",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Sweet Pepper, SOIL, printed/PDF page 53",
+        "applicability": "Greenhouse sweet pepper soil fertigation reference; root-zone targets refer to 1:2 volume water extract. Not a soil-test-calibrated fertilizer dose.",
+        "systems": [
+          "soil_fertigation"
+        ],
+        "substrates": [
+          "soil"
+        ],
+        "reference_ec_ds_m": 1.1,
+        "reference_ph": 5.3,
+        "root_zone_extraction_method": "1:2 volume extraction with water",
+        "requires_soil_calibration": true,
+        "elemental_mg_l": {
+          "NH4_N": 13,
+          "NO3_N": 118,
+          "K": 156,
+          "Ca": 80,
+          "Mg": 24,
+          "S": 32,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "warning": "Soil fertilizer budgets require measured soil and locally calibrated crop response; no automatic soil dosing.",
+        "source_pdf_page": 53,
+        "reference_edition": "5 (2026)",
+        "previous_edition": "4 (2020)",
+        "root_zone_matrix": "soil_water_extract",
+        "root_zone_reference_ec_ds_m": 1.1,
+        "root_zone_reference_ph": 6,
+        "root_zone_reference_mg_l": {
+          "NO3_N": 63,
+          "K": 78,
+          "Ca": 100,
+          "Mg": 29,
+          "S": 64,
+          "P": 3,
+          "Fe": 0.448,
+          "Mn": 0.055,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.032,
+          "Mo": 0.029
+        },
+        "root_zone_limit_mg_l": {
+          "Na": {
+            "op": "<",
+            "value": 69
+          },
+          "Cl": {
+            "op": "<",
+            "value": 106
+          },
+          "NH4_N": {
+            "op": "<",
+            "value": 2
+          }
+        },
+        "source_section": "Sweet pepper / SOIL, root zone targets from 1:2 water volume extract; delivered solution targets separate",
+        "publisher_attribution": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops v5; supported by Nouryon, SQM, Yara and Eurofins Agro (not a Yara-exclusive formula)"
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-PEPPER-SOIL"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "cucumber delivered nutrient solution, reference table",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), CUCUMBER, page 42, delivered fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "applicability": "cucumber in source specified substrate/water system; values are fertigation solution, not root-zone targets; seasonal adjustments in source are NOT automatically applied",
+        "systems": [
+          "soilless_inert"
+        ],
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "crop": "cucumber",
+        "elemental_mg_l": {
+          "NH4_N": 18,
+          "NO3_N": 224,
+          "K": 313,
+          "Ca": 160,
+          "Mg": 33,
+          "S": 44,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.27,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "reference_ec_ds_m": 2.2,
+        "reference_ph": 5.3,
+        "not_validated_for_crop_stage": true,
+        "warning": "Source start/fruit-set/high-water/end-season adjustments require explicit context and professional review; not automatic."
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-CUCUMBER-INERT"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "eggplant delivered nutrient solution, reference table",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), EGGPLANT, page 45, delivered fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "applicability": "eggplant in source specified substrate/water system; values are fertigation solution, not root-zone targets; seasonal adjustments in source are NOT automatically applied",
+        "systems": [
+          "soilless_inert"
+        ],
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "crop": "eggplant",
+        "elemental_mg_l": {
+          "NH4_N": 21,
+          "NO3_N": 217,
+          "K": 264,
+          "Ca": 130,
+          "Mg": 61,
+          "S": 48,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.378,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "reference_ec_ds_m": 2.1,
+        "reference_ph": 5.3,
+        "not_validated_for_crop_stage": true,
+        "warning": "Source start/fruit-set/high-water/end-season adjustments require explicit context and professional review; not automatic."
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-EGGPLANT-INERT"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "tomato delivered nutrient solution, reference table",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), TOMATO, page 54, delivered fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "applicability": "tomato in source specified substrate/water system; values are fertigation solution, not root-zone targets; seasonal adjustments in source are NOT automatically applied",
+        "systems": [
+          "soilless_inert"
+        ],
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "crop": "tomato",
+        "elemental_mg_l": {
+          "NH4_N": 17,
+          "NO3_N": 210,
+          "K": 371,
+          "Ca": 216,
+          "Mg": 58,
+          "S": 141,
+          "P": 47,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.324,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "reference_ec_ds_m": 2.6,
+        "reference_ph": 5.3,
+        "not_validated_for_crop_stage": true,
+        "warning": "Source start/fruit-set/high-water/end-season adjustments require explicit context and professional review; not automatic."
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-TOMATO-INERT"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "lettuce delivered nutrient solution, reference table",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), LETTUCE, page 67, delivered fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "applicability": "lettuce in source specified substrate/water system; values are fertigation solution, not root-zone targets; seasonal adjustments in source are NOT automatically applied",
+        "systems": [
+          "hydroponic_open"
+        ],
+        "substrates": [
+          "DWC"
+        ],
+        "crop": "lettuce",
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "NO3_N": 224,
+          "K": 371,
+          "Ca": 180,
+          "Mg": 24,
+          "S": 64,
+          "P": 47,
+          "Fe": 2.24,
+          "Mn": 0.385,
+          "Zn": 0.458,
+          "B": 0.432,
+          "Cu": 0.064,
+          "Mo": 0.096
+        },
+        "reference_ec_ds_m": 2.2,
+        "reference_ph": 5.3,
+        "not_validated_for_crop_stage": true,
+        "warning": "Source start/fruit-set/high-water/end-season adjustments require explicit context and professional review; not automatic."
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-LETTUCE-AQUA"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Blueberry organic delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Blueberry, ORGANIC, printed/PDF page 58, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 58,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "blueberry",
+        "systems": [
+          "soilless_organic"
+        ],
+        "substrates": [
+          "cocopeat",
+          "peat"
+        ],
+        "applicability": "Published delivered solution reference for blueberry in organic growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 1.3,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "NO3_N": 119,
+          "K": 102,
+          "Ca": 120,
+          "Mg": 24,
+          "S": 32,
+          "P": 34,
+          "Fe": 1.008,
+          "Mn": 0.413,
+          "Zn": 0.26,
+          "B": 0.22,
+          "Cu": 0.064,
+          "Mo": 0.048
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:1.5 volume extraction with water"
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-BLUEBERRY-ORGANIC"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Strawberry inert delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Strawberry, INERT, printed/PDF page 60, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 60,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "strawberry",
+        "systems": [
+          "soilless_inert"
+        ],
+        "substrates": [
+          "perlite",
+          "rockwool"
+        ],
+        "applicability": "Published delivered solution reference for strawberry in inert growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 1.6,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "NO3_N": 168,
+          "K": 188,
+          "Ca": 144,
+          "Mg": 36,
+          "S": 48,
+          "P": 31,
+          "Fe": 1.68,
+          "Mn": 0.55,
+          "Zn": 0.458,
+          "B": 0.108,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses."
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-STRAWBERRY-INERT"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Strawberry organic delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Strawberry, ORGANIC, printed/PDF page 61, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 61,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "strawberry",
+        "systems": [
+          "soilless_organic"
+        ],
+        "substrates": [
+          "cocopeat",
+          "peat"
+        ],
+        "applicability": "Published delivered solution reference for strawberry in organic growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 1.6,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 11,
+          "NO3_N": 165,
+          "K": 176,
+          "Ca": 150,
+          "Mg": 36,
+          "S": 48,
+          "P": 31,
+          "Fe": 1.68,
+          "Mn": 0.55,
+          "Zn": 0.458,
+          "B": 0.108,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:1.5 volume extraction with water"
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-STRAWBERRY-ORGANIC"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Strawberry soil delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Strawberry, SOIL, printed/PDF page 62, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 62,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "strawberry",
+        "systems": [
+          "soil_fertigation"
+        ],
+        "substrates": [
+          "soil"
+        ],
+        "applicability": "Published delivered solution reference for strawberry in soil growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 1,
+        "reference_ph": 5.7,
+        "elemental_mg_l": {
+          "NH4_N": 11,
+          "NO3_N": 102,
+          "K": 117,
+          "Ca": 80,
+          "Mg": 24,
+          "S": 32,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:2 volume extraction with water",
+        "requires_soil_calibration": true
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-STRAWBERRY-SOIL"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Cucumber organic delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Cucumber, ORGANIC, printed/PDF page 43, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 43,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "cucumber",
+        "systems": [
+          "soilless_organic"
+        ],
+        "substrates": [
+          "cocopeat",
+          "peat"
+        ],
+        "applicability": "Published delivered solution reference for cucumber in organic growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 2.2,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "NO3_N": 235,
+          "K": 313,
+          "Ca": 180,
+          "Mg": 36,
+          "S": 48,
+          "P": 39,
+          "Fe": 1.68,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.27,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:1.5 volume extraction with water"
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-CUCUMBER-ORGANIC"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Cucumber soil delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Cucumber, SOIL, printed/PDF page 44, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 44,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "cucumber",
+        "systems": [
+          "soil_fertigation"
+        ],
+        "substrates": [
+          "soil"
+        ],
+        "applicability": "Published delivered solution reference for cucumber in soil growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 1,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 13,
+          "NO3_N": 111,
+          "K": 137,
+          "Ca": 80,
+          "Mg": 24,
+          "S": 32,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:2 volume extraction with water",
+        "requires_soil_calibration": true
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-CUCUMBER-SOIL"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Eggplant organic delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Eggplant, ORGANIC, printed/PDF page 46, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 46,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "eggplant",
+        "systems": [
+          "soilless_organic"
+        ],
+        "substrates": [
+          "cocopeat",
+          "peat"
+        ],
+        "applicability": "Published delivered solution reference for eggplant in organic growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 2.1,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 10,
+          "NO3_N": 217,
+          "K": 235,
+          "Ca": 150,
+          "Mg": 67,
+          "S": 48,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.378,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:1.5 volume extraction with water"
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-EGGPLANT-ORGANIC"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Eggplant soil delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Eggplant, SOIL, printed/PDF page 47, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 47,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "eggplant",
+        "systems": [
+          "soil_fertigation"
+        ],
+        "substrates": [
+          "soil"
+        ],
+        "applicability": "Published delivered solution reference for eggplant in soil growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 1,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 13,
+          "NO3_N": 111,
+          "K": 137,
+          "Ca": 80,
+          "Mg": 24,
+          "S": 32,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:2 volume extraction with water",
+        "requires_soil_calibration": true
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-EGGPLANT-SOIL"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Tomato organic delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Tomato, ORGANIC, printed/PDF page 55, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 55,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "tomato",
+        "systems": [
+          "soilless_organic"
+        ],
+        "substrates": [
+          "cocopeat",
+          "peat"
+        ],
+        "applicability": "Published delivered solution reference for tomato in organic growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 2.6,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "NO3_N": 207,
+          "K": 364,
+          "Ca": 220,
+          "Mg": 58,
+          "S": 141,
+          "P": 47,
+          "Fe": 1.68,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.324,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:1.5 volume extraction with water"
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-TOMATO-ORGANIC"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Tomato soil delivered nutrient solution reference",
+        "source": "Nutrient Solutions for Greenhouse Crops v5 (January 2026), Tomato, SOIL, printed/PDF page 56, fertigation column",
+        "document": "nutrient-solutions-for-greenhouse-crops-v5.pdf",
+        "source_pdf_page": 56,
+        "source_table_column": "Nutrient solution fertigation; ppm elemental values and ppb trace elements",
+        "crop": "tomato",
+        "systems": [
+          "soil_fertigation"
+        ],
+        "substrates": [
+          "soil"
+        ],
+        "applicability": "Published delivered solution reference for tomato in soil growing system; not validated for local cultivars, stage or water",
+        "reference_ec_ds_m": 1.3,
+        "reference_ph": 5.3,
+        "elemental_mg_l": {
+          "NH4_N": 13,
+          "NO3_N": 132,
+          "K": 196,
+          "Ca": 80,
+          "Mg": 36,
+          "S": 48,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Source adjustment columns for start, fruit set, high water, and end season are NOT automatically applied; concentrations are reference only, not fertilizer doses.",
+        "root_zone_extraction_method": "1:2 volume extraction with water",
+        "requires_soil_calibration": true
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "GREENHOUSE-V5-2026-TOMATO-SOIL"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Yeo et al. 2023 — Paprika coir, Groups 1–2",
+        "source": "Yeo et al. (2023), Horticulturae 9(4), article 412, Table 5; DOI 10.3390/horticulturae9040412; preserved upstream Horticalc YAML",
+        "source_file": "third_party/Horticalc/upstream/Horticalc-main/data/nutrient_solutions/Yeo_2023_Paprika_NIHHS_Coir_Groups1_2.yml",
+        "url": "https://doi.org/10.3390/horticulturae9040412",
+        "crop": "bell_pepper",
+        "applicability": "Paprika/sweet pepper coir (cocopeat) nutrient solution, exact source groups Groups 1–2; no automatic mapping to local growth stage or irrigation scheme",
+        "systems": [
+          "soilless_organic"
+        ],
+        "substrates": [
+          "cocopeat"
+        ],
+        "source_phase_label": "Groups 1–2",
+        "elemental_mg_l": {
+          "NO3_N": 200,
+          "NH4_N": 13,
+          "P": 35,
+          "K": 227,
+          "Ca": 190,
+          "Mg": 33,
+          "S": 51,
+          "Fe": 1.68
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Research nutrient concentrations only. Unreported micronutrients are unknown, not zero. Match original source group, cultivar, water quality and environment before use. Not field validated."
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "YEO-2023-PAPRIKA-COIR-GROUPS-1-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "title": "Yeo et al. 2023 — Paprika coir, Groups 3–6",
+        "source": "Yeo et al. (2023), Horticulturae 9(4), article 412, Table 5; DOI 10.3390/horticulturae9040412; preserved upstream Horticalc YAML",
+        "source_file": "third_party/Horticalc/upstream/Horticalc-main/data/nutrient_solutions/Yeo_2023_Paprika_NIHHS_Coir_Groups3_6.yml",
+        "url": "https://doi.org/10.3390/horticulturae9040412",
+        "crop": "bell_pepper",
+        "applicability": "Paprika/sweet pepper coir (cocopeat) nutrient solution, exact source groups Groups 3–6; no automatic mapping to local growth stage or irrigation scheme",
+        "systems": [
+          "soilless_organic"
+        ],
+        "substrates": [
+          "cocopeat"
+        ],
+        "source_phase_label": "Groups 3–6",
+        "elemental_mg_l": {
+          "NO3_N": 190,
+          "NH4_N": 15,
+          "P": 33,
+          "K": 217,
+          "Ca": 162,
+          "Mg": 33,
+          "S": 43,
+          "Fe": 1.68
+        },
+        "not_validated_for_crop_stage": true,
+        "warning": "Research nutrient concentrations only. Unreported micronutrients are unknown, not zero. Match original source group, cultivar, water quality and environment before use. Not field validated."
+      },
+      "origins": [
+        {
+          "source": "Motor 3",
+          "id": "YEO-2023-PAPRIKA-COIR-GROUPS-3-6"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-BASE-STAGE-1",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – BASE – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 1",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to 1st cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 70,
+          "P": 50,
+          "K": 120,
+          "Ca": 150,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-BASE-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-BASE-STAGE-2",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – BASE – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 1",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "1st to 2nd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 80,
+          "P": 50,
+          "K": 120,
+          "Ca": 150,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-BASE-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-BASE-STAGE-3",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – BASE – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 1",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "2nd to 3rd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 100,
+          "P": 50,
+          "K": 150,
+          "Ca": 150,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-BASE-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-BASE-STAGE-4",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – BASE – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 1",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "3rd to 5th cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 120,
+          "P": 50,
+          "K": 150,
+          "Ca": 150,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-BASE-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-BASE-STAGE-5",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – BASE – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 1",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "5th cluster to termination",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 150,
+          "P": 50,
+          "K": 200,
+          "Ca": 150,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.05
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-BASE-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX1-4-18-38-STAGE-1",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX1-4-18-38 – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to 1st cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 70,
+          "P": 49,
+          "K": 200,
+          "Ca": 56,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.5,
+          "Cu": 0.3,
+          "Mn": 1.3,
+          "Zn": 0.3,
+          "B": 1.3,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX1-4-18-38-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX1-4-18-38-STAGE-2",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX1-4-18-38 – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "1st to 2nd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 82,
+          "P": 49,
+          "K": 200,
+          "Ca": 71,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.5,
+          "Cu": 0.3,
+          "Mn": 1.3,
+          "Zn": 0.3,
+          "B": 1.3,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX1-4-18-38-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX1-4-18-38-STAGE-3",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX1-4-18-38 – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "2nd to 3rd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 100,
+          "P": 49,
+          "K": 200,
+          "Ca": 94,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.5,
+          "Cu": 0.3,
+          "Mn": 1.3,
+          "Zn": 0.3,
+          "B": 1.3,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX1-4-18-38-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX1-4-18-38-STAGE-4",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX1-4-18-38 – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "3rd to 5th cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 124,
+          "P": 49,
+          "K": 200,
+          "Ca": 124,
+          "Mg": 48,
+          "S": 60,
+          "Fe": 2.5,
+          "Cu": 0.3,
+          "Mn": 1.3,
+          "Zn": 0.3,
+          "B": 1.3,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX1-4-18-38-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX1-4-18-38-STAGE-5",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX1-4-18-38 – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "5th cluster to termination",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 148,
+          "P": 49,
+          "K": 200,
+          "Ca": 154,
+          "Mg": 48,
+          "S": 60,
+          "Fe": 2.5,
+          "Cu": 0.3,
+          "Mn": 1.3,
+          "Zn": 0.3,
+          "B": 1.3,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX1-4-18-38-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX2-3-15-27-STAGE-1",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX2-3-15-27 – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to 1st cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 70,
+          "P": 51,
+          "K": 178,
+          "Ca": 57,
+          "Mg": 42,
+          "S": 50,
+          "Fe": 3.6,
+          "Cu": 0.09,
+          "Mn": 0.45,
+          "Zn": 0.27,
+          "B": 1.35,
+          "Mo": 0.09
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX2-3-15-27-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX2-3-15-27-STAGE-2",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX2-3-15-27 – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "1st to 2nd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 80,
+          "P": 51,
+          "K": 178,
+          "Ca": 69,
+          "Mg": 42,
+          "S": 50,
+          "Fe": 3.6,
+          "Cu": 0.09,
+          "Mn": 0.45,
+          "Zn": 0.27,
+          "B": 1.35,
+          "Mo": 0.09
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX2-3-15-27-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX2-3-15-27-STAGE-3",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX2-3-15-27 – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "2nd to 3rd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 100,
+          "P": 51,
+          "K": 178,
+          "Ca": 93,
+          "Mg": 42,
+          "S": 50,
+          "Fe": 3.6,
+          "Cu": 0.09,
+          "Mn": 0.45,
+          "Zn": 0.27,
+          "B": 1.35,
+          "Mo": 0.09
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX2-3-15-27-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX2-3-15-27-STAGE-4",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX2-3-15-27 – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "3rd to 5th cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 120,
+          "P": 51,
+          "K": 178,
+          "Ca": 118,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 3.6,
+          "Cu": 0.09,
+          "Mn": 0.45,
+          "Zn": 0.27,
+          "B": 1.35,
+          "Mo": 0.09
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX2-3-15-27-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX2-3-15-27-STAGE-5",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX2-3-15-27 – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "5th cluster to termination",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 150,
+          "P": 51,
+          "K": 208,
+          "Ca": 143,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 3.6,
+          "Cu": 0.09,
+          "Mn": 0.45,
+          "Zn": 0.27,
+          "B": 1.35,
+          "Mo": 0.09
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX2-3-15-27-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX3-5-11-26-STAGE-1",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX3-5-11-26 – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to 1st cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 70,
+          "P": 51,
+          "K": 232,
+          "Ca": 21,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 3.3,
+          "Cu": 0.17,
+          "Mn": 0.55,
+          "Zn": 0.17,
+          "B": 0.55,
+          "Mo": 0.11
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX3-5-11-26-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX3-5-11-26-STAGE-2",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX3-5-11-26 – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "1st to 2nd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 80,
+          "P": 51,
+          "K": 232,
+          "Ca": 33,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 3.3,
+          "Cu": 0.17,
+          "Mn": 0.55,
+          "Zn": 0.17,
+          "B": 0.55,
+          "Mo": 0.11
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX3-5-11-26-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX3-5-11-26-STAGE-3",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX3-5-11-26 – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "2nd to 3rd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 100,
+          "P": 51,
+          "K": 232,
+          "Ca": 58,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 3.3,
+          "Cu": 0.17,
+          "Mn": 0.55,
+          "Zn": 0.17,
+          "B": 0.55,
+          "Mo": 0.11
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX3-5-11-26-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX3-5-11-26-STAGE-4",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX3-5-11-26 – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "3rd to 5th cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 120,
+          "P": 51,
+          "K": 232,
+          "Ca": 83,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 3.3,
+          "Cu": 0.17,
+          "Mn": 0.55,
+          "Zn": 0.17,
+          "B": 0.55,
+          "Mo": 0.11
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX3-5-11-26-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX3-5-11-26-STAGE-5",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX3-5-11-26 – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "5th cluster to termination",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 150,
+          "P": 51,
+          "K": 232,
+          "Ca": 120,
+          "Mg": 50,
+          "S": 60,
+          "Fe": 3.3,
+          "Cu": 0.17,
+          "Mn": 0.55,
+          "Zn": 0.17,
+          "B": 0.55,
+          "Mo": 0.11
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX3-5-11-26-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX4-7-17-37-STAGE-1",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX4-7-17-37 – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to 1st cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 71,
+          "P": 49,
+          "K": 208,
+          "Ca": 30,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.7,
+          "Cu": 0.07,
+          "Mn": 0.67,
+          "Zn": 0.14,
+          "B": 1.2,
+          "Mo": 0.07
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX4-7-17-37-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX4-7-17-37-STAGE-2",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX4-7-17-37 – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "1st to 2nd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 83,
+          "P": 49,
+          "K": 208,
+          "Ca": 45,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.7,
+          "Cu": 0.07,
+          "Mn": 0.67,
+          "Zn": 0.14,
+          "B": 1.2,
+          "Mo": 0.07
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX4-7-17-37-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX4-7-17-37-STAGE-3",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX4-7-17-37 – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "2nd to 3rd cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 101,
+          "P": 49,
+          "K": 208,
+          "Ca": 67,
+          "Mg": 40,
+          "S": 50,
+          "Fe": 2.7,
+          "Cu": 0.07,
+          "Mn": 0.67,
+          "Zn": 0.14,
+          "B": 1.2,
+          "Mo": 0.07
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX4-7-17-37-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX4-7-17-37-STAGE-4",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX4-7-17-37 – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "3rd to 5th cluster",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 119,
+          "P": 49,
+          "K": 208,
+          "Ca": 89,
+          "Mg": 48,
+          "S": 60,
+          "Fe": 2.7,
+          "Cu": 0.07,
+          "Mn": 0.67,
+          "Zn": 0.14,
+          "B": 1.2,
+          "Mo": 0.07
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX4-7-17-37-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-PREMIX4-7-17-37-STAGE-5",
+        "title": "گوجه‌فرنگی – هیدروپونیک پشم سنگ، پرلیت یا NFT – PREMIX4-7-17-37 – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 3",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "5th cluster to termination",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution",
+        "elemental_mg_l": {
+          "N": 149,
+          "P": 49,
+          "K": 208,
+          "Ca": 127,
+          "Mg": 48,
+          "S": 60,
+          "Fe": 2.7,
+          "Cu": 0.07,
+          "Mn": 0.67,
+          "Zn": 0.14,
+          "B": 1.2,
+          "Mo": 0.07
+        },
+        "root_zone": {},
+        "original_units": "mg/L (ppm) elemental"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-PREMIX4-7-17-37-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-1-STAGE-1",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 1 – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to first truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 70,
+          "P": 50,
+          "K": 119,
+          "Ca": 111,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-1-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-1-STAGE-2",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 1 – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "first to second truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 80,
+          "P": 50,
+          "K": 119,
+          "Ca": 127,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-1-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-1-STAGE-3",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 1 – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "second to third truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 100,
+          "P": 50,
+          "K": 148,
+          "Ca": 143,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-1-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-1-STAGE-4",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 1 – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "third to fifth truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 120,
+          "P": 50,
+          "K": 148,
+          "Ca": 174,
+          "Mg": 48,
+          "S": 66,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-1-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-1-STAGE-5",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 1 – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "fifth truss to end",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 153,
+          "P": 50,
+          "K": 206,
+          "Ca": 174,
+          "Mg": 48,
+          "S": 66,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-1-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-2-STAGE-1",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 2 – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to first truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 70,
+          "P": 50,
+          "K": 119,
+          "Ca": 111,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-2-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-2-STAGE-2",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 2 – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "first to second truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 80,
+          "P": 50,
+          "K": 119,
+          "Ca": 127,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-2-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-2-STAGE-3",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 2 – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "second to third truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 100,
+          "P": 50,
+          "K": 148,
+          "Ca": 143,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-2-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-2-STAGE-4",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 2 – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "third to fifth truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 120,
+          "P": 50,
+          "K": 148,
+          "Ca": 174,
+          "Mg": 48,
+          "S": 66,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-2-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-2-STAGE-5",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 2 – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "fifth truss to end",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 150,
+          "P": 50,
+          "K": 206,
+          "Ca": 174,
+          "Mg": 48,
+          "S": 66,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-2-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-3-STAGE-1",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 3 – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to first truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 70,
+          "P": 50,
+          "K": 119,
+          "Ca": 79,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-3-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-3-STAGE-2",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 3 – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "first to second truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 80,
+          "P": 50,
+          "K": 119,
+          "Ca": 94,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-3-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-3-STAGE-3",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 3 – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "second to third truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 100,
+          "P": 50,
+          "K": 153,
+          "Ca": 118,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-3-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-3-STAGE-4",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 3 – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "third to fifth truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 120,
+          "P": 50,
+          "K": 153,
+          "Ca": 126,
+          "Mg": 48,
+          "S": 66,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-3-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-3-STAGE-5",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 3 – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "fifth truss to end",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 150,
+          "P": 50,
+          "K": 196,
+          "Ca": 131,
+          "Mg": 48,
+          "S": 66,
+          "Fe": 2.8,
+          "Cu": 0.2,
+          "Mn": 0.8,
+          "Zn": 0.3,
+          "B": 0.7,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-3-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-4-STAGE-1",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 4 – نشاکاری تا اولین خوشه",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "Transplant to first truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 70,
+          "P": 50,
+          "K": 120,
+          "Ca": 44,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-4-STAGE-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-4-STAGE-2",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 4 – خوشه اول تا دوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "first to second truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 80,
+          "P": 50,
+          "K": 120,
+          "Ca": 59,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-4-STAGE-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-4-STAGE-3",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 4 – خوشه دوم تا سوم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "second to third truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 100,
+          "P": 50,
+          "K": 150,
+          "Ca": 75,
+          "Mg": 40,
+          "S": 56,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-4-STAGE-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-4-STAGE-4",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 4 – خوشه سوم تا پنجم",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "third to fifth truss",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 120,
+          "P": 50,
+          "K": 150,
+          "Ca": 105,
+          "Mg": 48,
+          "S": 67,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-4-STAGE-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "UF-CV216-SALT-FORMULA-4-STAGE-5",
+        "title": "گوجه‌فرنگی – فرمول نمک‌های معدنی 4 – خوشه پنجم تا پایان",
+        "source": "University of Florida IFAS",
+        "page": "Table 5",
+        "url": "https://edis.ifas.ufl.edu/publication/CV216/pdf",
+        "crop": "tomato",
+        "stage": "fifth truss to end",
+        "substrate": "perlite / rockwool / NFT",
+        "formula_type": "final_nutrient_solution_and_AB_salt_recipe",
+        "elemental_mg_l": {
+          "N": 150,
+          "P": 50,
+          "K": 200,
+          "Ca": 127,
+          "Mg": 48,
+          "S": 67,
+          "Fe": 2.7,
+          "Cu": 0.28,
+          "Mn": 0.7,
+          "Zn": 0.39,
+          "B": 0.84,
+          "Mo": 0.06
+        },
+        "root_zone": {},
+        "original_units": "mg/L elemental, A+B original units for 30 US gallons 1:100"
+      },
+      "origins": [
+        {
+          "source": "University of Florida IFAS",
+          "id": "UF-CV216-SALT-FORMULA-4-STAGE-5"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-42",
+        "title": "خیار – هیدروپونیک – بستر خنثی (مانند پشم سنگ یا پرلیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "42",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "cucumber",
+        "stage": "base",
+        "substrate": "inert",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 18,
+          "K": 313,
+          "Ca": 160,
+          "Mg": 33,
+          "NO3_N": 224,
+          "S": 44,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.27,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-42"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-43",
+        "title": "خیار – هیدروپونیک – بستر آلی (مانند کوکوپیت یا پیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "43",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "cucumber",
+        "stage": "base",
+        "substrate": "organic",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "K": 313,
+          "Ca": 180,
+          "Mg": 36,
+          "NO3_N": 235,
+          "S": 48,
+          "P": 39,
+          "Fe": 1.68,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.27,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-43"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-44",
+        "title": "خیار – کشت خاکی – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "44",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "cucumber",
+        "stage": "base",
+        "substrate": "soil",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 13,
+          "K": 137,
+          "Ca": 80,
+          "Mg": 24,
+          "NO3_N": 111,
+          "S": 32,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-44"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-45",
+        "title": "بادمجان – هیدروپونیک – بستر خنثی (مانند پشم سنگ یا پرلیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "45",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "eggplant",
+        "stage": "base",
+        "substrate": "inert",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 21,
+          "K": 264,
+          "Ca": 130,
+          "Mg": 61,
+          "NO3_N": 217,
+          "S": 48,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.378,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-45"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-46",
+        "title": "بادمجان – هیدروپونیک – بستر آلی (مانند کوکوپیت یا پیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "46",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "eggplant",
+        "stage": "base",
+        "substrate": "organic",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 10,
+          "K": 235,
+          "Ca": 150,
+          "Mg": 67,
+          "NO3_N": 217,
+          "S": 48,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.378,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-46"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-47",
+        "title": "بادمجان – کشت خاکی – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "47",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "eggplant",
+        "stage": "base",
+        "substrate": "soil",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 13,
+          "K": 137,
+          "Ca": 80,
+          "Mg": 24,
+          "NO3_N": 111,
+          "S": 32,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-47"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-48",
+        "title": "ملون – هیدروپونیک – بستر خنثی (مانند پشم سنگ یا پرلیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "48",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "melon",
+        "stage": "base",
+        "substrate": "inert",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "Cl": 0,
+          "NH4_N": 18,
+          "K": 313,
+          "Ca": 160,
+          "Mg": 34,
+          "NO3_N": 224,
+          "S": 45,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.27,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-48"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-49",
+        "title": "ملون – هیدروپونیک – بستر آلی (مانند کوکوپیت یا پیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "49",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "melon",
+        "stage": "base",
+        "substrate": "organic",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "K": 293,
+          "Ca": 190,
+          "Mg": 30,
+          "NO3_N": 228,
+          "S": 48,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.27,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-49"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-50",
+        "title": "ملون – کشت خاکی – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "50",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "melon",
+        "stage": "base",
+        "substrate": "soil",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 11,
+          "K": 156,
+          "Ca": 60,
+          "Mg": 24,
+          "NO3_N": 102,
+          "S": 32,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-50"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-51",
+        "title": "فلفل دلمه‌ای – هیدروپونیک – بستر خنثی (مانند پشم سنگ یا پرلیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "51",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "sweet_pepper",
+        "stage": "base",
+        "substrate": "inert",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "K": 264,
+          "Ca": 200,
+          "Mg": 36,
+          "NO3_N": 224,
+          "S": 56,
+          "P": 39,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.324,
+          "Cu": 0.064,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-51"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-52",
+        "title": "فلفل دلمه‌ای – هیدروپونیک – بستر آلی (مانند کوکوپیت یا پیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "52",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "sweet_pepper",
+        "stage": "base",
+        "substrate": "organic",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 15,
+          "K": 242,
+          "Ca": 210,
+          "Mg": 36,
+          "NO3_N": 224,
+          "S": 56,
+          "P": 39,
+          "Fe": 1.68,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.324,
+          "Cu": 0.064,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-52"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-53",
+        "title": "فلفل دلمه‌ای – کشت خاکی – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "53",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "sweet_pepper",
+        "stage": "base",
+        "substrate": "soil",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 13,
+          "K": 156,
+          "Ca": 80,
+          "Mg": 24,
+          "NO3_N": 118,
+          "S": 32,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-53"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-54",
+        "title": "گوجه‌فرنگی – هیدروپونیک – بستر خنثی (مانند پشم سنگ یا پرلیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "54",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "tomato",
+        "stage": "base",
+        "substrate": "inert",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "Cl": 35,
+          "NH4_N": 17,
+          "K": 371,
+          "Ca": 216,
+          "Mg": 58,
+          "NO3_N": 210,
+          "S": 141,
+          "P": 47,
+          "Fe": 0.84,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.324,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-54"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-55",
+        "title": "گوجه‌فرنگی – هیدروپونیک – بستر آلی (مانند کوکوپیت یا پیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "55",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "tomato",
+        "stage": "base",
+        "substrate": "organic",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "Cl": 36,
+          "NH4_N": 14,
+          "K": 364,
+          "Ca": 220,
+          "Mg": 58,
+          "NO3_N": 207,
+          "S": 141,
+          "P": 47,
+          "Fe": 1.68,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.324,
+          "Cu": 0.048,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-55"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-56",
+        "title": "گوجه‌فرنگی – کشت خاکی – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "56",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "tomato",
+        "stage": "base",
+        "substrate": "soil",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 13,
+          "K": 196,
+          "Ca": 80,
+          "Mg": 36,
+          "NO3_N": 132,
+          "S": 48,
+          "P": 16,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-56"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-65",
+        "title": "سبزی‌های معطر – هیدروپونیک – کشت آبی – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "65",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "herbs",
+        "stage": "base",
+        "substrate": "water",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 18,
+          "K": 264,
+          "Ca": 180,
+          "Mg": 73,
+          "NO3_N": 235,
+          "S": 80,
+          "P": 39,
+          "Fe": 1.4,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.378,
+          "Cu": 0.064,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-65"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-66",
+        "title": "سبزی‌های معطر – هیدروپونیک – بستر آلی (مانند کوکوپیت یا پیت) – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "66",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "herbs",
+        "stage": "base",
+        "substrate": "organic",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 17,
+          "K": 239,
+          "Ca": 132,
+          "Mg": 21,
+          "NO3_N": 169,
+          "S": 38,
+          "P": 34,
+          "Fe": 1.12,
+          "Mn": 0.275,
+          "Zn": 0.196,
+          "B": 0.108,
+          "Cu": 0.032,
+          "Mo": 0.048
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-66"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-67",
+        "title": "کاهو – هیدروپونیک – کشت آبی – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "67",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "lettuce",
+        "stage": "base",
+        "substrate": "water",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 14,
+          "K": 371,
+          "Ca": 180,
+          "Mg": 24,
+          "NO3_N": 224,
+          "S": 64,
+          "P": 47,
+          "Fe": 2.24,
+          "Mn": 0.385,
+          "Zn": 0.458,
+          "B": 0.432,
+          "Cu": 0.064,
+          "Mo": 0.096
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-67"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-68-SCENARIO-1",
+        "title": "کاهو – کشت خاکی – مقادیر هدف خاک – کمتر از ۳۰۰ گرم، تابستان",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "68",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "lettuce",
+        "stage": "<300g,summer",
+        "substrate": "soil",
+        "formula_type": "soil_root_zone_target_ONLY_no_fertigation_recipe",
+        "elemental_mg_l": {},
+        "root_zone": {
+          "pH": {
+            "root_zone_mmol_or_umol": "6",
+            "root_zone_mg_or_ug": "6"
+          },
+          "EC": {
+            "root_zone_mmol_or_umol": "1",
+            "root_zone_mg_or_ug": "1"
+          },
+          "Na": {
+            "root_zone_mmol_or_umol": "< 2",
+            "root_zone_mg_or_ug": "< 46"
+          },
+          "Cl": {
+            "root_zone_mmol_or_umol": "< 2",
+            "root_zone_mg_or_ug": "< 71"
+          },
+          "HCO3": {
+            "root_zone_mmol_or_umol": "< 0.1",
+            "root_zone_mg_or_ug": "< 6"
+          },
+          "NH4_N": {
+            "root_zone_mmol_or_umol": "< 0.1",
+            "root_zone_mg_or_ug": "< 2"
+          },
+          "K": {
+            "root_zone_mmol_or_umol": "2.5",
+            "root_zone_mg_or_ug": "98"
+          },
+          "Ca": {
+            "root_zone_mmol_or_umol": "3.25",
+            "root_zone_mg_or_ug": "130"
+          },
+          "Mg": {
+            "root_zone_mmol_or_umol": "1",
+            "root_zone_mg_or_ug": "24"
+          },
+          "NO3_N": {
+            "root_zone_mmol_or_umol": "4",
+            "root_zone_mg_or_ug": "56"
+          },
+          "S": {
+            "root_zone_mmol_or_umol": "3.5",
+            "root_zone_mg_or_ug": "112"
+          },
+          "P": {
+            "root_zone_mmol_or_umol": "0.1",
+            "root_zone_mg_or_ug": "3"
+          },
+          "Fe": {
+            "root_zone_mmol_or_umol": "5",
+            "root_zone_mg_or_ug": "280"
+          },
+          "Mn": {
+            "root_zone_mmol_or_umol": "0.5",
+            "root_zone_mg_or_ug": "27"
+          },
+          "Zn": {
+            "root_zone_mmol_or_umol": "0.5",
+            "root_zone_mg_or_ug": "33"
+          },
+          "B": {
+            "root_zone_mmol_or_umol": "10",
+            "root_zone_mg_or_ug": "108"
+          },
+          "Cu": {
+            "root_zone_mmol_or_umol": "0.3",
+            "root_zone_mg_or_ug": "19"
+          },
+          "Mo": {
+            "root_zone_mmol_or_umol": "0.2",
+            "root_zone_mg_or_ug": "19"
+          }
+        },
+        "original_units": "mmol/L or µmol/L / mg/L or µg/L root-zone soil 1:2 extract"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-68-SCENARIO-1"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-68-SCENARIO-2",
+        "title": "کاهو – کشت خاکی – مقادیر هدف خاک – کمتر از ۳۰۰ گرم، زمستان",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "68",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "lettuce",
+        "stage": "<300g,winter",
+        "substrate": "soil",
+        "formula_type": "soil_root_zone_target_ONLY_no_fertigation_recipe",
+        "elemental_mg_l": {},
+        "root_zone": {
+          "pH": {
+            "root_zone_mmol_or_umol": "6",
+            "root_zone_mg_or_ug": "6"
+          },
+          "EC": {
+            "root_zone_mmol_or_umol": "1.2",
+            "root_zone_mg_or_ug": "1.2"
+          },
+          "Na": {
+            "root_zone_mmol_or_umol": "< 2",
+            "root_zone_mg_or_ug": "< 46"
+          },
+          "Cl": {
+            "root_zone_mmol_or_umol": "< 2",
+            "root_zone_mg_or_ug": "< 71"
+          },
+          "HCO3": {
+            "root_zone_mmol_or_umol": "< 0.1",
+            "root_zone_mg_or_ug": "< 6"
+          },
+          "NH4_N": {
+            "root_zone_mmol_or_umol": "< 0.1",
+            "root_zone_mg_or_ug": "< 2"
+          },
+          "K": {
+            "root_zone_mmol_or_umol": "3",
+            "root_zone_mg_or_ug": "117"
+          },
+          "Ca": {
+            "root_zone_mmol_or_umol": "3.25",
+            "root_zone_mg_or_ug": "130"
+          },
+          "Mg": {
+            "root_zone_mmol_or_umol": "1",
+            "root_zone_mg_or_ug": "24"
+          },
+          "NO3_N": {
+            "root_zone_mmol_or_umol": "5",
+            "root_zone_mg_or_ug": "70"
+          },
+          "S": {
+            "root_zone_mmol_or_umol": "3.5",
+            "root_zone_mg_or_ug": "112"
+          },
+          "P": {
+            "root_zone_mmol_or_umol": "0.1",
+            "root_zone_mg_or_ug": "3"
+          },
+          "Fe": {
+            "root_zone_mmol_or_umol": "5",
+            "root_zone_mg_or_ug": "280"
+          },
+          "Mn": {
+            "root_zone_mmol_or_umol": "0.5",
+            "root_zone_mg_or_ug": "27"
+          },
+          "Zn": {
+            "root_zone_mmol_or_umol": "0.5",
+            "root_zone_mg_or_ug": "33"
+          },
+          "B": {
+            "root_zone_mmol_or_umol": "10",
+            "root_zone_mg_or_ug": "108"
+          },
+          "Cu": {
+            "root_zone_mmol_or_umol": "0.3",
+            "root_zone_mg_or_ug": "19"
+          },
+          "Mo": {
+            "root_zone_mmol_or_umol": "0.2",
+            "root_zone_mg_or_ug": "19"
+          }
+        },
+        "original_units": "mmol/L or µmol/L / mg/L or µg/L root-zone soil 1:2 extract"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-68-SCENARIO-2"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-68-SCENARIO-3",
+        "title": "کاهو – کشت خاکی – مقادیر هدف خاک – بیشتر از ۳۰۰ گرم، تابستان",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "68",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "lettuce",
+        "stage": ">300g,summer",
+        "substrate": "soil",
+        "formula_type": "soil_root_zone_target_ONLY_no_fertigation_recipe",
+        "elemental_mg_l": {},
+        "root_zone": {
+          "pH": {
+            "root_zone_mmol_or_umol": "6",
+            "root_zone_mg_or_ug": "6"
+          },
+          "EC": {
+            "root_zone_mmol_or_umol": "1.2",
+            "root_zone_mg_or_ug": "1.2"
+          },
+          "Na": {
+            "root_zone_mmol_or_umol": "< 2",
+            "root_zone_mg_or_ug": "< 46"
+          },
+          "Cl": {
+            "root_zone_mmol_or_umol": "< 2",
+            "root_zone_mg_or_ug": "< 71"
+          },
+          "HCO3": {
+            "root_zone_mmol_or_umol": "< 0.1",
+            "root_zone_mg_or_ug": "< 6"
+          },
+          "NH4_N": {
+            "root_zone_mmol_or_umol": "< 0.1",
+            "root_zone_mg_or_ug": "< 2"
+          },
+          "K": {
+            "root_zone_mmol_or_umol": "3",
+            "root_zone_mg_or_ug": "117"
+          },
+          "Ca": {
+            "root_zone_mmol_or_umol": "3.25",
+            "root_zone_mg_or_ug": "130"
+          },
+          "Mg": {
+            "root_zone_mmol_or_umol": "1",
+            "root_zone_mg_or_ug": "24"
+          },
+          "NO3_N": {
+            "root_zone_mmol_or_umol": "5",
+            "root_zone_mg_or_ug": "70"
+          },
+          "S": {
+            "root_zone_mmol_or_umol": "3.5",
+            "root_zone_mg_or_ug": "112"
+          },
+          "P": {
+            "root_zone_mmol_or_umol": "0.1",
+            "root_zone_mg_or_ug": "3"
+          },
+          "Fe": {
+            "root_zone_mmol_or_umol": "5",
+            "root_zone_mg_or_ug": "280"
+          },
+          "Mn": {
+            "root_zone_mmol_or_umol": "0.5",
+            "root_zone_mg_or_ug": "27"
+          },
+          "Zn": {
+            "root_zone_mmol_or_umol": "0.5",
+            "root_zone_mg_or_ug": "33"
+          },
+          "B": {
+            "root_zone_mmol_or_umol": "10",
+            "root_zone_mg_or_ug": "108"
+          },
+          "Cu": {
+            "root_zone_mmol_or_umol": "0.3",
+            "root_zone_mg_or_ug": "19"
+          },
+          "Mo": {
+            "root_zone_mmol_or_umol": "0.2",
+            "root_zone_mg_or_ug": "19"
+          }
+        },
+        "original_units": "mmol/L or µmol/L / mg/L or µg/L root-zone soil 1:2 extract"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-68-SCENARIO-3"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-68-SCENARIO-4",
+        "title": "کاهو – کشت خاکی – مقادیر هدف خاک – بیشتر از ۳۰۰ گرم، زمستان",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "68",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "lettuce",
+        "stage": ">300g,winter",
+        "substrate": "soil",
+        "formula_type": "soil_root_zone_target_ONLY_no_fertigation_recipe",
+        "elemental_mg_l": {},
+        "root_zone": {
+          "pH": {
+            "root_zone_mmol_or_umol": "6",
+            "root_zone_mg_or_ug": "6"
+          },
+          "EC": {
+            "root_zone_mmol_or_umol": "1.4",
+            "root_zone_mg_or_ug": "1.4"
+          },
+          "Na": {
+            "root_zone_mmol_or_umol": "< 2",
+            "root_zone_mg_or_ug": "< 46"
+          },
+          "Cl": {
+            "root_zone_mmol_or_umol": "< 2",
+            "root_zone_mg_or_ug": "< 71"
+          },
+          "HCO3": {
+            "root_zone_mmol_or_umol": "< 0.1",
+            "root_zone_mg_or_ug": "< 6"
+          },
+          "NH4_N": {
+            "root_zone_mmol_or_umol": "< 0.1",
+            "root_zone_mg_or_ug": "< 2"
+          },
+          "K": {
+            "root_zone_mmol_or_umol": "3.5",
+            "root_zone_mg_or_ug": "137"
+          },
+          "Ca": {
+            "root_zone_mmol_or_umol": "3.25",
+            "root_zone_mg_or_ug": "130"
+          },
+          "Mg": {
+            "root_zone_mmol_or_umol": "1",
+            "root_zone_mg_or_ug": "24"
+          },
+          "NO3_N": {
+            "root_zone_mmol_or_umol": "6",
+            "root_zone_mg_or_ug": "84"
+          },
+          "S": {
+            "root_zone_mmol_or_umol": "3.5",
+            "root_zone_mg_or_ug": "112"
+          },
+          "P": {
+            "root_zone_mmol_or_umol": "0.1",
+            "root_zone_mg_or_ug": "3"
+          },
+          "Fe": {
+            "root_zone_mmol_or_umol": "5",
+            "root_zone_mg_or_ug": "280"
+          },
+          "Mn": {
+            "root_zone_mmol_or_umol": "0.5",
+            "root_zone_mg_or_ug": "27"
+          },
+          "Zn": {
+            "root_zone_mmol_or_umol": "0.5",
+            "root_zone_mg_or_ug": "33"
+          },
+          "B": {
+            "root_zone_mmol_or_umol": "10",
+            "root_zone_mg_or_ug": "108"
+          },
+          "Cu": {
+            "root_zone_mmol_or_umol": "0.3",
+            "root_zone_mg_or_ug": "19"
+          },
+          "Mo": {
+            "root_zone_mmol_or_umol": "0.2",
+            "root_zone_mg_or_ug": "19"
+          }
+        },
+        "original_units": "mmol/L or µmol/L / mg/L or µg/L root-zone soil 1:2 extract"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-68-SCENARIO-4"
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "YARA26-69",
+        "title": "ریزسبزی‌ها – هیدروپونیک – کشت آبی – راهنمای یارا و همکاران ۲۰۲۶",
+        "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+        "page": "69",
+        "url": "https://www.yara.com/contentassets/7baaedc4b3a54997ac436b52bbec9e9a/nutrient-solutions-for-greenhouse-crops-5th-edition.pdf",
+        "crop": "microgreens",
+        "stage": "base",
+        "substrate": "water",
+        "formula_type": "nutrient_solution",
+        "elemental_mg_l": {
+          "NH4_N": 12,
+          "K": 211,
+          "Ca": 170,
+          "Mg": 67,
+          "NO3_N": 203,
+          "S": 72,
+          "P": 39,
+          "Fe": 1.96,
+          "Mn": 0.55,
+          "Zn": 0.327,
+          "B": 0.378,
+          "Cu": 0.064,
+          "Mo": 0.096
+        },
+        "root_zone": {},
+        "original_units": "mmol/L + mg/L, micromol/L + microgram/L"
+      },
+      "origins": [
+        {
+          "source": "Van der Lugt et al.; Nouryon, SQM, Yara, Eurofins Agro",
+          "id": "YARA26-69"
+        }
+      ]
+    }
+  ]
+}

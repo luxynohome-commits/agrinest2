@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fa\n"
+
+msgid "&Yes"
+msgstr "بله"
+
+msgid "&No"
+msgstr "خیر"
+
+msgid "&OK"
+msgstr "تأیید"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Abort"
+msgstr "توقف"
+
+msgid "&Retry"
+msgstr "تلاش دوباره"
+
+msgid "&Ignore"
+msgstr "نادیده گرفتن"
+
+msgid "&All"
+msgstr "همه"
+
+msgid "No to all"
+msgstr "خیر برای همه"
+
+msgid "Yes to &All"
+msgstr "بله برای همه"
+
+msgid "&Help"
+msgstr "راهنما"
+
+msgid "&Close"
+msgstr "بستن"
+
+msgid "&Open"
+msgstr "باز کردن"
+
+msgid "&Save"
+msgstr "ذخیره"
+
+msgid "&Unlock"
+msgstr "باز کردن قفل"
+
+msgid "Warning"
+msgstr "هشدار"
+
+msgid "Error"
+msgstr "خطا"
+
+msgid "Information"
+msgstr "اطلاعات"
+
+msgid "Confirmation"
+msgstr "تأیید"
+
+msgid "Authentication"
+msgstr "احراز هویت"
+
+msgid "Custom"
+msgstr "سفارشی"
+
+msgid "Open existing file"
+msgstr "باز کردن فایل"
+
+msgid "Overwrite file ?"
+msgstr "فایل بازنویسی شود؟"
+
+msgid "The file \"%s\" already exists. Overwrite ?"
+msgstr "فایل «%s» وجود دارد. بازنویسی شود؟"
+
+msgid "Path must exist"
+msgstr "مسیر باید وجود داشته باشد"
+
+msgid "The path \"%s\" does not exist."
+msgstr "مسیر «%s» وجود ندارد."
+
+msgid "File must exist"
+msgstr "فایل باید وجود داشته باشد"
+
+msgid "Directory must exist"
+msgstr "پوشه باید وجود داشته باشد"
+
+msgid "The file \"%s\" does not exist."
+msgstr "فایل «%s» پیدا نشد."
+
+msgid "The directory \"%s\" does not exist."
+msgstr "پوشهٔ «%s» پیدا نشد."
+
+msgid "File is not writable"
+msgstr "فایل قابل نوشتن نیست"
+
+msgid "The file \"%s\" is not writable."
+msgstr "نوشتن در فایل «%s» ممکن نیست."
+
+msgid "Save file as"
+msgstr "ذخیرهٔ فایل با نام"
+
+msgid "All files (%s)|%s|%s"
+msgstr "همهٔ فایل‌ها (%s)|%s|%s"
+
+msgid "Select Directory"
+msgstr "انتخاب پوشه"
+
+msgid "&Directory"
+msgstr "پوشه"
+
+msgid "Delete record?"
+msgstr "رکورد حذف شود؟"

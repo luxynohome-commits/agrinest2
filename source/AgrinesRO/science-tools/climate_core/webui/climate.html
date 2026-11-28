@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اقلیم هوشمند</title>
+<style>
+:root{font-family:Vazirmatn,Tahoma,Arial,sans-serif;color-scheme:light;--bg:#f3f7f7;--card:#fff;--ink:#15323a;--muted:#607680;--line:#dce6e8;--accent:#126a65;--warning:#8b4b04}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{background:#0e4147;color:#fff;padding:22px max(16px,calc((100vw - 1150px)/2))}header h1{font-size:1.55rem;margin:0 0 8px}header p{margin:0;color:#d6eae8;line-height:1.8}main{max-width:1150px;margin:20px auto 50px;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 16px #102a2e09}.wide{grid-column:span 8}.aside{grid-column:span 4}.full{grid-column:span 12}h2{font-size:1.06rem;margin:0 0 15px}h3{font-size:.96rem;margin:8px 0}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}label{display:flex;flex-direction:column;font-size:.87rem;gap:6px}input,textarea,button{font:inherit}input,textarea{width:100%;padding:10px;border:1px solid #b7cdd1;border-radius:9px;background:#fff;color:var(--ink);direction:ltr;text-align:left}textarea{min-height:180px;resize:vertical;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}button{background:var(--accent);color:white;padding:10px 16px;border-radius:9px;border:0;cursor:pointer;margin-top:13px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7acbc5}.outline{background:white;color:var(--accent);border:1px solid var(--accent)}.small{font-size:.83rem;color:var(--muted);line-height:1.8}.metric{border:1px solid var(--line);border-radius:11px;padding:13px;background:#f9fcfc;min-height:95px}.metric strong{font-size:1.4rem;display:block;direction:ltr;text-align:right}.metric span{font-size:.81rem;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:right}th{background:#f5fafa}.notice{padding:13px;border:1px solid #c5dcdc;border-radius:10px;background:#f4fcfb;line-height:1.8}.warn{color:var(--warning);background:#fff7eb;border-color:#efd3a7}.hidden{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;direction:ltr;font-size:12px}canvas{width:100%;height:220px}footer{font-size:.8rem;color:var(--muted);text-align:center;line-height:1.8;padding-top:25px}@media(max-width:850px){.wide,.aside{grid-column:span 12}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.fields,.metrics{grid-template-columns:1fr}.card{padding:14px}header h1{font-size:1.3rem}}
+</style></head><body>
+<header><h1>اقلیم هوشمند گلخانه</h1><p>پایش دما، رطوبت، نور، VPD، CO₂، نقطه شبنم و خطر میعان؛ با ثبت کیفیت داده و منبع علمی هشدارها</p></header>
+<main><div class="grid">
+<section class="card wide"><h2>ثبت یک قرائت سنسور</h2><div class="fields">
+<label>ناحیه گلخانه<input id="zone" value="block-A" maxlength="80"></label><label>شناسه سنسور<input id="sensor" value="station-1" maxlength="80"></label>
+<label>زمان ثبت با منطقه زمانی<input id="when" type="datetime-local"></label><label>دما (°C)<input id="air" type="number" value="25" step="0.1" min="-40" max="70"></label>
+<label>رطوبت نسبی (%)<input id="rh" type="number" value="65" step="0.1" min="0" max="100"></label><label>دمای برگ؛ اختیاری (°C)<input id="leaf" type="number" step="0.1" min="-40" max="70"></label>
+<label>نور PPFD؛ اختیاری (µmol/m²/s)<input id="ppfd" type="number" step="1" min="0" max="10000"></label><label>CO₂؛ اختیاری (ppm)<input id="co2" type="number" step="1" min="0" max="10000"></label></div>
+<button id="add">افزودن قرائت به مجموعه</button> <button id="run" class="outline">تحلیل مجموعه</button><p class="small" id="counter">۰ قرائت در مجموعه</p>
+<div class="notice">زمان‌ها باید همراه با اختلاف ساعت از UTC ارسال شوند. برای داده‌های چندروزه، از فایل JSON یا مجموعه قرائت‌های مرتب‌شده استفاده کن. هیچ اقدام خودکار روی تجهیزات انجام نمی‌شود.</div></section>
+<section class="card aside"><h2>ورودی گروهی JSON</h2><p class="small">برای اتصال سنسور، اپ اندروید یا iOS، آرایه مشاهدات با زمان و شناسه سنسور ارسال می‌شود. داده‌های اولیه در این صفحه فقط در حافظه موقت مرورگر قرار دارند.</p>
+<textarea id="json" spellcheck="false" aria-label="ورودی JSON"></textarea><button id="analyze">تحلیل JSON</button> <button id="clear" class="outline">پاک‌کردن</button><p class="small" id="status" role="status">آماده</p></section>
+<section class="card full"><h2>داشبورد تحلیل</h2><div class="metrics"><div class="metric"><span>VPD هوا (kPa)</span><strong id="vpd">—</strong></div><div class="metric"><span>نقطه شبنم (°C)</span><strong id="dew">—</strong></div><div class="metric"><span>نور روزانه DLI (mol/m²/day)</span><strong id="dli">—</strong></div><div class="metric"><span>دمای هوا (°C)</span><strong id="temp">—</strong></div><div class="metric"><span>رطوبت نسبی (%)</span><strong id="humidity">—</strong></div><div class="metric"><span>وضعیت شبنم روی برگ</span><strong id="condensation">—</strong></div></div>
+<h3>روند VPD</h3><canvas id="trend" width="900" height="220" aria-label="نمودار VPD در طول زمان"></canvas><div id="messages" class="notice">برای نمایش نتایج، یک قرائت ثبت یا فایل JSON وارد کن.</div></section>
+<section class="card full"><h2>پیش‌بینی اقلیم با Chronos</h2>
+<p class="small">از همان JSON سنسور استفاده می‌شود. زمان ارزیابی، مستند کالیبراسیون، حداقل ۱۶ قرائت هم‌فاصله و شناسه صحیح لازم است. برای آزمون گذشته‌نگر، قرائت‌های اضافی به تعداد افق لازم است. پیش‌بینی دما و رطوبت مستقل است، نه فرمان تجهیزات.</p>
+<div class="fields"><label>مدل<select id="forecast-backend"><option>Chronos-2</option><option>Chronos-T5</option></select></label>
+<label>متغیر<select id="forecast-series"><option value="temperature">دما °C</option><option value="relative_humidity">رطوبت نسبی %</option></select></label>
+<label>افق (تعداد فاصله نمونه‌برداری)<input type="number" id="forecast-horizon" min="1" max="64" step="1" value="4"></label></div>
+<button id="forecast-run">پیش‌بینی</button> <button id="forecast-holdout" class="outline">آزمون گذشته‌نگر</button>
+<p id="forecast-status" role="status" class="small"></p>
+<div class="scroll"><table><thead><tr><th>زمان UTC</th><th>P10</th><th>P50</th><th>P90</th><th>مشاهده واقعی</th></tr></thead><tbody id="forecast-rows"></tbody></table></div></section>
+<section class="card full"><h2>اجرای یکپارچه چهار موتور اقلیم</h2>
+<p class="small">پرونده JSON شامل climate، zone_id، sensor_id، prediction_length، gym_scenario، plus_scenario و shared_weather اختیاری است. شبیه‌سازی پژوهشی گوجه‌فرنگی؛ نه دستور خودکار یا پیش‌بینی تأییدشده مزرعه. ورودی سنسور و شبیه‌سازی مستقل باقی می‌مانند.</p>
+<label>پرونده یکپارچه JSON<textarea id="unified-input" spellcheck="false"></textarea></label>
+<button id="unified-run">اجرای چهار موتور</button><p id="unified-status" role="status" class="small"></p><pre id="unified-output"></pre></section>
+<section class="card full scroll"><h2>جزئیات روزانه و پوشش داده</h2><table><thead><tr><th>ناحیه / سنسور</th><th>روز محلی</th><th>تعداد</th><th>پوشش نور</th><th>DLI</th><th>وضعیت</th></tr></thead><tbody id="days"><tr><td colspan="6">هنوز داده‌ای وجود ندارد</td></tr></tbody></table></section>
+</div><footer>نقطه شبنم، VPD و DLI شاخص‌های فیزیکی‌اند؛ تعیین آستانه‌ها نیازمند رقم و مرحله رشد و منبع معتبر است. طراحی این صفحه برای نمایش سازگار با موبایل و دسکتاپ است، نه تأیید نصب اپ بومی.</footer></main>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id);let rows=[];
+const localIso=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};$('when').value=localIso();
+function offsetIso(s){if(!s)return '';const d=new Date(s);if(!Number.isFinite(d.getTime()))throw Error('زمان نامعتبر');const z=-d.getTimezoneOffset(),sg=z>=0?'+':'-';return s+sg+String(Math.floor(Math.abs(z)/60)).padStart(2,'0')+':'+String(Math.abs(z)%60).padStart(2,'0')}
+function add(){const record={timestamp:offsetIso($('when').value),zone_id:$('zone').value.trim(),sensor_id:$('sensor').value.trim()};const fields={air_temp_c:'air',rh_percent:'rh',leaf_temp_c:'leaf',ppfd_umol_m2_s:'ppfd',co2_ppm:'co2'};for(const [key,id] of Object.entries(fields)){if($(id).value.trim()!=='')record[key]=Number($(id).value)}rows.push(record);$('json').value=JSON.stringify({observations:rows},null,2);$('counter').textContent=rows.length+' قرائت در مجموعه'}
+const fmt=n=>Number.isFinite(n)?n.toFixed(2):'—';function trend(points){const c=$('trend'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#b8ccd0';ctx.strokeRect(30,15,c.width-55,c.height-43);const ys=points.filter(p=>p.physics&&Number.isFinite(p.physics.air_vpd_kpa)).map(p=>p.physics.air_vpd_kpa);if(!ys.length)return;const lo=Math.min(...ys),hi=Math.max(...ys),range=Math.max(hi-lo,.1);ctx.strokeStyle='#126a65';ctx.lineWidth=3;ctx.beginPath();ys.forEach((v,i)=>{const x=32+(c.width-60)*(i/Math.max(ys.length-1,1)),y=18+(c.height-50)*(1-(v-lo)/range);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#557078';ctx.font='13px Tahoma';ctx.fillText(hi.toFixed(2)+' kPa',36,13);ctx.fillText(lo.toFixed(2)+' kPa',36,c.height-8)}
+function show(data){const s=data.streams[0],p=s.latest.physics||{},day=s.daily[s.daily.length-1]||{};$('vpd').textContent=fmt(p.air_vpd_kpa);$('dew').textContent=fmt(p.dewpoint_c);$('dli').textContent=fmt(day.dli_mol_m2_day);$('temp').textContent=fmt(s.latest.air_temp_c);$('humidity').textContent=fmt(s.latest.rh_percent);$('condensation').textContent=p.leaf_condensation_possible===null||p.leaf_condensation_possible===undefined?'نامشخص':p.leaf_condensation_possible?'احتمال میعان':'نشانه‌ای ثبت نشد';$('days').replaceChildren();for(const st of data.streams)for(const d of st.daily){const tr=document.createElement('tr');for(const val of [st.zone_id+'/'+st.sensor_id,d.local_date,d.sample_count,Math.round(d.light_time_coverage_fraction*100)+'٪',fmt(d.dli_mol_m2_day),d.dli_status]){const td=document.createElement('td');td.textContent=val;tr.append(td)}$('days').append(tr)}const all=data.streams.flatMap(x=>x.warnings.concat(x.daily.flatMap(d=>d.warnings))).filter(Boolean);$('messages').textContent=all.length?'تذکرهای داده: '+[...new Set(all)].join(' | '):'خطای داده در این تحلیل شناسایی نشد؛ برای توصیه کنترلی نیاز به تأیید منبع آستانه است.';trend(data.streams[0].series.map(r=>({physics:r.air_vpd_kpa===null?null:{air_vpd_kpa:r.air_vpd_kpa}})))}
+async function run(){try{const raw=JSON.parse($('json').value);const payload=Array.isArray(raw)?{observations:raw}:raw;if(!payload.observations?.length)throw Error('ابتدا مشاهده اضافه کن');$('status').textContent='در حال بررسی...';const res=await fetch('/api/v1/climate/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:payload})});const out=await res.json();if(!res.ok)throw Error(typeof out.detail==='string'?out.detail:JSON.stringify(out.detail));show(out);$('status').textContent='تحلیل انجام شد؛ '+out.stream_count+' جریان سنسور'}catch(err){$('status').textContent='خطا: '+err.message}}
+async function forecast(holdout){
+const buttons=[$('forecast-run'),$('forecast-holdout')];
+buttons.forEach(b=>b.disabled=true);$('forecast-rows').replaceChildren();
+try{
+const raw=JSON.parse($('json').value);
+if(Array.isArray(raw)||!raw.evaluated_at||!raw.sensor_provenance)throw Error('JSON دارای زمان ارزیابی و مستند کالیبراسیون لازم است');
+const climate=Object.fromEntries(['observations','evaluated_at','sensor_provenance','max_gap_minutes','max_age_minutes'].filter(k=>k in raw).map(k=>[k,raw[k]]));
+const prediction_length=Number($('forecast-horizon').value);
+if(!Number.isInteger(prediction_length)||prediction_length<1||prediction_length>64)throw Error('افق باید عدد صحیح ۱ تا ۶۴ باشد');
+const payload={climate,zone_id:$('zone').value.trim(),sensor_id:$('sensor').value.trim(),backend:$('forecast-backend').value,series:$('forecast-series').value,prediction_length};
+$('forecast-status').textContent='در حال اجرای مدل…';
+const response=await fetch('/v1/climate/forecast'+(holdout?'/holdout':''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(180000)});
+const out=await response.json();
+if(!response.ok)throw Error(typeof out.detail==='string'?out.detail:JSON.stringify(out.detail));
+const predictions=holdout?out.observations:out.forecast.predictions;
+for(const row of predictions){const tr=document.createElement('tr');for(const value of [row.timestamp_utc,fmt(row.p10),fmt(row.p50),fmt(row.p90),fmt(row.observed)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}$('forecast-rows').append(tr)}
+$('forecast-status').textContent=(holdout?'خطای مطلق میانگین: '+fmt(out.mean_absolute_error)+'؛ پوشش بازه: '+fmt(out.interval_coverage*100)+'٪':'مدل: '+out.forecast.backend+'؛ واحد: '+out.forecast.unit)+'؛ بدون تأیید میدانی';
+}catch(err){$('forecast-status').textContent='خطا: '+err.message}finally{buttons.forEach(b=>b.disabled=false)}
+}
+$('unified-run').addEventListener('click',async()=>{
+const button=$('unified-run');button.disabled=true;$('unified-output').textContent='';
+try{const data=JSON.parse($('unified-input').value);$('unified-status').textContent='در حال اجرای موتورهای واقعی…';
+const response=await fetch('/api/v1/climate/unified',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});
+const result=await response.json();if(!response.ok)throw Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+$('unified-output').textContent=JSON.stringify(result,null,2);$('unified-status').textContent='نتیجه پژوهشی؛ بدون تأیید میدانی';
+}catch(error){$('unified-status').textContent='خطا: '+error.message;}finally{button.disabled=false;}
+});
+$('forecast-run').addEventListener('click',()=>forecast(false));$('forecast-holdout').addEventListener('click',()=>forecast(true));
+$('add').addEventListener('click',()=>{try{add()}catch(err){$('status').textContent=err.message}});$('run').addEventListener('click',run);$('analyze').addEventListener('click',run);$('clear').addEventListener('click',()=>{rows=[];$('json').value='';$('counter').textContent='۰ قرائت در مجموعه';$('status').textContent='پاک شد'});
+})();
+</script></body></html>

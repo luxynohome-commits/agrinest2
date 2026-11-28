@@ -1,0 +1,39 @@
+{
+  "products": 168,
+  "formulas": 155,
+  "sources": 12,
+  "source_formula_counts": {
+    "CORNELL-CEA2013": 1,
+    "GH-V4": 39,
+    "GH-V5": 40,
+    "HORTICALC": 31,
+    "PSU-ORCHARD": 2,
+    "PURDUE-HO309": 1,
+    "UF-CV002": 30,
+    "UF-HS1113": 2,
+    "UF-HS787": 3,
+    "UF-HS796": 5,
+    "USU-2024": 1
+  },
+  "basis_counts": {
+    "aqueous_fertigation": 121,
+    "ec_context_only": 1,
+    "field_soil_conditional_rate": 30,
+    "orchard_leaf_tissue_reference": 2,
+    "source_metadata_only": 1
+  },
+  "system_counts": {
+    "field": 30,
+    "hydroponic": 62,
+    "orchard": 2,
+    "soil": 18,
+    "substrate_culture": 39,
+    "unresolved": 4
+  },
+  "crop_with_direct_aqueous_formula": 27,
+  "crop_without_direct_formula": 121,
+  "lineage_aliases": 43,
+  "cultivar_and_market_types": 42,
+  "user_pdf_yara_numeric_drafts": 78,
+  "disclaimer": "RESEARCH_LIBRARY_NOT_FIELD_CERTIFIED; human expert decides; nutrient fields cannot be automatically mixed across basis"
+}

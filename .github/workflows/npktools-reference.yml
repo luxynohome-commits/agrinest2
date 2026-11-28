@@ -1,0 +1,46 @@
+name: NPKTools reference tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'preserved-banks/NPKTools-FULL-SOURCE.zip'
+      - '.github/workflows/npktools-reference.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and locate the uploaded reference source
+        run: |
+          zip=preserved-banks/NPKTools-FULL-SOURCE.zip
+          sha256sum "$zip"
+          unzip -tq "$zip"
+          unzip -q "$zip" -d "$RUNNER_TEMP/npktools"
+          find "$RUNNER_TEMP/npktools" -type f \( -name global.json -o -name '*.csproj' -o -iname 'license*' -o -name PpmExtensions.cs -o -name PpmCalculationService.cs -o -name FertilizerBundleGenerator.cs -o -name FertilizerCollectionBuilder.cs -o -name ConcentrateExtensions.cs -o -name SolubilityTable.cs \)
+          config=$(find "$RUNNER_TEMP/npktools" -name global.json -type f -print -quit)
+          test -n "$config"
+          echo "NPKTOOLS_ROOT=$(dirname "$config")" >> "$GITHUB_ENV"
+          echo "NPKTOOLS_CONFIG=$config" >> "$GITHUB_ENV"
+      - name: Record concentrate calculation source for review
+        run: |
+          directory="$NPKTOOLS_ROOT/src/SYT.NPKTools/Concentrates"
+          for file in "$directory"/*.cs; do
+            printf '%s\n' "----- $(basename "$file") -----"
+            cat "$file"
+          done
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: ${{ env.NPKTOOLS_CONFIG }}
+      - name: Run NPKTools reference tests
+        run: |
+          cd "$NPKTOOLS_ROOT"
+          dotnet --version
+          mapfile -d '' projects < <(find . -type f -iname '*test*.csproj' -print0)
+          test "${#projects[@]}" -gt 0
+          for project in "${projects[@]}"; do
+            dotnet test "$project" --configuration Release
+          done

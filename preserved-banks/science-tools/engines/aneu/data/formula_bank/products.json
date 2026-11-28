@@ -1,0 +1,2430 @@
+[
+  {
+    "crop_id": "alfalfa",
+    "name_fa": "یونجه",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "almond",
+    "name_fa": "بادام",
+    "scientific_name": "Prunus dulcis",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "alstroemeria",
+    "name_fa": "آلسترومریا",
+    "scientific_name": "",
+    "group": "ornamental",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "alstroemeria"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 2,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "anthurium",
+    "name_fa": "آنتوریوم",
+    "scientific_name": "",
+    "group": "ornamental",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "anthurium"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 4,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "apple",
+    "name_fa": "سیب",
+    "scientific_name": "Malus domestica",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "apricot",
+    "name_fa": "زردآلو",
+    "scientific_name": "Prunus armeniaca",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "arabidopsis_research",
+    "name_fa": "آرابیدوپسیس پژوهشی",
+    "scientific_name": "Arabidopsis thaliana",
+    "group": "research_reference",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Horticalc research only"
+    ],
+    "formulas_direct_count": 5,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "arugula",
+    "name_fa": "روکولا",
+    "scientific_name": "Eruca vesicaria",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "asparagus",
+    "name_fa": "مارچوبه",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "avocado",
+    "name_fa": "آووکادو",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "banana",
+    "name_fa": "موز",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "barley",
+    "name_fa": "جو",
+    "scientific_name": "Hordeum vulgare",
+    "group": "field_crop",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "basil",
+    "name_fa": "ریحان",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "bedding_plants",
+    "name_fa": "گل فصلی",
+    "scientific_name": "",
+    "group": "ornamental",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "bedding_plants"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 2,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "beet",
+    "name_fa": "چغندر خوراکی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "bell_pepper",
+    "name_fa": "فلفل دلمه‌ای",
+    "scientific_name": "Capsicum annuum",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "bell_pepper"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 11,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "blueberry",
+    "name_fa": "بلوبری",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "bok_choy",
+    "name_fa": "پاک‌چوی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "broccoli",
+    "name_fa": "بروکلی",
+    "scientific_name": "Brassica oleracea var. italica",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "brussels_sprouts",
+    "name_fa": "کلم بروکسل",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cabbage",
+    "name_fa": "کلم",
+    "scientific_name": "Brassica oleracea var. capitata",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cacao",
+    "name_fa": "کاکائو",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "canola",
+    "name_fa": "کلزا",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cantaloupe",
+    "name_fa": "طالبی",
+    "scientific_name": "Cucumis melo var. cantalupensis",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "carnation",
+    "name_fa": "میخک",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "carnation"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 4,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "carrot",
+    "name_fa": "هویج",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cassava",
+    "name_fa": "کاساوا",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cauliflower",
+    "name_fa": "گل کلم",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "celery",
+    "name_fa": "کرفس",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "chard",
+    "name_fa": "برگ چغندر",
+    "scientific_name": "Beta vulgaris subsp. vulgaris",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cherry",
+    "name_fa": "گیلاس",
+    "scientific_name": "Prunus avium",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "chickpea",
+    "name_fa": "نخود",
+    "scientific_name": "Cicer arietinum",
+    "group": "field_crop",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "chili_pepper",
+    "name_fa": "فلفل تند",
+    "scientific_name": "Capsicum annuum / Capsicum chinense",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "chrysanthemum",
+    "name_fa": "داوودی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cilantro",
+    "name_fa": "گشنیز",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "citrus_lemon",
+    "name_fa": "لیموترش",
+    "scientific_name": "Citrus limon",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "citrus_mandarin",
+    "name_fa": "نارنگی",
+    "scientific_name": "Citrus reticulata",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "citrus_orange",
+    "name_fa": "پرتقال",
+    "scientific_name": "Citrus × sinensis",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "clover",
+    "name_fa": "شبدر",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "coconut",
+    "name_fa": "نارگیل",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "coffee",
+    "name_fa": "قهوه",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "common_bean",
+    "name_fa": "لوبیا",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cotton",
+    "name_fa": "پنبه",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cowpea",
+    "name_fa": "لوبیا چشم‌بلبلی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cucumber",
+    "name_fa": "خیار",
+    "scientific_name": "Cucumis sativus",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "cucumber"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 10,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "date_palm",
+    "name_fa": "نخل خرما",
+    "scientific_name": "Phoenix dactylifera",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "dicot_general",
+    "name_fa": "دولپه‌ای‌ها؛ مرجع عمومی",
+    "scientific_name": "",
+    "group": "research_reference",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Utah State University 2024"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "dill",
+    "name_fa": "شوید",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "eggplant",
+    "name_fa": "بادمجان",
+    "scientific_name": "Solanum melongena",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "eggplant"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 7,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "endive",
+    "name_fa": "کاسنی فرنگی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "faba_bean",
+    "name_fa": "باقلا",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "fig",
+    "name_fa": "انجیر",
+    "scientific_name": "Ficus carica",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "flax",
+    "name_fa": "کتان",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "flowering_plants",
+    "name_fa": "گیاهان گلدار",
+    "scientific_name": "",
+    "group": "ornamental",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "flowering_plants"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 2,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "foliage_plants",
+    "name_fa": "گیاهان برگی",
+    "scientific_name": "",
+    "group": "ornamental",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "foliage_plants"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 2,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "forage_sorghum",
+    "name_fa": "سورگوم علوفه‌ای",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "garlic",
+    "name_fa": "سیر",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "general_hydroponic",
+    "name_fa": "محلول عمومی پژوهشی",
+    "scientific_name": "",
+    "group": "research_reference",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 11,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "gerbera",
+    "name_fa": "ژربرا",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "gerbera"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 4,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "grape",
+    "name_fa": "انگور",
+    "scientific_name": "Vitis vinifera",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "guava",
+    "name_fa": "گواوا",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "hazelnut",
+    "name_fa": "فندق",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "herbs",
+    "name_fa": "سبزی‌های معطر",
+    "scientific_name": "",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 4,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "kale",
+    "name_fa": "کلم کیل",
+    "scientific_name": "Brassica oleracea var. sabellica",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "kiwifruit",
+    "name_fa": "کیوی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lentil",
+    "name_fa": "عدس",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce",
+    "name_fa": "کاهو",
+    "scientific_name": "Lactuca sativa",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "lettuce"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 13,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "lime",
+    "name_fa": "لایم",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "maize",
+    "name_fa": "ذرت دانه‌ای",
+    "scientific_name": "Zea mays",
+    "group": "field_crop",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "mango",
+    "name_fa": "انبه",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "melon",
+    "name_fa": "خربزه",
+    "scientific_name": "Cucumis melo",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "melon"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 7,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "microgreens",
+    "name_fa": "ریزسبزی‌ها",
+    "scientific_name": "",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 2,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "millet",
+    "name_fa": "ارزن",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "mint",
+    "name_fa": "نعناع",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "mung_bean",
+    "name_fa": "ماش",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "nectarine",
+    "name_fa": "شلیل",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "oats",
+    "name_fa": "یولاف",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "okra",
+    "name_fa": "بامیه",
+    "scientific_name": "Abelmoschus esculentus",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "olive",
+    "name_fa": "زیتون",
+    "scientific_name": "Olea europaea",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "onion",
+    "name_fa": "پیاز",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "orchid",
+    "name_fa": "ارکیده",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "orchid"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 4,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "papaya",
+    "name_fa": "پاپایا",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "parsley",
+    "name_fa": "جعفری",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "passion_fruit",
+    "name_fa": "پشن‌فروت",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "pea",
+    "name_fa": "نخودفرنگی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "peach",
+    "name_fa": "هلو",
+    "scientific_name": "Prunus persica",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "peanut",
+    "name_fa": "بادام‌زمینی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "pear",
+    "name_fa": "گلابی",
+    "scientific_name": "Pyrus communis",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "pecan",
+    "name_fa": "پکان",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "persimmon",
+    "name_fa": "خرمالو",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "physalis",
+    "name_fa": "فیسالیس",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "pistachio",
+    "name_fa": "پسته",
+    "scientific_name": "Pistacia vera",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "plum",
+    "name_fa": "آلو",
+    "scientific_name": "Prunus domestica",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "poinsettia",
+    "name_fa": "بنت‌قنسول",
+    "scientific_name": "",
+    "group": "ornamental",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "poinsettia"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 2,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "pomegranate",
+    "name_fa": "انار",
+    "scientific_name": "Punica granatum",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "potato",
+    "name_fa": "سیب‌زمینی",
+    "scientific_name": "Solanum tuberosum",
+    "group": "field_crop",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 7,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "pumpkin",
+    "name_fa": "کدو تنبل",
+    "scientific_name": "Cucurbita maxima / Cucurbita pepo",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "radish",
+    "name_fa": "تربچه",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "raspberry",
+    "name_fa": "تمشک",
+    "scientific_name": "Rubus idaeus",
+    "group": "fruit",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "regulated_research_crop",
+    "name_fa": "گیاه پژوهشی با محدودیت قانونی",
+    "scientific_name": "Cannabis sativa",
+    "group": "regulatory_research",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Horticalc research only"
+    ],
+    "formulas_direct_count": 2,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "rice",
+    "name_fa": "برنج",
+    "scientific_name": "Oryza sativa",
+    "group": "field_crop",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "rose",
+    "name_fa": "رز",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "rose"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 4,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "rye",
+    "name_fa": "چاودار",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "ryegrass",
+    "name_fa": "چمن رای‌گراس",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "safflower",
+    "name_fa": "گلرنگ",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "sesame",
+    "name_fa": "کنجد",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "shallot",
+    "name_fa": "موسیر",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "sorghum",
+    "name_fa": "سورگوم",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "soybean",
+    "name_fa": "سویا",
+    "scientific_name": "Glycine max",
+    "group": "field_crop",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "spinach",
+    "name_fa": "اسفناج",
+    "scientific_name": "Spinacia oleracea",
+    "group": "leafy_vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "squash",
+    "name_fa": "کدو",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "strawberry",
+    "name_fa": "توت‌فرنگی",
+    "scientific_name": "Fragaria × ananassa",
+    "group": "fruit",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "strawberry"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 7,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "sugar_beet",
+    "name_fa": "چغندرقند",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "sunflower",
+    "name_fa": "آفتابگردان",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "sweet_corn",
+    "name_fa": "ذرت شیرین",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "sweet_potato",
+    "name_fa": "سیب‌زمینی شیرین",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "tea",
+    "name_fa": "چای",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "tomatillo",
+    "name_fa": "فیسالیس مکزیکی",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "tomato",
+    "name_fa": "گوجه‌فرنگی",
+    "scientific_name": "Solanum lycopersicum",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "tomato"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 14,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "tulip",
+    "name_fa": "لاله",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "turnip",
+    "name_fa": "شلغم",
+    "scientific_name": "",
+    "group": "general",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "walnut",
+    "name_fa": "گردو",
+    "scientific_name": "Juglans regia",
+    "group": "orchard",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "watermelon",
+    "name_fa": "هندوانه",
+    "scientific_name": "Citrullus lanatus",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 1,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "wheat",
+    "name_fa": "گندم",
+    "scientific_name": "Triticum aestivum",
+    "group": "field_crop",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "zantedeschia",
+    "name_fa": "شیپوری",
+    "scientific_name": "",
+    "group": "ornamental",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [
+      "zantedeschia"
+    ],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog",
+      "GH v4",
+      "GH v5"
+    ],
+    "formulas_direct_count": 2,
+    "has_numeric_formula": true
+  },
+  {
+    "crop_id": "zucchini",
+    "name_fa": "کدو سبز",
+    "scientific_name": "Cucurbita pepo",
+    "group": "vegetable",
+    "parent_id": null,
+    "rank": "species",
+    "aliases": [],
+    "sources": [
+      "Science Engine 0.3.12 crop catalog"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "beefsteak_tomato",
+    "name_fa": "گوجه درشت / بیف‌استیک",
+    "scientific_name": "Solanum lycopersicum",
+    "group": "general",
+    "parent_id": "tomato",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "blocky_pepper",
+    "name_fa": "فلفل دلمه‌ای بلوکی",
+    "scientific_name": "Capsicum annuum",
+    "group": "general",
+    "parent_id": "bell_pepper",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "butterhead_lettuce",
+    "name_fa": "کاهو فرانسوی / باترهد",
+    "scientific_name": "Lactuca sativa",
+    "group": "leafy_vegetable",
+    "parent_id": "lettuce",
+    "rank": "cultivar_group",
+    "aliases": [],
+    "sources": [
+      "Purdue University HO-309-W; crop botanical group"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cayenne",
+    "name_fa": "فلفل کاین",
+    "scientific_name": "Capsicum annuum",
+    "group": "general",
+    "parent_id": "chili_pepper",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "cherry_tomato",
+    "name_fa": "گوجه گیلاسی",
+    "scientific_name": "Solanum lycopersicum",
+    "group": "general",
+    "parent_id": "tomato",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "field_eggplant",
+    "name_fa": "بادمجان مزرعه‌ای",
+    "scientific_name": "Solanum melongena",
+    "group": "general",
+    "parent_id": "eggplant",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "globe_eggplant",
+    "name_fa": "بادمجان لامپی",
+    "scientific_name": "Solanum melongena",
+    "group": "general",
+    "parent_id": "eggplant",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "habanero",
+    "name_fa": "فلفل هابانرو",
+    "scientific_name": "Capsicum chinense",
+    "group": "general",
+    "parent_id": "chili_pepper",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "iceberg_lettuce",
+    "name_fa": "کاهو آیسبرگ / پیچ",
+    "scientific_name": "Lactuca sativa",
+    "group": "leafy_vegetable",
+    "parent_id": "lettuce",
+    "rank": "cultivar_group",
+    "aliases": [],
+    "sources": [
+      "Purdue University HO-309-W; crop botanical group"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "jalapeno",
+    "name_fa": "فلفل هالوپینو",
+    "scientific_name": "Capsicum annuum",
+    "group": "general",
+    "parent_id": "chili_pepper",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_adriana",
+    "name_fa": "کاهو Adriana",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "butterhead_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_alkindus",
+    "name_fa": "کاهو Alkindus",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "butterhead_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_amadeus",
+    "name_fa": "کاهو Amadeus",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "romaine_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_black_seeded_simpson",
+    "name_fa": "کاهو Black Seeded Simpson",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "looseleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_breen",
+    "name_fa": "کاهو Breen",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "romaine_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_butter_crunch",
+    "name_fa": "کاهو Butter Crunch",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "butterhead_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_cedar",
+    "name_fa": "کاهو Cedar",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "oakleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_cherokee",
+    "name_fa": "کاهو Cherokee",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "looseleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_dragoon",
+    "name_fa": "کاهو Dragoon",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "romaine_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_intred",
+    "name_fa": "کاهو Intred",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "romaine_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_natalia",
+    "name_fa": "کاهو Natalia",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "butterhead_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_navara",
+    "name_fa": "کاهو Navara",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "oakleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_nevada",
+    "name_fa": "کاهو Nevada",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "looseleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_new_red_fire",
+    "name_fa": "کاهو New Red Fire",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "looseleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_red_sails",
+    "name_fa": "کاهو Red Sails",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "looseleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_red_salad_bowl",
+    "name_fa": "کاهو Red Salad Bowl",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "oakleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_rex",
+    "name_fa": "کاهو Rex",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "butterhead_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_salanova_green_oakleaf",
+    "name_fa": "کاهو Salanova Green Oakleaf",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "oakleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_salanova_red_butterhead",
+    "name_fa": "کاهو Salanova Red Butterhead",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "butterhead_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_salanova_red_oakleaf",
+    "name_fa": "کاهو Salanova Red Oakleaf",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "oakleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_salvius",
+    "name_fa": "کاهو Salvius",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "romaine_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_skyphos",
+    "name_fa": "کاهو Skyphos",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "butterhead_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_truchas",
+    "name_fa": "کاهو Truchas",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "romaine_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "lettuce_cv_walkmanns_dark_green",
+    "name_fa": "کاهو Walkmanns Dark Green",
+    "scientific_name": "Lactuca sativa",
+    "group": "general",
+    "parent_id": "looseleaf_lettuce",
+    "rank": "named_cultivar",
+    "aliases": [],
+    "sources": [
+      "Purdue HO-309-W Table 1"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "long_eggplant",
+    "name_fa": "بادمجان قلمی",
+    "scientific_name": "Solanum melongena",
+    "group": "general",
+    "parent_id": "eggplant",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "long_sweet_pepper",
+    "name_fa": "فلفل شیرین کشیده",
+    "scientific_name": "Capsicum annuum",
+    "group": "general",
+    "parent_id": "bell_pepper",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "looseleaf_lettuce",
+    "name_fa": "کاهو برگ‌باز",
+    "scientific_name": "Lactuca sativa",
+    "group": "leafy_vegetable",
+    "parent_id": "lettuce",
+    "rank": "cultivar_group",
+    "aliases": [],
+    "sources": [
+      "Purdue University HO-309-W; crop botanical group"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "oakleaf_lettuce",
+    "name_fa": "کاهو برگ‌بلوطی",
+    "scientific_name": "Lactuca sativa",
+    "group": "leafy_vegetable",
+    "parent_id": "lettuce",
+    "rank": "cultivar_group",
+    "aliases": [],
+    "sources": [
+      "Purdue University HO-309-W; crop botanical group"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "plum_tomato",
+    "name_fa": "گوجه آلویی / رُما",
+    "scientific_name": "Solanum lycopersicum",
+    "group": "general",
+    "parent_id": "tomato",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "red_cabbage",
+    "name_fa": "کلم قرمز",
+    "scientific_name": "Brassica oleracea var. capitata",
+    "group": "general",
+    "parent_id": "cabbage",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "romaine_lettuce",
+    "name_fa": "کاهو رسمی / رومی",
+    "scientific_name": "Lactuca sativa",
+    "group": "leafy_vegetable",
+    "parent_id": "lettuce",
+    "rank": "cultivar_group",
+    "aliases": [],
+    "sources": [
+      "Purdue University HO-309-W; crop botanical group"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  },
+  {
+    "crop_id": "savoy_cabbage",
+    "name_fa": "کلم ساووی",
+    "scientific_name": "Brassica oleracea var. sabauda",
+    "group": "general",
+    "parent_id": "cabbage",
+    "rank": "market_type",
+    "aliases": [],
+    "sources": [
+      "crop taxonomy/market type; no distinct fertilizer target claimed"
+    ],
+    "formulas_direct_count": 0,
+    "has_numeric_formula": false
+  }
+]
