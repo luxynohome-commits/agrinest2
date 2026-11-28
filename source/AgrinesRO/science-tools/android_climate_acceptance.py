@@ -4,6 +4,7 @@ Requires CI-only certificate and prebuilt nutrition UI. No production trust chan
 import re
 import subprocess
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -16,24 +17,28 @@ def dump():
     adb("shell","uiautomator","dump","/sdcard/agrinesro-ci.xml")
     return ET.fromstring(adb("shell","cat","/sdcard/agrinesro-ci.xml"))
 
+def normalize(text):
+    return " ".join("".join(char for char in text if unicodedata.category(char) != "Cf").split())
+
 def find(label, seconds=60, scroll=False, contains=False, editable=False):
     end=time.monotonic()+seconds
     while time.monotonic()<end:
         root=dump()
         for node in root.iter("node"):
-            values = (node.get("text") or "", node.get("content-desc") or "")
+            values = tuple(normalize(node.get(field) or "") for field in ("text", "content-desc"))
             match = any(label in x for x in values) if contains else label in values
             if match and (not editable or node.get("class") == "android.widget.EditText"):
                 return node
         if scroll:
             size=adb("shell","wm","size")
             w,h=map(int,re.findall(r"(\d+)x(\d+)",size)[-1])
-            adb("shell","input","swipe",str(w//2),str(int(h*.8)),str(w//2),str(int(h*.35)),"450")
+            adb("shell","input","swipe",str(w//2),str(int(h*.69)),str(w//2),str(int(h*.48)),"450")
         time.sleep(1)
+    Path("android-climate-ui.xml").write_text(ET.tostring(root, encoding="unicode"), encoding="utf-8")
     raise AssertionError("Visible UI element missing: "+label)
 
 def tap(label,scroll=False,editable=False):
-    node=find(label,scroll=scroll,editable=editable)
+    node=find(label,scroll=scroll,contains=editable,editable=editable)
     x1,y1,x2,y2=map(int,re.findall(r"\d+",node.attrib["bounds"]))
     adb("shell","input","tap",str((x1+x2)//2),str((y1+y2)//2))
 
@@ -43,10 +48,11 @@ def main():
     tap("اقلیم")
     find("۱. ورود دستی قرائت اقلیم",scroll=True)
     # Enter real test values explicitly; production form must remain blank.
-    for label,value in (("دمای هوای داخل (°C)","25"),("رطوبت نسبی داخل (%)","50"),("دمای برگ؛ اختیاری (°C)","23")):
+    for label,value in (("دمای هوای داخل","25"),("رطوبت نسبی داخل","50"),("دمای برگ","23")):
         tap(label,scroll=True,editable=True)
         adb("shell","input","text",value)
-        adb("shell","input","keyevent","4")
+        if re.search(r"mInputShown=true|mIsInputViewShown=true", adb("shell", "dumpsys", "input_method")):
+            adb("shell","input","keyevent","4")
     tap("تحلیل همین قرائت دستی",scroll=True)
     find("VPD برگ: 1.23 kPa",scroll=True,contains=True)
     root=dump()

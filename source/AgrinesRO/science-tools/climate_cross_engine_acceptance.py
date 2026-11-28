@@ -43,6 +43,14 @@ def browser_shared_review(payload, screenshot):
                 browser=pw.chromium.launch()
                 page=browser.new_page(viewport={"width":1280,"height":900})
                 page.goto(f"http://127.0.0.1:{port}/climate")
+                assert page.request.post(f"http://127.0.0.1:{port}/v1/nutrition/review", data={}).status == 404
+                page.locator("#air").fill("25")
+                page.locator("#rh").fill("50")
+                page.locator("#leaf").fill("23")
+                with page.expect_response(lambda r: r.url.endswith("/api/v1/climate/manual-reading")) as manual:
+                    page.locator("#manual-now").click()
+                assert manual.value.status == 200, manual.value.text()
+                expect(page.locator("#manual-output")).to_contain_text("VPD برگ: 1.23 kPa")
                 page.locator("#unified-input").fill(json.dumps(payload,allow_nan=False))
                 with page.expect_response(lambda r:r.url.endswith("/api/v1/climate/unified"),timeout=1200000) as pending:
                     page.locator("#unified-run").click()

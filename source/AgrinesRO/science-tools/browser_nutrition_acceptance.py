@@ -8,14 +8,14 @@ import subprocess
 import sys
 import time
 import unittest
-import urllib.request
+from urllib.parse import urljoin
 from pathlib import Path
 from unittest.mock import patch
 from playwright.sync_api import sync_playwright
 import test_yara_soil_pepper_21666 as fixtures
 
 ROOT = Path(__file__).resolve().parent
-from contextlib import ExitStack, contextmanager
+from contextlib import contextmanager
 import queue
 import threading
 
@@ -39,10 +39,8 @@ def desktop_url(script, env):
             server.wait()
 
 
-with ExitStack() as services:
-    climate_url = services.enter_context(desktop_url("climate_desktop.py", os.environ.copy()))
-    url = services.enter_context(desktop_url("nutrition_desktop.py", {**os.environ, "AGRINESRO_CLIMATE_URL": climate_url}))
-    assert url.endswith("/nutrition/") and climate_url.endswith("/climate")
+with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
+    assert url.endswith("/nutrition/")
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 900})
@@ -124,25 +122,7 @@ with ExitStack() as services:
             result = unittest.TextTestRunner(verbosity=2).run(suite)
             if not result.wasSuccessful():
                 raise SystemExit(1)
-        # Use the actual climate dashboard, not a mocked endpoint or JavaScript-only result.
-        page.get_by_role("link",name="اقلیم هوشمند گلخانه").click()
-        expect(page).to_have_url(climate_url)
-        page.locator("#air").fill("25")
-        page.locator("#rh").fill("70")
-        page.locator("#add").click()
-        with page.expect_response(lambda r: r.url.endswith("/api/v1/climate/analyze")) as response:
-            page.locator("#run").click()
-        assert response.value.status == 200, response.value.text()
-        expect(page.locator("#vpd")).to_have_text("0.95")
-        expect(page.locator("#temp")).to_have_text("25.00")
-        expect(page.locator("#humidity")).to_have_text("70.00")
-        page.screenshot(path=str(ROOT / "climate-browser.png"),full_page=True)
-        page.locator("#unified-input").fill("{}")
-        with page.expect_response(lambda r: r.url.endswith("/api/v1/climate/unified")) as rejected:
-            page.locator("#unified-run").click()
-        assert rejected.value.status == 422
-        expect(page.locator("#unified-status")).to_contain_text("خطا")
-        expect(page.locator("#unified-output")).to_have_text("")
-        assert page.locator("#farm-run").count() == 0
-        assert page.evaluate("async () => (await fetch('/v1/farm/review', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})).status") == 404
+        for path in ("/climate", "/v1/climate/physics", "/api/v1/climate/unified"):
+            assert page.request.fetch(urljoin(url, path), method="GET" if path == "/climate" else "POST",
+                                      data=None if path == "/climate" else {}).status == 404
         browser.close()

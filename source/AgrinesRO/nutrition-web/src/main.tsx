@@ -350,7 +350,7 @@ function App() {
 
   return <main>
     <header><span className="brand">AGRINESRO</span><h1>پرونده تغذیه</h1></header>
-    <nav aria-label="بخش‌های AgrinesRO"><a href="/climate">اقلیم هوشمند گلخانه</a> <a href="/soil">تفسیر مستقل آزمایش خاک</a></nav>
+    <nav aria-label="بخش‌های AgrinesRO"><a href="/soil">تفسیر مستقل آزمایش خاک</a></nav>
     {catalogError && <p role="alert" className="error">{catalogError}</p>}
     {!catalog ? !catalogError && <p role="status">در حال دریافت فهرست کشت و کود</p> : <form onSubmit={submit} onChange={clearCalculation}>
       <fieldset disabled={busy}><legend>کشت و حجم محلول</legend>

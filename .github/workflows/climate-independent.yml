@@ -26,7 +26,7 @@ jobs:
       - run: python source/AgrinesRO/science-tools/test_climate_isolation.py
       - name: Central climate API smoke
         working-directory: source/AgrinesRO/science-tools
-        run: python -c "from fastapi.testclient import TestClient; from scientific_api import app; c=TestClient(app); assert c.post('/v1/climate/physics', json={}).status_code == 404; assert c.post('/v1/nutrition/review',json={}).status_code == 422; assert c.get('/climate').status_code == 200"
+        run: python -c "from fastapi.testclient import TestClient; from scientific_api import app; c=TestClient(app); assert c.post('/v1/climate/physics', json={}).status_code == 404; assert c.post('/v1/nutrition/review',json={}).status_code == 422; assert c.get('/climate').status_code == 404"
       - name: Forecast dashboard and API validation gates
         working-directory: source/AgrinesRO/science-tools
         run: |

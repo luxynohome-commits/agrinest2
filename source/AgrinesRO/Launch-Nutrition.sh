@@ -9,12 +9,6 @@ if [[ -n "${CODESPACE_NAME:-}" ]]; then host=0.0.0.0; fi
 for cmd in python3 npm lazbuild xvfb-run xauth; do
   command -v "$cmd" >/dev/null || { echo "Missing prerequisite: $cmd" >&2; exit 1; }
 done
-if [[ -n "${CODESPACE_NAME:-}" ]]; then
-  climate_url="https://${CODESPACE_NAME}-${CLIMATE_PORT:-8000}.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}/climate"
-else
-  climate_url="http://127.0.0.1:${CLIMATE_PORT:-8000}/climate"
-fi
-export AGRINESRO_CLIMATE_URL="${AGRINESRO_CLIMATE_URL:-$climate_url}"
 cache="${HOME}/.cache/agrinest2-nutrition"
 mkdir -p "$cache"
 if [[ ! -x "$cache/venv/bin/python" ]]; then python3 -m venv "$cache/venv"; fi

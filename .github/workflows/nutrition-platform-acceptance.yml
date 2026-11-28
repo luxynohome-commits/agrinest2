@@ -8,7 +8,8 @@ on:
       - 'source/AgrinesRO/science-tools/browser_nutrition_acceptance.py'
       - 'source/AgrinesRO/nutrition-mobile/**'
       - 'source/AgrinesRO/nutrition-web/src/**'
-      - 'source/AgrinesRO/science-tools/climate_core/webui/**'
+      - 'source/AgrinesRO/science-tools/native_bridge.py'
+      - 'source/AgrinesRO/science-tools/dashboard.py'
       - 'source/AgrinesRO/science-tools/nutrition_desktop.py'
 permissions:
   contents: read

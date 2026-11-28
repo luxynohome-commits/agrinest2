@@ -1,7 +1,6 @@
-"""Shared application shell and independent manual soil interpretation."""
-import os
+"""Nutrition navigation and independent manual soil interpretation."""
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse
 from soil_interpreter import diagnose_manual
 
 router = APIRouter()
@@ -26,21 +25,13 @@ input,select{font:inherit;min-width:0;width:100%;padding:8px;border:1px solid #a
 @media(max-width:600px){header{padding:14px}.hero{padding:20px}.measure{grid-template-columns:1fr 1fr}.measure strong{grid-column:1/-1}main{padding:14px 10px 30px}nav a{padding:7px 9px}}
 @media print{header,form,.toolbar,footer{display:none}main{padding:0}.result{border:0}.finding{break-inside:avoid}}
 """
-NAV = """<header><span class="brand" dir="ltr">AGRINESRO</span><nav aria-label="بخش‌ها"><a href="/">خانه</a><a href="/nutrition/">تغذیه</a><a href="/climate">اقلیم</a><a href="/soil">آزمایش خاک</a></nav></header>"""
+NAV = """<header><span class="brand" dir="ltr">AGRINESRO</span><nav aria-label="بخش‌ها"><a href="/">خانه</a><a href="/nutrition/">تغذیه</a><a href="/soil">آزمایش خاک</a></nav></header>"""
 def page(title, body):
     return HTMLResponse('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | AgrinesRO</title><style>'+STYLE+'</style></head><body>'+NAV+'<main>'+body+'</main></body></html>')
 
 @router.get("/", response_class=HTMLResponse)
 def dashboard():
-    return page("خانه", """<section class="hero"><p dir="ltr" style="text-align:right">AGRINESRO / SCIENTIFIC WORKSPACE</p><h1>مدیریت علمی تغذیه و اقلیم</h1><p>ابزارهای مستقل برای بررسی داده‌ها و تصمیم‌گیری کشاورزی.</p></section><section class="tiles"><article class="tile"><span class="number">۰۱ · تغذیه</span><h2>محاسبه محلول غذایی</h2><p>هیدروبادی، فرمول غذایی، کودها و مخازن.</p><a class="primary" href="/nutrition/">باز کردن تغذیه</a></article><article class="tile"><span class="number">۰۲ · اقلیم</span><h2>تحلیل شرایط گلخانه</h2><p>دما، رطوبت، VPD و مسیرهای پیش‌بینی.</p><a class="primary" href="/climate">باز کردن اقلیم</a></article><article class="tile"><span class="number">۰۳ · خاک</span><h2>تفسیر آزمایش خاک</h2><p>ورود دستی، اولویت‌بندی مشکلات و گزارش مشاوره‌ای.</p><a class="primary" href="/soil">باز کردن آزمایش خاک</a></article></section><footer>نسخه مهندسی؛ اعتبارسنجی میدانی تأیید نشده است. موتورهای خارجی به محیط اجرایی خود نیاز دارند.</footer>""")
-
-@router.get("/climate", include_in_schema=False)
-def climate_navigation():
-    url = os.environ.get("AGRINESRO_CLIMATE_URL")
-    if url:
-        return RedirectResponse(url, status_code=307)
-    return page("اقلیم", "<h1>ورود به اقلیم</h1><p>در ویندوز میان‌بر اقلیم را باز کنید. در لینوکس Launch-Climate.sh را اجرا کنید و نشانی نمایش‌داده‌شده را باز کنید.</p>")
-
+    return page("خانه", """<section class="hero"><p dir="ltr" style="text-align:right">AGRINESRO / SCIENTIFIC WORKSPACE</p><h1>مدیریت تغذیه گیاه</h1><p>ابزارهای مستقل برای بررسی داده‌ها و تصمیم‌گیری کشاورزی.</p></section><section class="tiles"><article class="tile"><span class="number">۰۱ · تغذیه</span><h2>محاسبه محلول غذایی</h2><p>هیدروبادی، فرمول غذایی، کودها و مخازن.</p><a class="primary" href="/nutrition/">باز کردن تغذیه</a></article><article class="tile"><span class="number">۰۳ · خاک</span><h2>تفسیر آزمایش خاک</h2><p>ورود دستی، اولویت‌بندی مشکلات و گزارش مشاوره‌ای.</p><a class="primary" href="/soil">باز کردن آزمایش خاک</a></article></section><footer>نسخه مهندسی؛ اعتبارسنجی میدانی تأیید نشده است. موتورهای خارجی به محیط اجرایی خود نیاز دارند.</footer>""")
 
 @router.post("/v1/soil/interpret")
 def soil_interpret(payload: dict):

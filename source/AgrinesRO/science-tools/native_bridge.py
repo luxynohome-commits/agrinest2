@@ -242,6 +242,7 @@ def solve(request):
     stock=stock_contract(request.get("stock"),ids,volume)
     water,warnings,water_evidence=prepare_water_mix(f["water_mix"],request["lab_sources"],
         require_confirmation=(request.get("water_input_contract")=="farmer_v1" and request.get("accept_missing_water_elements") is not True))
+    warnings = list(warnings)
     missing_targets=sorted(set(ELEMENTS)-targets.keys())
     if missing_targets:
         if request.get("water_input_contract")=="farmer_v1" and request.get("accept_missing_targets") is not True:
