@@ -248,8 +248,8 @@ $('vpd-chart-note').textContent=label+tr(' (kPa)؛ سطر: دمای هوا °C،
 const header=table.createTHead().insertRow();const th=document.createElement('th');th.textContent='°C / RH%';header.append(th);for(const h of chart.rh_percent){const cell=document.createElement('th');cell.textContent=String(h)+'%';header.append(cell);}
 const body=table.createTBody();
 const labels={condensation:tr('احتمال میعان'),below_target:tr('پایین‌تر از هدف'),within_target:tr('در محدوده هدف'),above_target:tr('بالاتر از هدف'),unclassified:tr('بدون هدف'),unavailable:tr('نامعتبر')};
-for(const row of chart.rows){const tr=body.insertRow();const t=document.createElement('th');t.textContent=String(row.air_temp_c);tr.append(t);
-row.cells.forEach((c,i)=>{const td=tr.insertCell();const b=document.createElement('button');b.type='button';b.className='vpd-cell '+c.state;b.textContent=fmt(c.vpd_kpa);const selected=row.air_temp_c===chart.current.air_temp_c&&chart.rh_percent[i]===chart.current.rh_percent;if(selected)b.classList.add('vpd-current');
+for(const row of chart.rows){const tableRow=body.insertRow();const t=document.createElement('th');t.textContent=String(row.air_temp_c);tableRow.append(t);
+row.cells.forEach((c,i)=>{const td=tableRow.insertCell();const b=document.createElement('button');b.type='button';b.className='vpd-cell '+c.state;b.textContent=fmt(c.vpd_kpa);const selected=row.air_temp_c===chart.current.air_temp_c&&chart.rh_percent[i]===chart.current.rh_percent;if(selected)b.classList.add('vpd-current');
 const desc=row.air_temp_c+' °C / '+chart.rh_percent[i]+'%: '+label+' '+fmt(c.vpd_kpa)+tr(' kPa؛ ')+labels[c.state]+(selected?tr('؛ قرائت فعلی'):tr('؛ سناریوی فرضی'));
 b.setAttribute('aria-label',desc);b.title=desc;b.addEventListener('click',()=>{$('vpd-chart-cell').textContent=desc;});td.append(b);});}
 const target=chart.conditional_target_rh;
