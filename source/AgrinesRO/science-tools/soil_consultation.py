@@ -119,10 +119,30 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
         task("method","کوتاه‌مدت","تنظیم تغذیه عناصر دارای اختلاف تشخیص","برای بعضی عناصر، نظر آزمایشگاه و مرجع متفاوت است.","برای تصمیم نهایی مصرف کود اختصاصی این عناصر، نمونه برگ استاندارد محصول و روش استخراج آزمایشگاه را بررسی کنید.","مصرف تقویتی بدون نیاز گیاه.","رشد جدید و نتیجه آزمون بافت را بررسی کنید.","leaf")
     if ec is not None and ec>=4 and "salt_class" not in metrics:
         task("sodium","فوری","تفکیک شوری از سدیمی بودن","EC بالا؛ SAR/ESP معتبر برای تعیین طبقه موجود نیست.","Ca، Mg، Na محلول و SAR و در صورت نیاز CEC و ESP و نفوذ خاک را اندازه بگیرید.","گچ به علت شوری صرف یا آبشویی گسترده پیش از بررسی نفوذ.","اگر سدیمی بودن تأیید شد نیاز گچ از آزمون تخصصی و مشخصات عمق خاک تعیین شود.","sodicity")
+    # General scheduling and hazard prioritization, independent of sample identity.
+    if metrics.get("salt_class") in {"sodic","saline_sodic"}:
+        task("confirmed_sodicity","فوری","اصلاح سدیم قبل از آبشویی سنگین","شاخص سدیم خاک از حد مرجع عبور کرده است.","ابتدا نیاز گچ یا اصلاح‌کننده کلسیمی با آزمون خاک و مشخصات لایه تعیین شود؛ سپس امکان آبشویی بررسی شود.","آبشویی سنگین پیش از اصلاح نفوذ و مصرف گچ با مقدار ثابت.","نفوذ آب، ESP یا SAR و شوری منطقه ریشه پس از اصلاح کنترل شوند.","sodicity")
+    stage=(report.get("stage") or "").strip().lower().replace("ي","ی").replace("ك","ک")
+    stage_text=None
+    if any(x in stage for x in ("قبل از کشت","پیش از کشت","آماده","preplant","pre-plant")):
+        stage_text=("پیش از کشت","پیش از کاشت، مشکلات شوری، سدیم و زهکشی را برطرف و بستر را آماده کنید؛ کود پایه فقط طبق نیاز تأییدشده مصرف شود.","قبل از کاشت، شوری و آمادگی بستر دوباره کنترل شود.")
+    elif any(x in stage for x in ("نشا","استقرار","جوانه","seedling","transplant","establishment")):
+        stage_text=("استقرار گیاه","رطوبت یکنواخت و سلامت ریشه را در اولویت بگذارید؛ از کود غلیظ کنار ریشه جوان خودداری کنید.","در نوبت‌های نخست آبیاری، رطوبت و رشد ریشه را بررسی کنید.")
+    elif any(x in stage for x in ("بارده","میوه","گلده","گل‌ده","flower","fruit","bearing")):
+        stage_text=("گلدهی و باردهی","تغذیه نگهدارنده را متناسب با بار محصول ادامه دهید؛ کود تقویتی عناصر مازاد را حذف کنید، نه تمام تغذیه را.","در طول برداشت، کیفیت میوه، رطوبت و علائم برگ را پایش کنید.")
+    elif any(x in stage for x in ("رویش","vegetative")):
+        stage_text=("رشد رویشی","نیتروژن و آب را بر اساس رشد واقعی تقسیط کنید؛ از رشد رویشی بیش از حد یا افزایش نمک کود خودداری کنید.","رشد جدید و وضعیت رطوبت خاک را در نوبت‌های بعدی بررسی کنید.")
+    if stage_text:
+        label,action,check=stage_text
+        task("growth_stage","کوتاه‌مدت","برنامه متناسب با مرحله رشد",(str(report.get("crop"))+"؛ " if report.get("crop") else "")+label,action,"تجویز یک برنامه ثابت برای تمام مراحل رشد.",check,"fertility")
+    else:
+        task("stage_required","کوتاه‌مدت","تکمیل برنامه اختصاصی کشت","مرحله رشد مشخص یا شناخته نشده است.","محصول و مرحله رشد را مشخص کنید تا زمان‌بندی کود و آبیاری دقیق‌تر شود.","فرض کردن مرحله رشد.","پیش از تعیین برنامه کودی اختصاصی اطلاعات را تکمیل کنید.","fertility")
+    if saline:
+        task("water_inputs","کوتاه‌مدت","اطلاعات لازم برای محاسبه حجم آب","حجم اصلاح اولیه از شوری خاک به تنهایی به دست نمی‌آید.","نوع محصول، شوری آب، روش آبیاری، عمق ریشه، رطوبت خاک و وضعیت زهکشی را ثبت کنید؛ برای برآورد آبشویی نگهدارنده نیاز خالص آب دوره را نیز مشخص کنید.","تبدیل شوری به حجم ثابت آب بدون داده‌های مزرعه.","پس از اندازه‌گیری، برنامه آبشویی و کنترل شوری را تنظیم کنید.","salinity")
     if not tasks:
         task("monitor","کوتاه‌مدت","پایش و تکمیل برنامه","داده موجود بررسی شد.","بر اساس تفسیر عناصر، مرحله رشد و کیفیت آب برنامه را بازبینی کنید.","افزایش بی‌دلیل کود.","آزمایش هم‌روش و پایش رشد.","fertility")
     # Hazard checks precede any remediation, even when multiple problems coexist.
-    order={"contamination":0,"sodium":1,"salinity":2,"leaching_sequence":3,"salt_nutrient_balance":4}
+    order={"contamination":0,"confirmed_sodicity":1,"sodium":1,"salinity":2,"leaching_sequence":3,"salt_nutrient_balance":4}
     tasks.sort(key=lambda x:({"فوری":0,"کوتاه‌مدت":1,"بلندمدت":2}[x["when"]],order.get(x["code"],10)))
     if any(t["code"]=="contamination" for t in tasks):
         for t in tasks:
@@ -145,4 +165,8 @@ def consultation(rows, table, ops, thresholds, metrics, report, plan, sections):
     if alkaline and carbonate:main.append("قلیائیت و آهک، خطر کمبود القایی ریزمغذی‌ها را افزایش می‌دهند")
     if tex in tex_names:main.append("بافت "+tex_names[tex]+"؛ برنامه آبیاری باید با رفتار آب در همین بافت تنظیم شود")
     if "N_total" in rows:main.append("نیتروژن کل شاخص ذخیره است، نه کفایت نیتروژن قابل جذب")
+    if metrics.get("salt_class") in {"sodic","saline_sodic"}:
+        for t in tasks:
+            if t["code"] in {"salinity","leaching_sequence"}:
+                t["do_fa"]="ابتدا برنامه اصلاح سدیم و نفوذ تعیین شود. "+t["do_fa"]
     return dict(summary_fa="؛ ".join(main)+".",method_note_fa="با فرض صحت نمونه‌گیری و نتایج آزمایشگاهی و انطباق روش آزمون با حدود مرجع، تشخیص و توصیه‌های زیر ارائه می‌شود.",nutrients=notes,tasks=tasks,scope_fa="مقدار کود بر اساس محصول، مرحله رشد و کیفیت آب تعیین می‌شود.")
