@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "as_of": "2026-11-28",
   "sources": {
     "iran_k_2025": {
@@ -127,6 +127,24 @@
       "url": "https://www.nrcs.usda.gov/plantmaterials/kspmstn260201.pdf",
       "location": "Table soil condition",
       "scope": "اصلاح شوری ساده با افزودن گچ انجام نمی‌شود"
+    },
+    "iran_arian": {
+      "title": "آزمایشگاه آرین فن آزما، آزمایش آب کشاورزی",
+      "url": "https://afa-co.ir/آزمایش-آب-کشاورزی/",
+      "location": "جدول کیفیت آب و توضیح ۲",
+      "scope": "رویه آزمایشگاهی ایران؛ سدیم، کلراید و SAR به روش آبیاری وابسته‌اند؛ جدول برگرفته از FAO"
+    },
+    "iran_kimia": {
+      "title": "کیمیاکشت، آزمایش آب کشاورزی؛ نمونه‌برداری و تفسیر شوری و کیفیت آب",
+      "url": "https://kimiakesht.com/آزمایشگاه/water-testing",
+      "location": "بخش تفسیر EC، TDS و SAR",
+      "scope": "راهنمای نمونه‌برداری و تفسیر؛ بدون حد عددی مستقل"
+    },
+    "iran_water_study": {
+      "title": "Iranian Journal of Environmental Health Science & Engineering 2006, 3(4), 285–288",
+      "url": "https://applications.emro.who.int/imemrf/Iran_J_Environ_Health_Sci_Eng/Iran_J_Environ_Health_Sci_Eng_2006_3_4_285_288.pdf",
+      "location": "Table 1, RSC",
+      "scope": "مقایسه پژوهشی تاریخی آب آبیاری؛ نه استاندارد قانونی جاری"
     }
   },
   "soil_rules": [
@@ -1463,5 +1481,41 @@
         "active": false
       }
     ]
-  }
+  },
+  "water_rsc": {
+    "source": "iran_water_study",
+    "unit": "meq/L",
+    "bands": [
+      {
+        "max": 1.25,
+        "inclusive": false,
+        "status": "rsc_low"
+      },
+      {
+        "max": 2.5,
+        "inclusive": true,
+        "status": "rsc_marginal"
+      },
+      {
+        "max": null,
+        "inclusive": false,
+        "status": "rsc_high"
+      }
+    ],
+    "note": "حد 2.5 بر اساس طبقه بالای جدول و رفع خطای چاپی 25 در طبقه میانی؛ مستقل از RSC عصاره خاک."
+  },
+  "iran_lab_comparison": [
+    {
+      "source": "iran_arian",
+      "practice": "حد ثابت سدیم و کلراید و SAR را در جدول عمومی تعیین نکرده و به FAO ارجاع می‌دهد."
+    },
+    {
+      "source": "iran_kimia",
+      "practice": "EC و SAR همراه با خاک، محصول، روش آبیاری و زهکشی تفسیر می‌شوند."
+    },
+    {
+      "source": "iran_lab_practice",
+      "practice": "روش آزمون، مرحله رشد، اقلیم و سابقه مدیریت در توصیه دخیل‌اند."
+    }
+  ]
 }

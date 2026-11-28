@@ -56,3 +56,8 @@ class ThresholdBankTests(unittest.TestCase):
             out=diagnose_manual({"measurements":{"EC":{"value":ec,"unit":"dS/m","method":"saturated_paste_extract_25c"},"SAR":{"value":sar,"unit":"ratio","method":"saturated_paste_extract"}}})
             self.assertEqual(out["sodium_report"]["classification"],expected)
             self.assertIsNone(out["sodium_report"]["gypsum_dose"])
+
+    def test_water_rsc_iran_reference(self):
+        for hco3,expected in [(4,"rsc_low"),(5.25,"rsc_marginal"),(6.5,"rsc_marginal"),(6.6,"rsc_high")]:
+            d={k:{"value":v,"unit":"meq/L"} for k,v in (("Ca",2),("Mg",2),("CO3",0),("HCO3",hco3))}
+            out=water_thresholds({"measurements":d});r=next(x for x in out["results"] if x["key"]=="RSC");self.assertEqual(r["status"],expected);self.assertEqual(len(out["iran_lab_comparison"]),3)

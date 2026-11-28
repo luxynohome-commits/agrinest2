@@ -4,6 +4,7 @@ from pathlib import Path
 BANK=json.loads(Path(__file__).with_name("soil_threshold_bank.json").read_text(encoding="utf-8"))
 LABEL={"low":"کمتر از حد بحرانی/مرجع","marginal":"مرزی","medium":"متوسط","adequate":"در بازه کفایت","at_or_above_critical":"در حد یا بالاتر از حد بحرانی کمبود (حد بالای کفایت تعیین نشده)","high":"بالا / بیشبود نسبت به مرجع","excessive":"بیشبود شدید نسبت به مرجع","environmental_risk":"بیشبود و عبور از آستانه خطر زیست‌محیطی","none":"بدون محدودیت در این راهنما","moderate":"محدودیت خفیف تا متوسط","severe":"محدودیت شدید","restriction":"دارای محدودیت","fresh":"شیرین","slightly_saline":"کمی شور تا مرزی","brackish":"لب‌شور","saline":"شور","very_saline":"بسیار شور","hyper_saline":"فوق شور"}
 LABEL["very_low"]="خیلی پایین"
+LABEL.update({"rsc_low":"پایین‌تر از حد هشدار RSC","rsc_marginal":"مرزی؛ نیازمند بررسی","rsc_high":"خطر بالای کربنات باقیمانده"})
 def classify(value,bands):
     for b in bands:
         if b["max"] is None or value<b["max"] or (b["inclusive"] and value==b["max"]):return b["status"]
@@ -87,6 +88,8 @@ def water_thresholds(report):
         k=r["key"]
         if k in vals and (not r.get("irrigation") or r["irrigation"]==irrigation):
             add(k,vals[k],r["unit"],classify(vals[k],r["bands"]),r["source"],r["bands"])
+    if "RSC_meq_L" in metrics:
+        r= BANK["water_rsc"];value=metrics["RSC_meq_L"];add("RSC",value,r["unit"],classify(value,r["bands"]),r["source"],r["bands"])
     if "ECw" in vals:
         add("ECw_iran_historical",vals["ECw"],"dS/m",classify(vals["ECw"],BANK["water_iran_ec"]),"fao_water_iran",BANK["water_iran_ec"])
     if "pH" in vals:add("pH",vals["pH"],"pH","در بازه معمول" if 6.5<=vals["pH"]<=8.4 else "خارج از بازه معمول","fao_water")
@@ -94,4 +97,4 @@ def water_thresholds(report):
         for maxsar,good,bad in BANK["water_infiltration"]:
             if vals["SAR"]<=maxsar:
                 ec=vals["ECw"];add("infiltration",ec,"dS/m","none" if ec>good else "severe" if ec<bad else "moderate","fao_water");metrics["infiltration_ec_limits"]=[bad,good];break
-    return dict(results=results,metrics=metrics,manual_transfer_only=True,scope="irrigation_water_only",limitations_fa=["حدود آب آبیاری بر عصاره خاک یا محلول غذایی اعمال نمی‌شود.","طبقه‌بندی ایران تاریخی است، نه تأیید انطباق قانونی امروز.","برای قطره‌ای و محصول حساس، حدود اختصاصی و خطر گرفتگی جداگانه بررسی شوند."])
+    return dict(results=results,metrics=metrics,manual_transfer_only=True,scope="irrigation_water_only",iran_lab_comparison=[dict(practice=x["practice"],source=BANK["sources"][x["source"]]["url"]) for x in BANK["iran_lab_comparison"]],limitations_fa=["حدود آب آبیاری بر عصاره خاک یا محلول غذایی اعمال نمی‌شود.","طبقه‌بندی ایران تاریخی است، نه تأیید انطباق قانونی امروز.","برای قطره‌ای و محصول حساس، حدود اختصاصی و خطر گرفتگی جداگانه بررسی شوند."])
