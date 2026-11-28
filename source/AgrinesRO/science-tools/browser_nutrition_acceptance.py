@@ -13,16 +13,34 @@ from playwright.sync_api import sync_playwright
 import test_yara_soil_pepper_21666 as fixtures
 
 ROOT = Path(__file__).resolve().parent
-server = subprocess.Popen([sys.executable, str(ROOT / "nutrition_desktop.py"), "--no-browser"],
-                          cwd=ROOT, stdout=subprocess.PIPE, text=True)
-try:
-    # The desktop launcher prints its loopback URL after the API starts.
-    import queue
-    import threading
-    lines = queue.Queue()
-    threading.Thread(target=lambda: lines.put(server.stdout.readline().strip()), daemon=True).start()
-    url = lines.get(timeout=60)
-    assert url.startswith("http://127.0.0.1:") and url.endswith("/nutrition/"), url
+from contextlib import ExitStack, contextmanager
+import queue
+import threading
+
+
+@contextmanager
+def desktop_url(script, env):
+    server = subprocess.Popen([sys.executable, str(ROOT / script), "--no-browser"],
+                              cwd=ROOT, env=env, stdout=subprocess.PIPE, text=True)
+    try:
+        lines = queue.Queue()
+        threading.Thread(target=lambda: lines.put(server.stdout.readline().strip()), daemon=True).start()
+        url = lines.get(timeout=60)
+        assert url.startswith("http://127.0.0.1:"), url
+        yield url
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            server.kill()
+            server.wait()
+
+
+with ExitStack() as services:
+    climate_url = services.enter_context(desktop_url("climate_desktop.py", os.environ.copy()))
+    url = services.enter_context(desktop_url("nutrition_desktop.py", {**os.environ, "AGRINESRO_CLIMATE_URL": climate_url}))
+    assert url.endswith("/nutrition/") and climate_url.endswith("/climate")
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 900})
@@ -73,7 +91,7 @@ try:
                 raise SystemExit(1)
         # Use the actual climate dashboard, not a mocked endpoint or JavaScript-only result.
         page.get_by_role("link",name="اقلیم هوشمند گلخانه").click()
-        expect(page).to_have_url(url.replace("/nutrition/","/climate"))
+        expect(page).to_have_url(climate_url)
         page.locator("#air").fill("25")
         page.locator("#rh").fill("70")
         page.locator("#add").click()
@@ -93,10 +111,3 @@ try:
         assert page.locator("#farm-run").count() == 0
         assert page.evaluate("async () => (await fetch('/v1/farm/review', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})).status") == 404
         browser.close()
-finally:
-    server.terminate()
-    try:
-        server.wait(timeout=15)
-    except subprocess.TimeoutExpired:
-        server.kill()
-        server.wait()

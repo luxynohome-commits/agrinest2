@@ -23,7 +23,6 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 ROOT = Path(__file__).resolve().parent
 
 
-from climate_api import climate_router, _probe_climate_physics
 app = FastAPI(title="AgrinesRO Scientific Core", version="0.2.0",
               description="Research review only; not field certified.")
 
@@ -52,8 +51,7 @@ def response_trace():
 
 @app.exception_handler(RequestValidationError)
 async def phase_one_validation_error(request: Request, exc: RequestValidationError):
-    if request.url.path not in ("/v1/nutrition/review", "/v1/climate/physics",
-                               "/v1/climate/forecast", "/v1/climate/forecast/holdout", "/v1/readiness",
+    if request.url.path not in ("/v1/nutrition/review", "/v1/readiness",
                                "/v1/catalog/fertilizers", "/v1/catalog/formulas"):
         return await request_validation_exception_handler(request, exc)
     # Do not echo laboratory inputs. Excluding raw inputs also keeps NaN/Inf
@@ -84,16 +82,12 @@ def _probe_nutrition():
 
 
 @app.get("/v1/readiness", responses={503: {"description": "Requested backend unavailable"}})
-def readiness(response: Response, module: Literal["all", "nutrition_review", "climate_physics"] = "all"):
-    backends = {}
-    if module != "climate_physics":
-        try:
-            backends["hydrobuddy"] = "executed" if _probe_nutrition() else "unavailable"
-        except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError):
-            backends["hydrobuddy"] = "unavailable"
-    if module != "nutrition_review":
-        backends["climate_physics"] = "executed" if _probe_climate_physics() else "unavailable"
-    ready = all(value == "executed" for value in backends.values())
+def readiness(response: Response, module: Literal["all", "nutrition_review"] = "all"):
+    try:
+        ready = _probe_nutrition()
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError):
+        ready = False
+    backends = {"hydrobuddy": "executed" if ready else "unavailable"}
     if not ready:
         response.status_code = 503
     return {**response_trace(), "status": "ready" if ready else "unavailable", "scope": module, "backends": backends, "field_use_approved": False}
@@ -119,9 +113,6 @@ from native_bridge import router as native_router, solve, runtime
 app.include_router(native_router)
 from npk_review import router as npk_router
 app.include_router(npk_router)
-from climate_core.routes import research_router
-app.include_router(research_router)
-app.include_router(climate_router)
 from dashboard import router as dashboard_router
 app.include_router(dashboard_router)
 nutrition_ui = ROOT / "nutrition-web-dist"

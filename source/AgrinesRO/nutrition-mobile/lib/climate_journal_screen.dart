@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'climate_client.dart';
 
 const _numericFields = <String, (String, double, double)>{

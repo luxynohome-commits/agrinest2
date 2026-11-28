@@ -74,7 +74,7 @@ class ClimateClient {
   }) async {
     await checkService();
     final data = await _request('GET', '/api/v1/climate/manual-readings', query: {
-      'zone_id': zone, if (station != null) 'station_id': station,
+      'zone_id': zone, 'station_id': ?station,
       'start': start, 'end': end, 'limit': '100',
     });
     if (data['source'] != 'manual_entry' || data['readings'] is! List) {

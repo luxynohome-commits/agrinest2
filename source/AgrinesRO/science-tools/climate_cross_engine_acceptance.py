@@ -60,6 +60,7 @@ def browser_shared_review(payload, screenshot):
 
 def main(epw, destination):
     os.environ["AGRINESRO_CLIMATE_EPW"] = str(epw.resolve())
+    assert "/v1/nutrition/review" not in app.openapi()["paths"]
     report = {"scope": "research software integration; simulated inputs only",
               "field_use_approved": False, "automatic_actuator_commands": [],
               "coupling": {"gym_to_chronos": True, "chronos_to_physics": True,
