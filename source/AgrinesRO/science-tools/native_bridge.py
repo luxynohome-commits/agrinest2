@@ -107,6 +107,44 @@ def water_panel(panel):
         result[key]=number(v*factor)
     if not result: raise ValueError("At least one supported water measurement is required")
     return result,ignored
+EC_TO_DS_M = {"dS/m": 1, "mS/cm": 1, "µS/cm": .001, "μS/cm": .001,
+              "uS/cm": .001, "mS/m": .01}
+
+
+def conductivity_evidence(panel):
+    observation = next((row for row in panel["observations"] if row["analyte"] == "EC"), None)
+    if observation is None:
+        return None
+    value = observation["value"] * EC_TO_DS_M[observation["unit"]]
+    temperature = panel.get("temperature_c")
+    basis = observation.get("temperature_basis", "unknown")
+    coefficient = observation.get("linear_coefficient_pct_per_c")
+    reference = observation.get("coefficient_reference")
+    if basis not in ("unknown", "at_25c", "raw"):
+        raise ValueError("Invalid EC temperature basis")
+    if coefficient is not None or reference is not None:
+        if basis != "raw" or not isinstance(reference, str) or not reference.strip():
+            raise ValueError("EC correction requires raw EC and a documented coefficient")
+        coefficient = number(coefficient)
+        if coefficient == 0:
+            raise ValueError("EC correction coefficient must be positive")
+    adjusted = None
+    status = "basis_unknown"
+    if basis == "at_25c":
+        adjusted, status = value, "reported_at_25c"
+    elif basis == "raw":
+        status = "missing_correction_inputs"
+        if temperature is not None and coefficient is not None:
+            factor = 1 + (coefficient / 100) * (temperature - 25)
+            if factor <= 0 or not math.isfinite(factor):
+                raise ValueError("Temperature outside the usable range of this EC correction")
+            adjusted = number(value / factor)
+            status = "linear_correction"
+    return {"reported_ds_m": value, "measurement_temperature_c": temperature,
+            "ec_25c_ds_m": adjusted, "status": status,
+            "linear_coefficient_pct_per_c": coefficient, "coefficient_reference": reference}
+
+
 def prepare_water_mix(mix, panels, *, require_confirmation=False, preview=False):
     """Exact same elemental conversion and volume-weighting for preview and native input."""
     if not isinstance(mix,dict) or mix.get("mode","fixed")!="fixed":
@@ -142,7 +180,8 @@ def prepare_water_mix(mix, panels, *, require_confirmation=False, preview=False)
             warnings.append(sid+": pH, EC and alkalinity are input evidence, not modeled by the native 16-element calculation")
         for k,v in values.items(): water[k]+=share*v
         evidence.append({"id":sid,"fraction":share,"measured_elements_mg_l":values,
-            "unreported_elements":missing,"ignored_for_native":ignored,"laboratory_panel":panel})
+            "unreported_elements":missing,"ignored_for_native":ignored,"laboratory_panel":panel,
+            "conductivity":conductivity_evidence(panel)})
     if require_confirmation and incomplete and not preview:
         raise ValueError("Missing water elements require explicit confirmation of the native zero-input assumption")
     if any(not math.isfinite(v) for v in water.values()):

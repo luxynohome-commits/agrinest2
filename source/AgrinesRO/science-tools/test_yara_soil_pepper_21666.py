@@ -48,6 +48,33 @@ class PepperWaterAcceptance(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
         self.assertIn("Duplicate elemental water reading: S", response.json()["detail"])
 
+    def test_ec_temperature_basis(self):
+        from fastapi.testclient import TestClient
+        from scientific_api import app
+
+        client = TestClient(app)
+        ec = {"analyte": "EC", "value": 600, "unit": "µS/cm"}
+        panel = {"human_confirmed": True, "lab_reference": "engineering fixture",
+                 "temperature_c": 35, "observations": [
+                     {"analyte": "S", "unit": "mg/L", "value": 32}, ec]}
+        payload = {"water_mix": {"sources": [{"id": "water", "fraction": 1}]},
+                   "lab_sources": {"water": panel}}
+        url = "/api/v1/nutrition/water-preview"
+        for basis, expected in (("unknown", None), ("at_25c", .6), ("raw", None)):
+            ec["temperature_basis"] = basis
+            out = client.post(url, json=payload)
+            self.assertEqual(out.status_code, 200, out.text)
+            self.assertEqual(out.json()["sources"][0]["conductivity"]["ec_25c_ds_m"], expected)
+        ec.update(linear_coefficient_pct_per_c=2, coefficient_reference="test coefficient")
+        for temp, expected in ((15, .75), (25, .60), (35, .50)):
+            panel["temperature_c"] = temp
+            out = client.post(url, json=payload)
+            self.assertEqual(out.status_code, 200, out.text)
+            self.assertAlmostEqual(out.json()["sources"][0]["conductivity"]["ec_25c_ds_m"], expected)
+            self.assertEqual(out.json()["native_water_input_mg_l"]["S"], 32)
+        ec["temperature_basis"] = "at_25c"
+        self.assertEqual(client.post(url, json=payload).status_code, 422)
+
     def test_sample_21666(self):
         context={"crop":"bell_pepper","system":"soil_fertigation","substrate":"soil"}
         key="GREENHOUSE-V5-2026-PEPPER-SOIL"

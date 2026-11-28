@@ -18,7 +18,9 @@ export type FormulaOption = {
 };
 export type Targets = Record<string, {value_mg_l: number}>;
 export type WaterEvidence = {
-  sources: {id:string; fraction:number; measured_elements_mg_l:Record<string,number>; unreported_elements:string[]; ignored_for_native:string[]; laboratory_panel:unknown}[];
+  sources: {id:string; fraction:number; measured_elements_mg_l:Record<string,number>; unreported_elements:string[]; ignored_for_native:string[]; laboratory_panel:unknown;
+    conductivity?: {reported_ds_m:number; measurement_temperature_c:number|null;
+      ec_25c_ds_m:number|null; status:string} | null}[];
   native_water_input_mg_l:Record<string,number>;
   requires_missing_confirmation:boolean;
   warnings:string[];

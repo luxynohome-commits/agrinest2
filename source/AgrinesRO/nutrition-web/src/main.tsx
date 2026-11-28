@@ -40,6 +40,7 @@ const stageLabels: Record<string, string> = {hydrobuddy_reference: "HydroBuddy",
 function WaterFields({id, title}: {id: string; title: string}) {
   const [rows, setRows] = useState([0]);
   const next = useRef(1);
+  const [ecBasis, setEcBasis] = useState("unknown");
   return <fieldset>
     <legend>{title}</legend>
     <div className="grid">
@@ -49,6 +50,13 @@ function WaterFields({id, title}: {id: string; title: string}) {
       <label>دمای آب °C (اگر گزارش شده)<input name={id + "-temp"} type="number" min="0" max="60" step="any" /></label>
       <label>EC آب<input name={id + "-ec"} type="number" min="0" step="any" /></label>
       <label>واحد EC<select name={id + "-ec-unit"}><option>dS/m</option><option>mS/cm</option><option>µS/cm</option><option>mS/m</option></select></label>
+      <label>مبنای دمایی EC<select name={id + "-ec-basis"} value={ecBasis} onChange={e => setEcBasis(e.target.value)}>
+        <option value="unknown">در برگه مشخص نشده</option><option value="at_25c">گزارش‌شده در ۲۵ °C</option><option value="raw">خام در دمای اندازه‌گیری</option>
+      </select></label>
+      {ecBasis === "raw" && <>
+        <label>ضریب خطی جبران دستگاه (%/°C)<input name={id + "-ec-coeff"} type="number" min="0" step="any" /></label>
+        <label>مرجع ضریب و دامنهٔ معتبر آن<input name={id + "-ec-coeff-ref"} /></label>
+      </>}
       <label>چگالی آب kg/L (اختیاری)<input name={id + "-density"} type="number" min="0.000001" step="any" />
         <span className="hint">برای ppm بر مبنای mg/kg؛ در صورت خالی بودن، موتور تقریب ۱ kg/L را با هشدار به کار می‌برد.</span>
       </label>
@@ -89,7 +97,17 @@ function readWater(form: HTMLFormElement, data: FormData, id: string) {
   const ph = data.get(id + "-ph");
   if (typeof ph === "string" && ph !== "") observations.push({analyte: "pH", value: Number(ph), unit: "unitless"});
   const ec = data.get(id + "-ec");
-  if (ec) observations.push({analyte: "EC", value: Number(ec), unit: String(data.get(id + "-ec-unit") || "dS/m")});
+  const coefficient = data.get(id + "-ec-coeff");
+  const coefficientRef = String(data.get(id + "-ec-coeff-ref") ?? "").trim();
+  const ecBasis = String(data.get(id + "-ec-basis") ?? "unknown");
+  if (ec && ecBasis === "raw" && (Boolean(coefficient) !== Boolean(coefficientRef)))
+    throw new Error("ضریب جبران EC و مرجع آن را با هم وارد کنید.");
+  if (ec) {
+    const conductivity = {analyte: "EC", value: Number(ec), unit: String(data.get(id + "-ec-unit") || "dS/m"),
+      temperature_basis: ecBasis,
+      ...(ecBasis === "raw" && coefficient ? {linear_coefficient_pct_per_c: Number(coefficient), coefficient_reference: coefficientRef} : {})};
+    observations.push(conductivity);
+  }
   const alk = data.get(id + "-alk");
   const density = data.get(id + "-density");
   const temperature = data.get(id + "-temp");
@@ -105,6 +123,13 @@ function readWater(form: HTMLFormElement, data: FormData, id: string) {
 function WaterReport({evidence}: {evidence:WaterEvidence}) {
   return <details open><summary>گزارش ورودی آب به موتور</summary>
     {evidence.sources.map(source=><div key={source.id}><bdi>{source.id}: {(source.fraction*100).toFixed(2)}%</bdi>
+      {source.conductivity && <p>EC گزارش‌شده <bdi>{source.conductivity.reported_ds_m}</bdi> dS/m
+        {" · "}دمای اندازه‌گیری <bdi>{source.conductivity.measurement_temperature_c ?? "نامشخص"}</bdi> °C
+        {" · "}EC در ۲۵ °C <bdi>{source.conductivity.ec_25c_ds_m?.toPrecision(5) ?? "نامعین"}</bdi> dS/m
+        {source.conductivity.status === "linear_correction" && " · برآورد با ضریب خطی مستند"}
+        {source.conductivity.status === "reported_at_25c" && " · جبران‌شده در گزارش"}
+        {source.conductivity.status === "missing_correction_inputs" && " · دما یا ضریب مستند لازم است"}
+        {source.conductivity.status === "basis_unknown" && " · مبنای دمایی گزارش نامشخص است"}</p>}
       <p>عناصر گزارش‌نشده: <bdi>{source.unreported_elements.join(", ") || "—"}</bdi></p></div>)}
     <table><thead><tr><th>عنصر</th><th>ورودی مخلوط mg/L</th></tr></thead><tbody>
     {Object.entries(evidence.native_water_input_mg_l).map(([id,v])=><tr key={id}><td><bdi>{id}</bdi></td><td><bdi>{v.toPrecision(5)}</bdi></td></tr>)}
@@ -461,7 +486,7 @@ function App() {
         {tankIds.map(id => <fieldset key={id}><legend>مخزن {id}</legend>
           <div className="grid"><label>ضریب رقیق‌سازی<input name={"factor" + id} type="number" min="1.01" step="any" required /></label>
             <label>ظرفیت لیتر<input name={"capacity" + id} type="number" min="0.01" step="any" required /></label>
-            <label>دمای آب °C<input name={"stock-temp" + id} type="number" min="0" max="60" step="any" required /></label>
+            <label>دمای آب مخزن °C (برای ثبت در پرونده)<input name={"stock-temp" + id} type="number" min="0" max="60" step="any" required /></label>
             <label>مرجع آب مخزن<input name={"stock-water" + id} minLength={8} required /></label></div>
         </fieldset>)}
         {tankCount > 0 && <label>روش تخصیص کود<select value={stockAssignmentMode} onChange={e => setStockAssignmentMode(e.target.value)}><option value="manual">دستی</option><option value="optimize" disabled>تخصیص خودکار — هنوز متصل نیست</option></select></label>}

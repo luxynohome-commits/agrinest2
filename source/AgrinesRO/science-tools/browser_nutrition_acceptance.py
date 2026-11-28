@@ -116,6 +116,16 @@ with desktop_url("nutrition_desktop.py", os.environ.copy()) as url:
             page.get_by_role("button", name="بررسی و نمایش آب ورودی HydroBuddy").click()
         assert preview.value.status == 200, preview.value.text()
         assert "temperature_c" not in preview.value.json()["sources"][0]["laboratory_panel"]
+        page.locator('[name="well-ec"]').fill("0.6")
+        page.locator('[name="well-ec-basis"]').select_option("raw")
+        page.locator('[name="well-temp"]').fill("35")
+        page.locator('[name="well-ec-coeff"]').fill("2")
+        page.locator('[name="well-ec-coeff-ref"]').fill("Engineering validation coefficient")
+        with page.expect_response(lambda r: r.url.endswith("/water-preview")) as preview:
+            page.get_by_role("button", name="بررسی و نمایش آب ورودی HydroBuddy").click()
+        assert preview.value.status == 200, preview.value.text()
+        conductivity = preview.value.json()["sources"][0]["conductivity"]
+        assert math.isclose(conductivity["ec_25c_ds_m"], .5)
         with page.expect_response(lambda r: r.url.endswith("/v1/nutrition/review")) as issued:
             page.get_by_role("button", name="محاسبه نسخه HydroBuddy").click()
         assert issued.value.status == 200, issued.value.text()
