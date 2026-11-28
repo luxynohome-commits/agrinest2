@@ -67,9 +67,9 @@ class ThresholdBankTests(unittest.TestCase):
             out=diagnose_manual({"profile":"fao_mediterranean_greenhouse","measurements":{"K":self.row(1000,method)}})
             r=out["operational_assessment"][0]
             self.assertEqual(r["mode"],mode)
+            self.assertEqual(r["status"],"high")
             if method=="ammonium_acetate":
                 self.assertEqual(self.find(out,"nmsu_K")["status"],"excessive")
-            else:self.assertEqual(r["status"],"high")
             self.assertTrue(any(x["code"]=="operational_K" for x in out["expert_sections"][3]["items"]))
     def test_yara_samples_never_thresholds(self):
         self.assertEqual(len(BANK["yara_examples"]),2)
