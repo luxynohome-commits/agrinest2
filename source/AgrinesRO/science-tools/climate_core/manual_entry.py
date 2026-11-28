@@ -2,6 +2,7 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .climate_monitor import climate_reading
+from .vpd_chart import build_vpd_chart
 
 class ManualClimateReading(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
@@ -25,6 +26,10 @@ class ManualClimateReading(BaseModel):
     shading_on: bool | None = None
     supplemental_light_on: bool | None = None
 
+    leaf_vpd_target_min_kpa: float | None = Field(default=None, ge=0, le=10)
+    leaf_vpd_target_max_kpa: float | None = Field(default=None, ge=0, le=10)
+    leaf_vpd_target_reference: str | None = Field(default=None, min_length=8, max_length=500)
+
     @model_validator(mode="after")
     def check(self):
         if not self.zone_id.strip():
@@ -32,13 +37,21 @@ class ManualClimateReading(BaseModel):
         t = datetime.fromisoformat(self.timestamp.replace("Z", "+00:00"))
         if t.utcoffset() is None:
             raise ValueError("Timestamp must include UTC offset")
+        target = (self.leaf_vpd_target_min_kpa, self.leaf_vpd_target_max_kpa, self.leaf_vpd_target_reference)
+        if any(v is not None for v in target):
+            if any(v is None for v in target) or self.leaf_temp_c is None:
+                raise ValueError("Leaf VPD target needs measured leaf temperature, both bounds and reference")
+            if self.leaf_vpd_target_min_kpa >= self.leaf_vpd_target_max_kpa or len(self.leaf_vpd_target_reference.strip()) < 8:
+                raise ValueError("Invalid or undocumented target")
         return self
 
 def analyze_manual(r: ManualClimateReading) -> dict:
     data = r.model_dump()
     missing = [key for key, value in data.items() if value is None]
     physics = climate_reading(r.air_temp_c, r.rh_percent, r.leaf_temp_c)
+    target = None if r.leaf_vpd_target_min_kpa is None else (r.leaf_vpd_target_min_kpa, r.leaf_vpd_target_max_kpa)
     return {
+        "vpd_chart": build_vpd_chart(r.air_temp_c, r.rh_percent, r.leaf_temp_c, target),
         "source": "manual_entry", "reading": data, "physics": physics,
         "missing_optional_fields": missing,
         "inside_minus_outside_temp_c": (r.air_temp_c-r.outside_temp_c if r.outside_temp_c is not None else None),
