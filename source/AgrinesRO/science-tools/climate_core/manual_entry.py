@@ -3,11 +3,13 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .climate_monitor import climate_reading
 from .vpd_chart import build_vpd_chart
+from .manual_advice import moisture_advice
 
 class ManualClimateReading(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
     timestamp: str = Field(min_length=1, max_length=50)
     zone_id: str = Field(min_length=1, max_length=80)
+    station_id: str | None = Field(default=None, min_length=1, max_length=80)
     air_temp_c: float = Field(ge=-40, le=70)
     rh_percent: float = Field(ge=0, le=100)
     leaf_temp_c: float | None = Field(default=None, ge=-40, le=70)
@@ -32,6 +34,8 @@ class ManualClimateReading(BaseModel):
 
     @model_validator(mode="after")
     def check(self):
+        if self.station_id is not None and not self.station_id.strip():
+            raise ValueError("Station cannot be blank")
         if not self.zone_id.strip():
             raise ValueError("Zone required")
         t = datetime.fromisoformat(self.timestamp.replace("Z", "+00:00"))
@@ -51,6 +55,7 @@ def analyze_manual(r: ManualClimateReading) -> dict:
     physics = climate_reading(r.air_temp_c, r.rh_percent, r.leaf_temp_c)
     target = None if r.leaf_vpd_target_min_kpa is None else (r.leaf_vpd_target_min_kpa, r.leaf_vpd_target_max_kpa)
     return {
+        "decision_support": moisture_advice(r, physics, target),
         "vpd_chart": build_vpd_chart(r.air_temp_c, r.rh_percent, r.leaf_temp_c, target),
         "source": "manual_entry", "reading": data, "physics": physics,
         "missing_optional_fields": missing,

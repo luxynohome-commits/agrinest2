@@ -7,11 +7,39 @@ from .climate_monitor import analyze_climate_timeseries, climate_capabilities
 from .climate_store import ClimateStore
 from .climate_import import import_climate_csv
 from .manual_entry import ManualClimateReading, analyze_manual
+from .manual_journal import ManualJournal
+import sqlite3
 research_router = APIRouter()
 
 @research_router.post("/api/v1/climate/manual-reading")
 def climate_manual_reading(payload: ManualClimateReading):
     return analyze_manual(payload)
+
+def manual_journal():
+    path = os.getenv("AGRINEST_CLIMATE_DB_PATH", "")
+    if not path:
+        raise HTTPException(503, "Local climate storage disabled; configure AGRINEST_CLIMATE_DB_PATH")
+    return ManualJournal(path)
+
+@research_router.post("/api/v1/climate/manual-readings")
+def climate_save_manual(payload: ManualClimateReading):
+    result = analyze_manual(payload)
+    try:
+        receipt = manual_journal().save(payload)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except (OSError, sqlite3.Error):
+        raise HTTPException(503, "Climate journal unavailable") from None
+    return {**result, **receipt}
+
+@research_router.get("/api/v1/climate/manual-readings")
+def climate_load_manual(zone_id: str, start: str, end: str, station_id: str | None = None, limit: int = 1000):
+    try:
+        return manual_journal().load(zone_id, station_id, start, end, limit)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (OSError, sqlite3.Error):
+        raise HTTPException(503, "Climate journal unavailable") from None
 
 class Payload(BaseModel):
     model_config={"extra":"forbid"}
