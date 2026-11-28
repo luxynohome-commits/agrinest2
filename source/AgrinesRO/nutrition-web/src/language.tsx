@@ -12,9 +12,11 @@ function supported(value: string | null): Language | undefined {
 }
 
 function initialLanguage(): Language {
-  const hint = supported(new URLSearchParams(window.location.search).get("lang"));
-  try { return hint ?? supported(localStorage.getItem(storageKey)) ?? "fa"; }
-  catch { return hint ?? "fa"; }
+  const params = new URLSearchParams(window.location.search);
+  const host = supported(params.get("ui_lang"));
+  const hint = supported(params.get("lang"));
+  try { return host ?? supported(localStorage.getItem(storageKey)) ?? hint ?? "fa"; }
+  catch { return host ?? hint ?? "fa"; }
 }
 const storageKey = "agrinesro.language";
 const english: Record<string, string> = {
