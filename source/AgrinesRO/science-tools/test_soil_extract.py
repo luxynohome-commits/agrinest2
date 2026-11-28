@@ -15,7 +15,9 @@ def report():
     for key,v in {"Ca":46,"Mg":21,"Na":31.3,"Cl":30,"CO3":0,"HCO3":7.6,"SO4":58}.items():
         r[key+"_extract"]=row(v,"meq/L","saturated_paste_extract")
     r["SAR"]=row(5.4,"ratio","saturated_paste_extract")
-    return {"measurements":r,"sample_depth_cm":[0,30]}
+    for key in ("EC","P","K","Zn","B","Ca_extract","SO4_extract"):
+        r[key]["lab_status"]="high"
+    return {"measurements":r,"sample_depth_cm":[0,30],"sample_metadata":{"lab_number":"43993","sample_name":"سالن شماره یک","sample_date":"1405/05/07","texture_reported":"L"}}
 
 class SoilExtract(unittest.TestCase):
     def test_lab_report(self):
@@ -102,3 +104,18 @@ class SoilExtract(unittest.TestCase):
         form=source.split("const metalFields=",1)[1].split(";\n",1)[0]
         import json
         self.assertEqual(set(METALS_BANK),{row[0] for row in json.loads(form)})
+
+    def test_real_sample_report_identity_and_high_flags(self):
+        out=diagnose_manual(report())
+        self.assertEqual(out["sample_metadata"]["lab_number"],"43993")
+        self.assertEqual(out["sample_metadata"]["texture_reported"],"L")
+        self.assertEqual(out["sample_depth_cm"],[0,30])
+        codes={f["code"] for f in out["findings"]}
+        self.assertTrue({"lab_high_"+k for k in ("EC","P","K","Zn","B","Ca_extract","SO4_extract")} <= codes)
+        self.assertIn("texture_reported",codes)
+        self.assertNotIn("nutrient_P",codes)
+        self.assertNotIn("metal_high_Cd_total",codes)
+        self.assertEqual(out["measurements"]["gypsum"]["value"],0)
+        self.assertEqual(out["measurements"]["CO3_extract"]["value"],0)
+        self.assertNotIn("Cd_total",out["measurements"])
+        print("SAMPLE_43993",out["derived_metrics"],"measurements",len(out["measurements"]))

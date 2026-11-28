@@ -199,8 +199,11 @@ def diagnose_manual(report):
 
     Missing metadata is allowed but flagged. No numeric fertilizer prescription.
     """
-    if not isinstance(report, dict) or set(report) - {"measurements","crop","stage","sample_depth_cm","profile"}:
+    if not isinstance(report, dict) or set(report) - {"measurements","crop","stage","sample_depth_cm","profile","sample_metadata"}:
         raise ValueError("Invalid manual soil report")
+    metadata = report.get("sample_metadata", {})
+    if not isinstance(metadata,dict) or set(metadata)-{"lab_number","sample_name","sample_date","texture_reported"} or any(not isinstance(v,str) or not v.strip() or len(v)>200 for v in metadata.values()):
+        raise ValueError("Invalid sample metadata")
     data = report.get("measurements")
     if not isinstance(data, dict) or not data or set(data) - (ELEMENTS | set(PROPERTIES)):
         raise ValueError("Invalid measurements")
@@ -226,6 +229,8 @@ def diagnose_manual(report):
     findings = []
     def add(priority, code, message, source=None):
         findings.append({"priority":priority,"code":code,"message_fa":message,"source":source})
+    if metadata.get("texture_reported"):
+        add(4,"texture_reported","بافت ثبت‌شده آزمایشگاه: "+metadata["texture_reported"]+"؛ برچسب گزارش‌شده، نه طبقه‌بندی مستقل.")
     ec = rows.get("EC")
     if ec:
         if ec["method"] == "saturated_paste_extract_25c":
@@ -258,6 +263,8 @@ def diagnose_manual(report):
         else:
             add(4,"texture_sum_ok","مجموع اجزای بافت خاک با ۱۰۰ درصد سازگار است؛ بافت در برنامه آبیاری و نمونه‌برداری لحاظ شود.")
     for key, row in rows.items():
+        if row.get("lab_status") == "high":
+            add(3,"lab_high_"+key,f"{NAMES[key]}: {row['value']:g} {row['unit']}؛ آزمایشگاه مقدار بالا گزارش کرده است. این برچسب به تنهایی اثبات سمیت نیست.")
         if key in PROPERTIES and key not in {"OC","N_total"}:
             continue
         name = NAMES[key]
@@ -396,7 +403,7 @@ def diagnose_manual(report):
             add(4,"metal_screen_"+key,f"{name}: {value:g} mg/kg؛ از حد غربالگری خاک کشاورزی کانادا ({limit:g}) عبور نکرده است."+lead_note+" این نتیجه تأیید سلامت محصول، نبود سمیت یا انطباق قانونی ایران نیست.",rule["source"])
     metrics = extract_diagnostics(rows, report.get("crop"), add)
     findings.sort(key=lambda row:row["priority"])
-    return {"findings":findings,"derived_metrics":metrics,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,
+    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
