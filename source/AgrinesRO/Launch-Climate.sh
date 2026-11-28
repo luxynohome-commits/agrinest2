@@ -6,7 +6,9 @@ port="${CLIMATE_PORT:-8000}"
 host=127.0.0.1
 if [[ -n "${CODESPACE_NAME:-}" ]]; then host=0.0.0.0; fi
 runtime="${HOME}/.cache/agrinest2-climate"
+umask 077
 mkdir -p "$runtime"
+export AGRINEST_CLIMATE_DB_PATH="${AGRINEST_CLIMATE_DB_PATH:-$runtime/climate.sqlite3}"
 if [[ ! -x "$runtime/venv/bin/python" ]]; then python3 -m venv "$runtime/venv"; fi
 py="$runtime/venv/bin/python"
 "$py" -m pip install 'fastapi>=0.115,<1' 'pydantic>=2.5,<3' 'uvicorn>=0.30,<1' 'httpx>=0.27,<1'

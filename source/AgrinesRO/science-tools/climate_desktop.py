@@ -1,4 +1,6 @@
 """Launch only the independent climate API and its common web dashboard."""
+import os
+from pathlib import Path
 import socket
 import sys
 from threading import Thread
@@ -8,6 +10,8 @@ import uvicorn
 from climate_api import app
 
 def main():
+    data_dir = Path(os.getenv('LOCALAPPDATA') or (Path.home()/'.local'/'share'))/'AgrinesRO'/'climate'
+    os.environ.setdefault('AGRINEST_CLIMATE_DB_PATH', str(data_dir/'climate.sqlite3'))
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
