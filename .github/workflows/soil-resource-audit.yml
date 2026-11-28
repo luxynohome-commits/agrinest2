@@ -1,0 +1,22 @@
+name: Inspect uploaded soil resources
+on:
+  push:
+    paths:
+      - '.github/workflows/soil-resource-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and inspect archive without executing external code
+        working-directory: preserved-banks/soil-tools
+        run: |
+          cat AGRINEST-SOIL-TOOLS.zip.part-* > "$RUNNER_TEMP/AGRINEST-SOIL-TOOLS.zip"
+          cp SHA256SUMS.txt "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          sha256sum -c SHA256SUMS.txt
+          python "$GITHUB_WORKSPACE/preserved-banks/soil-tools/audit_archive.py" AGRINEST-SOIL-TOOLS.zip
