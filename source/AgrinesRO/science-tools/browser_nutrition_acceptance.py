@@ -1,6 +1,8 @@
 """Real Chromium + local HTTP API + compiled worker; no mocked calculation.
 The reference requests use the existing Yara/Resh fixtures, not UI form entry.
 """
+import json
+import math
 import os
 import subprocess
 import sys
@@ -71,6 +73,39 @@ with ExitStack() as services:
         for channel in ("D", "E", "F", "G", "H"):
             page.get_by_role("checkbox", name="مخزن " + channel, exact=True).check()
         expect(page.locator('input[name^="factor"]')).to_have_count(8)
+        modes.select_option("0")
+        page.locator('[name="growth-stage"]').select_option("vegetative")
+        for name, value in {
+            "batch": "acceptance-1", "zone": "test-zone", "volume": "1000",
+            "well-ref": "engineering fixture", "well-report": "test-01",
+            "well-temp": "20", "well-ph": "7", "source-reference": "engineering fixture",
+            "target-K": "41.1", "target-NO3_N": "14",
+        }.items():
+            page.locator(f'input[name="{name}"]').fill(value)
+        page.locator("[data-species]").select_option("K")
+        page.locator("[data-unit]").select_option("mg/L")
+        page.locator("[data-value]").fill("2")
+        for name in ("well-confirmed", "accept-water-missing", "accept-target-missing"):
+            page.locator(f'input[name="{name}"]').check()
+        page.locator('input[name="fertilizer"][value="Potassium Nitrate"]').check()
+        with page.expect_response(lambda r: r.url.endswith("/water-preview")) as preview:
+            page.get_by_role("button", name="بررسی و نمایش آب ورودی HydroBuddy").click()
+        assert preview.value.status == 200, preview.value.text()
+        with page.expect_response(lambda r: r.url.endswith("/v1/nutrition/review")) as issued:
+            page.get_by_role("button", name="محاسبه نسخه HydroBuddy").click()
+        assert issued.value.status == 200, issued.value.text()
+        result = issued.value.json()
+        dossier = result["result"]["stages"]["nutrition_dossier"]
+        assert dossier["water_input_evidence"] == preview.value.json()
+        assert dossier["water_input_evidence"]["native_water_input_mg_l"]["K"] == 2
+        assert dossier["fertilizer_masses_kg"]["Potassium Nitrate"] > 0
+        assert math.isclose(dossier["modeled_elements_mg_l"]["K"], 41.1, abs_tol=.5)
+        expect(page.locator(".result")).to_contain_text("Potassium Nitrate")
+        with page.expect_download() as saved:
+            page.get_by_role("button", name="دریافت پرونده JSON").click()
+        assert json.loads(saved.value.path().read_text(encoding="utf-8")) == result
+        print("Farmer form to native Pascal to downloaded dossier:", result["binary_sha256"],
+              dossier["fertilizer_masses_kg"], dossier["modeled_elements_mg_l"]["K"], flush=True)
         page.screenshot(path=str(ROOT / "nutrition-browser.png"), full_page=True)
         def over_http(payload):
             result = page.evaluate("""async payload => {

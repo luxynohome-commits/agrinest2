@@ -69,6 +69,10 @@ function WaterFields({id, title}: {id: string; title: string}) {
 }
 
 function readWater(form: HTMLFormElement, data: FormData, id: string) {
+  for (const name of ["-ph", "-temp"]) {
+    const field = form.elements.namedItem(id + name) as HTMLInputElement;
+    if (!field.checkValidity()) throw new Error("pH و دمای آب را در محدوده مجاز وارد کنید.");
+  }
   const observations = Array.from(form.querySelectorAll<HTMLElement>(`[data-reading="${id}"]`),
     row => ({
       analyte: row.querySelector<HTMLSelectElement>("[data-species]")!.value,

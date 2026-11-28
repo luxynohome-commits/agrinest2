@@ -133,12 +133,22 @@ def main(epw, destination):
         report["greenlightplus"] = plus
         # Separate synthetic sensor fixture: not farm measurements or real calibration.
         stamps=[(origin+timedelta(minutes=15*i)).isoformat() for i in range(24)]
-        history={"evaluated_at":stamps[-1],"max_gap_minutes":15,
-            "sensor_provenance":{"test-zone/test-sensor":{
-                "calibrated_at":(origin-timedelta(days=1)).isoformat(),
-                "calibration_reference":"synthetic software fixture only"}},
-            "observations":[{"timestamp":t,"zone_id":"test-zone","sensor_id":"test-sensor",
-                "air_temp_c":22.0+(i%6)*0.5,"rh_percent":70.0} for i,t in enumerate(stamps)]}
+        os.environ["AGRINEST_CLIMATE_DB_PATH"] = str(Path(tmp) / "acceptance.sqlite3")
+        for i, stamp in enumerate(stamps):
+            receipt = post(client, "/api/v1/climate/manual-readings", {
+                "timestamp": stamp, "zone_id": "test-zone", "station_id": "test-sensor",
+                "air_temp_c": 22.0 + (i % 6) * 0.5, "rh_percent": 70.0,
+            })
+            assert receipt["stored"] is True
+        projected = client.get("/api/v1/climate/manual-series", params={
+            "zone_id": "test-zone", "station_id": "test-sensor", "start": stamps[0],
+            "end": (origin + timedelta(hours=6)).isoformat(), "evaluated_at": stamps[-1],
+            "calibrated_at": (origin - timedelta(days=1)).isoformat(),
+            "calibration_reference": "synthetic software fixture only", "max_gap_minutes": 15,
+        })
+        assert projected.status_code == 200, projected.text
+        history = projected.json()["climate"]
+        assert [row["timestamp"] for row in history["observations"]] == stamps
         assert client.post("/api/v1/climate/unified",json={"data":{}}).status_code==422
         combined=post(client,"/api/v1/climate/unified",{"data":{
             "climate":history,"zone_id":"test-zone","sensor_id":"test-sensor","prediction_length":2,
