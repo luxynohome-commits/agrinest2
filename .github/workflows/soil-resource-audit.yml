@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Install PDF text extraction
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - name: Verify and inspect archive without executing external code
         working-directory: preserved-banks/soil-tools
         run: |

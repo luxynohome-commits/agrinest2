@@ -119,3 +119,21 @@ class SoilExtract(unittest.TestCase):
         self.assertEqual(out["measurements"]["CO3_extract"]["value"],0)
         self.assertNotIn("Cd_total",out["measurements"])
         print("SAMPLE_43993",out["derived_metrics"],"measurements",len(out["measurements"]))
+
+    def test_action_plan_real_sample(self):
+        d=report();d["crop"]="pepper"
+        out=diagnose_manual(d)
+        plan={x["code"]:x for x in out["farmer_action_plan"]}
+        self.assertTrue({"salt_management","sodium_management","ion_Cl_extract","ion_Na_extract","ion_SO4_extract","excess_P","excess_K","excess_B","excess_Zn","manganese_method","loam_management","metals_not_tested"} <= plan.keys())
+        self.assertAlmostEqual(out["derived_metrics"]["pepper_relative_yield_screen_percent"],60.8)
+        self.assertAlmostEqual(out["derived_metrics"]["Cl_extract_mg_L"],1063.59)
+        self.assertIsNone(out["numeric_fertilizer_recommendation"])
+        self.assertIn("گچ",plan["sodium_management"]["action_fa"])
+    def test_action_plan_unknown_ec_not_calibrated(self):
+        d=report();d["measurements"]["EC"]["method"]="unknown"
+        out=diagnose_manual(d)
+        self.assertNotIn("salt_management",{x["code"] for x in out["farmer_action_plan"]})
+        self.assertNotIn("pepper_relative_yield_screen_percent",out["derived_metrics"])
+    def test_salt_sensitive_crop_below_general_threshold(self):
+        d=report();d["crop"]="pepper";d["measurements"]["EC"]["value"]=2
+        self.assertIn("salt_management",{x["code"] for x in diagnose_manual(d)["farmer_action_plan"]})

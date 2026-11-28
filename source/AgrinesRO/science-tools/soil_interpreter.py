@@ -194,6 +194,100 @@ def extract_diagnostics(rows, crop, add):
 LAB_LABELS = {"low":"کمبود", "high":"مازاد", "adequate":"مطلوب", "noncalcareous":"غیرآهکی",
               "saline":"شور", "alkaline":"قلیایی"}
 
+
+# Action-oriented independent soil report. Method gates stay intact.
+def farmer_action_plan(rows, metrics, findings, crop):
+    plan = []
+    def add(code, severity, title, evidence, action, verification, source):
+        plan.append(dict(code=code,severity=severity,title_fa=title,evidence_fa=evidence,
+                         action_fa=action,verification_fa=verification,source=source))
+    def ext(key):
+        r=rows.get(key)
+        return r["value"] if r and r["method"]=="saturated_paste_extract" else None
+    for f in findings:
+        if f["code"].startswith("metal_high_"):
+            add(f["code"],1,"آلودگی احتمالی خاک و ایمنی محصول",f["message_fa"],
+                "قبل از اصلاح خاک یا عرضه محصول خوراکی، ارزیابی تخصصی آلودگی و آزمایش بخش خوراکی انجام شود.",
+                "نمونه تأییدی و بررسی استاندارد قانونی محل کشت.",f["source"])
+    ec=rows.get("EC")
+    if ec and ec["method"]=="saturated_paste_extract_25c":
+        v=ec["value"]
+        threshold=metrics.get("crop_ece_threshold_ds_m")
+        if v>=4 or (threshold is not None and v>threshold):
+            ev=f"ECe برابر {v:g} دسی‌زیمنس بر متر؛ شوری جذب آب توسط ریشه را دشوار می‌کند."
+            if threshold is not None:
+                ev+=f" آستانه مرجع محصول {threshold:g} است."
+            if (crop or "").strip().lower() in {"pepper","bell pepper","فلفل","فلفل دلمه‌ای"}:
+                rel=max(0,100-14*max(0,v-1.5))
+                metrics["pepper_relative_yield_screen_percent"]=rel
+                ev+=f" مدل مرجع Maas–Hoffman برای فلفل، عملکرد نسبی {rel:.1f} درصد را در صورت نمایندگی شوری میانگین منطقه ریشه برآورد می‌کند؛ پیش‌بینی قطعی عملکرد نیست."
+            add("salt_management",1 if v>=16 else 2,"اولویت اصلاح شوری منطقه ریشه",ev,
+                "از افزایش عمومی غلظت کود و کودهای پرنمک خودداری کنید. کیفیت آب، نفوذ و زهکشی را کنترل کنید؛ فقط در صورت زهکشی مناسب و نبود مانع آلودگی، آبشویی کنترل‌شده با آب کم‌شور برنامه‌ریزی شود.",
+                "EC آب و ECe منطقه ریشه قبل و بعد از اصلاح، در عمق نمونه و عمق پایین‌تر اندازه‌گیری شود. حجم آبشویی بدون داده آب و زهکشی تعیین نمی‌شود.",
+                "https://www.fao.org/4/r4082e/r4082e08.htm")
+    cls=metrics.get("salt_class")
+    if cls in {"saline","saline_sodic","sodic"}:
+        sar=metrics.get("SAR_used")
+        esp=metrics.get("ESP_used_percent")
+        evidence=f"طبقه مرجع: { {'saline':'شور','saline_sodic':'شور-سدیمی','sodic':'سدیمی'}[cls]}."
+        if sar is not None: evidence+=f" SAR={sar:.2f}."
+        if esp is not None: evidence+=f" ESP={esp:.2f} درصد."
+        if cls=="saline":
+            action="گچ یا کلرید کلسیم را صرفاً به علت شوری مصرف نکنید؛ نمک بیشتری به خاک اضافه می‌شود. ابتدا نفوذ و ESP بررسی شوند."
+        else:
+            action="قبل از آبشویی گسترده، نیاز واقعی اصلاح‌کننده کلسیمی بر اساس سدیم تبادلی، CEC، عمق و چگالی ظاهری تعیین شود."
+        add("sodium_management",2,"تفکیک اصلاح شوری از اصلاح سدیمی بودن",evidence,action,
+            "اندازه‌گیری ESP و بررسی نفوذپذیری؛ نبود داده ESP به معنی صفر بودن آن نیست.",
+            "https://extension.colostate.edu/resource/managing-sodic-soils/")
+    for key,factor,name,action in [
+        ("Cl_extract",35.453,"کلراید","مصرف کودهای کلرایدی مانند کلرید پتاسیم را بازبینی کنید؛ کلراید آب و علائم سوختگی حاشیه برگ بررسی شود."),
+        ("Na_extract",22.98977,"سدیم","ورود سدیم از آب و مواد اصلاحی را کنترل کنید؛ خطر اختصاصی محصول و جذب پتاسیم را بررسی کنید."),
+        ("SO4_extract",48.03,"سولفات","قبل از مصرف کودهای سولفاتی تقویتی، سهم سولفات آب و نیاز واقعی گوگرد را بررسی کنید."),
+        ("Ca_extract",20.039,"کلسیم","کلسیم محلول خاک بالا یا پایین به تنهایی تعیین‌کننده نیاز کودی یا کلسیم میوه نیست؛ تعادل آب، جذب و بافت گیاه بررسی شود."),
+        ("Mg_extract",12.1525,"منیزیم","منیزیم محلول را همراه کلسیم، پتاسیم و نیاز گیاه بررسی کنید؛ به تنهایی دوز کود تعیین نمی‌کند.")]:
+        v=ext(key)
+        if v is None: continue
+        metrics[key+"_mg_L"]=v*factor
+        if v==0: continue
+        add("ion_"+key,3,"مدیریت "+name+" محلول",
+            f"{v:g} میلی‌اکی‌والان در لیتر، معادل {v*factor:.1f} میلی‌گرم در لیتر عصاره اشباع؛ این غلظت مربوط به عصاره خاک است، نه آب آبیاری.",
+            action,"یون‌های آب آبیاری و عصاره خاک با روش مشخص مقایسه شوند؛ حدود آب آبیاری مستقیماً به خاک تعمیم داده نشوند.",
+            "https://www.fao.org/4/t0667e/t0667e07.htm")
+    for key,name,action in [
+        ("P","فسفر","فسفر تقویتی و کود پایه فسفره را تا روشن شدن نیاز واقعی بازبینی کنید؛ افزایش خودکار فسفر مناسب نیست."),
+        ("K","پتاسیم","پتاسیم تقویتی را بازبینی کنید؛ تعادل کلسیم و منیزیم و نیاز مرحله رشد بررسی شود."),
+        ("Zn","روی","مصرف تقویتی روی را تا بررسی روش استخراج و وضعیت بافت گیاه به تعویق بیندازید."),
+        ("Mn","منگنز","از افزودن بی‌دلیل منگنز خودداری کنید؛ روش DTPA، pH و شرایط ماندابی و احیایی بررسی شوند."),
+        ("B","بور","کود اختصاصی بور و ترکیبات تقویتی حاوی بور را تا تأیید نیاز مصرف نکنید؛ بور آب و علائم سوختگی حاشیه برگ بررسی شود.")]:
+        r=rows.get(key)
+        if not r: continue
+        high=r.get("lab_status")=="high"
+        rule=next((f for f in findings if f["code"]=="nutrient_"+key),None)
+        if not high and not (rule and "بالاتر از بازه مرجع" in rule["message_fa"]): continue
+        evidence=f"{name} {r['value']:g} mg/kg؛ "+("آزمایشگاه مقدار بالا گزارش کرده است." if high else "بالاتر از بازه مرجع منطبق.")
+        add("excess_"+key,2 if key=="B" else 3,"بازبینی مازاد "+name,evidence,action,
+            "روش استخراج، حد مرجع محصول و در صورت نیاز آزمایش بافت گیاه تأیید شود؛ این هشدار اثبات سمیت نیست.",
+            "https://www.fao.org/4/i3284e/i3284e.pdf#page=260")
+    if rows.get("Mn") and rows["Mn"]["method"]=="unknown" and not any(x["code"]=="excess_Mn" for x in plan):
+        r=rows["Mn"]
+        add("manganese_method",3,"تفسیر منگنز نیازمند روش استخراج",
+            f"منگنز {r['value']:g} mg/kg؛ اگر DTPA باشد با بازه مرجع منگنز قابل مقایسه است، اما روش فعلاً نامعلوم است.",
+            "در صورت مشاهده لکه‌های نکروزه یا سابقه ماندابی، آزمایش منگنز با روش مشخص و وضعیت ریشه بررسی شود.",
+            "روش آزمایش و نتیجه بافت گیاهی را دریافت کنید.", "https://www.fao.org/4/i3284e/i3284e.pdf#page=260")
+    if all(k in rows for k in ("sand","silt","clay")):
+        sand,silt,clay=(rows[k]["value"] for k in ("sand","silt","clay"))
+        if abs(sand+silt+clay-100)<=1 and 7<=clay<27 and 28<=silt<50 and sand<=52:
+            metrics["texture_screen"]="loam"
+            add("loam_management",4,"بافت لومی بر اساس ترکیب ذرات",
+                f"شن {sand:g}، سیلت {silt:g}، رس {clay:g} درصد؛ در محدوده مرجع بافت لومی.",
+                "مدت و فاصله آبیاری را بر اساس رطوبت واقعی منطقه ریشه تنظیم کنید، نه صرفاً نام بافت.",
+                "ظرفیت زراعی، نفوذ و رطوبت عمق ریشه اندازه‌گیری شود.","https://www.nrcs.usda.gov/resources/education-and-teaching-materials/soil-texture-calculator")
+    if not any(k.endswith("_total") and k not in {"N_total"} or k=="Cr_VI" for k in rows):
+        add("metals_not_tested",4,"فلزات سنگین آزمایش نشده‌اند","نبود نتیجه با صفر یا عدم آلودگی برابر نیست.",
+            "در صورت سابقه آلودگی، کمپوست نامطمئن یا آب آلوده، آزمایش هدفمند فلزات سنگین انجام شود.",
+            "روش اندازه‌گیری کل یا گونه شیمیایی مطابق مرجع مشخص شود.", "https://ccme.ca/en/current-activities/canadian-environmental-quality-guidelines")
+    return sorted(plan,key=lambda x:x["severity"])
+
 def diagnose_manual(report):
     """Qualitative Persian explanation with explicit method and provenance gates.
 
@@ -403,7 +497,8 @@ def diagnose_manual(report):
             add(4,"metal_screen_"+key,f"{name}: {value:g} mg/kg؛ از حد غربالگری خاک کشاورزی کانادا ({limit:g}) عبور نکرده است."+lead_note+" این نتیجه تأیید سلامت محصول، نبود سمیت یا انطباق قانونی ایران نیست.",rule["source"])
     metrics = extract_diagnostics(rows, report.get("crop"), add)
     findings.sort(key=lambda row:row["priority"])
-    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,
+    action_plan = farmer_action_plan(rows, metrics, findings, report.get("crop"))
+    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
