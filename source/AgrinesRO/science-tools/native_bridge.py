@@ -484,6 +484,7 @@ def profiles():
             # No fallback to stale duplicate data if the primary record disagrees.
             profiles[legacy]={**prior,"source_only":True,"source_record_id":key,
                 "bank_blocker":str(exc),"field_use_approved":False}
+    profiles.update(json.loads((Path(__file__).parent / "data" / "fao_zucchini_profiles.json").read_text(encoding="utf-8")))
     return profiles
 def eligible(row,crop,system,substrate,stage=None):
     if not (row.get("crop")==crop and system in row.get("systems",[]) and substrate in row.get("substrates",[]) and not row.get("source_only",False) and row.get("elemental_mg_l")):

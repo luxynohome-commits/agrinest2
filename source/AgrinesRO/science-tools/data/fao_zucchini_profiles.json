@@ -1,0 +1,74 @@
+{
+  "FAO-2013-ZUCCHINI-SSOS-VEGETATIVE": {
+    "title": "کدو سبز گلخانه‌ای — رویشی",
+    "crop": "zucchini",
+    "systems": [
+      "hydroponic_open"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool"
+    ],
+    "stages": [
+      "vegetative"
+    ],
+    "source": "FAO (2013), Soilless culture, Table 10, p. 348, VEGETATIVE SSOS, Savvas (2012), https://www.fao.org/4/i3284e/i3284e.pdf",
+    "source_pdf_page": 348,
+    "applicability": "محلول ورودی کشت بدون خاکِ باز در گلخانهٔ مدیترانه‌ای",
+    "source_ec_ds_m": 2.2,
+    "source_ph": 5.6,
+    "field_use_approved": false,
+    "elemental_mg_l": {
+      "K": 218.95048,
+      "Ca": 160.312,
+      "Mg": 51.0405,
+      "NH4_N": 18.20871,
+      "S": 43.28775,
+      "NO3_N": 205.198155,
+      "P": 38.71725,
+      "Fe": 0.837675,
+      "Mn": 0.54938,
+      "Zn": 0.3269,
+      "Cu": 0.063546,
+      "B": 0.37835,
+      "Mo": 0.047975
+    }
+  },
+  "FAO-2013-ZUCCHINI-SSOS-REPRODUCTIVE": {
+    "title": "کدو سبز گلخانه‌ای — زایشی",
+    "crop": "zucchini",
+    "systems": [
+      "hydroponic_open"
+    ],
+    "substrates": [
+      "perlite",
+      "rockwool"
+    ],
+    "stages": [
+      "flowering",
+      "fruit_set",
+      "fruit_fill"
+    ],
+    "source": "FAO (2013), Soilless culture, Table 10, p. 348, REPRODUCTIVE SSOS, Savvas (2012), https://www.fao.org/4/i3284e/i3284e.pdf",
+    "source_pdf_page": 348,
+    "applicability": "محلول ورودی کشت بدون خاکِ باز در گلخانهٔ مدیترانه‌ای",
+    "source_ec_ds_m": 2.0,
+    "source_ph": 5.6,
+    "field_use_approved": false,
+    "elemental_mg_l": {
+      "K": 258.04878,
+      "Ca": 120.234,
+      "Mg": 41.3185,
+      "NH4_N": 16.80804,
+      "S": 35.2715,
+      "NO3_N": 186.28911,
+      "P": 37.16856,
+      "Fe": 0.837675,
+      "Mn": 0.54938,
+      "Zn": 0.3269,
+      "Cu": 0.063546,
+      "B": 0.37835,
+      "Mo": 0.047975
+    }
+  }
+}
