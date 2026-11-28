@@ -142,7 +142,7 @@ function WaterReport({evidence}: {evidence:WaterEvidence}) {
   </details>;
 }
 
-function Result({review}: {review: Review}) {
+function Result({review, catalog}: {review: Review; catalog: Catalog}) {
   const {t} = useLanguage();
   const stages = review.result.stages;
   const data = stages.nutrition_dossier;
@@ -162,12 +162,12 @@ function Result({review}: {review: Review}) {
     {data?.final_solution_l !== undefined && <>
       <p>{t("حجم نهایی")} <bdi>{data.final_solution_l}</bdi> {t("لیتر")} · {t("pH محاسباتی")} <bdi>{data.modeled_final_ph ?? t("نامشخص")}</bdi>
         {" · "}{t("EC تخمینی (dS/m)")} <bdi>{data.estimated_ec_ds_m ?? t("نامشخص")}</bdi></p>
-      {data.crop_context && <p>{t("مشخصات کشت: محصول")} <bdi>{data.crop_context.crop}</bdi> · {t("روش")} <bdi>{t(systems[data.crop_context.system] || data.crop_context.system)}</bdi>
+      {data.crop_context && <p>{t("مشخصات کشت: محصول")} <bdi>{t(catalog.crops[data.crop_context.crop]?.name_fa || data.crop_context.crop)}</bdi> · {t("روش")} <bdi>{t(systems[data.crop_context.system] || data.crop_context.system)}</bdi>
         {" · "}{t("بستر")} <bdi>{t(substrateLabels[data.crop_context.substrate] || data.crop_context.substrate)}</bdi> · {t("مرحله")} <bdi>{t(formulaStageLabels[data.crop_context.growth_stage] || data.crop_context.growth_stage)}</bdi>
-        {data.crop_context.production_environment && <> · {t("محیط")} <bdi>{data.crop_context.production_environment}</bdi></>}</p>}
+        {data.crop_context.production_environment && <> · {t("محیط")} <bdi>{t(data.crop_context.production_environment)}</bdi></>}</p>}
       <p>{t("مرجع اهداف")} <bdi>{data.target_reference}</bdi></p>
       {data.cost_report && <p>{t("هزینه مستند کود و آب:")} <bdi>{data.cost_report.total_batch_cost ?? t("ناقص / نامشخص")} {data.cost_report.currency ?? ""}</bdi></p>}
-      {review.target_provenance && <p>{t("وضعیت مرجع")} <bdi>{review.target_provenance.origin}</bdi>{review.target_provenance.profile_id && <> · {t("شناسه فرمول")} <bdi>{review.target_provenance.profile_id}</bdi></>}{review.target_provenance.revision_sha256 && <small> · <bdi>{review.target_provenance.revision_sha256}</bdi></small>}</p>}
+      {review.target_provenance && <p>{t("وضعیت مرجع")} <bdi>{t(review.target_provenance.origin)}</bdi>{review.target_provenance.profile_id && <> · {t("شناسه فرمول")} <bdi>{review.target_provenance.profile_id}</bdi></>}{review.target_provenance.revision_sha256 && <small> · <bdi>{review.target_provenance.revision_sha256}</bdi></small>}</p>}
       {data.water_input_evidence && <WaterReport evidence={data.water_input_evidence} />}
       {data.water_target_comparison && <details open><summary>{t("سهم آب در مقایسه با اهداف محلول")}</summary>
         <table><thead><tr><th>{t("عنصر")}</th><th>{t("هدف mg/L")}</th><th>{t("سهم گزارش‌شده آب mg/L")}</th><th>{t("حداقل مازاد آب mg/L")}</th></tr></thead><tbody>
@@ -200,7 +200,7 @@ function Result({review}: {review: Review}) {
               </div>)}</td></tr>)}</tbody>
         </table>
         {data.native_hydrobuddy_stock_delivery && <p>
-          {t("کنترل بومی HydroBuddy:")} <bdi>{data.native_hydrobuddy_stock_delivery.status}</bdi>
+          {t("کنترل بومی HydroBuddy:")} <bdi>{t(data.native_hydrobuddy_stock_delivery.status)}</bdi>
           {data.native_hydrobuddy_stock_delivery.binary_sha256 &&
             <> · {t("اثرانگشت فایل اجرایی")} <bdi>{data.native_hydrobuddy_stock_delivery.binary_sha256}</bdi></>}
         </p>}
@@ -213,8 +213,8 @@ function Result({review}: {review: Review}) {
     </>}
     <details><summary>{t("گزارش مراحل و هشدارها")}</summary>
       <dl>{Object.entries(stageLabels).map(([name, label]) => stages[name] &&
-        <div key={name}><dt>{t(label)}</dt><dd><bdi>{stages[name].reason || stages[name].status}</bdi></dd></div>)}</dl>
-      <ul>{data?.warnings?.map(warning => <li key={warning}><bdi>{warning}</bdi></li>)}</ul>
+        <div key={name}><dt>{t(label)}</dt><dd><bdi>{t(stages[name].reason || stages[name].status)}</bdi></dd></div>)}</dl>
+      <ul>{data?.warnings?.map(warning => <li key={warning}><bdi>{t(warning)}</bdi></li>)}</ul>
     </details>
     <button type="button" onClick={download}>{t("دریافت پرونده JSON")}</button>
     <button type="button" className="secondary" onClick={() => window.print()}>{t("چاپ / ذخیره PDF")}</button>
@@ -494,7 +494,7 @@ function App() {
           <label>{t("محیط تولید")}<select name="production-environment" defaultValue=""><option value="">{t("مشخص نشده")}</option><option value="greenhouse">{t("گلخانه")}</option><option value="open_field">{t("فضای باز")}</option><option value="orchard">{t("باغ")}</option></select></label>
           <label>{t("رقم")}<input name="cultivar" /></label>
           <label>{t("محصول")}<select name="crop" value={crop} onChange={e => {setCrop(e.target.value); setStage(""); resetFormula();}}>
-            {Object.entries(catalog.crops).map(([id, crop]) => <option value={id} key={id}>{crop.name_fa}</option>)}
+            {Object.entries(catalog.crops).map(([id, crop]) => <option value={id} key={id}>{t(crop.name_fa)}</option>)}
           </select></label>
           <label>{t("روش کشت")}<select name="system" value={system} onChange={e => {
             setSystem(e.target.value); setSubstrate(catalog.systems[e.target.value]?.[0] ?? ""); resetFormula();
@@ -589,7 +589,7 @@ function App() {
         {busy && <span role="status">{t("در حال دریافت نتیجه")}</span>}</div>
     </form>}
     {error && <p role="alert" className="error">{t(error)}</p>}
-    {review && <Result review={review} />}
+    {review && <Result review={review} catalog={catalog} />}
   </main>;
 }
 
