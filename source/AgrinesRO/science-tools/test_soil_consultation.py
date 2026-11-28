@@ -2,6 +2,31 @@ import unittest
 from soil_interpreter import diagnose_manual
 from test_soil_expert import FIX
 class ProfessionalReportTests(unittest.TestCase):
+    def test_royan_declared_numeric_profile(self):
+        from soil_consultation import laboratory_numeric_profile
+        for case in FIX:
+            result=diagnose_manual(case)["professional_report"]
+            by={x["key"]:x for x in result["laboratory_numeric_profile"]}
+            self.assertEqual(len(by),11)
+            self.assertEqual(by["P"]["lower"],25)
+            self.assertEqual(by["K"]["upper"],400)
+            self.assertEqual(by["Zn"]["lab_named_toxicity_above"],4)
+            self.assertTrue(all(x["confirmed_plant_toxicity_threshold"] is None for x in by.values()))
+        r=diagnose_manual(FIX[2])["professional_report"]
+        by={x["key"]:x for x in r["laboratory_numeric_profile"]}
+        self.assertEqual(by["P"]["value"],202.67)
+        self.assertIn("بیشبود",by["P"]["status_fa"])
+        self.assertIn("آهکی",by["TNV"]["status_fa"])
+        self.assertIn("عالی",by["OC"]["status_fa"])
+        self.assertIn("سمیت",by["Mn"]["status_fa"])
+        self.assertEqual(laboratory_numeric_profile(FIX[2]["measurements"],{}),[])
+        row={"Zn":{"value":4,"unit":"mg/kg_dry_soil","method":"unknown"}}
+        profile={"lab_reference_profile":"royan_report_examples"}
+        self.assertIn("کفایت",laboratory_numeric_profile(row,profile)[0]["status_fa"])
+        row["Zn"]["value"]=4.01
+        self.assertIn("سمیت",laboratory_numeric_profile(row,profile)[0]["status_fa"])
+        row["Zn"]["unit"]="mg/L"
+        self.assertEqual(laboratory_numeric_profile(row,profile),[])
     def test_salari_specific_actions(self):
         r=diagnose_manual(FIX[2])["professional_report"]
         by={x["key"]:x for x in r["nutrients"]}
