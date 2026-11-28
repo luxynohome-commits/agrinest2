@@ -7,9 +7,16 @@ from pathlib import Path
 from urllib.request import urlopen
 from test_soil_extract import report
 
+def create_app():
+    from fastapi import FastAPI
+    from dashboard import router
+    app = FastAPI()
+    app.include_router(router)
+    return app
+
 def main():
     from playwright.sync_api import sync_playwright
-    server=subprocess.Popen([sys.executable,"-m","uvicorn","dashboard:router","--host","127.0.0.1","--port","8765"],stdout=subprocess.DEVNULL)
+    server=subprocess.Popen([sys.executable,"-m","uvicorn","test_soil_farmer_browser:create_app","--factory","--host","127.0.0.1","--port","8765"],stdout=subprocess.DEVNULL)
     try:
         for _ in range(100):
             try:
