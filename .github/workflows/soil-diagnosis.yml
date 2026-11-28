@@ -4,6 +4,7 @@ on:
     paths:
       - 'source/AgrinesRO/science-tools/soil_interpreter.py'
       - 'source/AgrinesRO/science-tools/soil_expert*'
+      - 'source/AgrinesRO/science-tools/soil_threshold*'
       - 'source/AgrinesRO/science-tools/soil_metals_reference.json'
       - 'source/AgrinesRO/science-tools/dashboard.py'
       - 'source/AgrinesRO/science-tools/test_soil*.py'

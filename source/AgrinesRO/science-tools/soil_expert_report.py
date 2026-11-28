@@ -22,7 +22,7 @@ def texture_class(sand,silt,clay):
     if clay>=40 and sand<=45 and silt<40:return "clay"
     return None
 
-def expert_report(rows, metrics, table, findings, plan, report):
+def expert_report(rows, metrics, table, findings, plan, report, threshold_results=()):
     titles=["شیمی خاک و محیط ریشه","فیزیک خاک و مدیریت آب","حاصلخیزی و ذخیره عناصر","تفسیر تفصیلی عناصر","تداخل‌های تغذیه‌ای","تفسیر اختصاصی محصول و مرحله رشد","کودها و مواد اصلاحی","کنترل کیفیت و اطلاعات ناقص","برنامه اجرایی و پایش","جمع‌بندی کارشناسی"]
     sections=[dict(number=i+1,title_fa=t,items=[]) for i,t in enumerate(titles)]
     def add(i,code,title,evidence,meaning,action,source,priority=3):
@@ -81,6 +81,16 @@ def expert_report(rows, metrics, table, findings, plan, report):
         add(4,"nutrient_"+k,t["name_fa"],evidence,meaning,action,t["source"] or "fertility",2 if state=="high" and k=="B" else 3)
         if state=="low" or state=="high":
             add(7,"option_"+k,t["name_fa"],evidence,"اصلاح با توجه به شوری، روش و نیاز محصول است؛ تشخیص آزمایشگاه بدون مرجع مستقل قطعی نیست.",action,"fertilizer")
+    for tr in threshold_results:
+        if tr["applicability"] not in {"reference_applied","regional_screen","comparison_only"}:continue
+        active=tr["applicability"]!="comparison_only"
+        status=tr["status"]
+        evidence=f"{tr['value']:g} {tr['unit']}؛ {tr['status_fa']}؛ {tr['ranges_fa']}."
+        if tr["critical"] is not None:evidence+=f" حد بحرانی گزارش‌شده {tr['critical']:g}."
+        action=("در صورت انطباق محل و محصول، نیاز به افزایش بررسی شود." if status in {"low","marginal"} else "کود تقویتی را تا تأیید نیاز بازبینی کنید." if status in {"high","excessive","environmental_risk"} else "افزایش خودکار توصیه نمی‌شود؛ نیاز محصول بررسی شود.") if active else "فقط مقایسه علمی؛ مبنای نسخه این نمونه نیست."
+        add(4,"bank_"+tr["rule_id"],tr["key"]+"؛ "+tr["source_title"],evidence,tr["source_scope"]+"؛ سمیت از این حدود اثبات نمی‌شود.",action,tr["source"],2 if active and status=="environmental_risk" else 3)
+        if active and status in {"high","excessive","environmental_risk","low","marginal"}:
+            add(7,"bank_action_"+tr["rule_id"],tr["key"]+"؛ تصمیم مبتنی بر بانک",evidence,tr["source_scope"],action,tr["source"],2 if status=="environmental_risk" else 3)
     if oc is not None and oc<1 and tex in {"sand","loamy_sand","sandy_loam"}:
         add(5,"sand_organic","اثر همزمان بافت سبک و کربن کم",f"OC={oc:g}٪؛ {tex}.","ذخیره آب و نگهداری کاتیون‌ها معمولاً محدودتر است؛ آبیاری طولانی و کوددهی سنگین می‌تواند عناصر را از منطقه ریشه خارج کند.","مواد آلی کم‌نمک، تقسیط N/K و اندازه‌گیری رطوبت در دو عمق.","organic",2)
     if ph is not None and ph>7.5 and tnv is not None and tnv>=10:
