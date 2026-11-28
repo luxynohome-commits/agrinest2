@@ -34,3 +34,25 @@ class ThresholdBankTests(unittest.TestCase):
         for r in BANK["soil_rules"]:
             self.assertNotIn(r["id"],ids);ids.add(r["id"]);self.assertIn(r["source"],BANK["sources"]);self.assertIsNone(r["toxicity_threshold"]);self.assertIsNone(r["bands"][-1]["max"])
             bounds=[b["max"] for b in r["bands"][:-1]];self.assertEqual(bounds,sorted(bounds))
+
+    def test_fao_table_11_all_elements(self):
+        for k,lo,hi,m in [("Ca",1200,5000,"acetic_acid"),("Mg",60,350,"acetic_acid"),("K",120,500,"acetic_acid"),("P",10,40,"olsen"),("Fe",5,150,"dtpa"),("Mn",2,80,"dtpa"),("Zn",.7,2,"dtpa"),("Cu",.5,2,"dtpa"),("B",.3,1.5,"hot_water")]:
+            for v,status in [(lo*.9,"low"),(lo,"adequate"),(hi,"adequate"),(hi*1.1,"high")]:
+                out=diagnose_manual({"profile":"fao_mediterranean_greenhouse","measurements":{k:self.row(v,m)}})
+                self.assertEqual(self.find(out,"fao_gh_"+k)["status"],status)
+    def test_fao_texture_and_sodium_ambiguity(self):
+        d={"K":self.row(130,"acetic_acid"),"Na":self.row(1000,"acetic_acid")}
+        for k,v in (("sand",82),("silt",12),("clay",6)):d[k]={"value":v,"unit":"%","method":"hydrometer"}
+        out=diagnose_manual({"profile":"fao_mediterranean_greenhouse","measurements":d})
+        self.assertEqual(self.find(out,"fao_gh_K")["status"],"adequate")
+        self.assertEqual(self.find(out,"fao_texture_K_sandy")["status"],"high")
+        self.assertIsNone(self.find(out,"fao_gh_Na_unresolved")["status"])
+    def test_unknown_sodicity_royan(self):
+        from test_soil_expert import FIX
+        for f in FIX:
+            out=diagnose_manual(f);r=out["sodium_report"];self.assertEqual(r["classification"],"unknown");self.assertIsNone(r["gypsum_dose"]);self.assertGreaterEqual(len(r["iran_evidence"]),5)
+    def test_sodicity_boundaries(self):
+        for ec,sar,expected in [(3.99,12.99,"below_classification_thresholds"),(4,12.99,"saline"),(3.99,13,"sodic"),(4,13,"saline_sodic")]:
+            out=diagnose_manual({"measurements":{"EC":{"value":ec,"unit":"dS/m","method":"saturated_paste_extract_25c"},"SAR":{"value":sar,"unit":"ratio","method":"saturated_paste_extract"}}})
+            self.assertEqual(out["sodium_report"]["classification"],expected)
+            self.assertIsNone(out["sodium_report"]["gypsum_dose"])

@@ -3,23 +3,13 @@ from math import isfinite
 import json
 from pathlib import Path
 from soil_expert_report import expert_report
-from soil_threshold_engine import soil_thresholds
+from soil_threshold_engine import soil_thresholds, sodium_report, BANK as THRESHOLD_BANK
 
 FAO = "https://www.fao.org/4/i3284e/i3284e.pdf#page=260"
 IRAN = "https://pubmed.ncbi.nlm.nih.gov/37318653/"
 # FAO 2013, printed p.244, table 11 and extraction discussion.
 # Na entry is ambiguous as a desirable range; intentionally not interpreted.
-RULES = {
-    "Ca": ("acetic_acid", 1200, 5000),
-    "Mg": ("acetic_acid", 60, 350),
-    "K": ("acetic_acid", 120, 500),
-    "P": ("olsen", 10, 40),
-    "Fe": ("dtpa", 5, 150),
-    "Mn": ("dtpa", 2, 80),
-    "Zn": ("dtpa", 0.7, 2),
-    "Cu": ("dtpa", 0.5, 2),
-    "B": ("hot_water", 0.3, 1.5),
-}
+RULES = {r["key"]:(r["method"],r["bands"][0]["max"],r["bands"][1]["max"]) for r in THRESHOLD_BANK["soil_rules"] if r["id"] in {"fao_gh_"+k for k in ("K","Ca","Mg","P","Fe","Mn","Zn","Cu","B")}}
 ELEMENTS = set(RULES) | {"N", "NO3_N", "NH4_N", "S", "Na", "Cl", "Mo"}
 
 def numeric(value, name):
@@ -161,12 +151,12 @@ def extract_diagnostics(rows, crop, add):
         add(2 if esp>=15 else 4,"esp_status",f"ESP = {esp:.2f}٪؛ "+("در محدوده خطر سدیمی بودن." if esp>=15 else "پایین‌تر از آستانه متداول ۱۵٪."),SODICITY_SOURCE)
     ec=value("EC","saturated_paste_extract_25c")
     if ec is not None and (sar is not None or esp is not None):
-        flags=[v>=limit for v,limit in ((sar,13),(esp,15)) if v is not None]
+        flags=[v>=limit for v,limit in ((sar,THRESHOLD_BANK["sodicity"]["sar"]),(esp,THRESHOLD_BANK["sodicity"]["esp"])) if v is not None]
         if len(set(flags))>1:
             add(2,"sodicity_disagreement","SAR و ESP از نظر طبقه‌بندی سازگار نیستند؛ طبقه قطعی تعیین نمی‌شود.",SODICITY_SOURCE)
         else:
             sodic=flags[0]
-            cls="saline_sodic" if ec>=4 and sodic else "sodic" if sodic else "saline" if ec>=4 else "below_classification_thresholds"
+            cls="saline_sodic" if ec>=THRESHOLD_BANK["sodicity"]["ec"] and sodic else "sodic" if sodic else "saline" if ec>=THRESHOLD_BANK["sodicity"]["ec"] else "below_classification_thresholds"
             metrics["salt_class"]=cls
             msg={"saline_sodic":"شور-سدیمی","sodic":"سدیمی","saline":"شور، زیر حد سدیمی در شاخص موجود","below_classification_thresholds":"زیر حدود عمومی طبقه‌بندی شور و سدیمی"}[cls]
             add(2 if sodic or ec>=4 else 4,"salt_class","طبقه‌بندی مرجع: "+msg+"؛ حساسیت محصول جداگانه بررسی می‌شود.",SODICITY_SOURCE)
@@ -557,8 +547,9 @@ def diagnose_manual(report):
     action_plan = farmer_action_plan(rows, metrics, findings, report.get("crop"))
     measurement_table = farmer_measurement_table(rows,profile,metrics,findings,action_plan,nutrient_review)
     threshold_results = soil_thresholds(rows,report)
+    sodium = sodium_report(rows,metrics)
     expert_sections = expert_report(rows,metrics,measurement_table,findings,action_plan,report,threshold_results)
-    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,
+    return {"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"sodium_report":sodium,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}

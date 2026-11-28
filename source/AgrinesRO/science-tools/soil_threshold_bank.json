@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "as_of": "2026-11-28",
   "sources": {
     "iran_k_2025": {
@@ -67,6 +67,66 @@
       "url": "https://www.fao.org/4/T0234e/T0234E06.htm",
       "location": "Table 21; long-term irrigation trace elements",
       "scope": "حد توصیه‌ای آب آبیاری بلندمدت، نه سمیت قطعی گیاه"
+    },
+    "fao_texture": {
+      "title": "FAO greenhouse vegetables 2013",
+      "url": "https://www.fao.org/4/i3284e/i3284e.pdf#page=260",
+      "location": "Table 12, p.244",
+      "scope": "رده نسبی پتاسیم تبادلی بر اساس بافت؛ نه حد سمیت"
+    },
+    "fao_salt": {
+      "title": "FAO Global Soil Partnership, Mapping of salt-affected soils 2020",
+      "url": "https://fao-sid.github.io/GSSmap/characteristics-of-salt-affected-soils.html",
+      "location": "Chapter 2",
+      "scope": "طبقه‌بندی خاک متاثر از نمک، حدود عمومی نه تحمل اختصاصی محصول"
+    },
+    "iran_icid": {
+      "title": "کمیته ملی آبیاری و زهکشی ایران، کیفیت آب در کشاورزی",
+      "url": "https://icid-ciid.org/icid_data_web/Water-quality-in-agriculture-Persian.pdf",
+      "location": "بحث نسبت جذب سدیم، صفحه ۵۸",
+      "scope": "SAR به تنهایی همه پیچیدگی نفوذ و تبادل کاتیونی را نشان نمی‌دهد"
+    },
+    "iran_tabriz": {
+      "title": "پارامترهای شوری و سدیمی بودن در برخی خاک‌های متاثر از نمک دشت تبریز",
+      "url": "https://www.magiran.com/paper/1033987",
+      "location": "چکیده، دانش آب و خاک 22(1) 1391",
+      "scope": "رابطه EC و SAR/ESP؛ مطالعه منطقه‌ای"
+    },
+    "iran_kerman": {
+      "title": "مقایسه اثر مواد اصلاح‌کننده مختلف بر آبشویی املاح از یک خاک شور و قلیا در کرمان",
+      "url": "https://doaj.org/article/e5e9451e7d184a34a0cdbe90b6c0f7d9",
+      "location": "چکیده",
+      "scope": "در خاک خاص مورد مطالعه آبشویی بدون ماده اصلاحی هم مؤثر بود؛ عمق آب مطالعه نسخه عمومی نیست"
+    },
+    "iran_kashan": {
+      "title": "بررسی تاثیر مقدار و اندازه ذرات گچ بر عملکرد آن در اصلاح خاک‌های شور و سدیمی",
+      "url": "https://www.magiran.org/paper/2299574",
+      "location": "چکیده، پژوهش‌های فرسایش محیطی 1400",
+      "scope": "پژوهش دانشگاه کاشان؛ دوز آزمایش قابل تعمیم مستقیم نیست"
+    },
+    "iran_texture_sar": {
+      "title": "بررسی تاثیر شوری و سدیم آب بر منحنی مشخصه رطوبتی خاک و شاخص کیفیت فیزیکی خاک",
+      "url": "https://www.magiran.com/paper/1308750",
+      "location": "چکیده، مجله آبیاری و زهکشی ایران 1393",
+      "scope": "سه بافت خاک، SAR 5/10/20 و EC 4/8/12؛ اثر متقابل بافت و نمک"
+    },
+    "iran_khorasan_esr": {
+      "title": "تخمین نسبت سدیم قابل تبادل بر اساس نسبت جذبی سدیم در خاک‌های شور خراسان رضوی",
+      "url": "https://www.magiran.com/volume/192860",
+      "location": "چکیده، تحقیقات کاربردی خاک 10(2) 1401",
+      "scope": "124 نمونه؛ روابط منطقه‌ای ESR فقط مقایسه پژوهشی، نه جایگزین ESP اندازه‌گیری‌شده"
+    },
+    "iran_lab_practice": {
+      "title": "نارگیل، خدمات آزمایش خاک و آب و مشاوره تغذیه",
+      "url": "https://nargil.ir/Nargil-Service/آزمایش-خاک-و-آب-برنامه-کودی-تغذیه-گیاهان/",
+      "location": "شرح خدمات و اصول تفسیر",
+      "scope": "رویه خدمات ایرانی؛ نه مرجع آستانه عددی"
+    },
+    "usda_salt": {
+      "title": "USDA NRCS Types of Salinized Soils",
+      "url": "https://www.nrcs.usda.gov/plantmaterials/kspmstn260201.pdf",
+      "location": "Table soil condition",
+      "scope": "اصلاح شوری ساده با افزودن گچ انجام نمی‌شود"
     }
   },
   "soil_rules": [
@@ -916,6 +976,105 @@
       ],
       "scope": "external_comparison",
       "toxicity_threshold": null
+    },
+    {
+      "id": "fao_texture_K_sandy",
+      "key": "K",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_texture",
+      "bands": [
+        {
+          "max": 40,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 80,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 120,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_texture",
+      "texture_group": "sandy",
+      "interpretation_kind": "relative_rating",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_texture_K_loamy",
+      "key": "K",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_texture",
+      "bands": [
+        {
+          "max": 60,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 100,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 150,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_texture",
+      "texture_group": "loamy",
+      "interpretation_kind": "relative_rating",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_texture_K_fine",
+      "key": "K",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_texture",
+      "bands": [
+        {
+          "max": 80,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 120,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 180,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_texture",
+      "texture_group": "fine",
+      "interpretation_kind": "relative_rating",
+      "toxicity_threshold": null
     }
   ],
   "national_context": [
@@ -1203,5 +1362,106 @@
     "No universal K plant toxicity concentration in soil; high is not toxic.",
     "National survey values not auto-applied without extraction methods.",
     "The 1000 ppm K result is excessive in the OSU comparison or high in a matching FAO greenhouse reference; not universal."
-  ]
+  ],
+  "fao_table11_unresolved": [
+    {
+      "key": "Na",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "printed_operator": ">",
+      "printed_value": 500,
+      "active": false,
+      "source": "fao_gh",
+      "reason_fa": "علامت چاپ‌شده مبهم؛ نباید توصیه افزایش سدیم از آن استخراج شود."
+    }
+  ],
+  "fao_table11_not_provided": [
+    "N_total",
+    "N",
+    "NO3_N",
+    "NH4_N",
+    "S",
+    "Mo",
+    "Cl"
+  ],
+  "texture_groups": {
+    "sandy": [
+      "sand",
+      "loamy_sand",
+      "sandy_loam"
+    ],
+    "loamy": [
+      "loam",
+      "silt_loam",
+      "sandy_clay_loam",
+      "clay_loam"
+    ],
+    "fine": [
+      "silt",
+      "silty_clay_loam",
+      "sandy_clay",
+      "silty_clay",
+      "clay"
+    ]
+  },
+  "sodicity": {
+    "source": "fao_salt",
+    "ec": 4,
+    "sar": 13,
+    "esp": 15,
+    "method": "saturated_paste_extract",
+    "classification": {
+      "saline": "شور؛ کنترل آب، زهکشی و آبشویی مشروط؛ افزودن گچ صرفاً به دلیل شوری توصیه نمی‌شود.",
+      "sodic": "سدیمی؛ ارزیابی نفوذ و نیاز گچی اندازه‌گیری‌شده، سپس اصلاح و آبشویی مشروط.",
+      "saline_sodic": "شور-سدیمی؛ پیش از آبشویی گسترده خطر پراکندگی و نیاز کلسیم را بررسی کنید.",
+      "below_classification_thresholds": "زیر حدود عمومی؛ حساسیت محصول و نفوذ جداگانه بررسی شود.",
+      "unknown": "سدیمی بودن نامشخص؛ EC و pH به تنهایی کافی نیستند."
+    },
+    "iran_evidence": [
+      {
+        "source": "iran_kerman",
+        "note": "در خاک مشخص کرمان آبشویی بدون اصلاح‌کننده مؤثر بود؛ نتیجه قابل تعمیم بدون آزمون نیست."
+      },
+      {
+        "source": "iran_kashan",
+        "note": "اثر گچ تابع دوز، اندازه ذره و ویژگی خاک است؛ نرخ عمومی تجویز نشود."
+      },
+      {
+        "source": "iran_texture_sar",
+        "note": "اثر سدیم به بافت و غلظت نمک وابسته است."
+      },
+      {
+        "source": "iran_tabriz",
+        "note": "EC، SAR و ESP باید با هم بررسی شوند."
+      },
+      {
+        "source": "iran_icid",
+        "note": "SAR همه خطرهای نفوذ را پوشش نمی‌دهد."
+      }
+    ],
+    "regional_models": [
+      {
+        "source": "iran_khorasan_esr",
+        "depth_cm": [
+          0,
+          30
+        ],
+        "slope": 0.0182,
+        "intercept": -0.027,
+        "r2": 0.92,
+        "active": false
+      },
+      {
+        "source": "iran_khorasan_esr",
+        "depth_cm": [
+          30,
+          60
+        ],
+        "slope": 0.0157,
+        "intercept": -0.02,
+        "r2": 0.83,
+        "active": false
+      }
+    ]
+  }
 }
