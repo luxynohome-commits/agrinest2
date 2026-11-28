@@ -128,3 +128,16 @@ form > fieldset:target { border-color: #287255; }
 
 .language-control { float: inline-end; margin-inline-start: 1rem; }
 .language-control select { width: auto; color: #172b24; }
+
+/* Compact touch screens: keep the page itself within the viewport. */
+@media (max-width: 34rem) {
+  header { padding-inline: .9rem; overflow-wrap: anywhere; }
+  .language-control { float: none; margin: 0 0 .75rem; max-width: 100%; }
+  .language-control select { max-width: 100%; }
+  .grid > *, .reading > *, .targets > *, .salts > * { min-width: 0; }
+  .targets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); }
+  button, input:not([type="checkbox"]), select { min-height: 48px; font-size: max(1rem, 16px); }
+  .actions > button { flex: 1 1 10rem; }
+  label, legend, h1, h2, button { overflow-wrap: anywhere; }
+  .result { overflow-x: auto; }
+}
