@@ -63,11 +63,40 @@ def make_selection(root,ids):
         output.append(rec)
     header=bytearray(header); struct.pack_into("<I",header,4,len(output))
     (root/"central-selected.dbf").write_bytes(header+b"".join(output)+b"\x1a")
+def native_math(rows):
+    """Transport a batch of math operations to the same compiled HydroBuddy binary."""
+    if not rows:
+        return []
+    root, exe = runtime()
+    with tempfile.TemporaryDirectory(prefix="agrinesro-math-") as tmp:
+        inp, out = Path(tmp)/"input.tsv", Path(tmp)/"output.tsv"
+        def token(value):
+            if value is None: return ""
+            value = str(value)
+            if any(ch in value for ch in "\t\r\n"):
+                raise ValueError("Invalid native math input")
+            return value
+        inp.write_text("\n".join("\t".join(token(v) for v in row) for row in rows)+"\n", encoding="utf-8")
+        command = [str(exe), "--central-math", str(inp), str(out)]
+        if os.name != "nt" and not os.environ.get("DISPLAY"):
+            command = ["xvfb-run", "-a"] + command
+        proc = subprocess.run(command, cwd=root, capture_output=True, timeout=30)
+        if not out.is_file():
+            raise RuntimeError("Native math worker did not return a result; rebuild HydroBuddy")
+        results = [line.split("\t") for line in out.read_text(encoding="utf-8").splitlines()]
+        if proc.returncode:
+            if len(results) == 1 and len(results[0]) == 2 and results[0][0] == "ERROR":
+                raise ValueError(results[0][1])
+            raise RuntimeError("Native math calculation failed")
+        if len(results) != len(rows):
+            raise RuntimeError("Incomplete native math result")
+        return results
+
 def water_panel(panel):
     # Future OCR writes exactly this confirmed observation contract; it cannot bypass confirmation.
     if panel.get("human_confirmed") is not True or not panel.get("lab_reference"):
         raise ValueError("Water analysis must be human-confirmed and referenced")
-    result={}; ignored=[]; seen=set()
+    result={}; ignored=[]; seen=set(); operations=[]
     if panel.get("density_kg_l") is not None and number(panel["density_kg_l"])<=0:
         raise ValueError("Positive water density required")
     if panel.get("temperature_c") is not None and number(panel["temperature_c"])>60:
@@ -88,23 +117,15 @@ def water_panel(panel):
             if name in ("HCO3","CO3") and panel.get("alkalinity_mg_l_as_caco3") is not None:
                 raise ValueError("Enter carbonate species or total alkalinity, not both")
             ignored.append(name); continue
-        if name not in SPECIES: raise ValueError("Unsupported water analyte: "+name)
-        key,factor,charge=SPECIES[name]
+        if not isinstance(name,str) or not isinstance(unit,str):
+            raise ValueError("Invalid water analyte or unit")
+        density = number(panel.get("density_kg_l",1.0)) if unit=="ppm" else 1.0
+        operations.append(("CONVERT",name,unit,v,density))
+    for row in native_math(operations):
+        if len(row)!=2 or row[0] not in ELEMENTS: raise RuntimeError("Invalid native water result")
+        key, value = row
         if key in result: raise ValueError("Duplicate elemental water reading: "+key)
-        if unit=="ug/L": v/=1000
-        elif unit=="mmol/L": v*=MASS[name]
-        elif unit in ("µmol/L", "μmol/L", "umol/L"): v*=MASS[name]/1000
-        elif unit=="ppm":
-            # ppm is mg/kg; a density of 1 kg/L is only a dilute-water approximation.
-            density=number(panel.get("density_kg_l",1.0))
-            if density<=0: raise ValueError("Positive water density required")
-            v*=density
-        elif unit=="meq/L":
-            z=charge or CHARGE.get(name)
-            if not z: raise ValueError("Ambiguous equivalent basis for "+name)
-            v*=MASS[name]/z
-        elif unit!="mg/L": raise ValueError("Unsupported concentration unit")
-        result[key]=number(v*factor)
+        result[key]=number(float(value))
     if not result: raise ValueError("At least one supported water measurement is required")
     return result,ignored
 EC_TO_DS_M = {"dS/m": 1, "mS/cm": 1, "µS/cm": .001, "μS/cm": .001,
@@ -115,7 +136,6 @@ def conductivity_evidence(panel):
     observation = next((row for row in panel["observations"] if row["analyte"] == "EC"), None)
     if observation is None:
         return None
-    value = observation["value"] * EC_TO_DS_M[observation["unit"]]
     temperature = panel.get("temperature_c")
     basis = observation.get("temperature_basis", "unknown")
     coefficient = observation.get("linear_coefficient_pct_per_c")
@@ -128,17 +148,18 @@ def conductivity_evidence(panel):
         coefficient = number(coefficient)
         if coefficient == 0:
             raise ValueError("EC correction coefficient must be positive")
+    correction = basis == "raw" and temperature is not None and coefficient is not None
+    result, = native_math([("EC",observation["unit"],number(observation["value"]), temperature if correction else None, coefficient if correction else None)])
+    if len(result)!=2: raise RuntimeError("Invalid native EC result")
+    value = number(float(result[0]))
     adjusted = None
     status = "basis_unknown"
     if basis == "at_25c":
         adjusted, status = value, "reported_at_25c"
     elif basis == "raw":
         status = "missing_correction_inputs"
-        if temperature is not None and coefficient is not None:
-            factor = 1 + (coefficient / 100) * (temperature - 25)
-            if factor <= 0 or not math.isfinite(factor):
-                raise ValueError("Temperature outside the usable range of this EC correction")
-            adjusted = number(value / factor)
+        if correction:
+            adjusted = number(float(result[1]))
             status = "linear_correction"
     return {"reported_ds_m": value, "measurement_temperature_c": temperature,
             "ec_25c_ds_m": adjusted, "status": status,
