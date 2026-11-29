@@ -113,3 +113,37 @@ class ReferenceBankTests(unittest.TestCase):
         self.assertFalse(row["stage_verified"])
         self.assertEqual(row["source_record_id"],"YARA26-53")
         self.assertTrue(all(r["source_title"] for r in reference_bank()["formulas"]))
+
+    def test_native_formula_conversion_all_active_records(self):
+        import json
+        from native_bridge import (BANKS, SQLITE_YARA_PROFILES, YARA_REQUIRED, YARA_TRACE,
+                                   formula_rows, profiles, yara_conversion_input, yara_sqlite_targets)
+        old=json.loads((BANKS/"science-tools/engines/agrinest_science/data/research_profiles.json").read_text(encoding="utf-8"))
+        rows,blocked=formula_rows()
+        loaded=profiles()
+        count=0
+        for source_id,profile_id in SQLITE_YARA_PROFILES.items():
+            with self.subTest(source_id=source_id):
+                row=rows[source_id]
+                raw=json.loads(row["nutrients_json"])
+                inputs=yara_conversion_input(row,old[profile_id],blocked)
+                native=yara_sqlite_targets(row,old[profile_id],blocked)
+                self.assertEqual(native,loaded[profile_id]["elemental_mg_l"])
+                self.assertTrue(set(YARA_REQUIRED)<=set(native))
+                for operation in inputs:
+                    k=operation[1]
+                    expected=float(raw[k]["mg_or_ug_per_L"])/(1000 if k in YARA_TRACE else 1)
+                    self.assertAlmostEqual(native[k],expected,places=9)
+                    self.assertAlmostEqual(native[k],old[profile_id]["elemental_mg_l"][k],places=9)
+                    count+=1
+        self.assertGreaterEqual(count,208)
+        print("Native formula bank parity:",len(SQLITE_YARA_PROFILES),"profiles,",count,"element values",flush=True)
+
+    def test_formula_conversion_fails_closed_without_native_engine(self):
+        from unittest.mock import patch
+        from fastapi import HTTPException
+        from native_bridge import profiles
+        with patch("native_bridge.native_math",side_effect=RuntimeError("worker unavailable")):
+            with self.assertRaises(HTTPException) as error:
+                profiles()
+        self.assertEqual(error.exception.status_code,503)

@@ -477,7 +477,7 @@ def formula_rows():
         blocked = {row[0] for row in conn.execute("SELECT formula_id FROM quality_flags WHERE issue NOT LIKE 'root_zone_%'")}
     return rows, blocked
 
-def yara_sqlite_targets(row, prior, blocked):
+def yara_conversion_input(row, prior, blocked):
     # Only the delivered nutrient solution column; never root_zone_json or stock recipes.
     if (row["source_id"] != "YARA-V5-2026" or row["formula_type"] != "nutrient_solution"
         or row["stage_en"] != "base" or row["formula_id"] in blocked):
@@ -492,21 +492,38 @@ def yara_sqlite_targets(row, prior, blocked):
         raise ValueError("SQLite and curated crop context disagree")
     raw=json.loads(row["nutrients_json"])
     old=prior["elemental_mg_l"]
-    targets={}
+    # Published Yara table schema: macroelements in mg/L and trace elements in ug/L.
+    # Select the documented source unit here, but never calculate the converted value here.
+    operations=[]
     for k in YARA_REQUIRED:
-        value=number(float(raw[k]["mg_or_ug_per_L"])/(1000 if k in YARA_TRACE else 1))
-        if k not in old or not math.isclose(value,number(old[k]),abs_tol=1e-9):
+        if k not in old:
             raise ValueError("SQLite and curated target disagree: "+k)
-        targets[k]=value
-    # Optional elements are retained only if both source columns explicitly agree.
+        value=number(float(raw[k]["mg_or_ug_per_L"]))
+        operations.append(("CONVERT",k,"ug/L" if k in YARA_TRACE else "mg/L",value,1.0))
     for k in ("Na","Cl","Si"):
         cell=raw.get(k,{}).get("mg_or_ug_per_L")
         if k in old and cell is not None:
-            value=number(float(cell))
-            if not math.isclose(value,number(old[k]),abs_tol=1e-9):
-                raise ValueError("SQLite optional target mismatch: "+k)
-            targets[k]=value
+            operations.append(("CONVERT",k,"mg/L",number(float(cell)),1.0))
+    return operations
+
+def yara_conversion_result(operations, results, prior):
+    if len(results)!=len(operations):
+        raise RuntimeError("Incomplete native formula conversion")
+    old=prior["elemental_mg_l"]
+    targets={}
+    for operation, result in zip(operations,results):
+        k=operation[1]
+        if len(result)!=2 or result[0]!=k:
+            raise RuntimeError("Native formula element identity mismatch")
+        value=number(float(result[1]))
+        if not math.isclose(value,number(old[k]),rel_tol=0,abs_tol=1e-9):
+            raise ValueError("SQLite and curated target disagree: "+k)
+        targets[k]=value
     return targets
+
+def yara_sqlite_targets(row, prior, blocked):
+    operations=yara_conversion_input(row,prior,blocked)
+    return yara_conversion_result(operations,native_math(operations),prior)
 
 def profiles():
     profiles=json.loads((BANKS/"science-tools/engines/agrinest_science/data/research_profiles.json").read_text(encoding="utf-8"))
@@ -514,17 +531,34 @@ def profiles():
         rows, blocked=formula_rows()
     except (OSError,sqlite3.Error) as exc:
         raise HTTPException(503,"Unified formula bank unavailable") from exc
+    # Batch the whole bank through the compiled HydroBuddy binary in one call.
+    # A malformed individual reference stays blocked; an unavailable binary fails closed.
+    pending=[]; operations=[]
     for key,legacy in SQLITE_YARA_PROFILES.items():
         prior=profiles.get(legacy,{})
         try:
             row=rows[key]
-            targets=yara_sqlite_targets(row,prior,blocked)
+            inputs=yara_conversion_input(row,prior,blocked)
+            pending.append((key,legacy,prior,row,inputs))
+            operations.extend(inputs)
+        except (KeyError,ValueError,TypeError) as exc:
+            profiles[legacy]={**prior,"source_only":True,"source_record_id":key,
+                "bank_blocker":str(exc),"field_use_approved":False}
+    try:
+        converted=native_math(operations)
+    except (OSError,RuntimeError,subprocess.SubprocessError,ValueError) as exc:
+        raise HTTPException(503,"Native HydroBuddy formula conversion unavailable") from exc
+    offset=0
+    for key,legacy,prior,row,inputs in pending:
+        results=converted[offset:offset+len(inputs)]
+        offset+=len(inputs)
+        try:
+            targets=yara_conversion_result(inputs,results,prior)
             profiles[legacy]={**prior,"elemental_mg_l":targets,
                 "source_record_id":key,"source_pdf_page":int(row["source_page"]),
                 "bank_qa_status":row["qa_status"],"bank_origin":"sqlite_delivered_solution",
                 "not_validated_for_crop_stage":True,"field_use_approved":False}
         except (KeyError,ValueError,TypeError) as exc:
-            # No fallback to stale duplicate data if the primary record disagrees.
             profiles[legacy]={**prior,"source_only":True,"source_record_id":key,
                 "bank_blocker":str(exc),"field_use_approved":False}
     profiles.update(json.loads((Path(__file__).parent / "data" / "fao_zucchini_profiles.json").read_text(encoding="utf-8")))
