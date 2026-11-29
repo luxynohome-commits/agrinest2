@@ -79,8 +79,9 @@ begin
 end;
 
 procedure RunNativeMath(const InputName, OutputName: String);
-var Input, Output, Fields: TStringList; I: Integer;
-    Element, Adjusted: String; V, D: Double;
+var Input, Output, Fields: TStringList; I, J, K, N: Integer;
+    Element, Adjusted, Mixed: String; V, D, Share, ShareTotal: Double;
+    Totals: array[0..15] of Double;
 begin
   DefaultFormatSettings.DecimalSeparator := '.';
   Input := TStringList.Create; Output := TStringList.Create; Fields := TStringList.Create;
@@ -102,6 +103,24 @@ begin
             Adjusted := FiniteText(V/D);
           end;
           Output.Add(FiniteText(V)+#9+Adjusted);
+        end else if (Fields.Count >= 19) and (Fields[0] = 'MIX') then begin
+          N := StrToInt(Fields[1]);
+          if (N < 1) or (N > 32) or (Fields.Count <> 2+17*N) then
+            raise Exception.Create('Invalid native water source count');
+          FillChar(Totals, SizeOf(Totals), 0);
+          ShareTotal := 0;
+          for J := 0 to N-1 do begin
+            Share := Num(Fields[2+17*J]);
+            if Share > 1 then raise Exception.Create('Invalid water fraction');
+            ShareTotal := ShareTotal+Share;
+            for K := 0 to 15 do
+              Totals[K] := Totals[K]+Share*Num(Fields[3+17*J+K]);
+          end;
+          if Abs(ShareTotal-1)>1e-8 then
+            raise Exception.Create('Water fractions must be in 0..1 and sum to one');
+          Mixed := FiniteText(Totals[0]);
+          for K := 1 to 15 do Mixed := Mixed+#9+FiniteText(Totals[K]);
+          Output.Add(Mixed);
         end else raise Exception.Create('Invalid native math operation');
       end;
       Output.SaveToFile(OutputName);

@@ -181,7 +181,7 @@ def prepare_water_mix(mix, panels, *, require_confirmation=False, preview=False)
     shares=[number(source["fraction"]) for source in sources]
     if any(v>1 for v in shares) or not math.isclose(sum(shares),1,rel_tol=0,abs_tol=1e-8):
         raise ValueError("Water fractions must be in 0..1 and sum to one")
-    water={k:0.0 for k in ELEMENTS}
+    mix_row=["MIX",len(sources)]
     warnings=[]; evidence=[]; incomplete=False
     for source,share in zip(sources,shares):
         sid=source["id"]; panel=panels[sid]
@@ -199,14 +199,15 @@ def prepare_water_mix(mix, panels, *, require_confirmation=False, preview=False)
             warnings.append(sid+": unreported elements treated as zero for native calculation: "+", ".join(missing))
         if ignored or panel.get("alkalinity_mg_l_as_caco3") is not None:
             warnings.append(sid+": pH, EC and alkalinity are input evidence, not modeled by the native 16-element calculation")
-        for k,v in values.items(): water[k]+=share*v
+        mix_row.extend([share,*[values.get(k,0.0) for k in ELEMENTS]])
         evidence.append({"id":sid,"fraction":share,"measured_elements_mg_l":values,
             "unreported_elements":missing,"ignored_for_native":ignored,"laboratory_panel":panel,
             "conductivity":conductivity_evidence(panel)})
     if require_confirmation and incomplete and not preview:
         raise ValueError("Missing water elements require explicit confirmation of the native zero-input assumption")
-    if any(not math.isfinite(v) for v in water.values()):
-        raise ValueError("Nonfinite mixed water concentration")
+    result, = native_math([mix_row])
+    if len(result)!=len(ELEMENTS): raise RuntimeError("Incomplete native mixed water result")
+    water={k:number(float(v)) for k,v in zip(ELEMENTS,result)}
     return water,warnings,{"sources":evidence,"native_water_input_mg_l":water,
         "requires_missing_confirmation":incomplete,"warnings":warnings,
         "field_use_approved":False,"calculation":"elemental mass per volume; fixed fractions only"}

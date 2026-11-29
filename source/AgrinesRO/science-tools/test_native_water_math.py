@@ -25,3 +25,19 @@ class NativeWaterConversionTests(unittest.TestCase):
         panel["observations"]=[{"analyte":"PO4","value":1,"unit":"meq/L"}]
         with self.assertRaisesRegex(ValueError,"Ambiguous equivalent basis"):
             water_panel(panel)
+
+    def test_well_ro_mass_balance(self):
+        from native_bridge import prepare_water_mix
+        mix={"sources":[{"id":"well","fraction":.35},{"id":"ro","fraction":.65}]}
+        def panel(ca,no3):
+            return {"human_confirmed":True,"lab_reference":"numerical fixture","observations":[
+              {"analyte":"Ca","value":ca,"unit":"mg/L"},
+              {"analyte":"NO3","value":no3,"unit":"mmol/L"}]}
+        result,_,evidence=prepare_water_mix(mix,{"well":panel(120,2),"ro":panel(4,0)})
+        self.assertAlmostEqual(result["Ca"],44.6)
+        self.assertAlmostEqual(result["NO3_N"],9.80469)
+        self.assertEqual(result,evidence["native_water_input_mg_l"])
+        self.assertTrue(evidence["requires_missing_confirmation"])
+        mix["sources"][0]["fraction"]=.2
+        with self.assertRaises(ValueError):
+            prepare_water_mix(mix,{"well":panel(120,2),"ro":panel(4,0)})
