@@ -117,6 +117,13 @@ begin
   Result := Kg*1e6/Litres*Purity*MassPercent/100;
 end;
 
+function SignedFiniteText(V: Double): String;
+begin
+  if IsNan(V) or IsInfinite(V) then
+    raise Exception.Create('Finite ledger difference required');
+  Result := FloatToStrF(V, ffGeneral, 17, 0);
+end;
+
 procedure RunNativeMath(const InputName, OutputName: String);
 var Input, Output, Fields: TStringList; I, J, K, N: Integer;
     Element, Adjusted, Mixed, Price: String; V, D, Share, ShareTotal, Quantity, CostTotal: Double;
@@ -124,6 +131,8 @@ var Input, Output, Fields: TStringList; I, J, K, N: Integer;
     Limit, KnownLoad, MinimumWater, Working: Double;
     Status, SourceKind, LimitText, PercentText, DilutionText: String;
     Totals: array[0..15] of Double;
+    WaterCount, FertilizerCount: Integer;
+    WaterTotal, FertilizerTotal, ElementTotal, Difference, Goal: Double;
 begin
   DefaultFormatSettings.DecimalSeparator := '.';
   Input := TStringList.Create; Output := TStringList.Create; Fields := TStringList.Create;
@@ -144,6 +153,38 @@ begin
           Mixed := Fields[1];
           for K := 0 to 15 do
             Mixed := Mixed+#9+FiniteText(FertilizerContribution(V,D,Share,Num(Fields[5+K])));
+          Output.Add(Mixed);
+        end else if (Fields.Count >= 6) and (Fields[0] = 'LEDGER_TOTAL') then begin
+          // Independent mass balance, not the recipe optimizer.
+          // Element, target or '-', model or '-', water count, fertilizer count,
+          // then each source contribution in elemental mg/L.
+          if Fields[1] = '' then raise Exception.Create('Missing ledger element');
+          WaterCount := StrToInt(Fields[4]); FertilizerCount := StrToInt(Fields[5]);
+          if (WaterCount < 0) or (FertilizerCount < 0) or
+             (WaterCount > Fields.Count-6) or
+             (FertilizerCount <> Fields.Count-6-WaterCount) then
+            raise Exception.Create('Invalid ledger contribution count');
+          WaterTotal := 0; FertilizerTotal := 0;
+          for J := 0 to WaterCount-1 do WaterTotal := WaterTotal+Num(Fields[6+J]);
+          for J := 0 to FertilizerCount-1 do
+            FertilizerTotal := FertilizerTotal+Num(Fields[6+WaterCount+J]);
+          ElementTotal := WaterTotal+FertilizerTotal;
+          Mixed := Fields[1]+#9+FiniteText(WaterTotal)+#9+
+            FiniteText(FertilizerTotal)+#9+FiniteText(ElementTotal);
+          if Fields[2] = '-' then Mixed := Mixed+#9+'-'+#9+'-'
+          else begin
+            Goal := Num(Fields[2]);
+            Difference := WaterTotal-Goal;
+            if Difference < 0 then Difference := 0;
+            Mixed := Mixed+#9+FiniteText(Difference)+#9+SignedFiniteText(ElementTotal-Goal);
+          end;
+          if Fields[3] = '-' then Mixed := Mixed+#9+'-'+#9+'-'
+          else begin
+            Difference := ElementTotal-Num(Fields[3]);
+            Mixed := Mixed+#9+SignedFiniteText(Difference);
+            if Abs(Difference) <= 0.05 then Mixed := Mixed+#9+'1'
+            else Mixed := Mixed+#9+'0';
+          end;
           Output.Add(Mixed);
         end else if (Fields.Count = 5) and (Fields[0] = 'EC') then begin
           V := ECValue(Fields[1], Num(Fields[2])); Adjusted := '';

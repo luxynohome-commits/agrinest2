@@ -68,32 +68,64 @@ def fertilizer_parts(weights_kg, bank, volume):
         parts[row[0]]={k:number(float(v)) for k,v in zip(ELEMENTS,row[1:])}
     return parts
 
+def ledger_totals(water, parts, targets, native=None):
+    """Independent elemental mass balance and differences from compiled HydroBuddy."""
+    operations=[]
+    for k in ELEMENTS:
+        goal=number(targets[k]["value_mg_l"]) if k in targets else "-"
+        modeled=number(native[k]) if native is not None else "-"
+        operations.append(("LEDGER_TOTAL",k,goal,modeled,len(water),len(parts),
+                           *[v[k] for v in water.values()],*[v[k] for v in parts.values()]))
+    rows=native_math(operations)
+    if len(rows)!=len(ELEMENTS): raise RuntimeError("Incomplete native nutrient ledger")
+    from math import isfinite
+    def signed(value):
+        if value=="-": return None
+        v=float(value)
+        if not isfinite(v): raise RuntimeError("Nonfinite native ledger difference")
+        return v
+    totals={}
+    for k,row in zip(ELEMENTS,rows):
+        if len(row)!=8 or row[0]!=k or row[7] not in ("-","0","1"):
+            raise RuntimeError("Native nutrient ledger identity mismatch")
+        if (row[4]=="-")!=(k not in targets) or (row[5]=="-")!=(k not in targets):
+            raise RuntimeError("Missing native target comparison")
+        if (row[6]=="-")!=(native is None) or (row[7]=="-")!=(native is None):
+            raise RuntimeError("Missing native solver comparison")
+        totals[k]={"water":number(float(row[1])),"fertilizer":number(float(row[2])),
+                   "total":number(float(row[3])),
+                   "water_excess":None if row[4]=="-" else number(float(row[4])),
+                   "deviation":signed(row[5]),"native_difference":signed(row[6]),
+                   "within_tolerance":None if row[7]=="-" else row[7]=="1"}
+    return totals
+
 def audit(request, weights_kg, root, native=None):
     volume=number(request["formulation"]["volume_l"])
     if volume<=0: raise ValueError("Positive volume required")
     if not isinstance(weights_kg,dict): raise ValueError("Weights must be a mapping")
     bank=materials(root); water=water_parts(request)
     parts=fertilizer_parts(weights_kg,bank,volume)
-    totals={k:sum(v[k] for v in water.values())+sum(v[k] for v in parts.values()) for k in ELEMENTS}
     target=request["formulation"]["targets"]
     if set(target)-set(ELEMENTS): raise ValueError("Unsupported target element")
+    balance=ledger_totals(water,parts,target,native)
+    totals={k:v["total"] for k,v in balance.items()}
     measured = {row["id"]: set(water_panel(request["lab_sources"][row["id"]])[0])
                 for row in request["formulation"]["water_mix"]["sources"] if number(row["fraction"]) > 0}
     source_rows = []
     for k in ELEMENTS:
         goal = number(target[k]["value_mg_l"]) if k in target else None
-        water_total = sum(v[k] for v in water.values())
+        water_total = balance[k]["water"]
         unknown = sorted(source for source, keys in measured.items() if k not in keys)
         source_rows.append({
             "element": k, "target_mg_l": goal,
             "water_mg_l": water_total, "water_by_source_mg_l": {n:v[k] if n not in unknown else None for n,v in water.items()},
             "fertilizer_by_source_mg_l": {n:v[k] for n,v in parts.items()},
-            "fertilizer_mg_l": sum(v[k] for v in parts.values()),
+            "fertilizer_mg_l": balance[k]["fertilizer"],
             "total_mg_l": totals[k], "water_data_complete": not unknown,
             "missing_water_sources": unknown,
-            "water_excess_mg_l": max(0.0,water_total-goal) if goal is not None else None,
+            "water_excess_mg_l": balance[k]["water_excess"],
             "water_excess_is_lower_bound": bool(unknown),
-            "deviation_mg_l": totals[k]-goal if goal is not None and not unknown else None,
+            "deviation_mg_l": balance[k]["deviation"] if not unknown else None,
         })
     # An excess in water cannot be removed by adding fertilizer. Report
     # the unavoidable minimum separately from additional fertilizer burden.
@@ -121,9 +153,9 @@ def audit(request, weights_kg, root, native=None):
                 ),
             })
     return {"status":"arithmetic_review_only","nutrient_warnings":nutrient_warnings,"source_rows":source_rows,"water_sources_mg_l":water,"fertilizer_sources_mg_l":parts,
-        "total_mg_l":totals,"target_deviation_mg_l":{k:totals[k]-number(v["value_mg_l"]) for k,v in target.items()},
-        "native_difference_mg_l":{k:totals[k]-native[k] for k in ELEMENTS} if native is not None else None,
-        "native_comparison_within_0_05_mg_l":all(abs(totals[k]-native[k])<=.05 for k in ELEMENTS) if native is not None else None,
+        "total_mg_l":totals,"target_deviation_mg_l":{k:balance[k]["deviation"] for k in target},
+        "native_difference_mg_l":{k:balance[k]["native_difference"] for k in ELEMENTS} if native is not None else None,
+        "native_comparison_within_0_05_mg_l":all(balance[k]["within_tolerance"] for k in ELEMENTS) if native is not None else None,
         "field_use_approved":False,"limitations":"Missing water measurements treated as zero; source_rows marks missing measurements and suppresses exact deviations for incomplete elements; calculation only, not a laboratory assay."}
 def independent_delivery(request, root, weights_kg=None, stocks=None, final_volume_l=None, same_water_basis=False):
     """Rebuild delivered nutrient mass without invoking the recipe solver.

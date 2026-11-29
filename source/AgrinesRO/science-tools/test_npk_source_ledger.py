@@ -40,6 +40,52 @@ class SourceLedgerTests(unittest.TestCase):
         self.q["formulation"]["water_mix"]["sources"][0]["fraction"]=.8
         with self.assertRaises(ValueError): self.ca({})
 
+    def test_native_ledger_totals_all_elements_and_signed_differences(self):
+        from npk_review import ledger_totals
+        water={name:{k:(j+1)*(i+1)*.125 for i,k in enumerate(ELEMENTS)}
+               for j,name in enumerate(("well","ro"))}
+        parts={name:{k:(j+1)*(i+1)*.25 for i,k in enumerate(ELEMENTS)}
+               for j,name in enumerate(("a","b","c"))}
+        expected={k:sum(v[k] for v in water.values())+sum(v[k] for v in parts.values()) for k in ELEMENTS}
+        targets={k:{"value_mg_l":expected[k]+(-1,0,1)[i%3]} for i,k in enumerate(ELEMENTS) if i%4!=0}
+        modeled={k:expected[k]+(-.06,0,.04)[i%3] for i,k in enumerate(ELEMENTS)}
+        result=ledger_totals(water,parts,targets,modeled)
+        self.assertEqual(set(result),set(ELEMENTS))
+        for k in ELEMENTS:
+            r=result[k]
+            self.assertAlmostEqual(r["water"],sum(v[k] for v in water.values()),places=10)
+            self.assertAlmostEqual(r["fertilizer"],sum(v[k] for v in parts.values()),places=10)
+            self.assertAlmostEqual(r["total"],expected[k],places=10)
+            if k in targets:
+                goal=targets[k]["value_mg_l"]
+                self.assertAlmostEqual(r["deviation"],expected[k]-goal,places=10)
+                self.assertAlmostEqual(r["water_excess"],max(0,r["water"]-goal),places=10)
+            else:
+                self.assertIsNone(r["deviation"])
+                self.assertIsNone(r["water_excess"])
+            self.assertAlmostEqual(r["native_difference"],expected[k]-modeled[k],places=10)
+            self.assertEqual(r["within_tolerance"],abs(expected[k]-modeled[k])<=.05)
+        print("Native ledger totals parity: 16 elements, 2 water sources, 3 fertilizers",flush=True)
+
+    def test_native_ledger_zero_excess_and_no_fallback(self):
+        from npk_review import ledger_totals
+        from native_bridge import native_math
+        zero=ledger_totals({}, {}, {"Ca":{"value_mg_l":80}})
+        self.assertEqual(zero["Ca"]["total"],0)
+        self.assertEqual(zero["Ca"]["deviation"],-80)
+        self.assertIsNone(zero["Ca"]["native_difference"])
+        water={"well":{k:95 if k=="Ca" else 0 for k in ELEMENTS}}
+        excess=ledger_totals(water,{},{"Ca":{"value_mg_l":80}})
+        self.assertEqual(excess["Ca"]["water_excess"],15)
+        self.assertEqual(excess["Ca"]["deviation"],15)
+        with self.assertRaises(ValueError):
+            native_math([["LEDGER_TOTAL","Ca",80,"-",1,0,-1]])
+        with self.assertRaises(ValueError):
+            native_math([["LEDGER_TOTAL","Ca",80,"-",2,0,1]])
+        with patch("npk_review.native_math",side_effect=RuntimeError("worker unavailable")):
+            with self.assertRaises(RuntimeError):
+                ledger_totals(water,{},{})
+
     def test_native_water_parts_all_elements_and_mix_parity(self):
         from copy import deepcopy
         from npk_review import water_parts
