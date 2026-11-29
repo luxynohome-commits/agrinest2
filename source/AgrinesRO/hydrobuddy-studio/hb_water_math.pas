@@ -385,6 +385,94 @@ begin
   end;
 end;
 
+// Single-salt screening and composition incompatibility, not equilibrium chemistry.
+function ScreenTank(const Fields: TStrings): String;
+var WaterL, WorkingL, Load, MinimumWater, Pct: Double;
+    N, I, P: Integer;
+    HasCa, HasP, HasS, Complete, Exceeded: Boolean;
+    Status, Kind, Dilution: String;
+begin
+  if Fields.Count < 4 then raise Exception.Create('Invalid tank screen input');
+  WaterL := Num(Fields[1]); WorkingL := 0;
+  if WaterL <= 0 then raise Exception.Create('Positive water volume required');
+  if Fields[2] <> '-' then begin
+    WorkingL := Num(Fields[2]);
+    if (WorkingL <= 0) or (WaterL >= WorkingL) then
+      raise Exception.Create('Concentrate water volume must be smaller than working solution volume');
+  end;
+  N := StrToInt(Fields[3]);
+  if (N < 0) or (N > (Fields.Count-4) div 3) or (Fields.Count <> 4+3*N) then
+    raise Exception.Create('Invalid tank screen material count');
+  Load := 0; HasCa := False; HasP := False; HasS := False;
+  Complete := True; Exceeded := False; P := 4;
+  for I := 1 to N do begin
+    Status := Fields[P]; Kind := Fields[P+1];
+    if Kind = 'Ca' then HasCa := True
+    else if Kind = 'P' then HasP := True
+    else if Kind = 'S' then HasS := True
+    else if Kind = 'PS' then begin HasP := True; HasS := True; end
+    else if Kind <> '-' then raise Exception.Create('Invalid compatibility class');
+    if (Status = 'unsupported_liquid') or (Status = 'missing_temperature_specific_data') then begin
+      Complete := False;
+      if Fields[P+2] <> '-' then raise Exception.Create('Unexpected material limit');
+    end else if (Status = 'within_single_salt_reference') or (Status = 'exceeds_single_salt_limit') then begin
+      Pct := Num(Fields[P+2]);
+      Load := Load+Pct/100;
+      if Status = 'exceeds_single_salt_limit' then Exceeded := True;
+    end else raise Exception.Create('Invalid single-salt screen status');
+    Inc(P,3);
+  end;
+  MinimumWater := WaterL*Load; Dilution := '-';
+  if (WorkingL>0) and (MinimumWater>0) then Dilution := FiniteText(WorkingL/MinimumWater);
+  if Exceeded or (HasCa and (HasP or HasS)) or (Load>1) then Status := 'requires_correction'
+  else if not Complete then Status := 'insufficient_data'
+  else Status := 'screening_only_mixture_not_verified';
+  Result := FiniteText(100*Load)+#9+FiniteText(MinimumWater)+#9+Dilution+#9+Status+#9+
+    IntToStr(Ord(HasCa and HasP))+#9+IntToStr(Ord(HasCa and HasS))+#9+
+    IntToStr(Ord(Complete))+#9+IntToStr(Ord(100*Load>100));
+end;
+
+function ScreenAll(const Fields: TStrings): String;
+var N, M, I, J, P, Count: Integer;
+    Expected, Assigned, D, Lowest: Double;
+    Risk, Complete, Known: Boolean;
+    Flag, Dilution: String;
+begin
+  if Fields.Count < 3 then raise Exception.Create('Invalid combined tank input');
+  N := StrToInt(Fields[1]); M := StrToInt(Fields[2]);
+  if (N < 0) or (N > Fields.Count-3) or (M < 1) or (M > 8) then
+    raise Exception.Create('Invalid combined tank count');
+  P := 3;
+  for I := 1 to N do begin
+    if Fields.Count-P < 2 then raise Exception.Create('Incomplete recipe mass input');
+    Expected := Num(Fields[P]); Count := StrToInt(Fields[P+1]); Inc(P,2);
+    if (Count < 0) or (Count > 8) or (Count > Fields.Count-P) then
+      raise Exception.Create('Invalid tank mass count');
+    Assigned := 0;
+    for J := 1 to Count do begin Assigned := Assigned+Num(Fields[P]); Inc(P); end;
+    if Abs(Assigned-Expected)>Max(1e-8,1e-8*Max(Assigned,Expected)) then
+      raise Exception.Create('Tank masses do not reconcile to final recipe');
+  end;
+  if Fields.Count-P <> 3*M then raise Exception.Create('Invalid combined screen summary');
+  Risk := False; Complete := True; Known := False; Lowest := 0;
+  for I := 1 to M do begin
+    Flag := Fields[P];
+    if (Flag<>'0') and (Flag<>'1') then raise Exception.Create('Invalid tank risk flag');
+    Risk := Risk or (Flag='1');
+    Flag := Fields[P+1];
+    if (Flag<>'0') and (Flag<>'1') then raise Exception.Create('Invalid tank completeness flag');
+    Complete := Complete and (Flag='1');
+    if Fields[P+2]<>'-' then begin
+      D := Num(Fields[P+2]);
+      if (not Known) or (D<Lowest) then Lowest := D;
+      Known := True;
+    end;
+    Inc(P,3);
+  end;
+  Dilution := '-'; if Known then Dilution := FiniteText(Lowest);
+  Result := IntToStr(Ord(Risk))+#9+Dilution+#9+IntToStr(Ord(Complete));
+end;
+
 procedure RunNativeMath(const InputName, OutputName: String);
 var Input, Output, Fields: TStringList; I, J, K, N: Integer;
     Element, Adjusted, Mixed, Price: String; V, D, Share, ShareTotal, Quantity, CostTotal: Double;
@@ -560,21 +648,10 @@ begin
             PercentText := FiniteText(100*Quantity/Limit);
           end;
           Output.Add(FiniteText(Quantity)+#9+LimitText+#9+PercentText+#9+Status+#9+SourceKind);
-        end else if (Fields.Count >= 7) and (Fields[0] = 'SCREEN_TOTAL') then begin
-          D := Num(Fields[1]); if D<=0 then raise Exception.Create('Positive water volume required');
-          Working := 0; if Fields[2]<>'-' then Working := Num(Fields[2]);
-          N := StrToInt(Fields[3]);
-          if (N<0) or (Fields.Count<>7+N) then raise Exception.Create('Invalid screen total input');
-          Exceeded := Fields[4]='1'; Incompatible := Fields[5]='1'; CompleteScreen := Fields[6]='1';
-          KnownLoad := 0;
-          for J := 0 to N-1 do KnownLoad := KnownLoad+Num(Fields[7+J])/100;
-          MinimumWater := D*KnownLoad;
-          DilutionText := '-';
-          if (Working>0) and (MinimumWater>0) then DilutionText := FiniteText(Working/MinimumWater);
-          if Exceeded or Incompatible or (KnownLoad>1) then Status := 'requires_correction'
-          else if not CompleteScreen then Status := 'insufficient_data'
-          else Status := 'screening_only_mixture_not_verified';
-          Output.Add(FiniteText(100*KnownLoad)+#9+FiniteText(MinimumWater)+#9+DilutionText+#9+Status);
+        end else if (Fields.Count >= 4) and (Fields[0] = 'SCREEN_TANK') then begin
+          Output.Add(ScreenTank(Fields));
+        end else if (Fields.Count >= 3) and (Fields[0] = 'SCREEN_ALL') then begin
+          Output.Add(ScreenAll(Fields));
         end else raise Exception.Create('Invalid native math operation');
       end;
       Output.SaveToFile(OutputName);

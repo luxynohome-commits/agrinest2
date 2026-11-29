@@ -3,7 +3,6 @@ Reference: NPKTools 1.0.0-preview.3, MIT, PpmExtensions, FertilizerBundleGenerat
 ConcentrateExtensions and SolubilityTable. See accompanying attribution.
 """
 from copy import deepcopy
-from math import isclose
 from fastapi import APIRouter, HTTPException
 from native_bridge import ELEMENTS, STUDIO, dbf, field, number, water_panel, solve, runtime, native_math
 
@@ -229,7 +228,7 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
     if not isinstance(weights_kg,dict): raise ValueError("Final weights must be a mapping")
     expected={k:number(v) for k,v in weights_kg.items()}
     if set(expected)-set(bank): raise ValueError("Unknown material in final weights")
-    assigned={}
+    assigned={k:[] for k in expected}
     results={}
     for name,t in tanks.items():
         if name not in tuple("ABCDEFGH"): raise ValueError("Invalid tank name")
@@ -237,12 +236,12 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
         if liters<=0: raise ValueError("Positive water volume required")
         if working_l is not None and liters >= working_l:
             raise ValueError("Concentrate water volume must be smaller than working solution volume")
-        entries={}; warnings=[]; calcium=[]; phosphate=[]; sulfate=[]
+        entries={}; warnings=[]; calcium=[]; phosphate=[]; sulfate=[]; screen_rows=[]
         unknown=[]; exceeded=[]; unsupported=[]
         for salt,mass in t["weights_kg"].items():
             mass=number(mass)
             if salt not in expected: raise ValueError("Tank contains material not in final weights")
-            assigned[salt]=assigned.get(salt,0)+mass
+            assigned[salt].append(mass)
             if not mass: continue
             m=bank[salt]
             c=m["percent"]
@@ -263,6 +262,7 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
             limit=None if row[1]=="-" else number(float(row[1]))
             percent=None if row[2]=="-" else number(float(row[2]))
             status,kind=row[3:]
+            screen_rows.extend((status,kind,percent if percent is not None else '-'))
             if limit is not None and custom is None:
                 reference="NPKTools SolubilityTable (imported reference, 20 C)"
                 reference_temp=20
@@ -279,25 +279,22 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
                 "reference_temperature_c":reference_temp,"reference":reference,
                 "percent_of_limit":percent,
                 "status":status}
-        precipitation_risks = [
-            {"kind": kind, "calcium_sources": calcium, "anion_sources": sources}
-            for kind, sources in (("calcium_phosphate", phosphate), ("calcium_sulfate", sulfate))
-            if calcium and sources
-        ]
-        incompatible = bool(precipitation_risks)
-        if incompatible:
-            warnings.append("Separate the identified calcium and phosphate/sulfate sources in concentrated stock.")
-        # NPKTools additive loading heuristic, not thermodynamic mixture saturation.
-        complete=not unknown and not unsupported
-        percentages=[v["percent_of_limit"] for v in entries.values() if v["percent_of_limit"] is not None]
-        summary,=native_math([["SCREEN_TOTAL",liters,working_l if working_l is not None else "-",len(percentages),
-                               int(bool(exceeded)),int(incompatible),int(complete),*percentages]])
-        if len(summary)!=4: raise RuntimeError("Incomplete native tank screening result")
+        summary,=native_math([["SCREEN_TANK",liters,working_l if working_l is not None else "-",len(entries),*screen_rows]])
+        if len(summary)!=8 or any(v not in ("0","1") for v in summary[4:]):
+            raise RuntimeError("Incomplete native tank screening result")
         known_percent=number(float(summary[0]))
         minimum_water=number(float(summary[1]))
         max_dilution=None if summary[2]=="-" else number(float(summary[2]))
         status=summary[3]
-        if known_percent>100:
+        precipitation_risks=[]
+        for flag,kind,sources in ((summary[4],"calcium_phosphate",phosphate),(summary[5],"calcium_sulfate",sulfate)):
+            if flag=="1":
+                precipitation_risks.append({"kind":kind,"calcium_sources":calcium,"anion_sources":sources})
+        incompatible=summary[4]=="1" or summary[5]=="1"
+        complete=summary[6]=="1"
+        if incompatible:
+            warnings.append("Separate the identified calcium and phosphate/sulfate sources in concentrated stock.")
+        if summary[7]=="1":
             warnings.append("Known-salt additive loading index exceeds 100%; review water volume.")
         results[name]={"materials":entries,"warnings":warnings,"status":status,
             "water_l":liters,"temperature_c":temp,"missing_data_materials":unknown,
@@ -309,17 +306,21 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
             "loading_data_complete":complete,
             "heuristic_minimum_water_l_known_salts":minimum_water,
             "heuristic_max_dilution_known_salts":max_dilution}
-    if any(not isclose(assigned.get(k,0),v,abs_tol=1e-8,rel_tol=1e-8) for k,v in expected.items()):
-        raise ValueError("Tank masses do not reconcile to final recipe")
-    dilution_limits = [
-        row["heuristic_max_dilution_known_salts"] for row in results.values()
-        if row["heuristic_max_dilution_known_salts"] is not None
-    ]
+    operation=["SCREEN_ALL",len(expected),len(results)]
+    for k,mass in expected.items():
+        operation.extend((mass,len(assigned[k]),*assigned[k]))
+    for row in results.values():
+        dilution=row["heuristic_max_dilution_known_salts"]
+        operation.extend((int(row["compatibility_warning"]),int(row["loading_data_complete"]),
+                          dilution if dilution is not None else "-"))
+    combined,=native_math([operation])
+    if len(combined)!=3 or combined[0] not in ("0","1") or combined[2] not in ("0","1"):
+        raise RuntimeError("Incomplete native combined screening result")
     return {
         "tanks": results,
-        "has_precipitation_risk": any(row["compatibility_warning"] for row in results.values()),
-        "max_dilution_ratio_known_salts": min(dilution_limits, default=None),
-        "dilution_data_complete": all(row["loading_data_complete"] for row in results.values()),
+        "has_precipitation_risk": combined[0]=="1",
+        "max_dilution_ratio_known_salts": None if combined[1]=="-" else number(float(combined[1])),
+        "dilution_data_complete": combined[2]=="1",
         "field_use_approved": False,
         "basis": "g/L of water; additive single-salt screening and composition incompatibility rules",
     }

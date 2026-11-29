@@ -356,6 +356,37 @@ class ConcentrateReferenceTests(unittest.TestCase):
             {"kind": "calcium_sulfate", "calcium_sources": [calcium], "anion_sources": [sulfate]},
         ])
 
+    def test_native_combined_screen_and_mass_reconciliation(self):
+        from npk_review import tank_screen
+        name="Potassium Nitrate"
+        tanks={"A":{"water_l":10,"temperature_c":20,"weights_kg":{name:.25}},
+               "B":{"water_l":15,"temperature_c":20,"weights_kg":{name:.75}}}
+        report=tank_screen({name:1},tanks,STUDIO,working_l=1000)
+        self.assertTrue(report["dilution_data_complete"])
+        self.assertFalse(report["has_precipitation_risk"])
+        self.assertAlmostEqual(report["max_dilution_ratio_known_salts"],1000/(750/316))
+        for mass in (.99,1.01):
+            with self.assertRaisesRegex(ValueError,"reconcile"):
+                tank_screen({name:mass},tanks,STUDIO,working_l=1000)
+        empty=tank_screen({name:0},{"A":{"water_l":10,"temperature_c":20,"weights_kg":{name:0}}},STUDIO,1000)
+        self.assertIsNone(empty["max_dilution_ratio_known_salts"])
+        tanks["B"]["temperature_c"]=21
+        unknown=tank_screen({name:1},tanks,STUDIO,1000)
+        self.assertFalse(unknown["dilution_data_complete"])
+        self.assertAlmostEqual(unknown["max_dilution_ratio_known_salts"],1000/(250/316))
+        print("Native tank screening parity: split masses, minimum dilution, unknown limits, zero load",flush=True)
+
+    def test_native_screen_guard_and_no_fallback(self):
+        from native_bridge import native_math
+        for row in (["SCREEN_TANK",0,1000,0],["SCREEN_TANK",1000,1000,0],
+                    ["SCREEN_TANK",10,1000,1,"unknown","-","-"],
+                    ["SCREEN_ALL",1,1,1,2,.25,.5,0,1,"-"]):
+            with self.assertRaises(ValueError):
+                native_math([row])
+        with patch("npk_review.native_math",side_effect=RuntimeError("worker unavailable")):
+            with self.assertRaises(RuntimeError):
+                self.screen({"A":{"water_l":10,"temperature_c":20,"weights_kg":{"Potassium Nitrate":.1}}})
+
     def test_precombined_calcium_compound_is_not_a_second_source(self):
         report = self.screen({"A": {"water_l": 10, "temperature_c": 20,
                                    "weights_kg": {"Calcium Monobasic Phosphate": .1, "Potassium Sulfate": .1}}})
