@@ -1,4 +1,4 @@
-"""Regression tests for source ledger; mock DBF data only, no native executable."""
+"""Regression tests for source ledger using the compiled native executable; selected fixtures mock only DBF data."""
 import unittest
 from unittest.mock import patch
 from npk_review import audit, independent_delivery, tank_screen, ELEMENTS, STUDIO
@@ -39,6 +39,37 @@ class SourceLedgerTests(unittest.TestCase):
     def test_bad_mix(self):
         self.q["formulation"]["water_mix"]["sources"][0]["fraction"]=.8
         with self.assertRaises(ValueError): self.ca({})
+
+    def test_native_fertilizer_parts_real_dbf(self):
+        from npk_review import materials, fertilizer_parts
+        bank=materials(STUDIO)
+        names=("Potassium Nitrate","Calcium Nitrate (ag grade)","Potassium Monobasic Phosphate","Potassium Sulfate")
+        weights=dict(zip(names,(.125,.25,.075,.05)))
+        for volume in (1000,2750):
+            parts=fertilizer_parts(weights,bank,volume)
+            self.assertEqual(set(parts),set(weights))
+            for name,weight in weights.items():
+                self.assertEqual(set(parts[name]),set(ELEMENTS))
+                for k in ELEMENTS:
+                    expected=weight*1e6/volume*bank[name]["purity"]*bank[name]["percent"][k]/100
+                    self.assertAlmostEqual(parts[name][k],expected,places=9)
+        print("Native fertilizer ledger parity: 4 real DBF salts, 16 elements, 2 volumes",flush=True)
+
+    def test_native_fertilizer_parts_purity_and_zero(self):
+        from npk_review import fertilizer_parts
+        bank={"salt":{"liquid":False,"purity":.8,"percent":{k:25 if k=="Ca" else 5 if k=="Mg" else 0 for k in ELEMENTS}}}
+        self.assertEqual(fertilizer_parts({"salt":.5},bank,1000)["salt"]["Ca"],100)
+        self.assertEqual(fertilizer_parts({"salt":.5},bank,1000)["salt"]["Mg"],20)
+        self.assertTrue(all(v==0 for v in fertilizer_parts({"salt":0},bank,1000)["salt"].values()))
+        with self.assertRaises(ValueError):
+            fertilizer_parts({"salt":-.5},bank,1000)
+        bank["salt"]["purity"]=0
+        with self.assertRaises(ValueError):
+            fertilizer_parts({"salt":.5},bank,1000)
+        bank["salt"]["purity"]=.8
+        with patch("npk_review.native_math",side_effect=RuntimeError("worker unavailable")):
+            with self.assertRaises(RuntimeError):
+                fertilizer_parts({"salt":.5},bank,1000)
 
 class IndependentDeliveryTests(unittest.TestCase):
     setUp = SourceLedgerTests.setUp

@@ -35,16 +35,31 @@ def water_parts(request):
         out[key]={k:fraction*values.get(k,0) for k in ELEMENTS}
     if not isclose(total,1,abs_tol=1e-8): raise ValueError("Water fractions must sum to one")
     return out
+def fertilizer_parts(weights_kg, bank, volume):
+    """Transport DBF material composition and mass to the native fertilizer ledger."""
+    operations=[]
+    for name,weight in weights_kg.items():
+        weight=number(weight)
+        if name not in bank: raise ValueError("Unknown native material: "+name)
+        salt=bank[name]
+        if salt["liquid"]: raise ValueError("Liquid material requires verified mass basis")
+        operations.append(("FERTILIZER_PART",name,weight,volume,number(salt["purity"]),
+                           *[number(salt["percent"][k]) for k in ELEMENTS]))
+    rows=native_math(operations)
+    if len(rows)!=len(operations): raise RuntimeError("Incomplete native fertilizer contributions")
+    parts={}
+    for operation,row in zip(operations,rows):
+        if len(row)!=1+len(ELEMENTS) or row[0]!=operation[1] or row[0] in parts:
+            raise RuntimeError("Native fertilizer contribution identity mismatch")
+        parts[row[0]]={k:number(float(v)) for k,v in zip(ELEMENTS,row[1:])}
+    return parts
+
 def audit(request, weights_kg, root, native=None):
     volume=number(request["formulation"]["volume_l"])
     if volume<=0: raise ValueError("Positive volume required")
     if not isinstance(weights_kg,dict): raise ValueError("Weights must be a mapping")
     bank=materials(root); water=water_parts(request)
-    parts={}
-    for name,weight in weights_kg.items():
-        weight=number(weight); salt=bank[name]
-        if salt["liquid"]: raise ValueError("Liquid material requires verified mass basis")
-        parts[name]={k:weight*1e6/volume*salt["purity"]*salt["percent"][k]/100 for k in ELEMENTS}
+    parts=fertilizer_parts(weights_kg,bank,volume)
     totals={k:sum(v[k] for v in water.values())+sum(v[k] for v in parts.values()) for k in ELEMENTS}
     target=request["formulation"]["targets"]
     if set(target)-set(ELEMENTS): raise ValueError("Unsupported target element")

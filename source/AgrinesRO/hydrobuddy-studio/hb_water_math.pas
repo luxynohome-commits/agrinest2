@@ -107,6 +107,16 @@ begin
   end;
 end;
 
+// Independent fertilizer mass ledger, not an alternative recipe optimizer.
+// The composition is the existing native DBF mass percentage and purity basis.
+function FertilizerContribution(const Kg, Litres, Purity, MassPercent: Double): Double;
+begin
+  if Litres <= 0 then raise Exception.Create('Positive volume required');
+  if (Purity <= 0) or (Purity > 1) then raise Exception.Create('Invalid native purity');
+  if MassPercent > 100 then raise Exception.Create('Invalid elemental mass percentage');
+  Result := Kg*1e6/Litres*Purity*MassPercent/100;
+end;
+
 procedure RunNativeMath(const InputName, OutputName: String);
 var Input, Output, Fields: TStringList; I, J, K, N: Integer;
     Element, Adjusted, Mixed, Price: String; V, D, Share, ShareTotal, Quantity, CostTotal: Double;
@@ -126,6 +136,15 @@ begin
         if (Fields.Count = 5) and (Fields[0] = 'CONVERT') then begin
           V := ConvertWater(Fields[1], Fields[2], Num(Fields[3]), Num(Fields[4]), Element);
           Output.Add(Element+#9+FiniteText(V));
+        end else if (Fields.Count = 21) and (Fields[0] = 'FERTILIZER_PART') then begin
+          // Fields: operation, material identity, kg, final litres, purity,
+          // followed by all sixteen elemental mass percentages in engine order.
+          if Fields[1] = '' then raise Exception.Create('Missing material identity');
+          V := Num(Fields[2]); D := Num(Fields[3]); Share := Num(Fields[4]);
+          Mixed := Fields[1];
+          for K := 0 to 15 do
+            Mixed := Mixed+#9+FiniteText(FertilizerContribution(V,D,Share,Num(Fields[5+K])));
+          Output.Add(Mixed);
         end else if (Fields.Count = 5) and (Fields[0] = 'EC') then begin
           V := ECValue(Fields[1], Num(Fields[2])); Adjusted := '';
           if (Fields[3] <> '') and (Fields[4] <> '') then begin
