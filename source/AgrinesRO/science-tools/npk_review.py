@@ -363,6 +363,31 @@ def inventory_check(subset, masses, stock, bounds, measured, seen):
         return "LIMITS",violations
     raise RuntimeError("Invalid native inventory decision")
 
+def rank_variants(candidates, prices, currency, max_variants):
+    """Return the native cost-ranked candidates; Python only marshals records."""
+    operation=["INVENTORY_RANK",len(candidates),max_variants]
+    for d in candidates:
+        masses=d["fertilizer_masses_kg"]
+        deviations=d["target_deviation_mg_l"]
+        operation.extend((len(masses),len(deviations)))
+        for k,v in masses.items():
+            operation.extend((number(v),number(prices[k])))
+        operation.extend(deviations.values())
+    row,=native_math([operation])
+    if not row: raise RuntimeError("Missing native ranking result")
+    count=int(row[0])
+    if count!=min(len(candidates),max_variants) or len(row)!=1+2*count:
+        raise RuntimeError("Incomplete native ranking result")
+    ranked=[]; seen=set()
+    for i in range(count):
+        index=int(row[1+2*i])
+        if not 0<=index<len(candidates) or index in seen:
+            raise RuntimeError("Invalid native ranking identity")
+        seen.add(index)
+        ranked.append({**candidates[index],"fertilizer_cost":number(float(row[2+2*i])),
+                       "currency":currency,"within_supplied_limits":True})
+    return ranked
+
 def alternatives(request,stock_kg,max_variants,limits=None,prices=None,currency=None):
     if type(max_variants) is not int or not 1<=max_variants<=3: raise ValueError("Request 1 to 3 native variants")
     ids=[v["id"] for v in request["formulation"]["fertilizers"]]
@@ -407,10 +432,9 @@ def alternatives(request,stock_kg,max_variants,limits=None,prices=None,currency=
             rejected.append({"materials":subset,"reason":"Element or nitrogen form outside limits","violations":detail}); continue
         if decision=="DUPLICATE": continue
         seen.append(detail)
-        d={**d,"fertilizer_cost":sum(v*prices[k] for k,v in masses.items()),"currency":currency,"within_supplied_limits":True}
         results.append(d)
-    results.sort(key=lambda d:(d["fertilizer_cost"],sum(abs(v) for v in d["target_deviation_mg_l"].values())))
-    return {"variants":results[:max_variants],"rejected":rejected,"searched_bundles":searched,
+    ranked=rank_variants(results,prices,currency,max_variants)
+    return {"variants":ranked,"rejected":rejected,"searched_bundles":searched,
             "candidate_limit":candidate_limit,
             "not_exhaustive":True,"field_use_approved":False,"ranking":"supplied element limits first, then fertilizer cost; no global optimum claimed"}
 def handle(fn):

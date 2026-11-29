@@ -274,6 +274,56 @@ class NativeInventoryTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 inventory_check(["salt"],{"salt":.5},{"salt":1},{},{},[])
 
+class NativeRankingTests(unittest.TestCase):
+    def test_cost_accuracy_stable_ties_and_limit(self):
+        from npk_review import rank_variants
+        def candidate(name,a,b,errors):
+            return {"name":name,"fertilizer_masses_kg":{"a":a,"b":b},
+                    "target_deviation_mg_l":dict(zip(ELEMENTS,errors))}
+        prices={"a":2,"b":4}
+        candidates=[candidate("first",1,0,[-2,1]),candidate("less accurate",.5,.25,[-4]),
+                    candidate("better",0,.5,[-1,0]),candidate("tie",1,0,[1]),
+                    candidate("cheaper",.25,0,[99]),candidate("expensive",3,0,[0])]
+        oracle=sorted(candidates,key=lambda d:(sum(v*prices[k] for k,v in d["fertilizer_masses_kg"].items()),
+                                               sum(abs(v) for v in d["target_deviation_mg_l"].values())))
+        for limit in (1,2,3):
+            got=rank_variants(candidates,prices,"IRR",limit)
+            self.assertEqual([d["name"] for d in got],[d["name"] for d in oracle[:limit]])
+            for d in got:
+                self.assertEqual(d["fertilizer_cost"],sum(v*prices[k] for k,v in d["fertilizer_masses_kg"].items()))
+                self.assertEqual(d["currency"],"IRR")
+                self.assertTrue(d["within_supplied_limits"])
+        self.assertEqual(rank_variants([],prices,"IRR",3),[])
+        print("Native ranking parity: cost priority, signed deviation, stable ties and top 1-3",flush=True)
+
+    def test_native_ranking_many_candidates_and_all_elements(self):
+        from random import Random
+        from npk_review import rank_variants
+        rng=Random(7282); prices={"a":1.25,"b":2.5,"c":0}
+        for _ in range(8):
+            candidates=[{"index":i,"fertilizer_masses_kg":{k:rng.randrange(100)/16 for k in prices},
+                         "target_deviation_mg_l":{k:rng.randrange(-100,101)/16 for k in ELEMENTS}}
+                        for i in range(12)]
+            oracle=sorted(candidates,key=lambda d:(sum(v*prices[k] for k,v in d["fertilizer_masses_kg"].items()),
+                                                   sum(abs(v) for v in d["target_deviation_mg_l"].values())))
+            got=rank_variants(candidates,prices,"USD",3)
+            self.assertEqual([d["index"] for d in got],[d["index"] for d in oracle[:3]])
+            for d in got:
+                self.assertEqual(d["fertilizer_cost"],sum(v*prices[k] for k,v in d["fertilizer_masses_kg"].items()))
+
+    def test_native_ranking_validation_and_no_fallback(self):
+        from native_bridge import native_math
+        from npk_review import rank_variants
+        for row in (["INVENTORY_RANK",1,3,1,1,1,2,"nan"],
+                    ["INVENTORY_RANK",1,3,1,0,1,-2],
+                    ["INVENTORY_RANK",1,3,2,0,1,2],
+                    ["INVENTORY_RANK",0,4]):
+            with self.assertRaises(ValueError):
+                native_math([row])
+        with patch("npk_review.native_math",side_effect=RuntimeError("worker unavailable")):
+            with self.assertRaises(RuntimeError):
+                rank_variants([],{},"IRR",3)
+
 class ConcentrateReferenceTests(unittest.TestCase):
     def screen(self, tanks):
         masses = {name: kg for row in tanks.values() for name, kg in row["weights_kg"].items()}

@@ -325,6 +325,66 @@ begin
   else Result := 'ACCEPT'+#9+Signature;
 end;
 
+// Rank only candidates already accepted by the inventory and nutrient limits.
+// Preserve the previous cost-first, absolute deviation second, stable tie order.
+function InventoryRank(const Fields: TStrings): String;
+var N, Limit, I, J, K, P, Count, MaterialCount, ElementCount, Tmp: Integer;
+    Mass, Price, Product, Deviation: Double;
+    Costs, Errors: array[0..11] of Double;
+    Order: array[0..11] of Integer;
+begin
+  if Fields.Count < 3 then raise Exception.Create('Invalid ranking input');
+  N := StrToInt(Fields[1]); Limit := StrToInt(Fields[2]);
+  if (N < 0) or (N > 12) or (Limit < 1) or (Limit > 3) then
+    raise Exception.Create('Invalid ranking count');
+  P := 3;
+  for I := 0 to N-1 do begin
+    if Fields.Count-P < 2 then raise Exception.Create('Incomplete ranking candidate');
+    MaterialCount := StrToInt(Fields[P]);
+    ElementCount := StrToInt(Fields[P+1]); Inc(P,2);
+    if (MaterialCount < 1) or (MaterialCount > 200) or
+       (ElementCount < 0) or (ElementCount > 16) or
+       (MaterialCount > (Fields.Count-P) div 2) or
+       (ElementCount > Fields.Count-P-2*MaterialCount) then
+      raise Exception.Create('Invalid ranking candidate count');
+    Costs[I] := 0; Errors[I] := 0; Order[I] := I;
+    for J := 1 to MaterialCount do begin
+      Mass := Num(Fields[P]); Price := Num(Fields[P+1]); Inc(P,2);
+      Product := Mass*Price;
+      Costs[I] := Costs[I]+Product;
+    end;
+    for J := 1 to ElementCount do begin
+      if not TryStrToFloat(Fields[P],Deviation) then
+        raise Exception.Create('Invalid nutrient deviation');
+      if IsNan(Deviation) or IsInfinite(Deviation) then
+        raise Exception.Create('Finite nutrient deviation required');
+      Errors[I] := Errors[I]+Abs(Deviation);
+      Inc(P);
+    end;
+    if IsNan(Costs[I]) or IsInfinite(Costs[I]) or
+       IsNan(Errors[I]) or IsInfinite(Errors[I]) then
+      raise Exception.Create('Finite ranking score required');
+  end;
+  if P <> Fields.Count then raise Exception.Create('Unexpected ranking data');
+  // Stable insertion sort: exact ties retain the original candidate order.
+  for I := 1 to N-1 do begin
+    Tmp := Order[I]; J := I-1;
+    while J >= 0 do begin
+      K := Order[J];
+      if not ((Costs[Tmp] < Costs[K]) or
+         ((Costs[Tmp] = Costs[K]) and (Errors[Tmp] < Errors[K]))) then Break;
+      Order[J+1] := K; Dec(J);
+    end;
+    Order[J+1] := Tmp;
+  end;
+  Count := N; if Count > Limit then Count := Limit;
+  Result := IntToStr(Count);
+  for I := 0 to Count-1 do begin
+    K := Order[I];
+    Result := Result+#9+IntToStr(K)+#9+FiniteText(Costs[K]);
+  end;
+end;
+
 procedure RunNativeMath(const InputName, OutputName: String);
 var Input, Output, Fields: TStringList; I, J, K, N: Integer;
     Element, Adjusted, Mixed, Price: String; V, D, Share, ShareTotal, Quantity, CostTotal: Double;
@@ -359,6 +419,8 @@ begin
           Output.Add(InventoryBundles(Fields));
         end else if (Fields.Count >= 4) and (Fields[0] = 'INVENTORY_CHECK') then begin
           Output.Add(InventoryCheck(Fields));
+        end else if (Fields.Count >= 3) and (Fields[0] = 'INVENTORY_RANK') then begin
+          Output.Add(InventoryRank(Fields));
         end else if (Fields.Count >= 3) and (Fields[0] = 'STOCK_DELIVERY') then begin
           Output.Add(StockDelivery(Fields));
         end else if (Fields.Count >= 6) and (Fields[0] = 'LEDGER_TOTAL') then begin
