@@ -157,6 +157,48 @@ def audit(request, weights_kg, root, native=None):
         "native_difference_mg_l":{k:balance[k]["native_difference"] for k in ELEMENTS} if native is not None else None,
         "native_comparison_within_0_05_mg_l":all(balance[k]["within_tolerance"] for k in ELEMENTS) if native is not None else None,
         "field_use_approved":False,"limitations":"Missing water measurements treated as zero; source_rows marks missing measurements and suppresses exact deviations for incomplete elements; calculation only, not a laboratory assay."}
+def stock_delivery(stocks, volume):
+    """Transport stock volumes, rates and weighed masses; return native delivery ledger."""
+    if not isinstance(stocks,dict) or not stocks or len(stocks)>8 or set(stocks)-set("ABCDEFGH"):
+        raise ValueError("Specify one to eight named stocks A through H")
+    operation=["STOCK_DELIVERY",number(volume),len(stocks)]
+    expected={}; reports={}
+    for tank,row in stocks.items():
+        stock_l=number(row["finished_stock_l"])
+        rate=number(row["injection_l_per_m3_final"])
+        weights=row["weights_kg"]
+        if not isinstance(weights,dict): raise ValueError("Stock weights must be a mapping")
+        operation.extend((tank,stock_l,rate,len(weights)))
+        for name,kg in weights.items():
+            if not isinstance(name,str) or not name: raise ValueError("Invalid stock material identity")
+            operation.extend((name,number(kg)))
+        expected[tank]=list(weights)
+        reports[tank]={"finished_stock_l":stock_l,"injection_l_per_m3_final":rate}
+    result,=native_math([operation])
+    if not result: raise RuntimeError("Missing native stock delivery result")
+    total_injected=number(float(result[0]))
+    cursor=1
+    def take():
+        nonlocal cursor
+        if cursor>=len(result): raise RuntimeError("Incomplete native stock delivery result")
+        value=result[cursor]; cursor+=1
+        return value
+    def read_masses(names):
+        if int(take())!=len(names): raise RuntimeError("Native stock material count mismatch")
+        masses={}
+        for name in names:
+            if take()!=name: raise RuntimeError("Native stock material identity mismatch")
+            masses[name]=number(float(take()))
+        return masses
+    for tank,names in expected.items():
+        if take()!=tank: raise RuntimeError("Native stock tank identity mismatch")
+        reports[tank]["injected_l"]=number(float(take()))
+        reports[tank]["delivered_weights_kg"]=read_masses(names)
+    material_order=list(dict.fromkeys(name for names in expected.values() for name in names))
+    delivered=read_masses(material_order)
+    if cursor!=len(result): raise RuntimeError("Unexpected native stock delivery result")
+    return delivered,reports,total_injected
+
 def independent_delivery(request, root, weights_kg=None, stocks=None, final_volume_l=None, same_water_basis=False):
     """Rebuild delivered nutrient mass without invoking the recipe solver.
     Rates are litres of finished stock per cubic metre of FINAL solution.
@@ -173,23 +215,7 @@ def independent_delivery(request, root, weights_kg=None, stocks=None, final_volu
         return {**result,"delivery_mode":"direct","delivered_weights_kg":weights_kg,"final_volume_l":volume}
     if same_water_basis is not True:
         raise ValueError("Confirm same analyzed water basis for carrier and stock; other water chemistry not modeled")
-    if not isinstance(stocks,dict) or not stocks or len(stocks)>8 or set(stocks)-set("ABCDEFGH"):
-        raise ValueError("Specify one to eight named stocks A through H")
-    delivered={}; reports={}; total_injected=0.0
-    for tank,row in stocks.items():
-        stock_l=number(row["finished_stock_l"])
-        rate=number(row["injection_l_per_m3_final"])
-        if stock_l<=0: raise ValueError("Positive finished stock volume required")
-        injected=rate*volume/1000
-        if injected>stock_l+1e-9: raise ValueError("Injection exceeds prepared stock: "+tank)
-        total_injected+=injected
-        fraction=injected/stock_l
-        if not isinstance(row["weights_kg"],dict): raise ValueError("Stock weights must be a mapping")
-        masses={name:number(kg)*fraction for name,kg in row["weights_kg"].items()}
-        for name,kg in masses.items(): delivered[name]=delivered.get(name,0)+kg
-        reports[tank]={"finished_stock_l":stock_l,"injection_l_per_m3_final":rate,
-                       "injected_l":injected,"delivered_weights_kg":masses}
-    if total_injected>volume+1e-9: raise ValueError("Total injection exceeds final volume")
+    delivered,reports,total_injected=stock_delivery(stocks,volume)
     result=audit(q,delivered,root)
     return {**result,"delivery_mode":"stock","delivered_weights_kg":delivered,
             "final_volume_l":volume,"injected_total_l":total_injected,"stocks":reports,

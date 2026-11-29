@@ -180,6 +180,43 @@ class IndependentDeliveryTests(unittest.TestCase):
         self.assertEqual(len(out["stocks"]),8)
         self.assertAlmostEqual(out["delivered_weights_kg"]["salt"],.25)
         self.assertEqual(out["injected_total_l"],8)
+    def test_native_stock_delivery_ab_eight_and_zero_rate(self):
+        from npk_review import stock_delivery
+        for channels in ("AB","ABCDEFGH"):
+            for volume in (1000,2750):
+                tanks={t:{"finished_stock_l":30+i,"injection_l_per_m3_final":i,
+                          "weights_kg":{"Potassium Nitrate":.125*(i+1),
+                                        "Calcium Nitrate (ag grade)":.25}}
+                       for i,t in enumerate(channels)}
+                delivered,reports,total=stock_delivery(tanks,volume)
+                for t,row in tanks.items():
+                    injected=row["injection_l_per_m3_final"]*volume/1000
+                    self.assertAlmostEqual(reports[t]["injected_l"],injected,places=10)
+                    for name,kg in row["weights_kg"].items():
+                        self.assertAlmostEqual(reports[t]["delivered_weights_kg"][name],
+                            kg*(injected/row["finished_stock_l"]),places=10)
+                self.assertAlmostEqual(total,sum(r["injected_l"] for r in reports.values()),places=10)
+                for name in delivered:
+                    self.assertAlmostEqual(delivered[name],sum(r["delivered_weights_kg"][name] for r in reports.values()),places=10)
+        print("Native stock delivery parity: AB and eight tanks, 2 volumes, repeated materials, zero rate",flush=True)
+
+    def test_native_stock_delivery_invalid_inputs_and_no_fallback(self):
+        from npk_review import stock_delivery
+        from native_bridge import native_math
+        def tank(l,rate):
+            return {"finished_stock_l":l,"injection_l_per_m3_final":rate,"weights_kg":{"salt":.5}}
+        for stocks,volume in (({"A":tank(0,1)},1000),({"A":tank(10,11)},1000),
+                              ({"A":tank(600,600),"B":tank(600,600)},1000),
+                              ({"A":tank(10,-1)},1000),({"A":tank(10,1)},0)):
+            with self.subTest(stocks=stocks,volume=volume):
+                with self.assertRaises(ValueError):
+                    stock_delivery(stocks,volume)
+        with self.assertRaises(ValueError):
+            native_math([["STOCK_DELIVERY",1000,1,"A",10,1,2,"salt",.5]])
+        with patch("npk_review.native_math",side_effect=RuntimeError("worker unavailable")):
+            with self.assertRaises(RuntimeError):
+                stock_delivery({"A":tank(10,1)},1000)
+
     def test_direct_weight_and_volume(self):
         with patch("npk_review.materials",return_value=self.bank):
             out=independent_delivery(self.q,None,weights_kg={"salt":.5},final_volume_l=2000)

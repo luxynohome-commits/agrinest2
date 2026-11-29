@@ -124,6 +124,74 @@ begin
   Result := FloatToStrF(V, ffGeneral, 17, 0);
 end;
 
+// Stock delivery audit: use measured finished stock volume and injection rate.
+// No assumption of measured delivery beyond the supplied inputs.
+function StockDelivery(const Fields: TStrings): String;
+var
+  Volume, StockL, Rate, Injected, Fraction, Delivered, TotalInjected: Double;
+  TankCount, MaterialCount, I, J, P, Index: Integer;
+  Tank, Material, Details: String;
+  Tanks, Names, TankNames: TStringList;
+  Masses: array of Double;
+begin
+  if Fields.Count < 3 then raise Exception.Create('Invalid stock delivery input');
+  Volume := Num(Fields[1]);
+  if Volume <= 0 then raise Exception.Create('Positive final volume required');
+  TankCount := StrToInt(Fields[2]);
+  if (TankCount < 1) or (TankCount > 8) then
+    raise Exception.Create('Specify one to eight named stocks A through H');
+  Tanks := TStringList.Create;
+  Names := TStringList.Create;
+  TankNames := TStringList.Create;
+  try
+    Tanks.CaseSensitive := True;
+    Names.CaseSensitive := True;
+    TankNames.CaseSensitive := True;
+    P := 3; TotalInjected := 0; Details := '';
+    for I := 1 to TankCount do begin
+      if Fields.Count-P < 4 then raise Exception.Create('Incomplete stock tank input');
+      Tank := Fields[P];
+      if (Length(Tank) <> 1) or (Pos(Tank,'ABCDEFGH') = 0) or
+         (Tanks.IndexOf(Tank) >= 0) then raise Exception.Create('Invalid stock tank identity');
+      Tanks.Add(Tank);
+      StockL := Num(Fields[P+1]); Rate := Num(Fields[P+2]);
+      MaterialCount := StrToInt(Fields[P+3]); Inc(P,4);
+      if (MaterialCount < 0) or (MaterialCount > (Fields.Count-P) div 2) then
+        raise Exception.Create('Invalid stock material count');
+      if StockL <= 0 then raise Exception.Create('Positive finished stock volume required');
+      Injected := Rate*Volume/1000;
+      if Injected > StockL+1e-9 then raise Exception.Create('Injection exceeds prepared stock: '+Tank);
+      TotalInjected := TotalInjected+Injected;
+      Fraction := Injected/StockL;
+      Details := Details+#9+Tank+#9+FiniteText(Injected)+#9+IntToStr(MaterialCount);
+      TankNames.Clear;
+      for J := 1 to MaterialCount do begin
+        Material := Fields[P];
+        if (Material = '') or (TankNames.IndexOf(Material) >= 0) then
+          raise Exception.Create('Invalid stock material identity');
+        TankNames.Add(Material);
+        Delivered := Num(Fields[P+1])*Fraction;
+        Details := Details+#9+Material+#9+FiniteText(Delivered);
+        Index := Names.IndexOf(Material);
+        if Index < 0 then begin
+          Index := Names.Add(Material);
+          SetLength(Masses,Names.Count);
+          Masses[Index] := 0;
+        end;
+        Masses[Index] := Masses[Index]+Delivered;
+        Inc(P,2);
+      end;
+    end;
+    if P <> Fields.Count then raise Exception.Create('Unexpected stock delivery input');
+    if TotalInjected > Volume+1e-9 then raise Exception.Create('Total injection exceeds final volume');
+    Result := FiniteText(TotalInjected)+Details+#9+IntToStr(Names.Count);
+    for I := 0 to Names.Count-1 do
+      Result := Result+#9+Names[I]+#9+FiniteText(Masses[I]);
+  finally
+    TankNames.Free; Names.Free; Tanks.Free;
+  end;
+end;
+
 procedure RunNativeMath(const InputName, OutputName: String);
 var Input, Output, Fields: TStringList; I, J, K, N: Integer;
     Element, Adjusted, Mixed, Price: String; V, D, Share, ShareTotal, Quantity, CostTotal: Double;
@@ -154,6 +222,8 @@ begin
           for K := 0 to 15 do
             Mixed := Mixed+#9+FiniteText(FertilizerContribution(V,D,Share,Num(Fields[5+K])));
           Output.Add(Mixed);
+        end else if (Fields.Count >= 3) and (Fields[0] = 'STOCK_DELIVERY') then begin
+          Output.Add(StockDelivery(Fields));
         end else if (Fields.Count >= 6) and (Fields[0] = 'LEDGER_TOTAL') then begin
           // Independent mass balance, not the recipe optimizer.
           // Element, target or '-', model or '-', water count, fertilizer count,
