@@ -6,18 +6,12 @@ from copy import deepcopy
 from itertools import combinations, islice
 from math import isclose
 from fastapi import APIRouter, HTTPException
-from native_bridge import ELEMENTS, STUDIO, dbf, field, number, water_panel, solve, runtime
+from native_bridge import ELEMENTS, STUDIO, dbf, field, number, water_panel, solve, runtime, native_math
 
 router = APIRouter()
 DBF_KEYS = dict(zip(ELEMENTS, ("N (NO3-)","N (NH4+)","P","K","MG","CA","S","FE","MN","ZN","B","CU","SI","MO","NA","CL")))
 # NPKTools source values: g named salt/L of WATER at 20 C, not per L finished stock.
 # Only exact chemical identity matches; commercial blends and unspecified hydrates excluded.
-LIMITS_20 = {"KNO3":316, "Ca(NO3)2.4H2O":1290, "MgSO4.7H2O":710,
- "Mg(NO3)2.6H2O":420, "KH2PO4":226, "K2HPO4":1490, "NH4H2PO4":383,
- "Ca(H2PO4)2.H2O":18, "Na2B4O7.10H2O":51, "(NH4)H2PO4":383,
- "K2SO4":111, "(NH4)2SO4":754, "NH4NO3":1920, "NH4Cl":372, "KCl":344,
- "CO(NH2)2":1080, "H3BO3":49, "CuSO4.5H2O":320, "FeSO4.7H2O":256,
- "ZnSO4.H2O":350, "Na2MoO4.2H2O":840}
 def materials(root):
     _,fields,rows=dbf(root/"substances_win.dbf")
     out={}
@@ -165,47 +159,39 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
             assigned[salt]=assigned.get(salt,0)+mass
             if not mass: continue
             m=bank[salt]
-            c=m["percent"]; load=mass*1000/liters
-            # Match NPKTools FindPrecipitationRisks: a compound that already
-            # contains both groups contributes to neither side of this rule.
-            has_calcium = c["Ca"] > 0
-            has_phosphate_or_sulfate = c["P"] > 0 or c["S"] > 0
-            if has_calcium and not has_phosphate_or_sulfate:
-                calcium.append(salt)
-            elif not has_calcium and has_phosphate_or_sulfate:
-                if c["P"] > 0:
-                    phosphate.append(salt)
-                if c["S"] > 0:
-                    sulfate.append(salt)
+            c=m["percent"]
             limit=None; reference=None; reference_temp=None
             custom=t.get("limits",{}).get(salt)
-            if m["liquid"]:
-                status="unsupported_liquid"
-                unsupported.append(salt)
-            else:
-                if custom is not None:
-                    if not isinstance(custom.get("reference"),str) or not custom["reference"].strip() or number(custom["temperature_c"])!=temp:
-                        raise ValueError("Documented material limit must match tank temperature")
-                    if custom.get("material_name")!=salt or custom.get("formula")!=m["formula"] or custom.get("basis")!="g_per_l_water":
-                        raise ValueError("Documented limit must match material identity and water-volume basis")
-                    limit=number(custom["g_per_l_water"])
-                    if limit<=0: raise ValueError("Positive solubility limit required")
-                    reference=custom["reference"]; reference_temp=temp
-                elif temp==20 and m["purity"]==1 and m["formula"] in LIMITS_20:
-                    limit=LIMITS_20[m["formula"]]
-                    reference="NPKTools SolubilityTable (imported reference, 20 C)"
-                    reference_temp=20
-                if limit is None:
-                    status="missing_temperature_specific_data"; unknown.append(salt)
-                elif load>limit:
-                    status="exceeds_single_salt_limit"; exceeded.append(salt)
-                else:
-                    status="within_single_salt_reference"
+            if custom is not None and not m["liquid"]:
+                if not isinstance(custom.get("reference"),str) or not custom["reference"].strip() or number(custom["temperature_c"])!=temp:
+                    raise ValueError("Documented material limit must match tank temperature")
+                if custom.get("material_name")!=salt or custom.get("formula")!=m["formula"] or custom.get("basis")!="g_per_l_water":
+                    raise ValueError("Documented limit must match material identity and water-volume basis")
+                limit=number(custom["g_per_l_water"])
+                if limit<=0: raise ValueError("Positive solubility limit required")
+                reference=custom["reference"]; reference_temp=temp
+            row,=native_math([("SCREEN",mass,liters,temp,m["purity"],m["formula"],
+                              limit if limit is not None else "-",int(m["liquid"]),c["Ca"],c["P"],c["S"])])
+            if len(row)!=5: raise RuntimeError("Incomplete native solubility result")
+            load=number(float(row[0]))
+            limit=None if row[1]=="-" else number(float(row[1]))
+            percent=None if row[2]=="-" else number(float(row[2]))
+            status,kind=row[3:]
+            if limit is not None and custom is None:
+                reference="NPKTools SolubilityTable (imported reference, 20 C)"
+                reference_temp=20
+            if kind=="Ca": calcium.append(salt)
+            if kind in ("P","PS"): phosphate.append(salt)
+            if kind in ("S","PS"): sulfate.append(salt)
+            if status=="unsupported_liquid": unsupported.append(salt)
+            elif status=="missing_temperature_specific_data": unknown.append(salt)
+            elif status=="exceeds_single_salt_limit": exceeded.append(salt)
+            elif status!="within_single_salt_reference": raise RuntimeError("Unknown native solubility status")
             if status!="within_single_salt_reference": warnings.append(status+": "+salt)
             entries[salt]={"kg":mass,"formula":m["formula"],"purity":m["purity"],
                 "g_per_l_water":load,"limit_g_per_l_water":limit,"temperature_c":temp,
                 "reference_temperature_c":reference_temp,"reference":reference,
-                "percent_of_limit":100*load/limit if limit is not None else None,
+                "percent_of_limit":percent,
                 "status":status}
         precipitation_risks = [
             {"kind": kind, "calcium_sources": calcium, "anion_sources": sources}
@@ -216,23 +202,27 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
         if incompatible:
             warnings.append("Separate the identified calcium and phosphate/sulfate sources in concentrated stock.")
         # NPKTools additive loading heuristic, not thermodynamic mixture saturation.
-        known_load=sum(v["percent_of_limit"]/100 for v in entries.values() if v["percent_of_limit"] is not None)
         complete=not unknown and not unsupported
-        minimum_water_l=liters*known_load
-        if known_load>1:
+        percentages=[v["percent_of_limit"] for v in entries.values() if v["percent_of_limit"] is not None]
+        summary,=native_math([["SCREEN_TOTAL",liters,working_l if working_l is not None else "-",len(percentages),
+                               int(bool(exceeded)),int(incompatible),int(complete),*percentages]])
+        if len(summary)!=4: raise RuntimeError("Incomplete native tank screening result")
+        known_percent=number(float(summary[0]))
+        minimum_water=number(float(summary[1]))
+        max_dilution=None if summary[2]=="-" else number(float(summary[2]))
+        status=summary[3]
+        if known_percent>100:
             warnings.append("Known-salt additive loading index exceeds 100%; review water volume.")
-        status=("requires_correction" if exceeded or incompatible or known_load>1 else
-                "insufficient_data" if unknown or unsupported else "screening_only_mixture_not_verified")
         results[name]={"materials":entries,"warnings":warnings,"status":status,
             "water_l":liters,"temperature_c":temp,"missing_data_materials":unknown,
             "exceeded_materials":exceeded,"unsupported_materials":unsupported,
             "compatibility_warning":incompatible,"precipitation_risks":precipitation_risks,
             "mixture_verified":False,
-            "known_salt_loading_percent":100*known_load,
-            "aggregate_loading_percent":100*known_load if complete else None,
+            "known_salt_loading_percent":known_percent,
+            "aggregate_loading_percent":known_percent if complete else None,
             "loading_data_complete":complete,
             "heuristic_minimum_water_l_known_salts":minimum_water_l,
-            "heuristic_max_dilution_known_salts":working_l/minimum_water_l if working_l is not None and minimum_water_l>0 else None}
+            "heuristic_max_dilution_known_salts":max_dilution}
     if any(not isclose(assigned.get(k,0),v,abs_tol=1e-8,rel_tol=1e-8) for k,v in expected.items()):
         raise ValueError("Tank masses do not reconcile to final recipe")
     dilution_limits = [

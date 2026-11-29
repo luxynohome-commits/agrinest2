@@ -78,10 +78,41 @@ begin
   end;
 end;
 
+function ReferenceLimit20(const Formula: String): Double;
+begin
+  // Existing NPKTools reference, grams of named salt per litre of water at 20 C.
+  case Formula of
+    'KNO3': Result := 316;
+    'Ca(NO3)2.4H2O': Result := 1290;
+    'MgSO4.7H2O': Result := 710;
+    'Mg(NO3)2.6H2O': Result := 420;
+    'KH2PO4': Result := 226;
+    'K2HPO4': Result := 1490;
+    'NH4H2PO4': Result := 383;
+    'Ca(H2PO4)2.H2O': Result := 18;
+    'Na2B4O7.10H2O': Result := 51;
+    '(NH4)H2PO4': Result := 383;
+    'K2SO4': Result := 111;
+    '(NH4)2SO4': Result := 754;
+    'NH4NO3': Result := 1920;
+    'NH4Cl': Result := 372;
+    'KCl': Result := 344;
+    'CO(NH2)2': Result := 1080;
+    'H3BO3': Result := 49;
+    'CuSO4.5H2O': Result := 320;
+    'FeSO4.7H2O': Result := 256;
+    'ZnSO4.H2O': Result := 350;
+    'Na2MoO4.2H2O': Result := 840;
+    else Result := 0;
+  end;
+end;
+
 procedure RunNativeMath(const InputName, OutputName: String);
 var Input, Output, Fields: TStringList; I, J, K, N: Integer;
     Element, Adjusted, Mixed, Price: String; V, D, Share, ShareTotal, Quantity, CostTotal: Double;
-    CompleteCost: Boolean;
+    CompleteCost, HasCa, HasP, HasS, Liquid, CompleteScreen, Exceeded, Incompatible: Boolean;
+    Limit, KnownLoad, MinimumWater, Working: Double;
+    Status, SourceKind, LimitText, PercentText, DilutionText: String;
     Totals: array[0..15] of Double;
 begin
   DefaultFormatSettings.DecimalSeparator := '.';
@@ -148,6 +179,53 @@ begin
           if CompleteCost then Mixed := Mixed+FiniteText(CostTotal)
           else Mixed := Mixed+'-';
           Output.Add(Mixed);
+        end else if (Fields.Count = 11) and (Fields[0] = 'SCREEN') then begin
+          V := Num(Fields[1]); D := Num(Fields[2]);
+          if D <= 0 then raise Exception.Create('Positive water volume required');
+          Quantity := V*1000/D;
+          Liquid := Fields[7] = '1';
+          HasCa := Num(Fields[8]) > 0;
+          HasP := Num(Fields[9]) > 0;
+          HasS := Num(Fields[10]) > 0;
+          SourceKind := '-';
+          if HasCa and not (HasP or HasS) then SourceKind := 'Ca'
+          else if not HasCa then begin
+            if HasP and HasS then SourceKind := 'PS'
+            else if HasP then SourceKind := 'P'
+            else if HasS then SourceKind := 'S';
+          end;
+          Limit := 0; Status := 'missing_temperature_specific_data';
+          if Liquid then Status := 'unsupported_liquid'
+          else begin
+            if Fields[6] <> '-' then Limit := Num(Fields[6])
+            else if (Num(Fields[3])=20) and (Num(Fields[4])=1) then
+              Limit := ReferenceLimit20(Fields[5]);
+            if Limit > 0 then begin
+              if Quantity > Limit then Status := 'exceeds_single_salt_limit'
+              else Status := 'within_single_salt_reference';
+            end;
+          end;
+          LimitText := '-'; PercentText := '-';
+          if Limit > 0 then begin
+            LimitText := FiniteText(Limit);
+            PercentText := FiniteText(100*Quantity/Limit);
+          end;
+          Output.Add(FiniteText(Quantity)+#9+LimitText+#9+PercentText+#9+Status+#9+SourceKind);
+        end else if (Fields.Count >= 7) and (Fields[0] = 'SCREEN_TOTAL') then begin
+          D := Num(Fields[1]); if D<=0 then raise Exception.Create('Positive water volume required');
+          Working := 0; if Fields[2]<>'-' then Working := Num(Fields[2]);
+          N := StrToInt(Fields[3]);
+          if (N<0) or (Fields.Count<>7+N) then raise Exception.Create('Invalid screen total input');
+          Exceeded := Fields[4]='1'; Incompatible := Fields[5]='1'; CompleteScreen := Fields[6]='1';
+          KnownLoad := 0;
+          for J := 0 to N-1 do KnownLoad := KnownLoad+Num(Fields[7+J])/100;
+          MinimumWater := D*KnownLoad;
+          DilutionText := '-';
+          if (Working>0) and (MinimumWater>0) then DilutionText := FiniteText(Working/MinimumWater);
+          if Exceeded or Incompatible or (KnownLoad>1) then Status := 'requires_correction'
+          else if not CompleteScreen then Status := 'insufficient_data'
+          else Status := 'screening_only_mixture_not_verified';
+          Output.Add(FiniteText(100*KnownLoad)+#9+FiniteText(MinimumWater)+#9+DilutionText+#9+Status);
         end else raise Exception.Create('Invalid native math operation');
       end;
       Output.SaveToFile(OutputName);
