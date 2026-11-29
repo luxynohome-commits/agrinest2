@@ -41,3 +41,17 @@ class NativeWaterConversionTests(unittest.TestCase):
         mix["sources"][0]["fraction"]=.2
         with self.assertRaises(ValueError):
             prepare_water_mix(mix,{"well":panel(120,2),"ro":panel(4,0)})
+
+    def test_native_cost_and_missing_prices(self):
+        from native_bridge import batch_cost
+        f={"fertilizers":[{"id":"x","price_per_kg":100},{"id":"y","price_per_kg":20}],
+           "water_mix":{"sources":[{"id":"well","fraction":.25,"price_per_m3":4},
+                                   {"id":"ro","fraction":.75,"price_per_m3":12}]},
+           "price_context":{"currency":"IRR","valuation_date":"2026-11-29"}}
+        c=batch_cost(f,{"x":2,"y":.5},2000)
+        self.assertEqual(c["fertilizer_cost_by_id"],{"x":200,"y":10})
+        self.assertEqual(c["water_cost_by_id"],{"well":2,"ro":18})
+        self.assertEqual(c["total_batch_cost"],230)
+        del f["fertilizers"][1]["price_per_kg"]
+        self.assertIsNone(batch_cost(f,{"x":2,"y":.5},2000)["total_batch_cost"])
+        self.assertEqual(batch_cost(f,{"x":2,"y":0},2000)["total_batch_cost"],220)

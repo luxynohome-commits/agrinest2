@@ -80,7 +80,8 @@ end;
 
 procedure RunNativeMath(const InputName, OutputName: String);
 var Input, Output, Fields: TStringList; I, J, K, N: Integer;
-    Element, Adjusted, Mixed: String; V, D, Share, ShareTotal: Double;
+    Element, Adjusted, Mixed, Price: String; V, D, Share, ShareTotal, Quantity, CostTotal: Double;
+    CompleteCost: Boolean;
     Totals: array[0..15] of Double;
 begin
   DefaultFormatSettings.DecimalSeparator := '.';
@@ -120,6 +121,32 @@ begin
             raise Exception.Create('Water fractions must be in 0..1 and sum to one');
           Mixed := FiniteText(Totals[0]);
           for K := 1 to 15 do Mixed := Mixed+#9+FiniteText(Totals[K]);
+          Output.Add(Mixed);
+        end else if (Fields.Count >= 6) and (Fields[0] = 'COST') then begin
+          V := Num(Fields[1]); N := StrToInt(Fields[2]);
+          if (N < 1) or (N > 232) or (Fields.Count <> 3+3*N) then
+            raise Exception.Create('Invalid cost line count');
+          CompleteCost := True; CostTotal := 0; Mixed := '';
+          for J := 0 to N-1 do begin
+            Quantity := Num(Fields[4+3*J]);
+            if Fields[3+3*J] = 'water' then begin
+              if Quantity > 1 then raise Exception.Create('Invalid water fraction');
+              Quantity := V*Quantity/1000;
+            end else if Fields[3+3*J] <> 'fertilizer' then
+              raise Exception.Create('Invalid cost line kind');
+            Price := Fields[5+3*J];
+            if (Price = '-') and (Quantity > 0) then begin
+              CompleteCost := False;
+              Mixed := Mixed+'-'+#9;
+            end else begin
+              D := 0;
+              if Price <> '-' then D := Num(Price)*Quantity;
+              Mixed := Mixed+FiniteText(D)+#9;
+              CostTotal := CostTotal+D;
+            end;
+          end;
+          if CompleteCost then Mixed := Mixed+FiniteText(CostTotal)
+          else Mixed := Mixed+'-';
           Output.Add(Mixed);
         end else raise Exception.Create('Invalid native math operation');
       end;

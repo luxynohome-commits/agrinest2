@@ -272,17 +272,16 @@ def batch_cost(formulation, masses, volume_l):
     if not isinstance(valuation_date, str) or date.fromisoformat(valuation_date).isoformat() != valuation_date:
         raise ValueError("Provide a valuation date in YYYY-MM-DD format")
 
-    def line_cost(row, price_key, quantity):
-        if price_key in row:
-            return number(row[price_key]) * quantity
-        return 0.0 if quantity == 0 else None
-
-    salts = {row["id"]: line_cost(row, "price_per_kg", masses[row["id"]]) for row in fertilizers}
-    water = {row["id"]: line_cost(row, "price_per_m3", volume_l * row["fraction"] / 1000) for row in sources}
-    costs = [*salts.values(), *water.values()]
+    rows=[("fertilizer",masses[row["id"]],number(row["price_per_kg"]) if "price_per_kg" in row else "-") for row in fertilizers]
+    rows.extend(("water",row["fraction"],number(row["price_per_m3"]) if "price_per_m3" in row else "-") for row in sources)
+    response,=native_math([["COST",volume_l,len(rows),*[value for row in rows for value in row]]])
+    if len(response)!=len(rows)+1: raise RuntimeError("Incomplete native cost result")
+    values=[None if v=="-" else number(float(v)) for v in response]
+    salts={row["id"]:values[i] for i,row in enumerate(fertilizers)}
+    water={row["id"]:values[len(fertilizers)+i] for i,row in enumerate(sources)}
     return {"currency": context["currency"], "valuation_date": valuation_date,
             "fertilizer_cost_by_id": salts, "water_cost_by_id": water,
-            "total_batch_cost": sum(costs) if None not in costs else None}
+            "total_batch_cost": values[-1]}
 
 def solve(request):
     f=request["formulation"]
