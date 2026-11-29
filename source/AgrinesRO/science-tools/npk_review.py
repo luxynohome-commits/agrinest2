@@ -27,13 +27,27 @@ def materials(root):
 def water_parts(request):
     mix=request["formulation"]["water_mix"]
     if mix.get("mode","fixed")!="fixed": raise ValueError("Fixed water fractions required")
-    out={}; total=0
-    for row in mix["sources"]:
-        key=row["id"]; fraction=number(row["fraction"]); total+=fraction
-        if key in out: raise ValueError("Duplicate water source")
+    sources=mix["sources"]
+    if not isinstance(sources,list) or not 1<=len(sources)<=32:
+        raise ValueError("Invalid water source count")
+    keys=[]; operation=["WATER_PARTS",len(sources)]
+    for row in sources:
+        key=row["id"]; fraction=number(row["fraction"])
+        if not isinstance(key,str) or not key.strip():
+            raise ValueError("Invalid water source identity")
+        if key in keys: raise ValueError("Duplicate water source")
+        keys.append(key)
         values,_=water_panel(request["lab_sources"][key])
-        out[key]={k:fraction*values.get(k,0) for k in ELEMENTS}
-    if not isclose(total,1,abs_tol=1e-8): raise ValueError("Water fractions must sum to one")
+        operation.extend((key,fraction,*[values.get(k,0) for k in ELEMENTS]))
+    result,=native_math([operation])
+    width=1+len(ELEMENTS)
+    if len(result)!=len(keys)*width:
+        raise RuntimeError("Incomplete native water contributions")
+    out={}
+    for index,key in enumerate(keys):
+        row=result[index*width:(index+1)*width]
+        if row[0]!=key: raise RuntimeError("Native water contribution identity mismatch")
+        out[key]={k:number(float(v)) for k,v in zip(ELEMENTS,row[1:])}
     return out
 def fertilizer_parts(weights_kg, bank, volume):
     """Transport DBF material composition and mass to the native fertilizer ledger."""

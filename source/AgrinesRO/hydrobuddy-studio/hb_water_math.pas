@@ -154,6 +154,26 @@ begin
             Adjusted := FiniteText(V/D);
           end;
           Output.Add(FiniteText(V)+#9+Adjusted);
+        end else if (Fields.Count >= 20) and (Fields[0] = 'WATER_PARTS') then begin
+          // Nutrient ledger only: volume fraction times elemental mg/L.
+          // Preserve each source separately; no water chemistry or pH model.
+          N := StrToInt(Fields[1]);
+          if (N < 1) or (N > 32) or (Fields.Count <> 2+18*N) then
+            raise Exception.Create('Invalid native water source count');
+          ShareTotal := 0; Mixed := '';
+          for J := 0 to N-1 do begin
+            if Fields[2+18*J] = '' then raise Exception.Create('Missing water source identity');
+            Share := Num(Fields[3+18*J]);
+            if Share > 1 then raise Exception.Create('Invalid water fraction');
+            ShareTotal := ShareTotal+Share;
+            if J > 0 then Mixed := Mixed+#9;
+            Mixed := Mixed+Fields[2+18*J];
+            for K := 0 to 15 do
+              Mixed := Mixed+#9+FiniteText(Share*Num(Fields[4+18*J+K]));
+          end;
+          if Abs(ShareTotal-1)>1e-8 then
+            raise Exception.Create('Water fractions must sum to one');
+          Output.Add(Mixed);
         end else if (Fields.Count >= 19) and (Fields[0] = 'MIX') then begin
           N := StrToInt(Fields[1]);
           if (N < 1) or (N > 32) or (Fields.Count <> 2+17*N) then

@@ -40,6 +40,45 @@ class SourceLedgerTests(unittest.TestCase):
         self.q["formulation"]["water_mix"]["sources"][0]["fraction"]=.8
         with self.assertRaises(ValueError): self.ca({})
 
+    def test_native_water_parts_all_elements_and_mix_parity(self):
+        from copy import deepcopy
+        from npk_review import water_parts
+        from native_bridge import prepare_water_mix
+        for fractions in ((.35,.65,0),(1,0,0),(0,.25,.75)):
+            q=deepcopy(self.q)
+            sources=("well","ro","third")
+            q["formulation"]["water_mix"]={"sources":[{"id":s,"fraction":f} for s,f in zip(sources,fractions)]}
+            q["lab_sources"]={}
+            for idx,s in enumerate(sources):
+                q["lab_sources"][s]={"human_confirmed":True,"lab_reference":"numeric fixture",
+                    "observations":[{"analyte":k,"value":(idx+1)*(i+1)*.125,"unit":"mg/L"}
+                                    for i,k in enumerate(ELEMENTS)]}
+            parts=water_parts(q)
+            mixed,_,_=prepare_water_mix(q["formulation"]["water_mix"],q["lab_sources"])
+            for idx,s in enumerate(sources):
+                self.assertEqual(set(parts[s]),set(ELEMENTS))
+                for i,k in enumerate(ELEMENTS):
+                    self.assertAlmostEqual(parts[s][k],fractions[idx]*(idx+1)*(i+1)*.125,places=10)
+            for k in ELEMENTS:
+                self.assertAlmostEqual(sum(parts[s][k] for s in sources),mixed[k],places=10)
+        print("Native water ledger parity: 3 sources, 16 elements, 3 fraction scenarios",flush=True)
+
+    def test_native_water_parts_invalid_fractions_and_no_fallback(self):
+        from copy import deepcopy
+        from npk_review import water_parts
+        from native_bridge import native_math
+        for fraction in (-.1, .9, 1.1):
+            q=deepcopy(self.q)
+            q["formulation"]["water_mix"]["sources"][0]["fraction"]=fraction
+            with self.assertRaises(ValueError):
+                water_parts(q)
+        # Exercise the actual Pascal guard independently of the Python input checks.
+        with self.assertRaises(ValueError):
+            native_math([["WATER_PARTS",1,"well",.9,*([1]*16)]])
+        with patch("npk_review.native_math",side_effect=RuntimeError("worker unavailable")):
+            with self.assertRaises(RuntimeError):
+                water_parts(self.q)
+
     def test_native_fertilizer_parts_real_dbf(self):
         from npk_review import materials, fertilizer_parts
         bank=materials(STUDIO)
