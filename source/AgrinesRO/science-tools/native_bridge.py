@@ -46,23 +46,13 @@ def catalog():
         result[name]={"formula":field(row,fields,"FORMULA")}
     return result
 def make_selection(root,ids):
-    _,mf,rows=dbf(root/"substances_win.dbf")
-    header,uf,_=dbf(root/"substances_used_win.dbf")
-    index={field(r,mf,"NAME"):r for r in rows}
-    if set(uf)-set(mf)!={"WEIGHT"}: raise ValueError("Incompatible native DBF schemas")
-    output=[]
-    for name in ids:
-        if name not in index: raise ValueError("Unknown native fertilizer: "+name)
-        row=index[name]; rec=bytearray(b" ")
-        for key,(_,width) in uf.items():
-            if key=="WEIGHT": value=f"{0:{width}.8f}".encode("ascii")
-            else:
-                off,n=mf[key]; value=row[off:off+n]
-            if len(value)!=width: raise ValueError("Incompatible DBF width")
-            rec.extend(value)
-        output.append(rec)
-    header=bytearray(header); struct.pack_into("<I",header,4,len(output))
-    (root/"central-selected.dbf").write_bytes(header+b"".join(output)+b"\x1a")
+    """Pass material identities only; the native worker builds its selected DBF."""
+    if not ids or len(ids)>200 or len(ids)!=len(set(ids)):
+        raise ValueError("Select unique native fertilizers")
+    if any(not isinstance(k,str) or not k or any(c in k for c in "\t\r\n") for k in ids):
+        raise ValueError("Invalid native fertilizer name")
+    (root/"central-materials.txt").write_text("\n".join(ids)+"\n",encoding="utf-8")
+
 def native_math(rows):
     """Transport a batch of math operations to the same compiled HydroBuddy binary."""
     if not rows:
@@ -346,7 +336,7 @@ def solve(request):
             errors=[x[13:] for x in log.splitlines() if x.startswith("HB_API_ERROR ")]
             notices=[x[10:] for x in log.splitlines() if x.startswith("HB_NOTICE ")]
             detail="; ".join((errors or notices)[-3:])
-            if errors and "Automatic assignment requires separate active tanks" in detail:
+            if errors and any(s in detail for s in ("Automatic assignment requires separate active tanks","Unknown native fertilizer","Select unique native fertilizers")):
                 raise ValueError(detail)
             raise RuntimeError("Native calculation failed or returned incomplete output"+(": "+detail if detail else ""))
         warnings.extend(x[10:] for x in log.splitlines() if x.startswith("HB_NOTICE "))

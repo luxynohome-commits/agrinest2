@@ -14,7 +14,7 @@ uses
   hb_newcustomsalt, densesolver, hb_addweight, hb_commercialnutrient,
   hb_waterquality, hb_insprecision, hb_stockanalysis, Dbf, db, hb_persubstance,
   hb_datasetname, hb_analysis, hb_freedom, dbf_fields, hb_ph, hb_ratios, Translations, LazUTF8,
-  hb_comparison, hb_tissue_analysis, agriness_i18n, hb_auto_stock, hb_water_math;
+  hb_comparison, hb_tissue_analysis, agriness_i18n, hb_auto_stock, hb_water_math, hb_native_selection;
 
 {$IFDEF WINDOWS}
 // FPC 3.2.2 Windows unit does not expose this GDI export.

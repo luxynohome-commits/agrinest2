@@ -8,7 +8,28 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from native_bridge import runtime, make_selection, ELEMENTS
+from native_bridge import runtime, make_selection, ELEMENTS, dbf, field
+import struct
+
+def reference_selection(root,ids):
+    _,mf,rows=dbf(root/"substances_win.dbf")
+    header,uf,_=dbf(root/"substances_used_win.dbf")
+    index={field(r,mf,"NAME"):r for r in rows}
+    if set(uf)-set(mf)!={"WEIGHT"}: raise ValueError("Incompatible native DBF schemas")
+    output=[]
+    for name in ids:
+        if name not in index: raise ValueError("Unknown native fertilizer: "+name)
+        row=index[name]; rec=bytearray(b" ")
+        for key,(_,width) in uf.items():
+            if key=="WEIGHT": value=f"{0:{width}.8f}".encode("ascii")
+            else:
+                off,n=mf[key]; value=row[off:off+n]
+            if len(value)!=width: raise ValueError("Incompatible DBF width")
+            rec.extend(value)
+        output.append(rec)
+    header=bytearray(header); struct.pack_into("<I",header,4,len(output))
+    (root/"reference-selected.dbf").write_bytes(header+b"".join(output)+b"\x1a")
+
 
 class NativeIsolationTests(unittest.TestCase):
     def test_direct_binary_without_central_api(self):
@@ -44,7 +65,9 @@ class NativeIsolationTests(unittest.TestCase):
                 result=launch("--central-job")
                 self.assertIn("HB_API_COMPLETED",result.stdout)
                 return [s.split("\t") for s in (job/"central-output.tsv").read_text(encoding="utf-8").splitlines()]
+            reference_selection(job,ids)
             direct=recipe("")
+            self.assertEqual((job/"central-selected.dbf").read_bytes(),(job/"reference-selected.dbf").read_bytes())
             base=[r for r in direct if r[0] in ("SALT","NUTRIENT","EC","TOTAL_SALT_G")]
             self.assertEqual(sum(r[0]=="NUTRIENT" for r in direct),16)
             self.assertEqual(sum(r[0]=="SALT" for r in direct),len(ids))

@@ -28,6 +28,7 @@ begin
     if Form12.ComboBox1.ItemIndex < 0 then raise Exception.Create('All-target solver mode unavailable');
     Form1.Edit18.Text := Input[0];
     Form1.Edit17.Text := '1';
+    BuildNativeSelection(Form1.substances_db, Form1.substances_used_db, 'central-materials.txt', 'central-selected.dbf');
     Form1.substances_used_db := 'central-selected.dbf';
     for I := 1 to 16 do begin
       (Form1.FindComponent('Edit'+IntToStr(I)) as TEdit).Text := Input[I];
