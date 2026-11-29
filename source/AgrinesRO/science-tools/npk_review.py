@@ -3,7 +3,6 @@ Reference: NPKTools 1.0.0-preview.3, MIT, PpmExtensions, FertilizerBundleGenerat
 ConcentrateExtensions and SolubilityTable. See accompanying attribution.
 """
 from copy import deepcopy
-from itertools import combinations, islice
 from math import isclose
 from fastapi import APIRouter, HTTPException
 from native_bridge import ELEMENTS, STUDIO, dbf, field, number, water_panel, solve, runtime, native_math
@@ -324,6 +323,46 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
         "field_use_approved": False,
         "basis": "g/L of water; additive single-salt screening and composition incompatibility rules",
     }
+def inventory_bundles(ids, stock):
+    """Decode native candidate indices without generating combinations in Python."""
+    row,=native_math([["INVENTORY_BUNDLES",len(ids),*[stock[k] for k in ids]]])
+    if len(row)<2: raise RuntimeError("Incomplete native inventory search")
+    limit,count=int(row[0]),int(row[1])
+    if limit!=12 or not 0<=count<=limit: raise RuntimeError("Invalid native candidate count")
+    cursor=2; bundles=[]
+    for _ in range(count):
+        if cursor>=len(row): raise RuntimeError("Incomplete native candidate")
+        size=int(row[cursor]); cursor+=1
+        indices=[int(v) for v in row[cursor:cursor+size]]; cursor+=size
+        if not 1<=size<=len(ids) or len(indices)!=size or len(set(indices))!=size or any(not 0<=i<len(ids) for i in indices):
+            raise RuntimeError("Invalid native candidate identity")
+        bundles.append([ids[i] for i in indices])
+    if cursor!=len(row): raise RuntimeError("Unexpected native candidate data")
+    return limit,bundles
+
+def inventory_check(subset, masses, stock, bounds, measured, seen):
+    """Transport native solution masses and limits; decisions are made in Pascal."""
+    if set(masses)!=set(subset): raise RuntimeError("Native candidate material identity mismatch")
+    operation=["INVENTORY_CHECK",len(subset),len(bounds),len(seen)]
+    for k in subset:
+        operation.extend((k,number(masses[k]),stock[k]))
+    for k,(lo,hi) in bounds.items():
+        operation.extend((k,number(measured[k]),lo,hi))
+    operation.extend(seen)
+    row,=native_math([operation])
+    if row in (["STOCK"],["DUPLICATE"]): return row[0],None
+    if len(row)==2 and row[0]=="ACCEPT" and row[1]: return "ACCEPT",row[1]
+    if len(row)>=2 and row[0]=="LIMITS":
+        count=int(row[1]); violations={}
+        if not 1<=count<=len(bounds) or len(row)!=2+4*count:
+            raise RuntimeError("Incomplete native limit violations")
+        for i in range(count):
+            k,actual,lo,hi=row[2+4*i:6+4*i]
+            if k not in bounds or k in violations: raise RuntimeError("Invalid native limit identity")
+            violations[k]={"actual_mg_l":number(float(actual)),"min_mg_l":number(float(lo)),"max_mg_l":number(float(hi))}
+        return "LIMITS",violations
+    raise RuntimeError("Invalid native inventory decision")
+
 def alternatives(request,stock_kg,max_variants,limits=None,prices=None,currency=None):
     if type(max_variants) is not int or not 1<=max_variants<=3: raise ValueError("Request 1 to 3 native variants")
     ids=[v["id"] for v in request["formulation"]["fertilizers"]]
@@ -345,18 +384,9 @@ def alternatives(request,stock_kg,max_variants,limits=None,prices=None,currency=
         if number(source["fraction"])>0:
             measured,_=water_panel(request["lab_sources"][source["id"]])
             if set(bounds)-set(measured): raise ValueError("Unmeasured constrained water elements: "+source["id"])
-    ids=[k for k in ids if stock[k]>0]
-    # Bound runtime independently from the number of variants requested.
-    # Try one- and two-material exclusions without changing the native optimizer.
-    def candidate_bundles():
-        for excluded_count in range(min(2, len(ids) - 1) + 1):
-            for excluded in combinations(ids, excluded_count):
-                yield [name for name in ids if name not in excluded]
-
-    candidate_limit = 12
-    results=[]; rejected=[]; seen=set(); searched=0
-    for subset in islice(candidate_bundles(), candidate_limit):
-        if not subset: continue
+    candidate_limit,bundles=inventory_bundles(ids,stock)
+    results=[]; rejected=[]; seen=[]; searched=0
+    for subset in bundles:
         searched+=1
         q=deepcopy(request)
         # Pricing ranks acceptable native solutions; it is not an input to the native direct solver.
@@ -370,17 +400,13 @@ def alternatives(request,stock_kg,max_variants,limits=None,prices=None,currency=
             rejected.append({"materials":subset,"reason":str(exc)}); continue
         d=result["result"]["stages"]["nutrition_dossier"]
         masses=d["fertilizer_masses_kg"]
-        if set(masses)!=set(subset): raise RuntimeError("Native candidate material identity mismatch")
-        if any(number(v)>stock[k]+1e-9 for k,v in masses.items()):
+        decision,detail=inventory_check(subset,masses,stock,bounds,d["modeled_elements_mg_l"],seen)
+        if decision=="STOCK":
             rejected.append({"materials":subset,"reason":"Insufficient stock"}); continue
-        measured=d["modeled_elements_mg_l"]
-        violations={k:{"actual_mg_l":number(measured[k]),"min_mg_l":lo,"max_mg_l":hi}
-                    for k,(lo,hi) in bounds.items() if not lo<=number(measured[k])<=hi}
-        if violations:
-            rejected.append({"materials":subset,"reason":"Element or nitrogen form outside limits","violations":violations}); continue
-        sig=tuple(sorted((k,round(v,6)) for k,v in masses.items() if v>0))
-        if sig in seen: continue
-        seen.add(sig)
+        if decision=="LIMITS":
+            rejected.append({"materials":subset,"reason":"Element or nitrogen form outside limits","violations":detail}); continue
+        if decision=="DUPLICATE": continue
+        seen.append(detail)
         d={**d,"fertilizer_cost":sum(v*prices[k] for k,v in masses.items()),"currency":currency,"within_supplied_limits":True}
         results.append(d)
     results.sort(key=lambda d:(d["fertilizer_cost"],sum(abs(v) for v in d["target_deviation_mg_l"].values())))

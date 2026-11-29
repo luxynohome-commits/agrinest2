@@ -222,6 +222,58 @@ class IndependentDeliveryTests(unittest.TestCase):
             out=independent_delivery(self.q,None,weights_kg={"salt":.5},final_volume_l=2000)
         self.assertEqual(next(r for r in out["source_rows"] if r["element"]=="Ca")["total_mg_l"],80)
 
+class NativeInventoryTests(unittest.TestCase):
+    def test_bundle_order_and_cap_against_previous_algorithm(self):
+        from itertools import combinations, islice
+        from npk_review import inventory_bundles
+        for n in (1,2,3,5,12,25):
+            ids=["salt"+str(i) for i in range(n)]
+            for stock in (dict.fromkeys(ids,1),{k:0 if i%3==0 else 1 for i,k in enumerate(ids)},dict.fromkeys(ids,0)):
+                active=[k for k in ids if stock[k]>0]
+                expected=list(islice(([k for k in active if k not in excluded]
+                    for r in range(min(2,len(active)-1)+1)
+                    for excluded in combinations(active,r)),12))
+                limit,bundles=inventory_bundles(ids,stock)
+                self.assertEqual(limit,12)
+                self.assertEqual(bundles,expected)
+        print("Native inventory bundle parity: 18 scenarios including empty stock and search cap",flush=True)
+
+    def test_native_limits_inventory_and_duplicate_decisions(self):
+        from npk_review import inventory_check
+        subset=["KNO3","Ca nitrate"]
+        stock={"KNO3":1,"Ca nitrate":2}
+        bounds={"NO3_N":(5,10),"NH4_N":(0,1)}
+        actual={"NO3_N":8,"NH4_N":.5}
+        def check(masses, measured=actual, seen=()):
+            return inventory_check(subset,masses,stock,bounds,measured,list(seen))
+        masses={"KNO3":.5,"Ca nitrate":.75}
+        status,key=check(masses)
+        self.assertEqual(status,"ACCEPT")
+        self.assertEqual(check({"KNO3":.5000001,"Ca nitrate":.75},seen=[key])[0],"DUPLICATE")
+        self.assertEqual(check({"KNO3":.500001,"Ca nitrate":.75},seen=[key])[0],"ACCEPT")
+        self.assertEqual(check({"KNO3":1.01,"Ca nitrate":.75})[0],"STOCK")
+        self.assertEqual(check(masses,{"NO3_N":11,"NH4_N":.5}),("LIMITS",{"NO3_N":{"actual_mg_l":11,"min_mg_l":5,"max_mg_l":10}}))
+        self.assertEqual(check(masses,{"NO3_N":5,"NH4_N":1})[0],"ACCEPT")
+        self.assertEqual(check({"KNO3":1+5e-10,"Ca nitrate":.75})[0],"ACCEPT")
+
+    def test_native_rounding_parity_and_no_fallback(self):
+        from math import nextafter, inf
+        from npk_review import inventory_check, inventory_bundles
+        values=[0,1e-300,0.0000005,0.0000015,.1234565,1.2345675,8589934591.999999,8589934592.0]
+        values += [nextafter(x,d) for x in values[2:7] for d in (0,inf)]
+        keys=[]
+        for v in values:
+            status,key=inventory_check(["salt"],{"salt":v},{"salt":1e12},{},{},[])
+            self.assertEqual(status,"ACCEPT")
+            for old,oldkey in keys:
+                self.assertEqual(key==oldkey,(v>0)==(old>0) and round(v,6)==round(old,6),(v,old))
+            keys.append((v,key))
+        with patch("npk_review.native_math",side_effect=RuntimeError("worker unavailable")):
+            with self.assertRaises(RuntimeError):
+                inventory_bundles(["salt"],{"salt":1})
+            with self.assertRaises(RuntimeError):
+                inventory_check(["salt"],{"salt":.5},{"salt":1},{},{},[])
+
 class ConcentrateReferenceTests(unittest.TestCase):
     def screen(self, tanks):
         masses = {name: kg for row in tanks.values() for name, kg in row["weights_kg"].items()}

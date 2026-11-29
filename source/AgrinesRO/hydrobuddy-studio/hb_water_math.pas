@@ -192,6 +192,139 @@ begin
   end;
 end;
 
+// Preserve the existing bounded search: original order, then one exclusion,
+// then two exclusions. Inventory-zero materials never enter the solver.
+function InventoryBundles(const Fields: TStrings): String;
+const CandidateLimit = 12;
+var N, I, J, K, Count, ActiveCount: Integer;
+    Active: array of Integer;
+    Body: String;
+    procedure AddBundle(A, B: Integer);
+    var L, Size: Integer;
+    begin
+      if Count >= CandidateLimit then Exit;
+      Size := ActiveCount;
+      if A >= 0 then Dec(Size);
+      if B >= 0 then Dec(Size);
+      if Size <= 0 then Exit;
+      Inc(Count);
+      Body := Body+#9+IntToStr(Size);
+      for L := 0 to ActiveCount-1 do
+        if (L <> A) and (L <> B) then
+          Body := Body+#9+IntToStr(Active[L]);
+    end;
+begin
+  if Fields.Count < 2 then raise Exception.Create('Invalid inventory input');
+  N := StrToInt(Fields[1]);
+  if (N < 1) or (Fields.Count-2 <> N) then
+    raise Exception.Create('Invalid inventory count');
+  SetLength(Active,N);
+  ActiveCount := 0; Count := 0; Body := '';
+  for I := 0 to N-1 do
+    if Num(Fields[2+I]) > 0 then begin
+      Active[ActiveCount] := I; Inc(ActiveCount);
+    end;
+  AddBundle(-1,-1);
+  if ActiveCount > 1 then
+    for J := 0 to ActiveCount-1 do begin
+      AddBundle(J,-1);
+      if Count >= CandidateLimit then Break;
+    end;
+  if (ActiveCount > 2) and (Count < CandidateLimit) then
+    for J := 0 to ActiveCount-2 do begin
+      for K := J+1 to ActiveCount-1 do begin
+        AddBundle(J,K);
+        if Count >= CandidateLimit then Break;
+      end;
+      if Count >= CandidateLimit then Break;
+    end;
+  Result := IntToStr(CandidateLimit)+#9+IntToStr(Count)+Body;
+end;
+
+// Exact binary-to-microkg ties-to-even quantization for positive Double
+// masses below 2^33 kg. Above that the binary ULP already exceeds 1e-6.
+// Avoid rounding a rounded product at decimal halfway points.
+function InventoryMassKey(V: Double): String;
+var Bits, Mantissa, LowProduct, HighProduct, Carry, Q: QWord;
+    Limb: array[0..2] of QWord;
+    E, Shift, B: Integer;
+    Lower: Boolean;
+    function BitAt(Index: Integer): Boolean;
+    begin
+      if (Index < 0) or (Index >= 96) then Exit(False);
+      Result := ((Limb[Index div 32] shr (Index mod 32)) and 1) <> 0;
+    end;
+begin
+  if V >= 8589934592.0 then Exit('L'+FiniteText(V));
+  Move(V,Bits,SizeOf(Bits));
+  E := (Bits shr 52) and $7FF;
+  Mantissa := Bits and QWord($000FFFFFFFFFFFFF);
+  if E > 0 then Mantissa := Mantissa or QWord($0010000000000000)
+  else E := 1;
+  // 1,000,000 = 15,625 * 2^6; the exact product is at most 67 bits.
+  LowProduct := (Mantissa and QWord($FFFFFFFF))*15625;
+  HighProduct := (Mantissa shr 32)*15625;
+  Limb[0] := LowProduct and QWord($FFFFFFFF);
+  Carry := (LowProduct shr 32)+(HighProduct and QWord($FFFFFFFF));
+  Limb[1] := Carry and QWord($FFFFFFFF);
+  Limb[2] := (HighProduct shr 32)+(Carry shr 32);
+  Shift := 1069-E;
+  Q := 0;
+  if Shift < 96 then
+    for B := 95 downto Shift do begin
+      Q := Q shl 1;
+      if BitAt(B) then Q := Q or 1;
+    end;
+  if BitAt(Shift-1) then begin
+    Lower := False;
+    for B := 0 to Shift-2 do
+      if BitAt(B) then begin Lower := True; Break; end;
+    if Lower or ((Q and 1) <> 0) then Inc(Q);
+  end;
+  Result := 'Q'+UIntToStr(Q);
+end;
+
+// Check actual native solver output against supplied inventory and bounds.
+// All decisions and duplicate mass quantization belong to this worker.
+function InventoryCheck(const Fields: TStrings): String;
+var N, M, I, P, SeenCount, VCount: Integer;
+    Id, Signature, Violations: String;
+    Kg, Available, Lo, Hi, Actual: Double;
+    Insufficient, Duplicate: Boolean;
+begin
+  if Fields.Count < 4 then raise Exception.Create('Invalid candidate check input');
+  N := StrToInt(Fields[1]); M := StrToInt(Fields[2]); SeenCount := StrToInt(Fields[3]);
+  if (N < 1) or (M < 0) or (SeenCount < 0) or
+     (N > (Fields.Count-4) div 3) or (M > (Fields.Count-4) div 4) or
+     (SeenCount > Fields.Count-4) or (Fields.Count <> 4+3*N+4*M+SeenCount) then
+    raise Exception.Create('Invalid candidate check count');
+  P := 4; Insufficient := False; Signature := 'S';
+  for I := 1 to N do begin
+    Id := Fields[P]; Kg := Num(Fields[P+1]); Available := Num(Fields[P+2]);
+    if Id = '' then raise Exception.Create('Missing candidate material identity');
+    if Kg > Available+1e-9 then Insufficient := True;
+    if Kg > 0 then Signature := Signature+IntToStr(Length(Id))+':'+Id+':'+InventoryMassKey(Kg)+';';
+    Inc(P,3);
+  end;
+  VCount := 0; Violations := '';
+  for I := 1 to M do begin
+    Id := Fields[P]; Actual := Num(Fields[P+1]); Lo := Num(Fields[P+2]); Hi := Num(Fields[P+3]);
+    if Lo > Hi then raise Exception.Create('Invalid element limits: '+Id);
+    if (Actual < Lo) or (Actual > Hi) then begin
+      Inc(VCount);
+      Violations := Violations+#9+Id+#9+FiniteText(Actual)+#9+FiniteText(Lo)+#9+FiniteText(Hi);
+    end;
+    Inc(P,4);
+  end;
+  Duplicate := False;
+  for I := 0 to SeenCount-1 do
+    if Fields[P+I] = Signature then Duplicate := True;
+  if Insufficient then Result := 'STOCK'
+  else if VCount > 0 then Result := 'LIMITS'+#9+IntToStr(VCount)+Violations
+  else if Duplicate then Result := 'DUPLICATE'
+  else Result := 'ACCEPT'+#9+Signature;
+end;
+
 procedure RunNativeMath(const InputName, OutputName: String);
 var Input, Output, Fields: TStringList; I, J, K, N: Integer;
     Element, Adjusted, Mixed, Price: String; V, D, Share, ShareTotal, Quantity, CostTotal: Double;
@@ -222,6 +355,10 @@ begin
           for K := 0 to 15 do
             Mixed := Mixed+#9+FiniteText(FertilizerContribution(V,D,Share,Num(Fields[5+K])));
           Output.Add(Mixed);
+        end else if (Fields.Count >= 2) and (Fields[0] = 'INVENTORY_BUNDLES') then begin
+          Output.Add(InventoryBundles(Fields));
+        end else if (Fields.Count >= 4) and (Fields[0] = 'INVENTORY_CHECK') then begin
+          Output.Add(InventoryCheck(Fields));
         end else if (Fields.Count >= 3) and (Fields[0] = 'STOCK_DELIVERY') then begin
           Output.Add(StockDelivery(Fields));
         end else if (Fields.Count >= 6) and (Fields[0] = 'LEDGER_TOTAL') then begin
