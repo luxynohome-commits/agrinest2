@@ -221,7 +221,7 @@ def tank_screen(weights_kg,tanks,root,working_l=None):
             "known_salt_loading_percent":known_percent,
             "aggregate_loading_percent":known_percent if complete else None,
             "loading_data_complete":complete,
-            "heuristic_minimum_water_l_known_salts":minimum_water_l,
+            "heuristic_minimum_water_l_known_salts":minimum_water,
             "heuristic_max_dilution_known_salts":max_dilution}
     if any(not isclose(assigned.get(k,0),v,abs_tol=1e-8,rel_tol=1e-8) for k,v in expected.items()):
         raise ValueError("Tank masses do not reconcile to final recipe")
