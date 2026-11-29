@@ -357,6 +357,13 @@ var
 
 implementation
 
+procedure ShowMessage(const Msg: String);
+begin
+  if GetEnvironmentVariable('AGRINESRO_NATIVE_JOB') = '1' then
+    WriteLn('HB_NOTICE ', StringReplace(Msg, LineEnding, ' ', [rfReplaceAll]))
+  else Dialogs.ShowMessage(Msg);
+end;
+
 { TForm1 }
 
 procedure TForm1.replaceNullWithZeroes();
@@ -3387,6 +3394,7 @@ if RadioButton13.Checked then
   // set water quality values
   for j := 1 to 16 do StringGrid1.Cells[4,j] := FloatToStr(waterquality[j-1]);
 
+  if GetEnvironmentVariable('AGRINESRO_NATIVE_JOB') = '1' then WriteLn('HB_API_COMPLETED');
   if CheckBox3.Checked = false then
   ShowMessage(UIText('محاسبه انجام شد.', 'Calculation completed.'));
 

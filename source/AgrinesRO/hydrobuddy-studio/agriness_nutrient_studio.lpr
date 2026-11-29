@@ -21,6 +21,8 @@ uses
 function AgrinestAddPrivateFont(FileName: PWideChar; Flags: DWORD; Reserved: Pointer): Integer; stdcall; external 'gdi32.dll' name 'AddFontResourceExW';
 {$ENDIF}
 
+{$I hb_native_job.inc}
+
 procedure AssignValues ;
 
 var
@@ -125,7 +127,7 @@ begin
 
 end;
 
-{$R *.res}
+{$IFDEF WINDOWS}{$R *.res}{$ENDIF}
 
 begin
   if SameText(ParamStr(1),'--central-math') then begin
@@ -148,6 +150,16 @@ begin
   Form1.substances_db := 'substances_unix.dbf';
   Form1.substances_used_db := 'substances_used_unix.dbf';
   Form1.tissue_analysis_db := 'tissue_analysis_unix.dbf' ;
+  {$ENDIF}
+
+  {$IFDEF UNIX}
+  if SameText(ParamStr(1),'--central-job') then begin
+    Form1.water_quality_db := 'waterquality_win.dbf';
+    Form1.formulations_db := 'formulations_win.dbf';
+    Form1.substances_db := 'substances_win.dbf';
+    Form1.substances_used_db := 'substances_used_win.dbf';
+    Form1.tissue_analysis_db := 'tissue_analysis_win.dbf';
+  end;
   {$ENDIF}
 
   {$IFDEF WINDOWS}
@@ -189,6 +201,7 @@ begin
     Form1.WindowState:=wsMaximized;
     Form1.PageControl1.ActivePage:=Form1.PageControl1.Pages[1];
   end;
+  if SameText(ParamStr(1),'--central-job') then begin RunCentralJob; Halt(0); end;
   Application.Run;
 end.
 
