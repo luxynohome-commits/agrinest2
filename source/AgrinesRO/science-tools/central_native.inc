@@ -1,5 +1,7 @@
 procedure RunCentralJob;
-var Input, Output, StockInput, Assignments: TStringList;
+var Input, Output, StockInput, Assignments, SaltNames: TStringList;
+    Grams: array of Double;
+    Automatic: Boolean;
     I, J, K, TankCount: Integer; V, FinalL, TotalStockL: Double;
     Factor, Capacity, UsedL, TotalG: array[1..8] of Double;
     SaltName, TankName, UnitName, Channels: String;
@@ -8,6 +10,7 @@ begin
   DefaultFormatSettings.DecimalSeparator := '.';
   Input := TStringList.Create; Output := TStringList.Create;
   StockInput := TStringList.Create; Assignments := TStringList.Create;
+  SaltNames := TStringList.Create; Automatic := False;
   Assignments.NameValueSeparator := #9;
   try
     Input.LoadFromFile('central-input.txt');
@@ -54,17 +57,31 @@ begin
         TotalStockL := TotalStockL+UsedL[J];
       end;
       if TotalStockL > FinalL+1e-8 then raise Exception.Create('Stock volumes exceed final volume');
-      for K := 2+2*TankCount to StockInput.Count-1 do
-        Assignments.Add(StockInput[K]);
+      Automatic := (StockInput.Count = 3+2*TankCount) and
+        (StockInput[2+2*TankCount] = 'AUTO');
+      if not Automatic then
+        for K := 2+2*TankCount to StockInput.Count-1 do
+          Assignments.Add(StockInput[K]);
     end;
     Form1.Button2.Click;
     if Form1.StringGrid1.RowCount <> 17 then raise Exception.Create('Missing native nutrient output');
+    if Automatic then begin
+      SetLength(Grams, Form1.StringGrid2.RowCount-1);
+      for I := 1 to Form1.StringGrid2.RowCount-1 do begin
+        if (not TryStrToFloat(Form1.StringGrid2.Cells[2,I], V)) or (V < 0) or
+           (Form1.StringGrid2.Cells[3,I] <> 'g') then
+          raise Exception.Create('Stock requires nonnegative gram mass');
+        SaltNames.Add(Form1.StringGrid2.Cells[0,I]);
+        Grams[I-1] := V;
+      end;
+      AssignAutomaticStock(Form1.substances_db, Channels, UsedL, SaltNames, Grams, Assignments);
+    end;
     for I := 1 to Form1.StringGrid2.RowCount-1 do begin
       if not TryStrToFloat(Form1.StringGrid2.Cells[2,I], V) then raise Exception.Create('Invalid native material quantity');
       SaltName := Form1.StringGrid2.Cells[0,I];
       UnitName := Form1.StringGrid2.Cells[3,I];
       Output.Add('SALT'+#9+SaltName+#9+Form1.StringGrid2.Cells[2,I]+#9+UnitName);
-      if TankCount > 0 then begin
+      if (TankCount > 0) and ((not Automatic) or (V > 0)) then begin
         if (UnitName <> 'g') or (V < 0) then raise Exception.Create('Stock requires nonnegative gram mass');
         TankName := Assignments.Values[SaltName];
         J := Pos(TankName,Channels);
@@ -80,11 +97,11 @@ begin
     Output.Add('EC'+#9+Form1.Panel6.Caption);
     if TankCount > 0 then begin
       for J := 1 to TankCount do
-        Output.Add('TANK'+#9+Channels[J]+#9+FloatToStr(UsedL[J])+#9+FloatToStr(TotalG[J])+#9+FloatToStr(TotalG[J]/UsedL[J]));
+        Output.Add('TANK'+#9+Channels[J]+#9+FloatToStr(UsedL[J])+#9+FloatToStr(TotalG[J])+#9+FloatToStr(TotalG[J]/UsedL[J])+#9+FloatToStr(1000/Factor[J]));
       Output.Add('CARRIER'+#9+FloatToStr(FinalL-TotalStockL));
     end;
     Output.SaveToFile('central-output.tsv');
-  finally Assignments.Free; StockInput.Free; Input.Free; Output.Free; end;
+  finally SaltNames.Free; Assignments.Free; StockInput.Free; Input.Free; Output.Free; end;
   except
     on E: Exception do begin
       WriteLn('HB_API_ERROR ', StringReplace(E.Message, LineEnding, ' ', [rfReplaceAll]));

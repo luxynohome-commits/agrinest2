@@ -72,6 +72,34 @@ class NativeStockRuntime(unittest.TestCase):
                 rejected[key] = {}
             self.assertEqual(client.post("/v1/nutrition/review", json=rejected).status_code, 422)
 
+        from test_native_stock_contract import reference_stock_plan
+        from native_bridge import STUDIO, stock_contract
+        for channels in ("AB", "ABCDEFGH"):
+            automatic = deepcopy(request)
+            automatic["stock"] = {"same_water_basis": True, "assignment_mode": "optimize",
+                "assignment": {}, "dilution_factor_by_tank": {t: 100+i for i,t in enumerate(channels)},
+                "capacity_l_by_tank": {t: 20 for t in channels},
+                "temperature_c_by_tank": {t: 20 for t in channels},
+                "stock_water_reference": {t: "runtime acceptance fixture" for t in channels}}
+            d = recipe(automatic)
+            self.assertEqual(d["native_hydrobuddy_stock_delivery"]["status"], "native_mass_volume_plan_executed")
+            self.assertEqual(d["fertilizer_masses_kg"], direct["fertilizer_masses_kg"])
+            self.assertEqual(d["modeled_elements_mg_l"], direct["modeled_elements_mg_l"])
+            self.assertEqual(d["estimated_ec_ds_m"], direct["estimated_ec_ds_m"])
+            plan = d["stock_plan"]
+            self.assertEqual(plan["assignment_mode"], "optimize")
+            tanks, _ = stock_contract(automatic["stock"], ids, 1000)
+            expected = reference_stock_plan(STUDIO, tanks, direct["fertilizer_masses_kg"], 1000)
+            def placement(p):
+                return {r["id"]: t for t, cfg in p["tanks"].items() for r in cfg["fertilizers"]}
+            self.assertEqual(placement(plan), placement(expected))
+            self.assertAlmostEqual(plan["carrier_water_l"], expected["carrier_water_l"])
+            for t in channels:
+                for key in ("stock_used_l", "combined_salt_g_l", "injection_l_per_m3_final"):
+                    self.assertAlmostEqual(plan["tanks"][t][key], expected["tanks"][t][key])
+                for r in plan["tanks"][t]["fertilizers"]:
+                    self.assertAlmostEqual(r["total_g"], direct["fertilizer_masses_kg"][r["id"]]*1000)
+
         # A single available material exercises the real inventory route and solver.
         selected = ids[0]
         measured_request = {
