@@ -2,7 +2,7 @@ procedure RunCentralJob;
 var Input, Output, StockInput, Assignments, SaltNames: TStringList;
     Grams: array of Double;
     Automatic: Boolean;
-    I, J, K, TankCount: Integer; V, FinalL, TotalStockL: Double;
+    I, J, K, TankCount: Integer; V, FinalL, TotalStockL, TotalSaltG, Goal, SourceWater: Double;
     Factor, Capacity, UsedL, TotalG: array[1..8] of Double;
     SaltName, TankName, UnitName, Channels: String;
 begin
@@ -76,11 +76,14 @@ begin
       end;
       AssignAutomaticStock(Form1.substances_db, Channels, UsedL, SaltNames, Grams, Assignments);
     end;
+    TotalSaltG := 0;
     for I := 1 to Form1.StringGrid2.RowCount-1 do begin
       if not TryStrToFloat(Form1.StringGrid2.Cells[2,I], V) then raise Exception.Create('Invalid native material quantity');
       SaltName := Form1.StringGrid2.Cells[0,I];
       UnitName := Form1.StringGrid2.Cells[3,I];
-      Output.Add('SALT'+#9+SaltName+#9+Form1.StringGrid2.Cells[2,I]+#9+UnitName);
+      if (UnitName <> 'g') or (V < 0) then raise Exception.Create('Native material requires nonnegative gram mass');
+      TotalSaltG := TotalSaltG+V;
+      Output.Add('SALT'+#9+SaltName+#9+Form1.StringGrid2.Cells[2,I]+#9+UnitName+#9+FloatToStrF(V/1000,ffGeneral,17,0));
       if (TankCount > 0) and ((not Automatic) or (V > 0)) then begin
         if (UnitName <> 'g') or (V < 0) then raise Exception.Create('Stock requires nonnegative gram mass');
         TankName := Assignments.Values[SaltName];
@@ -92,9 +95,13 @@ begin
     end;
     for I := 1 to 16 do begin
       if not TryStrToFloat(Form1.StringGrid1.Cells[1,I], V) then raise Exception.Create('Invalid native concentration');
-      Output.Add('NUTRIENT'+#9+IntToStr(I)+#9+Form1.StringGrid1.Cells[1,I]);
+      Goal := StrToFloat(Input[I]); SourceWater := StrToFloat(Input[16+I])-Goal;
+      if SourceWater < 0 then SourceWater := 0;
+      Output.Add('NUTRIENT'+#9+IntToStr(I)+#9+Form1.StringGrid1.Cells[1,I]+#9+
+        FloatToStrF(V-Goal,ffGeneral,17,0)+#9+FloatToStrF(SourceWater,ffGeneral,17,0));
     end;
     Output.Add('EC'+#9+Form1.Panel6.Caption);
+    Output.Add('TOTAL_SALT_G'+#9+FloatToStrF(TotalSaltG,ffGeneral,17,0));
     if TankCount > 0 then begin
       for J := 1 to TankCount do
         Output.Add('TANK'+#9+Channels[J]+#9+FloatToStr(UsedL[J])+#9+FloatToStr(TotalG[J])+#9+FloatToStr(TotalG[J]/UsedL[J])+#9+FloatToStr(1000/Factor[J]));

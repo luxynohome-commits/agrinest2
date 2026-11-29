@@ -312,7 +312,6 @@ def solve(request):
                            if source["fraction"] > 0 and element in source["unreported_elements"]]
         water_target_comparison[element] = {
             "target_mg_l": target, "reported_water_mg_l": water[element],
-            "minimum_water_excess_mg_l": max(0.0, water[element] - target),
             "unreported_sources": missing_sources,
         }
     missing_targets=sorted(set(ELEMENTS)-targets.keys())
@@ -351,21 +350,31 @@ def solve(request):
                 raise ValueError(detail)
             raise RuntimeError("Native calculation failed or returned incomplete output"+(": "+detail if detail else ""))
         warnings.extend(x[10:] for x in log.splitlines() if x.startswith("HB_NOTICE "))
-        masses={}; nutrients={}; ec=None; tank_rows={}; salt_rows={}; carrier=None
+        masses={}; nutrients={}; deviations={}; ec=None; tank_rows={}; salt_rows={}; carrier=None; total_salt=None
         nutrient_indices = {str(i): name for i, name in enumerate(ELEMENTS, start=1)}
         for line in (job/"central-output.tsv").read_text(encoding="utf-8",errors="strict").splitlines():
             parts=line.split("\t")
-            if parts[0]=="SALT" and len(parts)==4:
-                _,name,value,unit=parts
+            if parts[0]=="SALT" and len(parts)==5:
+                _,name,value,unit,kg=parts
                 if name not in ids or name in masses: raise RuntimeError("Native material identity mismatch")
                 if unit!="g": raise ValueError("Liquid or non-gram materials need separate native unit display")
-                masses[name]=number(float(value))/1000
-            elif parts[0]=="NUTRIENT" and len(parts)==3:
+                masses[name]=number(float(kg))
+                if not math.isclose(masses[name]*1000,number(float(value)),rel_tol=1e-8,abs_tol=1e-7):
+                    raise RuntimeError("Native gram/kilogram mismatch")
+            elif parts[0]=="NUTRIENT" and len(parts)==5:
                 if parts[1] not in nutrient_indices:
                     raise RuntimeError("Unexpected native nutrient index")
                 key=nutrient_indices[parts[1]]
                 if key in nutrients: raise RuntimeError("Duplicate native nutrient")
                 nutrients[key]=number(float(parts[2]))
+                deviation=float(parts[3]); excess=number(float(parts[4]))
+                if not math.isfinite(deviation): raise RuntimeError("Invalid native target deviation")
+                if key in targets:
+                    deviations[key]=deviation
+                    water_target_comparison[key]["minimum_water_excess_mg_l"]=excess
+            elif parts[0]=="TOTAL_SALT_G" and len(parts)==2:
+                if total_salt is not None: raise RuntimeError("Duplicate native total mass")
+                total_salt=number(float(parts[1]))
             elif parts[0]=="TANK" and len(parts)==6 and native_stock:
                 _,t,used,total,conc,injection=parts
                 if t not in tank_defs or t in tank_rows: raise RuntimeError("Unexpected native tank")
@@ -382,7 +391,7 @@ def solve(request):
                 if not m: raise RuntimeError("Invalid native EC output")
                 ec=number(float(m.group(1)))
             else: raise RuntimeError("Unexpected native worker output")
-        if set(masses)!=set(ids) or set(nutrients)!=set(ELEMENTS) or ec is None:
+        if set(masses)!=set(ids) or set(nutrients)!=set(ELEMENTS) or ec is None or total_salt is None or set(deviations)!=set(targets):
             raise RuntimeError("Incomplete native result")
         stock_plan=None
         if native_stock:
@@ -402,7 +411,7 @@ def solve(request):
                            "injection_l_per_m3_final":injection}
             if not close(carrier+sum(x["stock_used_l"] for x in report.values()),volume):
                 raise RuntimeError("Native final volume mismatch")
-            stock_plan={"carrier_water_l":carrier,"total_salt_g":sum(masses.values())*1000,"tanks":report,
+            stock_plan={"carrier_water_l":carrier,"total_salt_g":total_salt,"tanks":report,
                         "basis":"finished stock volume; homogeneous fully dissolved stock; source water basis assumed; mixture and field delivery not verified"}
             if assignment is None:
                 stock_plan["assignment_mode"]="optimize"
@@ -410,7 +419,7 @@ def solve(request):
         binary_sha=hashlib.sha256(exe.read_bytes()).hexdigest()
     dossier={"status":"native_result_requires_review","final_solution_l":volume,"delivery":"direct",
       "fertilizer_masses_kg":masses,"modeled_elements_mg_l":nutrients,
-      "target_deviation_mg_l":{k:nutrients[k]-v for k,v in targets.items()},
+      "target_deviation_mg_l":deviations,
       "estimated_ec_ds_m":ec,"modeled_final_ph":None,"target_reference":f.get("targets_reference"),
       "crop_context":{k:f.get(k) for k in ("crop","system","substrate","growth_stage","production_environment")},
       "water_input_evidence":water_evidence,
